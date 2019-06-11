@@ -3,8 +3,11 @@
 Usage: basisu filename [filename ...] <options>
 
 The default mode is compression of one or more PNG files to a .basis file. Alternate modes:
+
  -unpack: Use transcoder to unpack .basis file to one or more .ktx/.png files
+
  -validate: Validate and display information about a .basis file
+
  -compare: Compare two PNG images specified with -file, output PSNR and SSIM statistics and RGB/A delta images
 Unless an explicit mode is specified, if one or more files have the .basis extension this tool defaults to unpack mode.
 
