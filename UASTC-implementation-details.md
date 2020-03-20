@@ -8,7 +8,7 @@ The transcoder API transparently supports both ETC1S and UASTC files. The UASTC 
 
 There are three ways of accessing the new UASTC functionality:
 
-1. Use the command line tool to encode UASTC .basis files using the -uastc, -uastc_rdo_q, and -uastc_level options. Then use `basisu_transcoder::transcode_image_level()` and `transcode_slice()` which transparently support both ETC1S and UASTC files. This is the way web developers use the system, by compiling the transcoder cpp files to WebAssembly.
+1. Use the command line tool to encode UASTC .basis files using the -uastc, -uastc_rdo_q, and -uastc_level options. Then use `basisu_transcoder::transcode_image_level()` and `transcode_slice()` which transparently support both ETC1S and UASTC files. This is the way web developers use the system, by compiling the transcoder's cpp file to WebAssembly.
 
 2. A lowlevel class, `basisu_lowlevel_uastc_transcoder`, was added with a single method that transcodes UASTC data to GPU texture data in any format: `basisu_lowlevel_uastc_transcoder::transcode_slice()`. Internally, this is what `basisu_transcoder::transcode_image_level()` uses on UASTC .basis files.
 
