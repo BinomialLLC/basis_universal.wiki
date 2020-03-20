@@ -1,8 +1,10 @@
 The Basis Universal encoder codebase contains easy to use code to unpack the following compressed GPU texture formats:
 
 - BC7 - Fully supported
-- ASTC - LDR only (HDR is in the code, but remarked out until we need it)
+- ASTC - LDR only (HDR support is in the code, but remarked out until we need it.)
+
 Our high-level helpers only support 4x4 block size, but you can access the low-level ASTC code directly (in basisu_astc_decomp.h) to unpack other ASTC block sizes.
+
 - BC1-5 - Fully supported
 - ETC1 - Fully supported
 - ETC2 RGBA8 - Only supports ETC1 for color data (no planar, T/H modes), alpha data is fully supported
