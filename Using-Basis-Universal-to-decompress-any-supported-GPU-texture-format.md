@@ -1,4 +1,4 @@
-The Basis Universal encoder codebase contains simple code to unpack to raw (uncompressed) RGBA pixels the following texture formats:
+The Basis Universal encoder codebase contains easy to use code to unpack the following compressed GPU texture formats:
 
 - BC7 - Fully supported
 - ASTC - LDR only (HDR is in the code, but remarked out until we need it)
