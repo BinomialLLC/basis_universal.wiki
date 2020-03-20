@@ -56,6 +56,16 @@ Options:
 
  -fuzz_testing: Use with -validate: Disables CRC16 validation of file contents before transcoding
 
+UASTC options:
+
+-uastc: Enable UASTC texture mode, instead of the default ETC1S mode. Significantly higher texture quality, but larger files. (Note that .basis files must be losslessly compressed by the user.)
+
+-uastc_level: Set UASTC encoding level. Range is [0,4], default is 2, higher=slower but higher quality. 0=fastest/lowest quality, 3=slowest practical option, 4=impractically slow/highest achievable quality
+
+-uastc_rdo_q X: Enable UASTC RDO post-processing and set UASTC RDO quality scalar to X. Lower values=higher quality/larger LZ compressed files, higher values=lower quality/smaller LZ compressed files. Good range to try is [.2-4].
+
+-uastc_rdo_d X: Set UASTC RDO dictionary size in bytes. Default is 32768. Lower values=faster, but less compression.
+
 More options:
  -max_endpoints X: Manually set the max number of color endpoint clusters from 1-16128, use instead of -q
 
