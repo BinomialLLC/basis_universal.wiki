@@ -12,7 +12,8 @@ Quality-wise, our UASTC encoder is stronger than Intel's ispc_texcomp ASTC encod
 
 This is avg. RGBA (not RGB) PSNR across 34 RGB/RGBA test textures. Settings: UASTC encoder "slower" balanced profile, ispc_texcomp "astc_alpha_slow" profile, and for near-opt. BC7 we are using our commercial SIMD BC7 compressor (BC7E) in its "slow" profile (very similar to ispc_texcomp's BC7 "slower" profile).
 
-### Potential Future Additions
+Potential Future Additions
+--------------------------
 
 We may add a 4bpp BC1-like mode to give the encoder more rate distortion options on opaque blocks. This would go against the grain of the current design that requires all modes to be valid ASTC configurations
 
