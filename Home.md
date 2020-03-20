@@ -2,5 +2,5 @@ Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-text
 
 [UASTC Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-Texture-Specification)
 
-
+[UASTC Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-implementation-details)
 
