@@ -684,7 +684,7 @@ Range    Bits Trits Quints       UASTC Modes           Quant. Levels
 20       8                       1 5 13 14 15 16 17    256
 </pre>
 
-UASTC/BC7 2-subset Partition Pattern Table
+UASTC/BC7 2-Subset Partition Pattern Table
 ==========================================
 
 ```
