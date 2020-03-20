@@ -767,10 +767,10 @@ const uint8_t g_uastc_patterns3[TOTAL_ASTC_BC7_COMMON_PARTITIONS3][16] =
 };
 ```
 
-UASTC/BC7 2-subset Partition Pattern Table
-==========================================
+UASTC/BC7 2-Subset ASTC 3-Subset BC7 Partition Pattern Table
+============================================================
 
-This table is mapped to the BC7 3-subset patterns. It's only used in UASTC mode 7:
+This table is mapped to the BC7 3-subset patterns, but we only use 2 subsets from those patterns (by setting two of the BC7 endpoints/p-bits to the same values). It's only used in UASTC mode 7:
 
 ```
 uint32_t TOTAL_BC73_ASTC2_COMMON_PARTITIONS = 19;
