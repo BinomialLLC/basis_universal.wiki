@@ -9,7 +9,7 @@ Our high-level helpers only support 4x4 block size, but you can access the low-l
 - ETC1 - Fully supported
 - ETC2 RGBA8 - Only supports ETC1 for color data (no planar, T/H modes), alpha data is fully supported
 - ETC2 EAC R11/RG11 - Fully supported
-- PVRTC1 4bpp RGB/RGBA - Fully supported
+- PVRTC1 4bpp RGB/RGBA - Fully supported. Decompression has been verified against PVRTexTool's output for correctness.
 - PVRTC2 - Limited support. Just the non-interpolated mode our transcoders use.
 - ATC RGB/RGBA - Fully supported
 - FXT1 - Limited support (just the mode we use)
