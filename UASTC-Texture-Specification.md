@@ -17,11 +17,13 @@ Potential Future Additions
 
 We may add a 4bpp BC1-like mode to give the encoder more rate distortion options on opaque blocks. This would go against the grain of the current design that requires all modes to be valid ASTC configurations
 
-### License
+License
+-------
 
 The UASTC specification and block format is explicitly not copyrighted by any entity, and to our knowledge is patent free. It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby waives all claim of copyright (economic and moral) in this work and immediately places it in the public domain; it may be used, distorted or destroyed in any manner whatsoever without further attribution or notice to the creator.
 
-### Visualizations of the Common ASTC/BC7 Partition Pattern Tables
+Visualizations of the Common ASTC/BC7 Partition Pattern Tables
+==============================================================
 
 UASTC supports the 2/3-subset partition patterns that BC7 and ASTC have in common. UASTC supports 60 of these common patterns, in three categories (2-subset, 3-subset, and 2-subset ASTC mapped to 3-subset BC7 with two endpoints set to equal vectors).  Here's a visualization of each category:
 
@@ -43,7 +45,8 @@ Another visualization of the 2/3-subset patterns, from a BC7 perspective (origin
 
 ![Partition Patterns](bc7_3_subsets.png "BC7_3SUBSETS")
 
-### Field Definitions
+Field Definitions
+=================
 
 Mode: Huffman coded mode index (2-7 bits). The mode index range is [0,19]. One mode index (19) is saved for future expansion. The first bit of the Huffman code is the LSB, which is stored in bit 0 byte 0 of the UASTC block.
 
@@ -118,7 +121,8 @@ This maps to BC7 mode 5's 2-bit component rotation field. The CCS value must be 
 
 ASTC and BC7 handle dual plane mode component rotations slightly differently. In ASTC, if the CCS field is 0 for red, the red component still appears in its usual position in the endpoint values, and the decoder uses the 2nd plane to separately interpolate the red (or green, or blue, etc.) channel. In BC7, if the component rotation field is 1 (red), the red component is swapped with alpha at encode time, the alpha component is always interpolated with the 2nd plane's weight indices by the decoder, and the components are then swapped after endpoint interpolation. To losslessly transcode ASTC dual plane modes to BC7, you have to swap the appropriate ASTC endpoint channel with the alpha channel.
 
-### Other notes:
+Other Notes
+-----------
 
 - The number of color components is 2 for modes [15-17], 3 for modes [0,7] and 18, or 4 for modes [8,14].
 - The number of subsets is [1,3].
@@ -151,7 +155,8 @@ Dual plane RGBA: RL0 RH0 GL0 GH0 BL0 BH0 AL0 AH0
 - In the dual plane LA Direct mode (17), the CCS field is always 3.
 - UASTC modes 4 and 7 are both 2 subset modes using 2-bit weights and endpoint range 12 (40 levels), so they have the same block encoding. Mode 4 uses the 2 subset partition pattern tables, and mode 7 uses the 2-subset ASTC/3-subset BC7 tables.
 
-### List of UASTC Modes
+List of UASTC Modes
+===================
 
 The format of "WeightRange" and "EndpointRange" is Range: Index (# of Quant Levels).
 Format is "field: bit_offset num_bits"
@@ -615,7 +620,8 @@ WEIGHTS: 49 79
 Total bits: 128, endpoint bits: 30, weight bits: 79
 </pre>
 
-### UASTC/ASTC BISE Ranges Table
+UASTC/ASTC BISE Ranges Table
+============================
 
 <pre>
 Range Bits Trits Quints Levels
@@ -649,7 +655,8 @@ Range Bits Trits Quints Levels
 20    8    0     0      0-255
 </pre>
 
-### UASTC BISE Weight Index Ranges table:
+UASTC BISE Weight Index Ranges Table
+====================================
 
 <pre>
 Range    Bits Trits Quints       UASTC Modes                  Levels
@@ -662,7 +669,8 @@ Range    Bits Trits Quints       UASTC Modes                  Levels
 
 (UASTC weights do not use trits or quints.)
 
-### UASTC BISE Endpoint Ranges table:
+UASTC BISE Endpoint Ranges Table
+================================
 
 <pre>
 Range    Bits Trits Quints       UASTC Modes           Quant. Levels
@@ -676,7 +684,8 @@ Range    Bits Trits Quints       UASTC Modes           Quant. Levels
 20       8                       1 5 13 14 15 16 17    256
 </pre>
 
-### UASTC/BC7 2-subset Partition Pattern Table
+UASTC/BC7 2-subset Partition Pattern Table
+==========================================
 
 ```
 uint32_t TOTAL_ASTC_BC7_COMMON_PARTITIONS2 = 30
@@ -721,7 +730,8 @@ const uint8_t g_uastc_patterns2[TOTAL_ASTC_BC7_COMMON_PARTITIONS2][16] =
 };
 ```
 
-### UASTC/BC7 3-subset Partition Pattern Table:
+UASTC/BC7 3-Subset Partition Pattern Table
+==========================================
 
 ```
 uint32_t TOTAL_ASTC_BC7_COMMON_PARTITIONS3 = 11;
@@ -757,7 +767,11 @@ const uint8_t g_uastc_patterns3[TOTAL_ASTC_BC7_COMMON_PARTITIONS3][16] =
 };
 ```
 
-### UASTC/BC7 2-subset Partition Pattern Table (mapped to the BC7 3-subset patterns, used only in UASTC mode 7)
+UASTC/BC7 2-subset Partition Pattern Table
+==========================================
+
+This table is mapped to the BC7 3-subset patterns. It's only used in UASTC mode 7:
+
 ```
 uint32_t TOTAL_BC73_ASTC2_COMMON_PARTITIONS = 19;
 
@@ -822,7 +836,8 @@ const uint8_t g_bc7_3_uastc2_patterns2[TOTAL_BC7_3_ASTC2_COMMON_PARTITIONS][16] 
 };
 ```
 
-### UASTC Weight Tables
+UASTC Weight Tables
+===================
 
 These 6-bit weight tables are used for endpoint interpolation in UASTC. They are the same as ASTC's.
 ```
@@ -875,7 +890,8 @@ const uint8_t g_bc7_3_uastc2_patterns2_anchors[TOTAL_BC7_3_ASTC2_COMMON_PARTITIO
 };
 ```
 
-### UASTC Mode Description Tables
+UASTC Mode Description Tables
+=============================
 
 ```
 const uint32_t TOTAL_ASTC_MODES = 18;
@@ -894,7 +910,8 @@ const uint8_t g_uastc_mode_has_alpha[TOTAL_ASTC_MODES]            = { 0, 0, 0, 0
 const uint8_t g_uastc_mode_is_la[TOTAL_ASTC_MODES]                = { 0, 0, 0, 0, 0, 0, 0, 0,         0,  0, 0, 0, 0, 0, 0,         1, 1, 1,     0 };
 ```
 
-### UASTC to BC7 Mode Conversion Table
+UASTC to BC7 Mode Conversion Table
+==================================
 
 <pre>
 UASTC Mode   BC7 Mode    Implementation Notes
@@ -919,7 +936,8 @@ UASTC Mode   BC7 Mode    Implementation Notes
 18           6           convert weights from 5->4 bits
 </pre>
 
-### UASTC to BC7 Weight Index Conversion
+UASTC to BC7 Weight Index Conversion
+====================================
 
 If the UASTC mode's number of weight index bits matches the BC7 mode's index bits, then nothing needs to be done to convert UASTC weight indices to BC7 indices. In the cases that differ, use these tables to translate UASTC weight indices to BC7 indices:
 
@@ -932,7 +950,8 @@ UASTC 5-bit to BC7 4-bit conversion table: { 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5,
 
 BC7 requires the "anchor" indices to have MSB's of 0. The UASTC->BC7 transcoder needs to check the anchor MSB's and swap the appropriate endpoints, because the UASTC anchor indices aren't the same as BC7's.
 
-### UASTC to BC7 Endpoint Conversion
+UASTC to BC7 Endpoint Conversion
+================================
 
 First dequantize the UASTC endpoints to [0,255] using the method outlined here:
 https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#astc-endpoint-unquantization
@@ -945,7 +964,8 @@ If the mode doesn't have p-bits, then scale the dequantized endpoint value to th
 
 The UASTC encoder assumes this is how the BC7 endpoints will be computed during transcoding. If you do something else the encoder's error computation won't be accurate.
 
-### Computing Optimal BC7 P-Bits
+Computing Optimal BC7 P-Bits
+============================
 
 To compute the optimal shared or unique BC7 p-bits, we use the following two helper functions. (This is tricky enough, and almost always messed up in the BC7 encoders that we've seen, that we're just including the exact code we use.) Our UASTC encoder assumes the p-bits are computed in this way.
 
@@ -1078,7 +1098,8 @@ static void determine_unique_pbits(
 }
 ```
 
-### ETC1 Transcoding
+ETC1 Transcoding
+================
 
 For solid color UASTC blocks: ETC1 transcode hints directly follow the 32-bit RGBA block color. These hints indicate which color mode (differential or individual), intensity table index, selector, and block color to use to encode the block with the lowest error.
 
@@ -1159,7 +1180,8 @@ color_rgba apply_etc1_bias(color_rgba block_color, uint32_t bias, uint32_t limit
 }
 ```
 
-### BISE Endpoint Encoding Quantization Tables
+BISE Endpoint Encoding Quantization Tables
+==========================================
 
 These tables are used by UASTC encoders to convert endpoint components into integers which are then BISE coded. For example, if the encoder wants to pack component value 204 using endpoint range 4, it would encode the integer 3. These tables are compatible with ASTC's endpoint quantization, and were computed by inverting the procedure outlined in section 23.13.
 
@@ -1192,7 +1214,8 @@ Note that some of these ranges aren't currently used in UASTC.
 {{0,0},{64,1},{128,2},{2,4},{66,5},{130,6},{4,8},{68,9},{132,10},{6,12},{70,13},{134,14},{8,16},{72,17},{136,18},{10,20},{74,21},{138,22},{12,24},{76,25},{140,26},{14,28},{78,29},{142,30},{16,32},{80,33},{144,34},{18,36},{82,37},{146,38},{20,40},{84,41},{148,42},{22,44},{86,45},{150,46},{24,48},{88,49},{152,50},{26,52},{90,53},{154,54},{28,56},{92,57},{156,58},{30,60},{94,61},{158,62},{32,64},{96,65},{160,66},{34,68},{98,69},{162,70},{36,72},{100,73},{164,74},{38,76},{102,77},{166,78},{40,80},{104,81},{168,82},{42,84},{106,85},{170,86},{44,88},{108,89},{172,90},{46,92},{110,93},{174,94},{48,96},{112,97},{176,98},{50,100},{114,101},{178,102},{52,104},{116,105},{180,106},{54,108},{118,109},{182,110},{56,112},{120,113},{184,114},{58,116},{122,117},{186,118},{60,120},{124,121},{188,122},{62,124},{126,125},{190,126},{191,129},{127,130},{63,131},{189,133},{125,134},{61,135},{187,137},{123,138},{59,139},{185,141},{121,142},{57,143},{183,145},{119,146},{55,147},{181,149},{117,150},{53,151},{179,153},{115,154},{51,155},{177,157},{113,158},{49,159},{175,161},{111,162},{47,163},{173,165},{109,166},{45,167},{171,169},{107,170},{43,171},{169,173},{105,174},{41,175},{167,177},{103,178},{39,179},{165,181},{101,182},{37,183},{163,185},{99,186},{35,187},{161,189},{97,190},{33,191},{159,193},{95,194},{31,195},{157,197},{93,198},{29,199},{155,201},{91,202},{27,203},{153,205},{89,206},{25,207},{151,209},{87,210},{23,211},{149,213},{85,214},{21,215},{147,217},{83,218},{19,219},{145,221},{81,222},{17,223},{143,225},{79,226},{15,227},{141,229},{77,230},{13,231},{139,233},{75,234},{11,235},{137,237},{73,238},{9,239},{135,241},{71,242},{7,243},{133,245},{69,246},{5,247},{131,249},{67,250},{3,251},{129,253},{65,254},{1,255}}
 ```
 
-### BISE Endpoint Decoding Dequantization Tables
+BISE Endpoint Decoding Dequantization Tables
+============================================
 
 These tables are the inverse of the previous encoding tables. They are used by decoders to convert BISE encoded integers back into endpoint values, and for dequantization to 8-bits. Alternately, you can use the decoding table and procedure outlined in section 23.13 in the ASTC specification.
 
@@ -1223,7 +1246,8 @@ Example: if the decoder receives the BISE encoded integer 2 in a UASTC mode whic
 {{0,0},{191,255},{3,4},{188,251},{6,8},{185,247},{9,12},{182,243},{12,16},{179,239},{15,20},{176,235},{18,24},{173,231},{21,28},{170,227},{24,32},{167,223},{27,36},{164,219},{30,40},{161,215},{33,44},{158,211},{36,48},{155,207},{39,52},{152,203},{42,56},{149,199},{45,60},{146,195},{48,64},{143,191},{51,68},{140,187},{54,72},{137,183},{57,76},{134,179},{60,80},{131,175},{63,84},{128,171},{66,88},{125,167},{69,92},{122,163},{72,96},{119,159},{75,100},{116,155},{78,104},{113,151},{81,108},{110,147},{84,112},{107,143},{87,116},{104,139},{90,120},{101,135},{93,124},{98,131},{1,1},{190,254},{4,5},{187,250},{7,9},{184,246},{10,13},{181,242},{13,17},{178,238},{16,21},{175,234},{19,25},{172,230},{22,29},{169,226},{25,33},{166,222},{28,37},{163,218},{31,41},{160,214},{34,45},{157,210},{37,49},{154,206},{40,53},{151,202},{43,57},{148,198},{46,61},{145,194},{49,65},{142,190},{52,69},{139,186},{55,73},{136,182},{58,77},{133,178},{61,81},{130,174},{64,85},{127,170},{67,89},{124,166},{70,93},{121,162},{73,97},{118,158},{76,101},{115,154},{79,105},{112,150},{82,109},{109,146},{85,113},{106,142},{88,117},{103,138},{91,121},{100,134},{94,125},{97,130},{2,2},{189,253},{5,6},{186,249},{8,10},{183,245},{11,14},{180,241},{14,18},{177,237},{17,22},{174,233},{20,26},{171,229},{23,30},{168,225},{26,34},{165,221},{29,38},{162,217},{32,42},{159,213},{35,46},{156,209},{38,50},{153,205},{41,54},{150,201},{44,58},{147,197},{47,62},{144,193},{50,66},{141,189},{53,70},{138,185},{56,74},{135,181},{59,78},{132,177},{62,82},{129,173},{65,86},{126,169},{68,90},{123,165},{71,94},{120,161},{74,98},{117,157},{77,102},{114,153},{80,106},{111,149},{83,110},{108,145},{86,114},{105,141},{89,118},{102,137},{92,122},{99,133},{95,126},{96,129}}
 ```
 
-### UASTC BISE Encoding Example
+UASTC BISE Encoding Example
+===========================
 
 This section contains a low-level example of UASTC's BISE endpoint encoding method, which is similar to ASTC's.
 
@@ -1331,7 +1355,8 @@ Group Size       Number of Bits
 3                7
 </pre>
 
-### Encoded UASTC Block Examples
+Encoded UASTC Block Examples
+============================
 
 ** 1. Encoded UASTC block (mode 4): **
 ```{ 0xD3,0xFC,0xA6,0x0,0x0,0x0,0x20,0x9,0x82,0x20,0x48,0xFC,0x0,0x80,0x67,0x0 }```
@@ -1351,7 +1376,8 @@ Decoded block (as a 4x4 .PNG):
 Decoded block (as a 4x4 .PNG):
 ![Benchmark](unpacked_uastc_87.png "unpacked uastc texture")
 
-### References
+External References
+===================
 
 https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#ASTC
 https://docs.microsoft.com/en-us/windows/win32/direct3d11/bc7-format-mode-reference
