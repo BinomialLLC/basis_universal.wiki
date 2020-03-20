@@ -48,7 +48,7 @@ Another visualization of the 2/3-subset patterns, from a BC7 perspective (origin
 Field Definitions
 =================
 
-Mode: Huffman coded mode index (2-7 bits). The mode index range is [0,19]. One mode index (19) is saved for future expansion. The first bit of the Huffman code is the LSB, which is stored in bit 0 byte 0 of the UASTC block.
+**Mode**: Huffman coded mode index (2-7 bits). The mode index range is [0,19]. One mode index (19) is saved for future expansion. The first bit of the Huffman code is the LSB, which is stored in bit 0 byte 0 of the UASTC block.
 
 The Huffman codes and code lengths for each mode index are:
 ```
