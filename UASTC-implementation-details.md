@@ -24,5 +24,5 @@ The key lowest-level block transcoder functions defined in `basisu_uastc_enc.h` 
 
 `transcode_uastc_to_bc1()`, `transcode_uastc_to_bc3()`, `transcode_uastc_to_bc4()`, `transcode_uastc_to_bc5()`, `transcode_uastc_to_bc7()`, `transcode_uastc_to_astc()`, etc.
 
-Note that we will be optimizing `transcode_uastc_to_etc2_eac_r11()` and `transcode_uastc_to_etc2_eac_rg11()` to be roughly 2-2.5x faster. We targeted too high a quality for EACH R11/RG11. We will also be further optimizing UASTC->ASTC and UASTC->BC7. I would expect ~2x faster without using any SIMD.
+Note that we will be optimizing `transcode_uastc_to_etc2_eac_r11()` and `transcode_uastc_to_etc2_eac_rg11()` to be roughly 2-2.5x faster. We targeted too high a quality for EAC R11/RG11. We will also be further optimizing UASTC->ASTC and UASTC->BC7. I would expect ~2x faster without using any SIMD.
 
