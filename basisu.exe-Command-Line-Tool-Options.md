@@ -2,14 +2,18 @@ Note: This is a work in progress.
 
 Usage: basisu filename [filename ...] <options>
 
-The default mode is compression of one or more PNG files to a .basis file. Alternate modes:
+The default mode is compression of one or more BMP/PNG files to a ETC1S .basis file. Alternate modes:
 
  -unpack: Use transcoder to unpack .basis file to one or more .ktx/.png files
 
  -validate: Validate and display information about a .basis file
 
- -compare: Compare two PNG images specified with -file, output PSNR and SSIM statistics and RGB/A delta images
+ -compare: Compare two BMP/PNG images specified with -file, output PSNR and SSIM statistics and RGB/A delta images
 Unless an explicit mode is specified, if one or more files have the .basis extension this tool defaults to unpack mode.
+
+ -info: Display high-level information about a .basis file
+
+ -version: Print basisu version and exit
 
 Important: By default, the compressor assumes the input is in the sRGB colorspace (like photos/albedo textures).
 If the input is NOT sRGB (like a normal map), be sure to specify -linear for less artifacts. Depending on the content type, some experimentation may be needed.
@@ -18,9 +22,9 @@ Filenames prefixed with a @ symbol are read as filename listing files. Listing t
 
 Options:
 
- -file filename.png: Input image filename, multiple images are OK, use -file X for each input filename (prefixing input filenames with -file is optional)
+ -file filename.png/bmp: Input image filename, multiple images are OK, use -file X for each input filename (prefixing input filenames with -file is optional)
 
- -alpha_file filename.png: Input alpha image filename, multiple images are OK, use -file X for each input filename (must be paired with -file), images converted to REC709 grayscale and used as input alpha
+ -alpha_file filename.png/bmp: Input alpha image filename, multiple images are OK, use -file X for each input filename (must be paired with -file), images converted to REC709 grayscale and used as input alpha
 
  -multifile_printf: printf() format strint to use to compose multiple filenames
 
