@@ -858,6 +858,30 @@ const uint32_t g_bc7_weights4[16] = { 0, 4, 9, 13, 17, 21, 26, 30, 34, 38, 43, 4
 
 A UASTC encoder can work around this difference by evaluating the combined ASTC and transcoded BC7 error and choosing the mode/partition pattern/compsel/etc. configuration that minimizes the overall error.
 
+### UASTC Endpoint Interpolation
+
+UASTC endpoints are interpolated [exactly like ASTC endpoints](https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#astc_weight_application):
+
+```
+inline uint32_t astc_interpolate(uint32_t l, uint32_t h, uint32_t w, bool srgb)
+{
+    if (srgb)
+    {
+        l = (l << 8) | 0x80;
+        h = (h << 8) | 0x80;
+    }
+    else
+    {
+        l = (l << 8) | l;
+        h = (h << 8) | h;
+    }
+
+    uint32_t k = (l * (64 - w) + h * w + 32) >> 6;
+
+    return k >> 8;
+}
+```
+
 ### UASTC Partition Pattern Anchor Index Tables
 
 The texel indices in these tables indicate, for each common UASTC/BC7 pattern, which weight indices are stored with one less bit than normal. The texel indices are computed as x+y*4. 
