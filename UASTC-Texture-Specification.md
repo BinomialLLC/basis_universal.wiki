@@ -41,7 +41,7 @@ UASTC supports the 2/3-subset partition patterns that BC7 and ASTC have in commo
 
 ![Partition Patterns](bc7_3_astc2_2subset_pats.png "ASTC_BC7_3_ASTC2SUBSETS")
 
-Another visualization of the 2/3-subset patterns, from a BC7 perspective (original pics from here). The patterns supported by UASTC are circled in purple. Note this doesn't include the mixed 2-subset ASTC/3-subset BC7 patterns:
+Another visualization of the 2/3-subset patterns, from a BC7 perspective (original pics from [here](https://rockets2000.wordpress.com/2015/05/19/bc7-partitions-subsets/)). The patterns supported by UASTC are circled in purple. Note this doesn't include the mixed 2-subset ASTC/3-subset BC7 patterns:
 
 ![Partition Patterns](bc7_2_subsets.png "BC7_2SUBSETS")
 
