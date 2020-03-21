@@ -1384,7 +1384,7 @@ Decoded block (as a 4x4 .PNG):
 64 UASTC Block Examples
 =======================
 
-This random UASTC block data and what it decodes to is useful for validating new UASTC decoders.
+This random UASTC block data and what it decodes to is useful for developing and validating new UASTC decoders. A proper UASTC decoder must decode these UASTC blocks *exactly* to the indicated RGBA pixels.
 
 First, here are the UASTC block bytes (16 bytes per block). Note a few blocks are purposely invalid.
 
