@@ -6,3 +6,4 @@
 
 - [Using Basis Universal to decompress any supported GPU texture format](https://github.com/BinomialLLC/basis_universal/wiki/Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
 
+- [Transcoder Debugging](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Debugging)
