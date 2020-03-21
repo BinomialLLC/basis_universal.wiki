@@ -1382,7 +1382,7 @@ Decoded block (as a 4x4 .PNG):
 ![Benchmark](unpacked_uastc_87.png "unpacked uastc texture")
 
 64 UASTC Block Examples
-=======================
+-----------------------
 
 This random UASTC block data and what it decodes to is useful for developing and validating new UASTC decoders. A proper UASTC decoder must decode these UASTC blocks *exactly* to the indicated RGBA pixels.
 
