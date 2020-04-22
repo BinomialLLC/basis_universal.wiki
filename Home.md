@@ -1,6 +1,8 @@
-- Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
+- [Basis File Format Specification](https://github.com/BinomialLLC/basis_universal/wiki/Basis-File-Format-Specification)
 
 - [UASTC Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-Texture-Specification)
+
+- Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 
 - [UASTC Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-implementation-details)
 
@@ -8,4 +10,3 @@
 
 - [Transcoder Debugging](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Debugging)
 
-- [Basis File Format Specification](https://github.com/BinomialLLC/basis_universal/wiki/Basis-File-Format-Specification)
