@@ -1,0 +1,1 @@
+The .basis file spec is currently in .txt format, and lives in the repo [here](https://github.com/BinomialLLC/basis_universal/blob/master/spec/basis_spec.txt).
