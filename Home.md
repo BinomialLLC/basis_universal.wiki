@@ -1,4 +1,4 @@
-- [Basis File Format Specification](https://github.com/BinomialLLC/basis_universal/wiki/Basis-File-Format-Specification)
+- [Basis File Format Specification](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Texture-Video-Specification)
 
 - [UASTC Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-Texture-Specification)
 
