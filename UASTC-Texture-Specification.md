@@ -134,7 +134,7 @@ Other Notes
 - The number of planes is either [1,2].
 - The total number of weight values is either 16 (non-dual plane modes) or 32 (dual plane modes).
 - Dual plane modes always have 1 subset in UASTC.
-- For compatibility with BC7, BISE is not used at all for weight indices, only endpoints. Weight indices are always 1-5-bits.
+- For compatibility with BC7, BISE is not used at all for weight indices, only endpoints. Weight indices are always [1-5] bits.
 - Various endpoint value ordering examples (UASTC and ASTC use the same endpoint orderings):
 1 subset LA: LL0 LH0 AL0 AH0
 1 subset RGB: RL0 RH0 GL0 GH0 BL0 BH0
