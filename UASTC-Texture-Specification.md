@@ -128,7 +128,7 @@ ASTC and BC7 handle dual plane mode component rotations slightly differently. In
 Other Notes
 -----------
 
-- The number of color components is 2 for modes [15-17], 3 for modes [0,7] and 18, or 4 for modes [8,14].
+- The number of color components is 2 for modes [15-17], 3 for modes [0-7] and 18, or 4 for modes [8-14].
 - The number of subsets is [1,3].
 - The total number of endpoint values is num_comps \* 2 \* num_subsets.
 - The number of planes is either [1,2].
