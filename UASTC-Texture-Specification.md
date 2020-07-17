@@ -1554,10 +1554,17 @@ External References
 ===================
 
 https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#ASTC
+
 https://docs.microsoft.com/en-us/windows/win32/direct3d11/bc7-format-mode-reference
+
 https://rockets2000.wordpress.com/2015/05/19/bc7-partitions-subsets/
+
 https://github.com/KhronosGroup/OpenGL-Registry/blob/master/extensions/EXT/EXT_texture_compression_bptc.txt
+
 https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#ETC1
+
 https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#ETC2
+
 https://docs.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression#bc1
+
 https://github.com/ARM-software/astc-encoder/blob/master/Docs/FormatOverview.md
