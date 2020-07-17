@@ -136,17 +136,23 @@ Other Notes
 - Dual plane modes always have 1 subset in UASTC.
 - For compatibility with BC7, BISE is not used at all for weight indices, only endpoints. Weight indices are always [1-5] bits.
 - Various endpoint value ordering examples (UASTC and ASTC use the same endpoint orderings):
+
 1 subset LA: LL0 LH0 AL0 AH0
+
 1 subset RGB: RL0 RH0 GL0 GH0 BL0 BH0
+
 1 subset RGBA: RL0 RH0 GL0 GH0 BL0 BH0 AL0 AH0
 
 2 subset LA: LL0 LH0 AL0 AH0 LL1 LH1 AL1 AH1
+
 2 subset RGB: RL0 RH0 GL0 GH0 BL0 BH0 RL1 RH1 GL1 GH1 BL1 BH1
+
 2 subset RGBA: RL0 RH0 GL0 GH0 BL0 BH0 AL0 AH0 RL1 RH1 GL1 GH1 BL1 BH1 AL1 AH1
 
 In dual plane mode, the UASTC components are NOT reordered like they would be in BC7. The COMPSEL field corresponds to the ASTC CCS field, which indicates which color component to separately interpolate with the 2nd plane weight indices:
 
 Dual plane RGB: RL0 RH0 GL0 GH0 BL0 BH0
+
 Dual plane RGBA: RL0 RH0 GL0 GH0 BL0 BH0 AL0 AH0
 
 - Transcoding UASTC->ASTC is always a 100% lossless operation. The endpoints may need to be swapped (and the corresponding weight indices inverted) to disable blue contraction, but this is always a lossless transformation.
