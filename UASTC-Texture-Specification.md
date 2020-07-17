@@ -99,7 +99,7 @@ We store the trits/quints first, followed by each value's bits. The bit interlea
 
 For quints, each encoded value is up to 7-bits: quint2\*25+quint1\*5+quint0, and similar for trits except each encoded value is up to 8-bits. When the number of endpoint values isn't a multiple of 5 or 3 values, the size of the final code is the minimum # of bits necessary to represent the encoded value (to save bits).
 
-**EBITS**: Endpoint bits (one set of bits per ASTC endpoint value). See the "UASTC BISE Endpoint Ranges table" below for the # of bits for each endpoint range. Endpoint order is the same as ASTC's: RL, RH, GL, GH, BL, BH, etc. Max of 18 values (RGB 3-subsets: 3*2*3).
+**EBITS**: Endpoint bits (one set of bits per ASTC endpoint value). See the "UASTC BISE Endpoint Ranges table" below for the # of bits for each endpoint range. Endpoint order is the same as ASTC's: RL, RH, GL, GH, BL, BH, etc. Max of 18 values (RGB 3-subsets: 3\*2\*3).
 
 To retrieve the endpoint values, you extract the trits/quints from the encoded ETQ values, shift each one left the appropriate number of bits (depending on the UASTC mode's endpoint range) and logically OR in the EBITS values.
 
@@ -130,7 +130,7 @@ Other Notes
 
 - The number of color components is 2 for modes [15-17], 3 for modes [0,7] and 18, or 4 for modes [8,14].
 - The number of subsets is [1,3].
-- The total number of endpoint values is num_comps * 2 * num_subsets.
+- The total number of endpoint values is num_comps \* 2 \* num_subsets.
 - The number of planes is either [1,2].
 - The total number of weight values is either 16 (non-dual plane modes) or 32 (dual plane modes).
 - Dual plane modes always have 1 subset in UASTC.
@@ -886,7 +886,7 @@ inline uint32_t astc_interpolate(uint32_t l, uint32_t h, uint32_t w, bool srgb)
 
 ### UASTC Partition Pattern Anchor Index Tables
 
-The texel indices in these tables indicate, for each common UASTC/BC7 pattern, which weight indices are stored with one less bit than normal. The texel indices are computed as x+y*4. 
+The texel indices in these tables indicate, for each common UASTC/BC7 pattern, which weight indices are stored with one less bit than normal. The texel indices are computed as x+y\*4. 
 
 The MSB's of weight indices stored with one less bit must be 0. If they aren't the endpoints corresponding to that subset are swapped and that subset's weights are inverted before packing the UASTC block. BC7 uses a similar concept.
 
@@ -988,7 +988,7 @@ The ASTC/UASTC endpoint ranges that use trits or quints must be decoded/dequanti
 
 Next, for modes with p-bits, divide the dequantized endpoints by 255.0 and compute the optimal quantized BC7 endpoint colors/p-bits using the helper functions included below. 
 
-If the mode doesn't have p-bits, then scale the dequantized endpoint value to the desired number of BC7 endpoint bits, with rounding. To convert 8-bit endpoint components to 5-bits compute (value*31+127)/255, and to convert 8-bits to 7 compute (value*127+127)/255. 
+If the mode doesn't have p-bits, then scale the dequantized endpoint value to the desired number of BC7 endpoint bits, with rounding. To convert 8-bit endpoint components to 5-bits compute (value\*31+127)/255, and to convert 8-bits to 7 compute (value\*127+127)/255. 
 
 The UASTC encoder assumes this is how the BC7 endpoints will be computed during transcoding. If you do something else the encoder's error computation won't be accurate.
 
@@ -1281,7 +1281,7 @@ This section contains a low-level example of UASTC's BISE endpoint encoding meth
 
 In BISE coding, each integer value to be coded is divided up into bits and trits, or bits and quints. Trits range between [0,2] and quints [0,4]. 
 
-Let's focus on UASTC mode 0. Mode 0 uses BISE range 19, which has 6 bits and 1 trit per endpoint value. Mode 0 is an opaque RGB mode with a single subset, so there are 6 total components (3 "low" and 3 "high" coordinates which define the single colorspace line's RGB endpoints). Each endpoint component has (2^6)*3 or 192 unique values.
+Let's focus on UASTC mode 0. Mode 0 uses BISE range 19, which has 6 bits and 1 trit per endpoint value. Mode 0 is an opaque RGB mode with a single subset, so there are 6 total components (3 "low" and 3 "high" coordinates which define the single colorspace line's RGB endpoints). Each endpoint component has (2^6)\*3 or 192 unique values.
 
 In ASTC/UASTC, endpoint values in ranges using trits or quints must first be converted into quantized integers before BISE packing. Either use the encoding tables above, or see section 23.12 and table 158 in the ASTC specification. Importantly, for trit and quint ranges, these quantized integers are not in monotonic order relative to the dequantized endpoint component values they represent, which can be confusing to developers new to ASTC.
 
@@ -1331,7 +1331,7 @@ Now we have:
 
 The encoder now combines the trits/quints values into groups. For trits, the total number of packed group codes is FLOOR((total_values+4)/5). For quints the total number of packed codes is FLOOR((total_values+2)/3).
 
-Trits are packed in groups of 5 integers at a time into codes of up to 8-bits (because 3*3*3*3*3=243). Quints are packed in groups of 3 integers at a time into codes of up to 7-bits (because 5*5*5=125). 
+Trits are packed in groups of 5 integers at a time into codes of up to 8-bits (because 3\*3\*3\*3\*3=243). Quints are packed in groups of 3 integers at a time into codes of up to 7-bits (because 5\*5\*5=125). 
 
 If the last group is incomplete (like it is in mode 0), it gets packed into the fewest bits necessary to represent the final group value. (Note this differs from how ASTC's BISE works.) See the tables at the end of this section.
 
