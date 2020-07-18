@@ -167,6 +167,7 @@ If you implement your own independent UASTC->BC7 transcoder, you should implemen
 - The LA Direct modes (15-17) must be transcoded to alpha BC7 modes using a "LLLA" swizzle.
 - In the dual plane LA Direct mode (17), the CCS field is always 3.
 - UASTC modes 4 and 7 are both 2 subset modes using 2-bit weights and endpoint range 12 (40 levels), so they have the same block encoding. Mode 4 uses the 2 subset partition pattern tables, and mode 7 uses the 2-subset ASTC/3-subset BC7 tables.
+- UASTC doesn't use BC7-style p-bits. When transcoding UASTC to BC7, the transcoder must determine which p-bits to use on the fly. A fast example function to do this is below.
 
 List of UASTC Modes
 ===================
