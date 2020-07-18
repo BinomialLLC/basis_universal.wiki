@@ -901,11 +901,11 @@ Note: The "srgb" parameter is for hardware texture sampling implementations. It'
 
 The texel indices in these tables indicate, for each common UASTC/BC7 pattern, which weight indices are stored with one less bit than normal. The texel indices are computed as x+y\*4. 
 
-The MSB's of weight indices stored with one less bit must be 0. If they aren't the endpoints corresponding to that subset are swapped and that subset's weights are inverted before packing the UASTC block. BC7 uses a similar concept.
+During encoding, the MSB's of weight indices stored with one less bit must be 0. If they aren't, the endpoints corresponding to that subset are swapped and that subset's weights are inverted before packing the UASTC block. BC7 uses a similar concept.
 
 Anchor weight indices are applied to weight indices in both planes in dual plane UASTC modes.
 
-The first texel is always an anchor.
+The first texel is always an anchor. Decoders/transcoders must support anchor indices to properly decode the packed weights. (Without anchor indices, it wouldn't have been possible to pack some modes into 128-bits.)
 
 ```
 const uint8_t g_uastc_pattern2_anchors[TOTAL_ASTC_BC7_COMMON_PARTITIONS2][2] = 
