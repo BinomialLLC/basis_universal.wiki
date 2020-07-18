@@ -1215,6 +1215,9 @@ case UASTC_MODE_INDEX_SOLID_COLOR:
         // Set the output alpha
         dst_blk.m_low[0].m_c[3] = solid_color.c[3];
         dst_blk.m_high[0].m_c[3] = solid_color.c[3];
+
+        // Set the output BC7 alpha selectors/weights to all 0's
+        memset(dst_blk.m_alpha_selectors, 0, 16);
     }
     else
     {
