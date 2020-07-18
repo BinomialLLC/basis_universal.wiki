@@ -905,7 +905,9 @@ During encoding, the MSB's of weight indices stored with one less bit must be 0.
 
 Anchor weight indices are applied to weight indices in both planes in dual plane UASTC modes.
 
-The first texel is always an anchor. Decoders/transcoders must support anchor indices to properly decode the packed weights. (Without anchor indices, it wouldn't have been possible to pack some modes into 128-bits.)
+The first texel is always an anchor. 
+
+Decoders/transcoders must support anchor indices to properly decode the packed weights. (Without anchor indices, it wouldn't have been possible to pack some modes into 128-bits.) UASTC doesn't utilize ASTC's Blue Contraction method due to its utilization of anchor indices (because sometimes we must swap the endpoints to guarantee that the MSB's of the anchor weight indices are zero).
 
 ```
 const uint8_t g_uastc_pattern2_anchors[TOTAL_ASTC_BC7_COMMON_PARTITIONS2][2] = 
