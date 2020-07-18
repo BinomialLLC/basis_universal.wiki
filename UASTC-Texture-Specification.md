@@ -895,6 +895,8 @@ inline uint32_t astc_interpolate(uint32_t l, uint32_t h, uint32_t w, bool srgb)
 }
 ```
 
+Note: The "srgb" parameter is for hardware texture sampling implementations. It'll be true if sRGB conversion ("sRGB reads") are enabled when sampling the texture. For decoding UASTC to RGBA, or transcoding UASTC to other texture formats, srgb will be false.
+
 ### UASTC Partition Pattern Anchor Index Tables
 
 The texel indices in these tables indicate, for each common UASTC/BC7 pattern, which weight indices are stored with one less bit than normal. The texel indices are computed as x+y\*4. 
