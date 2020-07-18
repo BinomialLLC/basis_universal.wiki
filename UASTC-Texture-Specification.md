@@ -982,7 +982,7 @@ UASTC Mode   BC7 Mode    Implementation Notes
 UASTC to BC7 Weight Index Conversion
 ====================================
 
-If the UASTC mode's number of weight index bits matches the BC7 mode's index bits, then nothing needs to be done to convert UASTC weight indices to BC7 indices. In the cases that differ, use these tables to translate UASTC weight indices to BC7 indices:
+If the UASTC mode's number of weight index bits matches the BC7 mode's index bits, then nothing needs to be done to convert UASTC weight indices to BC7 indices. (Note: When encoding the final output BC7 block data, you may need to invert one or more subset's indices if the subset's endpoints need to be swapped to account for the BC7 anchors. But otherwise, you can use the UASTC weights as-is.) In the cases that differ, use these tables to translate UASTC weight indices to BC7 indices:
 
 <pre>
 UASTC 1-bit to BC7 2-bit conversion table: { 0, 3 }
