@@ -966,7 +966,7 @@ UASTC Mode   BC7 Mode    Implementation Notes
 5            6           convert weights from 3 to 4 bits
 6            5           swap CCS component with alpha
 7            2           two endpoints will be set to same colors
-8            5 or 6      choose mode with lowest error
+8            5 or 6      choose mode & p-bits with lowest error (p-bits set to same values)
 9            7
 10           6
 11           5           swap CCS component with alpha
