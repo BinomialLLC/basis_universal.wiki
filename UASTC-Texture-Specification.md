@@ -1015,7 +1015,7 @@ Next, for modes with p-bits, divide the dequantized endpoints by 255.0 and compu
 
 If the mode doesn't have p-bits, then scale the dequantized endpoint value to the desired number of BC7 endpoint bits, with rounding. To convert 8-bit endpoint components to 5-bits compute (value\*31+127)/255, and to convert 8-bits to 7 compute (value\*127+127)/255. 
 
-The UASTC encoder assumes this is how the BC7 endpoints will be computed during transcoding. If you do something else the encoder's error computation won't be accurate.
+The UASTC encoder assumes this is how the BC7 endpoints will be computed during transcoding. If you do something else the encoder's error computation won't be accurate, and the resulting BC7 texture will have more error than it should (and potentially noticeable artifacts on some textures).
 
 Computing Optimal BC7 P-Bits
 ============================
