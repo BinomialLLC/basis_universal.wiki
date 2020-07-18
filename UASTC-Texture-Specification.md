@@ -993,6 +993,14 @@ UASTC 5-bit to BC7 4-bit conversion table: { 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5,
 
 BC7 requires the "anchor" indices to have MSB's of 0. The UASTC->BC7 transcoder needs to check the anchor MSB's and swap the appropriate endpoints, because the UASTC anchor indices aren't the same as BC7's.
 
+For UASTC mode 18, which uses 5-bit weights, the 5 to 4-bit weight index translation table is used.
+
+UASTC mode 14, which uses 2-bit weights, the 2 to 4 table is used.
+
+For UASTC modes 5 or 12, the 3 to 4 table is used.
+
+For UASTC mode 13, the 1 to 2 table is used.
+
 UASTC to BC7 Endpoint Conversion
 ================================
 
@@ -1140,33 +1148,6 @@ static void determine_unique_pbits(
    }
 }
 ```
-
-UASTC to BC7 Weight Conversion
-==============================
-
-Sometimes the UASTC mode will have a different number of weight bits than the output BC7 mode. In these cases, simple tables are used to directly translate the UASTC weight indices directly to BC7 indices. Here are the tables needed to do this translation in the same way the encoder and Basis Universal transcoder does.
-
-For UASTC modes 0, 5, 10, 12, 14, 15, and 18, the output BC7 mode is always 6 which uses 4-bit weights. 
-
-For UASTC mode 18, which uses 5-bit weights, the weight index translation table is:
-
-```
-const uint8_t s_bc7_5_to_4[32] = { 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 6, 7, 8, 9, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15 };
-```
-
-UASTC mode 14, which uses 2-bit weights, the table is:
-
-```
-const uint8_t s_bc7_2_to_4[4] = { 0, 5, 10, 15 };
-```
-
-For UASTC modes 5 or 12:
-
-```
-const uint8_t s_bc7_3_to_4[8] = { 0, 2, 4, 6, 9, 11, 13, 15 };
-```
-
-For UASTC mode 13, which uses 1-bit weights, the output BC7 mode is 5 which uses 2-bit weights. The conversion is simple (0=0, and 1=3).
 
 UASTC to BC7 Solid Block (Void Extent) Conversion
 =================================================
