@@ -88,7 +88,7 @@ These hints are used by the transcoder to quickly create ETC1 blocks from the un
 
 **ETC2TM**: 8-bits of ETC2 EAC A8 transcode hints (4-bit table, 4-bit multiplier)
 
-This is similar to how ETC1 blocks are packed, except these hints are for the alpha portion of ETC2 EAC A8 blocks. These bits are only present in modes 9-14 (the alpha modes).
+This is similar to how ETC1 blocks are packed, except these hints are for the alpha portion of ETC2 EAC A8 blocks. These bits are only present in modes 9-17 (the alpha modes).
 
 **ETQ**: Packed endpoint trits/quints values. A simplified form of BISE is used in UASTC, see:
 https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding
