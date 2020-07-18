@@ -52,7 +52,7 @@ Field Definitions
 
 **Mode**: Huffman coded mode index (2-7 bits). The mode index range is [0,19]. One mode index (19) is saved for future expansion. The first bit of the Huffman code is the LSB, which is stored in bit 0 byte 0 of the UASTC block.
 
-The Huffman codes and code lengths for each mode index are (this is a row major table):
+The Huffman codes and code lengths for each mode index are (this is a row major table, format is { code_value, code_len } ):
 ```
 { 0x1, 4 }, { 0x35, 6 }, { 0x1D, 5 }, { 0x3, 5 },
 { 0x13, 5 }, { 0xB, 5 }, { 0x1B, 5 }, { 0x7, 5 },
