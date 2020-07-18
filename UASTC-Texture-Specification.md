@@ -959,7 +959,7 @@ UASTC to BC7 Mode Conversion Table
 <pre>
 UASTC Mode   BC7 Mode    Implementation Notes
 0            6           
-1            3           set both endpoints to same colors/pbits
+1            3           set both endpoints to same colors/p-bits
 2            1           
 3            2
 4            3
