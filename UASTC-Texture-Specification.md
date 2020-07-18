@@ -1168,6 +1168,84 @@ const uint8_t s_bc7_3_to_4[8] = { 0, 2, 4, 6, 9, 11, 13, 15 };
 
 For UASTC mode 13, which uses 1-bit weights, the output BC7 mode is 5 which uses 2-bit weights. The conversion is simple (0=0, and 1=3).
 
+UASTC to BC7 Solid Block (Void Extent) Conversion
+=================================================
+
+UASTC supports a lossless solid color block mode (mode 8), but BC7 does not. To transcode these blocks to BC7 in the same way as the Basis Universal encoder and transcoders do (which is important to minimize BC7 error), the transcoder must choose between BC7 modes 5 or 6. For mode 6, it must choose which p-bit to use. It must choose the mode (and p-bit for BC7 mode 6) which results in the lowest error (MSE).
+
+First, the transcoder needs a set of 1D precomputed tables for BC7 modes 5 and 6. These tables indicate, for each possible 8-bit [0,255] component value, the optimal BC7 low/high endpoint to use assuming the BC7 weight index is 1 (mode 5) or 5 (mode 6). (This method is commonly used in BC1 texture encoders to optimally encode solid color blocks.) These tables can be precomputed at startup, or stored in the executable. For mode 6, you will need two tables, one for p-bit 0 and another for p-bit 1.
+
+The transcoder chooses the mode and p-bits which result in the least amount of quantization error. Solid color blocks are quite common, so it's important to do this in the same exact way as the BasisU encoder/transcoder do in order to minimize BC7 error. 
+
+Example code:
+
+```
+const uint32_t BC7ENC_MODE_5_OPTIMAL_INDEX = 1;
+const uint32_t BC7ENC_MODE_6_OPTIMAL_INDEX = 5;
+
+case UASTC_MODE_INDEX_SOLID_COLOR:
+{
+    // UASTC Void-Extent: Solid Color RGBA (BC7 MODE5 or MODE6)
+    const color32& solid_color = unpacked_src_blk.m_solid_color;
+
+    // Compute the error from BC7 mode 6 p-bit 0
+    uint32_t best_err0 = g_bc7_mode_6_optimal_endpoints[solid_color.r][0].m_error + g_bc7_mode_6_optimal_endpoints[solid_color.g][0].m_error +
+    g_bc7_mode_6_optimal_endpoints[solid_color.b][0].m_error + g_bc7_mode_6_optimal_endpoints[solid_color.a][0].m_error;
+
+    // Compute the error from BC7 mode 6 p-bit 1
+    uint32_t best_err1 = g_bc7_mode_6_optimal_endpoints[solid_color.r][1].m_error + g_bc7_mode_6_optimal_endpoints[solid_color.g][1].m_error +
+    g_bc7_mode_6_optimal_endpoints[solid_color.b][1].m_error + g_bc7_mode_6_optimal_endpoints[solid_color.a][1].m_error;
+
+    // Is BC7 mode 6 not lossless? If so, use mode 5 instead.
+    if (best_err0 > 0 && best_err1 > 0)
+    {
+        // Output BC7 mode 5
+        dst_blk.m_mode = 5;
+
+        // Convert the endpoints
+        for (uint32_t c = 0; c < 3; c++)
+        {
+            dst_blk.m_low[0].m_c[c] = g_bc7_mode_5_optimal_endpoints[solid_color.c[c]].m_lo;
+            dst_blk.m_high[0].m_c[c] = g_bc7_mode_5_optimal_endpoints[solid_color.c[c]].m_hi;
+        }
+
+        // Set the output BC7 selectors/weights to all 1's
+        memset(dst_blk.m_selectors, BC7ENC_MODE_5_OPTIMAL_INDEX, 16);
+
+        // Set the output alpha
+        dst_blk.m_low[0].m_c[3] = solid_color.c[3];
+        dst_blk.m_high[0].m_c[3] = solid_color.c[3];
+    }
+    else
+    {
+        // Output BC7 mode 6
+        dst_blk.m_mode = 6;
+
+        // Choose the p-bit with minimal error
+        uint32_t best_p = 0;
+        if (best_err1 < best_err0)
+            best_p = 1;
+
+        // Convert the components
+        for (uint32_t c = 0; c < 4; c++)
+        {
+            dst_blk.m_low[0].m_c[c] = g_bc7_mode_6_optimal_endpoints[solid_color.c[c]][best_p].m_lo;
+            dst_blk.m_high[0].m_c[c] = g_bc7_mode_6_optimal_endpoints[solid_color.c[c]][best_p].m_hi;
+        }
+
+        // Set the output p-bits
+        dst_blk.m_pbits[0][0] = best_p;
+        dst_blk.m_pbits[0][1] = best_p;
+        
+        // Set the output BC7 selectors/weights to all 5's
+        memset(dst_blk.m_selectors, BC7ENC_MODE_6_OPTIMAL_INDEX, 16);
+    }
+
+    break;
+}
+```
+
+
 ETC1 Transcoding
 ================
 
