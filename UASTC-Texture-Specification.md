@@ -400,6 +400,7 @@ ETC1S: 41 2
 ETC1R: 43 5
 ETC1G: 48 5
 ETC1B: 53 5
+Total bits: 58
 
 **** Mode: 9 (CEM 12 - RGBA Direct)
 DualPlane: 0, WeightRange: 2 (4), Subsets: 2, EndpointRange: 8 (16) - BC7 MODE 7
