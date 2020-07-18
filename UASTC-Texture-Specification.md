@@ -1007,6 +1007,8 @@ UASTC to BC7 Endpoint Conversion
 First dequantize the UASTC endpoints to [0,255] using the method outlined here:
 https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#astc-endpoint-unquantization
 
+Alternately, you can use the dequantization tables included below, which inverts the procedure outlined in the ASTC spec.
+
 The ASTC/UASTC endpoint ranges that use trits or quints must be decoded/dequantized using the parameters in Table 158. (Beware, in case you're not familiar with ASTC: The encoded values of ranges using trits/quints do not dequantize to [0,255] values in a monotonic order. This is why you need to apply the parameters in Table 158 to unquantize the encoded value. This may seem unintuitive, but this is supposed to simplify ASTC decoding hardware.)
 
 Next, for modes with p-bits, divide the dequantized endpoints by 255.0 and compute the optimal quantized BC7 endpoint colors/p-bits using the helper functions included below. 
