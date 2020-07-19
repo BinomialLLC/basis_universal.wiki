@@ -1,4 +1,4 @@
-UASTC is a 19 mode 4x4 pixel LDR-only subset of the [ASTC](https://en.wikipedia.org/wiki/Adaptive_Scalable_Texture_Compression) GPU texture format with a simpler 128-bit block encoding. UASTC can be very quickly losslessly transcoded to the standard ASTC block format, quickly transcoded to BC7 with very low quality loss (within around .75-1.5 RGB dB PSNR), or re-encoded to high quality ETC1/ETC2, ETC EAC, BC1-5, or PVRTC1 with a small amount of per-pixel work. UASTC textures can be efficiently distributed and deployed to any GPU device using any graphics API on any platform, making it unique compared to previous hardware-oriented GPU texture formats. UASTC is designed for efficient interchange of very high quality GPU texture data while being quickly transcodable to hardware GPU texture formats.
+UASTC (or UASTC1) is a 19 mode 4x4 pixel LDR-only subset of the [ASTC](https://en.wikipedia.org/wiki/Adaptive_Scalable_Texture_Compression) GPU texture format with a simpler 128-bit block encoding. UASTC can be very quickly losslessly transcoded to the standard ASTC block format, quickly transcoded to BC7 with very low quality loss (within around .75-1.5 RGB dB PSNR), or re-encoded to high quality ETC1/ETC2, ETC EAC, BC1-5, or PVRTC1 with a small amount of per-pixel work. UASTC textures can be efficiently distributed and deployed to any GPU device using any graphics API on any platform, making it unique compared to previous hardware-oriented GPU texture formats. UASTC is designed for efficient interchange of very high quality GPU texture data while being quickly transcodable to hardware GPU texture formats.
 
 UASTC supports 9 opaque modes, 1 solid color mode, and 9 alpha modes. These UASTC modes each map to one of 6 BC7 modes (all except 0 and 4). The format supports the ASTC RGB, RGBA, and LA (Luminance-Alpha) Color Endpoint Modes (CEM's). Here's a good [high-level overview of ASTC](https://github.com/ARM-software/astc-encoder/blob/master/Docs/FormatOverview.md), and here's a [good introduction](http://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/) to the BCn GPU texture formats.
 
@@ -19,7 +19,7 @@ This is avg. RGBA (not RGB) PSNR across 34 RGB/RGBA test textures. Settings: UAS
 Potential Future Additions
 --------------------------
 
-We may add a 4bpp BC1-like mode to give the encoder more rate distortion options on opaque blocks. This would go against the grain of the current design that requires all modes to be valid ASTC configurations
+For now, as of 7/18/2020, no changes or additions are intended to the UASTC texture format, excluding critical changes required to fix bugs or security issues. This texture format is called either "UASTC" or "UASTC1". Any future additions will be called "UASTC2", etc.
 
 License
 -------
