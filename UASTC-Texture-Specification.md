@@ -1158,6 +1158,8 @@ static void determine_unique_pbits(
 UASTC to BC7 Solid Block (Void Extent) Conversion
 =================================================
 
+Important note: This section is being updated. The original transcoder prefers to use BC7 mode 6 over 5 (to slightly lower the output entropy of the resulting BC7 data, because BC7 mode 6 is more commonly used), which is why it decides between mode 6 or 5. But if you don't care about the output entropy (must use cases won't care at all), you can always use mode 5.
+
 UASTC supports a lossless solid color block mode (mode 8), but BC7 does not. To transcode these blocks to BC7 in the same way as the Basis Universal encoder and transcoders do (which is important to minimize BC7 error), the transcoder must choose between BC7 modes 5 or 6. For mode 6, it must choose which p-bit to use. It must choose the mode (and p-bit for BC7 mode 6) which results in the lowest error (MSE).
 
 First, the transcoder needs a set of 1D precomputed tables for BC7 modes 5 and 6. These tables indicate, for each possible 8-bit [0,255] component value, the optimal BC7 low/high endpoint to use assuming the BC7 weight index is 1 (mode 5) or 5 (mode 6). (This method is commonly used in BC1 texture encoders to optimally encode solid color blocks.) These tables can be precomputed at startup, or stored in the executable. For mode 6, you will need two tables, one for p-bit 0 and another for p-bit 1.
