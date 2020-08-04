@@ -899,7 +899,7 @@ inline uint32_t astc_interpolate(uint32_t l, uint32_t h, uint32_t w, bool srgb)
 }
 ```
 
-Note: The "srgb" parameter is for hardware texture sampling implementations. It'll be true if sRGB conversion ("sRGB reads") are enabled when sampling the texture. For decoding UASTC to RGBA, or transcoding UASTC to other texture formats, srgb will be false.
+Note: The "srgb" parameter is for hardware texture sampling implementations. It'll be true if sRGB conversion ("sRGB reads") are enabled when sampling the texture. Currently, the encoder always optimizes for lowest PSNR assuming the srgb flag in the interpolation function is false.
 
 ### UASTC Partition Pattern Anchor Index Tables
 
