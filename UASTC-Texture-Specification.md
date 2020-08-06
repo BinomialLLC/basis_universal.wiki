@@ -54,7 +54,7 @@ Another visualization of the 2/3-subset patterns, from a BC7 perspective (origin
 Field Definitions
 =================
 
-**Mode**: Huffman coded mode index (2-7 bits). The mode index range is [0,19]. One mode index (19) is saved for future expansion. The first bit of the Huffman code is the LSB, which is stored in bit 0 byte 0 of the UASTC block.
+**MODE**: Huffman coded mode index (2-7 bits). The mode index range is [0,19]. One mode index (19) is saved for future expansion. The first bit of the Huffman code is the LSB, which is stored in bit 0 byte 0 of the UASTC block.
 
 The Huffman codes and code lengths for each mode index are (this is a row major table, format is { code_value, code_len } ):
 ```
@@ -180,7 +180,7 @@ The format of "WeightRange" and "EndpointRange" is Range: Index (# of Quant Leve
 Format is "field: bit_offset num_bits"
 
 <pre>
-**** MODE: 0 (CEM 8 - RGB Direct)
+**** Mode: 0 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 8 (16), Subsets: 1, EndpointRange: 19 (192) - BC7 MODE 6 RGB
 
 MODE: 0 4
