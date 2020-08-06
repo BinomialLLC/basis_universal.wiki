@@ -183,7 +183,7 @@ Format is "field: bit_offset num_bits"
 **** Mode: 0 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 8 (16), Subsets: 1, EndpointRange: 19 (192) - BC7 MODE 6 RGB
 
-Mode: 0 4
+MODE: 0 4
 BC1H0: 4 1
 BC1H1: 5 1
 ETC1F: 6 1
@@ -205,7 +205,7 @@ Total bits: 128, endpoint bits: 46, weight bits: 63
 **** Mode: 1 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 2 (4), Subsets: 1, EndpointRange: 20 (256) - BC7 MODE 3
 
-Mode: 0 6
+MODE: 0 6
 BC1H0: 6 1
 BC1H1: 7 1
 ETC1F: 8 1
@@ -225,7 +225,7 @@ Total bits: 100, endpoint bits: 48, weight bits: 31
 **** Mode: 2 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 5 (8), Subsets: 2, EndpointRange: 8 (16) - BC7 MODE 1
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -252,7 +252,7 @@ Total bits: 119, endpoint bits: 48, weight bits: 46
 **** Mode: 3 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange : 2 (4), Subsets : 3, EndpointRange : 7 (12) - BC7 MODE 2
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -289,7 +289,7 @@ Total bits: 118, endpoint bits: 65, weight bits: 29
 **** Mode: 4 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 2 (4), Subsets: 2, EndpointRange: 12 (40) - BC7 MODE 3
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -320,7 +320,7 @@ Total bits: 119, endpoint bits: 64, weight bits: 30
 **** Mode: 5 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 5 (8), Subsets: 1, EndpointRange: 20 (256) - BC7 MODE 6 RGB
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -340,7 +340,7 @@ Total bits: 115, endpoint bits: 48, weight bits: 47
 **** Mode: 6 (CEM 8 - RGB Direct)
 DualPlane: 1, WeightRange: 2 (4), Subsets: 1, EndpointRange: 18 (160) - BC7 MODE 5 RGB
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -363,7 +363,7 @@ Total bits: 128, endpoint bits: 44, weight bits: 62
 **** Mode: 7 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 2 (4), Subsets: 2, EndpointRange: 12 (40) - BC7 MODE 2
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -394,7 +394,7 @@ Total bits: 119, endpoint bits: 64, weight bits: 30
 **** Mode: 8 (Void-Extent)
 Void-Extent: Solid Color RGBA (BC7 MODE 5 or MODE 6)
 
-Mode: 0 5
+MODE: 0 5
 R: 5 8
 G: 13 8
 B: 21 8
@@ -410,7 +410,7 @@ Total bits: 58
 **** Mode: 9 (CEM 12 - RGBA Direct)
 DualPlane: 0, WeightRange: 2 (4), Subsets: 2, EndpointRange: 8 (16) - BC7 MODE 7
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -442,7 +442,7 @@ Total bits: 127, endpoint bits: 64, weight bits: 30
 **** Mode: 10 (CEM 12 - RGBA Direct)
 DualPlane: 0, WeightRange: 8 (16), Subsets: 1, EndpointRange: 13 (48) - BC7 MODE 6
 
-Mode: 0 3
+MODE: 0 3
 BC1H0: 3 1
 ETC1F: 4 1
 ETC1D: 5 1
@@ -465,7 +465,7 @@ Total bits: 128, endpoint bits: 45, weight bits: 63
 **** Mode: 11 (CEM 12 - RGBA Direct)
 DualPlane: 1, WeightRange: 2 (4), Subsets: 1, EndpointRange: 13 (48) - BC7 MODE 5
 
-Mode: 0 2
+MODE: 0 2
 BC1H0: 2 1
 ETC1F: 3 1
 ETC1D: 4 1
@@ -489,7 +489,7 @@ Total bits: 128, endpoint bits: 45, weight bits: 62
 **** Mode: 12 (CEM 12 - RGBA Direct)
 DualPlane: 0, WeightRange: 5 (8), Subsets: 1, EndpointRange: 19 (192) - BC7 MODE 6
 
-Mode: 0 3
+MODE: 0 3
 BC1H0: 3 1
 ETC1F: 4 1
 ETC1D: 5 1
@@ -512,7 +512,7 @@ Total bits: 128, endpoint bits: 61, weight bits: 47
 **** Mode: 13 (CEM 12 - RGBA Direct)
 DualPlane: 1, WeightRange: 0 (2), Subsets: 1, EndpointRange: 20 (256) - BC7 MODE 5
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -536,7 +536,7 @@ Total bits: 124, endpoint bits: 64, weight bits: 30
 **** Mode: 14 (CEM 12 - RGBA Direct)
 DualPlane: 0, WeightRange: 2 (4), Subsets: 1, EndpointRange: 20 (256) - BC7 MODE 6
 
-Mode: 0 5
+MODE: 0 5
 BC1H0: 5 1
 BC1H1: 6 1
 ETC1F: 7 1
@@ -559,7 +559,7 @@ Total bits: 123, endpoint bits: 64, weight bits: 31
 **** Mode: 15 (CEM 4 - LA Direct)
 DualPlane: 0, WeightRange: 8 (16), Subsets: 1, EndpointRange: 20 (256) - BC7 MODE 6
 
-Mode: 0 7
+MODE: 0 7
 BC1H0: 7 1
 BC1H1: 8 1
 ETC1F: 9 1
@@ -578,7 +578,7 @@ Total bits: 125, endpoint bits: 32, weight bits: 63
 **** Mode: 16 (CEM 4 - LA Direct)
 DualPlane: 0, WeightRange: 2 (4), Subsets: 2, EndpointRange: 20 (256) - BC7 MODE 7
 
-Mode: 0 6
+MODE: 0 6
 BC1H0: 6 1
 BC1H1: 7 1
 ETC1F: 8 1
@@ -602,7 +602,7 @@ Total bits: 128, endpoint bits: 64, weight bits: 30
 **** Mode: 17 (CEM 4 - LA Direct)
 DualPlane: 1, WeightRange: 2 (4), Subsets: 1, EndpointRange: 20 (256) - BC7 MODE 5
 
-Mode: 0 6
+MODE: 0 6
 BC1H0: 6 1
 BC1H1: 7 1
 ETC1F: 8 1
@@ -621,7 +621,7 @@ Total bits: 123, endpoint bits: 32, weight bits: 62
 **** Mode: 18 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 11 (32), Subsets: 1, EndpointRange: 11 (32) - BC7 MODE 6
 
-Mode: 0 4
+MODE: 0 4
 BC1H0: 4 1
 BC1H1: 5 1
 ETC1F: 6 1
