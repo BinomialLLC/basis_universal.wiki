@@ -180,7 +180,7 @@ The format of "WeightRange" and "EndpointRange" is Range: Index (# of Quant Leve
 Format is "field: bit_offset num_bits"
 
 <pre>
-**** Mode: 0 (CEM 8 - RGB Direct)
+**** MODE: 0 (CEM 8 - RGB Direct)
 DualPlane: 0, WeightRange: 8 (16), Subsets: 1, EndpointRange: 19 (192) - BC7 MODE 6 RGB
 
 MODE: 0 4
