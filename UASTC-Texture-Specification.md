@@ -250,7 +250,7 @@ WEIGHTS: 73 46
 Total bits: 119, endpoint bits: 48, weight bits: 46
 
 **** Mode: 3 (CEM 8 - RGB Direct)
-DualPlane: 0, WeightRange: 2 (4), Subsets : 3, EndpointRange : 7 (12) - BC7 MODE 2
+DualPlane: 0, WeightRange: 2 (4), Subsets: 3, EndpointRange: 7 (12) - BC7 MODE 2
 
 MODE: 0 5
 BC1H0: 5 1
