@@ -875,6 +875,10 @@ const uint32_t g_bc7_weights4[16] = { 0, 4, 9, 13, 17, 21, 26, 30, 34, 38, 43, 4
 
 A UASTC encoder can work around this difference by evaluating the combined ASTC and transcoded BC7 error and choosing the mode/partition pattern/compsel/etc. configuration that minimizes the overall error.
 
+### Decoding UASTC texture data to 32-bpp RGBA texels
+
+UASTC is purely a subset of 4x4 LDR ASTC. To unpack a UASTC block to 32-bpp RGBA texels, first trancode the UASTC texture data to ASTC, then unpack the ASTC block by following the ASTC specification and any relevant extensions.
+
 ### UASTC Endpoint Interpolation
 
 UASTC endpoints are interpolated [exactly like ASTC endpoints](https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#astc_weight_application):
