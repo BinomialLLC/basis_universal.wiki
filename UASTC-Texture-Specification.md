@@ -877,7 +877,7 @@ A UASTC encoder can work around this difference by evaluating the combined ASTC 
 
 ### Decoding UASTC texture data to 32-bpp RGBA texels
 
-UASTC is purely a subset of 4x4 LDR ASTC. To unpack a UASTC block to 32-bpp RGBA texels, first transcode the UASTC texture data to ASTC, then unpack the ASTC block by following the ASTC specification and any relevant extensions.
+UASTC is a subset of 4x4 LDR ASTC. UASTC can be decoded directly to a 4x4 block of 32-bit RGBA texels (with no intermediate transcode step), or it can be transcoded to ASTC and then unpacked from ASTC to RGBA using the EXT_texture_compression_astc_decode_mode extension. Both options should result in the same decompressed texels.
 
 ### UASTC Endpoint Interpolation
 
