@@ -1686,3 +1686,5 @@ https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#ETC2
 https://docs.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression#bc1
 
 https://github.com/ARM-software/astc-encoder/blob/master/Docs/FormatOverview.md
+
+https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt
