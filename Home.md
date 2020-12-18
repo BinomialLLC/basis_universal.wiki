@@ -8,6 +8,8 @@
 
 - [Codec Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
+- [GPU Texture Format Support](https://github.com/BinomialLLC/basis_universal/wiki/GPU-Texture-Format-Support)
+
 - [.basis File Format Overview](https://github.com/BinomialLLC/basis_universal/wiki/.basis-file-format-overview)
 
 - [Transcoder Details, Shrinking the Compiled Size of the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-details-and-shrinking-the-compiled-size-of-the-transcoder)
