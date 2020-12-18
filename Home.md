@@ -1,3 +1,5 @@
+- [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
+
 - [Basis File Format and ETC1S Texture/Texture Video Specification](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 
 - [UASTC Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-Texture-Specification)
