@@ -1,12 +1,10 @@
-## Specifications:
+## Specifications
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 
 - [UASTC Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-Texture-Specification)
 
-## References/Notes
-
-- [Codec Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
+## Introductory
 
 - [How to Use the System](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-the-System)
 
@@ -16,17 +14,20 @@
 
 - [Transcoder Details, Shrinking the Compiled Size of the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-details-and-shrinking-the-compiled-size-of-the-transcoder)
 
-- [.basis File Format Forward/Backward Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
-
 - [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels)
 
 - [ETC1S Encoder Speed](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Encoder-Speed)
 
 - Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 
+## References/Notes
+
+- [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
+
+- [.basis File Format Forward/Backward Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
+
 - [UASTC Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-implementation-details)
 
 - [Using Basis Universal to decompress any supported GPU texture format](https://github.com/BinomialLLC/basis_universal/wiki/Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
 
 - [Transcoder Debugging](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Debugging)
-
