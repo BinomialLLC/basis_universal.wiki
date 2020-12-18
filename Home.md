@@ -8,6 +8,8 @@
 
 - [Codec Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
+- [How to Use the System](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-the-System)
+
 - [GPU Texture Format Support](https://github.com/BinomialLLC/basis_universal/wiki/GPU-Texture-Format-Support)
 
 - [.basis File Format Overview](https://github.com/BinomialLLC/basis_universal/wiki/.basis-file-format-overview)
