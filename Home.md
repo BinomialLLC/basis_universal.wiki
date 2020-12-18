@@ -6,6 +6,8 @@
 
 ## References/Notes
 
+- [.basis Format Forowards/Backwards Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-Backwards-Compatibility)
+
 - [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
 - [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels)
