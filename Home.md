@@ -6,7 +6,7 @@
 
 ## References/Notes
 
-- [.basis Format Forowards/Backwards Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-Backwards-Compatibility)
+- [.basis Format Forowards/Backwards Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
 
 - [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
