@@ -8,7 +8,7 @@
 
 - [Codec Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
-- [.basis Format Forowards/Backwards Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
+- [.basis File Format Forward/Backward Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
 
 - [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels)
 
