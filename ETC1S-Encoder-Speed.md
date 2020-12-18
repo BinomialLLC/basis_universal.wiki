@@ -1,4 +1,4 @@
-### Encoder Speed
+### ETC1S Encoder Speed
 
 Total time for basisu.exe to compress a 1024x1024 ETC1S texture on a 7 year old 4-core 2.2GHz Core i7 laptop - timings are "without mipmaps/with mipmaps":
 
