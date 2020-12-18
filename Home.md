@@ -8,6 +8,8 @@
 
 - [Codec Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
+- [Transcoder Details, Shrinking the Compiled Size of the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-details-and-shrinking-the-compiled-size-of-the-transcoder)
+
 - [.basis File Format Forward/Backward Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
 
 - [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels)
