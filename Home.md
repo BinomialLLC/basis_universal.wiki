@@ -1,8 +1,14 @@
-- [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
+## Specifications:
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 
 - [UASTC Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-Texture-Specification)
+
+## References/Notes
+
+- [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
+
+- [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels)
 
 - Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 
