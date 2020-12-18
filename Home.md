@@ -8,6 +8,8 @@
 
 - [Codec Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
+- [.basis File Format Overview](https://github.com/BinomialLLC/basis_universal/wiki/.basis-file-format-overview)
+
 - [Transcoder Details, Shrinking the Compiled Size of the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-details-and-shrinking-the-compiled-size-of-the-transcoder)
 
 - [.basis File Format Forward/Backward Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
