@@ -4,7 +4,7 @@
 
 - [UASTC Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-Texture-Specification)
 
-## Introductory
+## Introductory Pages
 
 - [How to Use the System](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-the-System)
 
