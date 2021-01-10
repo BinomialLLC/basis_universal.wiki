@@ -1,5 +1,8 @@
 ### Release notes
 
+1/10/21 release notes:
+- We've added numerous ETC1S encoder optimizations designed to greatly speed up single threaded encoding time, as well as greatly reducing overall CPU utilization when multithreading is enabled. For benchmarking, we're using "-q 128 -no_multithreading -mip_fast". The encoder now uses approximately 1/3rd as much total CPU time for the same basic PSNR. The encoder can now optionally utilize SSE 4.1 - see the "-no_sse" command line option.
+
 12/17/20 release notes:
 - All encoder/compressor files moved to the "encoder" directory. The encoder can be easily placed into a library now.
 - Encoder now supports being compiled to WebAssembly using emscripten. (Currently multithreading is disabled, but we hope to enable it soon once we figure out why std::function and lambdas are failing with a stack overflow.)
