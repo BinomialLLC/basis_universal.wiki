@@ -18,7 +18,7 @@
 
 - [ETC1S Encoder Speed](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Encoder-Speed)
 
-## References/Notes
+## References/Notes/How To's
 
 - [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
