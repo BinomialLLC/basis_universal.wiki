@@ -3,7 +3,8 @@
 3/9/21 v1.13 release notes:
 - ETC1S encoder is now 3-4.5x faster. These perf optimizations should also impact the WASM build.
 - SSE 4.1 support is in. Enabled with "-D SSE=1" in cmake. Use -no_sse command line option to disable. Results in 15-30% faster encoding.
-- The UASTC RDO encoder has been updated for higher quality per bit. Unfortunately the command line parameter which controls quality has changed. It's now "-uastc_rdo_l X". The higher the value, the *lower* the quality but the more compressible the file. Values close to 0 result in very little quality loss.
+- The UASTC RDO encoder has been updated for higher quality per bit. Unfortunately the command line parameter which controls quality has changed. It's now "-uastc_rdo_l X". The higher the value, the *lower* the quality but the more compressible the file. Values close to 0 result in very little quality loss. 
+We have more optimizations to RDO UASTC encoding coming in the next release.
 - std::vector usage has been removed
 - cppspmd_fast is used for SSE 4.1. support. It uses the Apache 2.0 license.
 
