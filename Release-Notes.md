@@ -1,7 +1,8 @@
 ### Release notes
 
 3/9/21 v1.13 release notes:
-- ETC1S encoder is now 3-4.5x faster. These perf optimizations should also impact the WASM build.
+- ETC1S encoder is now 3-4.5x faster *when our built-in multithreading is disabled*. With threading enabled, the speedup is lower (approximately 2-3x). If you care about lowest overall encoding time across a large set of textures, disable our multithreading and call our encoder across multiple threads in parallel with different textures. This is classic [Amdahl's Law](https://en.wikipedia.org/wiki/Amdahl's_law) in action, because our built-in multithreading has large purely serial sections in between fork & join-style sections. 
+These perf optimizations will also improve the WASM build.
 - SSE 4.1 support is in. Enabled with "-D SSE=1" in cmake. Use -no_sse command line option to disable. Results in 15-30% faster encoding.
 - The UASTC RDO encoder has been updated for higher quality per bit. Unfortunately the command line parameter which controls quality has changed. It's now "-uastc_rdo_l X". The higher the value, the *lower* the quality but the more compressible the file. Values close to 0 result in very little quality loss. 
 We have more optimizations to RDO UASTC encoding coming in the next release.
