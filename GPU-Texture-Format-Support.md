@@ -2,6 +2,8 @@
 
 Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-texture-format-enums-table) showing the supported compressed texture formats and their corresponding OpenGL texture formats.
 
+Note: This content was written before the UASTC texture format was added to the system. UASTC is significantly higher quality than ETC1S.
+
 Internally, all ETC1S/UASTC format slice textures can be converted to any GPU texture format. The system supports all known GPU texture formats, including obscure ones like FXT1/ATC. The transcoder's API supports converting alpha slices to color texture formats, which allows the user to transcode textures with alpha to two ETC1 images, etc.
 
 ETC1 - The system's internal texture format is ETC1S (for ETC1S format files), which is a pure subset of the ETC1 texture format, so outputting ETC1 texture data is trivial (it's a no-op). We only use differential encodings, each subblock uses the same base color (the differential color is always [0,0,0]), and flips are always enabled.
