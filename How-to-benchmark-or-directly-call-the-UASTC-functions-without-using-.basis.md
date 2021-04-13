@@ -1,13 +1,13 @@
 UASTC is a subset of LDR ASTC 4x4, 4x4 block size, always 8bpp, and very high quality. If your engine/product/benchmark supports BC7 or LDR ASTC 4x4, trying out our UASTC encoder/transcoder (without using .basis or .KTX2 at all) is pretty simple:
 
-Compile/link in the Basis Universal encoder and transcoder .cpp files (or put them into libs), as well as `zstd/zstd.c` (or set `BASISD_SUPPORT_KTX2_ZSTD` to 0). Call basisu_encoder_init() at startup.
+Compile/link in the Basis Universal encoder and transcoder .cpp files (or put them into libs), as well as `zstd/zstd.c` (or set `BASISD_SUPPORT_KTX2_ZSTD` to 0). Call `basisu_encoder_init()` at startup.
 
-To encode 4x4 blocks to the 8bpp UASTC format, call encode_uastc():
+To encode 4x4 blocks to the 8bpp UASTC format, call `encode_uastc()`:
 https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_uastc_enc.h
 
 To decode UASTC blocks to raw 32bpp pixels, call 
 
-bool unpack_uastc(const uastc_block& blk, color32* pPixels, bool srgb);
+``bool unpack_uastc(const uastc_block& blk, color32* pPixels, bool srgb);``
 
 Set the "srgb" flag to always false right now, because that's what the UASTC encoder assumes it will be set to. (We're fixing this for the Feb. release.)
 
