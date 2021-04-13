@@ -6,13 +6,13 @@
 
 ## Introductory Pages
 
+- [How to Use and Configure the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-and-Configure-the-Transcoder)
+
 - [How to Use the System](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-the-System)
 
 - [GPU Texture Format Support](https://github.com/BinomialLLC/basis_universal/wiki/GPU-Texture-Format-Support)
 
 - [.basis File Format Overview](https://github.com/BinomialLLC/basis_universal/wiki/.basis-file-format-overview)
-
-- [Transcoder Details, Shrinking the Compiled Size of the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-details-and-shrinking-the-compiled-size-of-the-transcoder)
 
 - [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels)
 
