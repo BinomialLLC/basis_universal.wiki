@@ -11,7 +11,7 @@ To decode UASTC blocks to raw 32bpp pixels, call
 
 Set the "srgb" flag to always false right now, because that's what the UASTC encoder assumes it will be set to. (We're fixing this for the Feb. release.)
 
-Or you can call transcode_uastc_to_bc7() or transcode_uastc_to_astc(), then unpack those blocks yourself (ASTC will always be equal or higher quality than BC7 because UASTC is a pure subset of LDR 4x4 ASTC):
+Or you can call `transcode_uastc_to_bc7()` or `transcode_uastc_to_astc()`, then unpack those blocks yourself (ASTC will always be equal or higher quality than BC7 because UASTC is a pure subset of LDR 4x4 ASTC):
 
 https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder_uastc.h
 
