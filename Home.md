@@ -1,4 +1,4 @@
-## Non-Copyrighted Public Specifications
+## Non-Copyrighted Open Specifications
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 
