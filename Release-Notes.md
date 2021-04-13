@@ -1,5 +1,8 @@
 ### Release notes
 
+4/13/21 release notes:
+- We fixed a rare bug found by a user in the ETC1S encoder's backend that would cause files to fail CRC checks during compression.
+
 4/12/21 v1.15 release notes:
 - The KTX2 file format and [ZStandard](https://facebook.github.io/zstd/) is now fully supported throughout the system. By default the encoder still outputs .basis files - use the "-ktx2" command line option to output KTX2 format files. (Or, in basis_compressor_params in encoder/basisu_comp.h, set the m_create_ktx2_file member variable to true.)
 
