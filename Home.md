@@ -8,7 +8,7 @@
 
 - [How to Use and Configure the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-and-Configure-the-Transcoder)
 
-- [How to Use the System](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-the-System)
+- [How to Deploy ETC1S Texture Content Using Basis Universal](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Deploy-ETC1S-Texture-Content-Using-Basis-Universal)
 
 - [GPU Texture Format Support](https://github.com/BinomialLLC/basis_universal/wiki/GPU-Texture-Format-Support)
 
