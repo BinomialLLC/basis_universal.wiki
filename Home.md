@@ -6,7 +6,7 @@
 
 ## Introductory Pages
 
-- [How to Use and Configure the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-and-Configure-the-Transcoder)
+- [How to Use and Configure the KTX2/.basis File Transcoder in Your Apps](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-and-Configure-the-KTX2-.basis-File-Transcoder-In-Your-Apps)
 
 - [How to Use the System](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-the-System)
 
