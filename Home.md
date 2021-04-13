@@ -22,6 +22,8 @@
 
 - [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
 
+- [Legal/IP/License Information][https://github.com/BinomialLLC/basis_universal/wiki/Legal-IP-License-Information]
+
 - [.basis File Format Forward/Backward Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
 
 - [UASTC Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-implementation-details)
