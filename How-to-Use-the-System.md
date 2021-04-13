@@ -1,5 +1,7 @@
 ### How to Use the System 
 
+Note: This content was written before the UASTC texture format was added to the system, so it only focuses on deploying ETC1S content. UASTC is significantly higher quality than ETC1S, so some of the advice below doesn't apply. Whenever possible, for UASTC textures you should use ASTC or BC7.
+
 First, become familiar with the exact compressed texture formats your device hardware *and* rendering API support. Just because your device supports a particular format (like PVRTC2) doesn't mean your OS or API does (iOS doesn't support PVRTC2, even though their hardware did). On Android, ETC1/2 are popular. iOS supports PVRTC1 (pretty much always) and possibly ETC1/2 (but absolutely don't bet on it), and on desktop BC1-5/BC7 are king.
 
 Also, become familiar with any texture size restrictions. For example, on iOS, you can only use square power of 2 texture dimensions for PVRTC1, and there's nothing Basis can do for you today that works around this limitation. (We will be supporting the ability to trancode smaller non-pow2 textures into larger power of 2 PVRTC1 textures soon, or to resize the texture to square power of 2 on the fly.)
@@ -24,7 +26,7 @@ PVRTC1 devices/API's: Use a single PVRTC1 RGBA texture. For more complex alpha c
 
 Devices/API's supporting only BC1-5: Use BC3, which the transcoder supports. BC3's quality  is very high.
 
-Newer devices supporting BC7: Transcode to BC7 mode 5, which supports a high-quality alpha channel. Quality will be similar to BC3.
+Newer devices supporting BC7: Transcode to BC7, which supports a high-quality alpha channel. Quality will be similar to BC3 for ETC1S.
 
 Devices/API's supporting ASTC: Just transcode to ASTC, which supports a variety of internal block encodings that will be automatically chosen by the transcoder for every block: L, LA, RGB, RGBA. If the device supports both PVRTC1/2 and ASTC, ASTC 4x4 will give you more reliable and much higher quality than PVRTC1/2, but it uses up twice as much RAM (8bpp vs 4bpp).
 
