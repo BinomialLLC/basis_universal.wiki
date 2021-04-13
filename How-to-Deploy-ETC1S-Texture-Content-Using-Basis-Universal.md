@@ -4,7 +4,7 @@ First, become familiar with the exact compressed texture formats your device har
 
 Also, become familiar with any texture size restrictions. For example, on iOS, you can only use square power of 2 texture dimensions for PVRTC1, and there's nothing Basis can do for you today that works around this limitation. (We will be eventually supporting the ability to trancode smaller non-pow2 textures into larger power of 2 PVRTC1 textures, or to resize to square power of 2 textures on the fly.)
 
-The primary issues that trip up mobile native/WebGL app developers: Older ETC1-only devices, which require some sort of fallback to handle alpha textures. PVRTC1's requirement for square (on iOS) power of 2 texture dimensions (Android/iOS), and PVRTC1's unique artifacts compared to all the other formats can also cause headaches.
+The primary issues that trip up mobile native/WebGL app developers: Older ETC1-only devices, which require some sort of fallback to handle alpha textures. Also, PVRTC1's requirement for square (on iOS) power of 2 texture dimensions (Android/iOS), and PVRTC1's unique artifacts compared to all the other formats can also cause headaches.
 
 ETC2 EAC RGBA and ASTC work around these issues, but these formats are still not available everywhere yet (especially WebGL on iOS, which still only supports PVRTC1 even on hardware that supports ETC1/2 or ASTC). Unfortunately PVRTC2 (which we do support when transcoding ETC1S format textures) was never supported on iOS, even on hardware that could handle it, so for all practical purposes it's basically useless.
 
@@ -12,7 +12,7 @@ Here are the major texturing scenarios the system supports:
 
 1. For color-only textures, you can transcode to whatever format your target device supports. Remember that PVRTC1 requires square power of 2 size textures, and there's nothing Basis can currently do to help you work around this limitation. (Basis supports non-square PVRTC1 textures, but iOS doesn't.) For devices which support both ASTC and PVRTC1, ASTC will be much higher quality. For the few Android devices supporting both PVRTC2 and ASTC, for most opaque textures you can probably use PVRTC2 which will conserve memory.
 
-2. For alpha textures, you can create .basis/.KTX2 files with alpha channels. To do this with the basisu compressor, either create 32-bit PNG files with alpha, or use two PNG files with the "-alpha_file" command line option to specify where the alpha data should come from. (For texture arrays, you can use multiple -file and -alpha_file command line options. Mipmap generation automatically supports alpha channels.) 
+2. For alpha textures, you can create .basis/.KTX2 files with alpha channels. To do this with the basisu compressor, either create 32-bit PNG files with alpha, or use two PNG files with the `-alpha_file` command line option to specify where the alpha data should come from. (For texture arrays, you can use multiple `-file` and `-alpha_file` command line options. Mipmap generation automatically supports alpha channels.) 
 
 Now deploy alpha content like this:
 
@@ -32,7 +32,7 @@ Device's/API's supprting ATC: Transcode to ATC_RGBA_INTERPOLATED_ALPHA. This for
 
 Device's/API's supporting PVRTC2: The real-time PVRTC2 RGBA transcoder can only handle simple opacity maps. You'll need to experiment to see if it's high enough quality. For devices which support both PVRTC2 and ASTC, ASTC 4x4 is preferable for alpha content although it will require 2x as much memory.
 
-3. For high quality tangent space normal maps, here's one suggested solution that should work well today:
+3. For high quality tangent space normal maps, here's one suggested solution that should work well:
 
 Compress with the `-normal_map` flag, which disables a lot of stuff that has interfered with normal maps in the past. Also compress with `-comp_level 2-4`, which creates the highest quality codebooks. Create ETC1S files with larger than normal codebooks by manually specifying the `-max_endpoints` and `-max_selectors` command line options.
 
@@ -60,4 +60,4 @@ BC5/3DC: This format has two BC4 blocks, and is usually used for XY (red/green) 
 
 Note that you can directly control exactly how transcoding works at the block level by calling a lower level API, basisu_transcoder::transcode_slice(). The higher level API (`transcode_image_level`) uses this low-level API internally. `find_slice()` and `get_file_info()` return all the slice information you would need to call this lower level API. I would study `transcode_image_level()`'s implementation before using the slice API to get familiar with it. 
 
-2. To get uncompressed 16/32-bpp pixel data directly from a slice, call the transcoder with one of the uncompressed pixel formats. This will likely be faster than transcoding to ETC1 or 2 then unpacking the blocks yourself (on the CPU). Using uncompressed images downsampled by a factor of 2 is a viable fallback instead of using PVRTC1.
+2. To get uncompressed 16/32-bpp pixel data directly from a slice, call the transcoder with one of the uncompressed pixel formats. This will likely be faster than transcoding to ETC1 or 2 then unpacking the blocks yourself (on the CPU). Using uncompressed images downsampled by a factor of 2 is a viable fallback instead of using PVRTC1. The transcoder supports unpacking to 32-bit, 565 RGB or BGR, and 4444 images.
