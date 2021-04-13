@@ -1,4 +1,6 @@
-For reference, here are the OpenGL texture formats/internal formats enums corresponding to each compressed texture format in the `transcoder_texture_format` enum in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h). The command line tool uses these OpenGL enums when it writes .KTX format texture files. The transcoder supports all of these GPU texture formats, and the encoder library has code to decompress all of these formats. 
+Here's a table of OpenGL texture formats/internal formats enums corresponding to each compressed texture format in the `transcoder_texture_format` enum in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h). The command line tool uses these OpenGL enums when it writes .KTX format texture files. 
+
+The transcoder supports all of these GPU texture formats, and the encoder library has code to decompress all of these formats.
 
 | transcoder_texture_format | GL internal format        | GL base internal format  |
 | :------------------------ | :-----------------------------: | -----------------: |
