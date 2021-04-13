@@ -1,9 +1,9 @@
-### Release notes
+## Release Notes
 
-4/13/21 release notes:
+### 4/13/21 release notes:
 - We fixed a rare bug found by a user in the ETC1S encoder's backend that would cause files to fail CRC checks during compression.
 
-4/12/21 v1.15 release notes:
+### 4/12/21 v1.15 release notes:
 - The KTX2 file format and [ZStandard](https://facebook.github.io/zstd/) is now fully supported throughout the system. By default the encoder still outputs .basis files - use the "-ktx2" command line option to output KTX2 format files. (Or, in basis_compressor_params in encoder/basisu_comp.h, set the m_create_ktx2_file member variable to true.)
 
 **IMPORTANT**: By default KTX2 support is enabled when compiling basisu_transcoder.cpp. Because KTX2 utilizes Zstandard (for UASTC supercompression), by default this means the transcoder now depends on the Zstandard single file decoder in the "zstd" subdirectory (zstd/zstddeclib.c). (This is new for v1.15. Before we had no other dependencies to any other .C/CPP files.) The transcoder supports entirely disabling KTX2/Zstandard support at compile time: Set BASISD_SUPPORT_KTX2 to 0 to disable KTX2 and Zstandard entirely, and set BASISD_SUPPORT_KTX2_ZSTD to 0 to just disable Zstandard support. If you leave KTX2 support enabled, but disable Zstandard, the transcoder (and encoder) will not be able to transcode (or encode) supercompressed UASTC files, so this isn't recommended unless you're positive you won't be using or ever transcoding Zstandard compressed UASTC files. 
@@ -22,7 +22,7 @@ The KTX2 transcoder does not support 1D files yet. Importantly, the "toktx2" too
 
 The official KTX2 validation tool (ktx2check) has a bug that doesn't account for mipPadding alignment on non-supercompressed UASTC files. To workaround this bug, the encoder will sometimes add a small variable length key-value field into the output, consisting of all 0x7F bytes, in order to force the mip levels array to be aligned on a 16 byte boundary without having to use any mip padding bytes. We'll remove this workaround once the validator tool is fixed. (This is not an issue with the KTX2 specification itself. It's just a bug in the validation tool.)
 
-3/9/21 v1.13 release notes:
+### 3/9/21 v1.13 release notes:
 - ETC1S encoder is now 3-4.5x faster *when our built-in multithreading is disabled*. With threading enabled, the speedup is lower (approximately 2-3x). If you care about lowest overall encoding time across a large set of textures, disable our multithreading and call our encoder across multiple threads in parallel with different textures. This is classic [Amdahl's Law](https://en.wikipedia.org/wiki/Amdahl's_law) in action, because our built-in multithreading has large purely serial sections in between fork & join-style sections. 
 These perf optimizations will also improve the WASM build.
 - SSE 4.1 support is in. Enabled with "-D SSE=1" in cmake. Use -no_sse command line option to disable. Results in 15-30% faster encoding.
@@ -31,21 +31,21 @@ We have more optimizations to RDO UASTC encoding coming in the next release.
 - std::vector usage has been removed.
 - cppspmd_fast is used for SSE 4.1. support. It uses the Apache 2.0 license.
 
-12/17/20 release notes:
+### 12/17/20 release notes:
 - All encoder/compressor files moved to the "encoder" directory. The encoder can be easily placed into a library now.
 - Encoder now supports being compiled to WebAssembly using emscripten. (Currently multithreading is disabled, but we hope to enable it soon once we figure out why std::function and lambdas are failing with a stack overflow.)
 - Added the webgl/encode directory, which compiles the encoder and transcoder to WebAssembly.
 - Added the webgl/encode_test sample, which shows how to use the compressor from JavaScript.
 - Added new API's to the JavaScript wrappers in webgl/transcoder/basis_wrappers.cpp. There are now JavaScript wrappers for  compression, container independent transcoding, and .basis file information retrieival. Added lots of comments to basis_wrappers.cpp. Every codec feature is now available from JavaScript.
 
-3/25/20 release notes:
+### 3/25/20 release notes:
 - Added fuzz-safe JPEG reading. We support full-safe JPEG/BMP/TGA/PNG now.
 
-3/14/20 release notes:
+### 3/14/20 release notes:
 - UASTC support is in. We have removed BC7 mode 6 support from the ETC1S transcoder to reduce its size, although the format enum still works (it aliases to BC7 mode 5). We are still updating the docs for UASTC.
 - Adding fuzz-safe BMP support using apg_bmp. We will be adding fuzz-safe JPEG and TGA next.
 
-9/26/19 release notes:
+### 9/26/19 release notes:
 - Automatic global selector palettes are disabled by default, because searching the virtual selector codebook is very slow.
 You can enable them by specifying -auto_global_sel_pal on the command line, for slightly smaller files on small textures/images.
 - PVRTC2 RGB support added. This format looks great and transcoding is fast - approximately as good as BC1. It supports non-power of 2, non-square textures, and should be used instead of PVRTC1 whenever possible.
@@ -58,7 +58,7 @@ It's a tossup whether PVRTC1 or PVRTC2 would look better for alpha textures.
 - FXT1 RGB support is checked in, for Intel/3DFX GPU's. Mostly for completeness and to test block sizes other than 4x4.
 - The PVRTC1 wrap vs. clamp flag has been removed from the entire codebase, because PVRTC1 always uses wrap addressing when fetching the adjacent blocks (even when the user selects clamp UV addressing).
 
-Milestone 2 (9/19/19) release notes:
+### Milestone 2 (9/19/19) release notes:
 
 - **Beware that the "transcoder_texture_format" enum names and their values are in flux** as we add new texture formats.
 This issue particularly affects Javascript code. Passing the old enum values to the transcoder will cause bugs. 
