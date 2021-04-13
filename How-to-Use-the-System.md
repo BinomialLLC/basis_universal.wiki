@@ -6,7 +6,7 @@ Also, become familiar with any texture size restrictions. For example, on iOS, y
 
 The primary issues that trip up mobile native/WebGL app developers: Older ETC1-only devices, which require some sort of fallback to handle alpha textures. PVRTC1's requirement for square (on iOS) power of 2 texture dimensions (Android/iOS), and PVRTC1's unique artifacts compared to all the other formats can also cause headaches.
 
-ETC2 EAC RGBA and ASTC work around these issues, but these formats are still not available everywhere yet (especially WebGL on iOS, which still only supports PVRTC1 even on hardware that supports ETC1/2 or ASTC). Unfortunately PVRTC2 (which we're supporting next) was never supported on iOS, even on hardware that could handle it.
+ETC2 EAC RGBA and ASTC work around these issues, but these formats are still not available everywhere yet (especially WebGL on iOS, which still only supports PVRTC1 even on hardware that supports ETC1/2 or ASTC). Unfortunately PVRTC2 (which we do support when transcoding ETC1S format textures) was never supported on iOS, even on hardware that could handle it, so for all practical purposes it's basically useless.
 
 Here are the major texturing scenarios the system supports:
 
