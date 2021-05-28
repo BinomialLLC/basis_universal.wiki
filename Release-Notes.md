@@ -1,5 +1,8 @@
 ## Release Notes
 
+### 5/28/21 notes:
+- When compiling the encoder with emscripten, be sure to compile in the file encoder/basisu_resample.cpp, otherwise mipmapping will always fail. This is a known problem with emscripten (the link should fail with an undefined symbol, but it silently doesn't and the global g_num_resample_filters will be 0 which is invalid).
+
 ### 4/13/21 release notes:
 - We fixed a rare bug found by a user in the ETC1S encoder's backend that would cause files to fail CRC checks during compression. This would cause the command line tool to exit with an error, and the compressor's `process()` method to return an error code.
 
