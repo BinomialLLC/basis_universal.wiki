@@ -1,6 +1,6 @@
 A huge thanks to Google for partnering with us and enabling this system to be open sourced. Another huge thank you to [Esri](https://www.esri.com/en-us/home) (Environmental Systems Research Institute) for sponsoring the encoder optimization work in the v1.13 release, the KTX2 work in the v1.15 release, and OpenCL support in the v1.16 release.
 
-Thanks to the Khronos Group for building an open ecosystem that supports ETC1S/UASTC.
+Thanks to the Khronos Group and its developers for building an open ecosystem that supports ETC1S/UASTC. In particular thanks to Mark Callow at Edgewise Consulting for his work on glTF and the KTX2 file format at Khronos.
 
 Thanks to a number of companies or groups who have supported or helped out Binomial over the years: Intel, SpaceX, Netflix, Forgotten Empires, Microsoft, Polystream, Hothead Games, BioDigital, Magic Leap, Blizzard Entertainment, Insomniac Games, Rockstar Games, Facebook, Activision, the Khronos Group, and the organizers at CppCon.
 
@@ -20,4 +20,4 @@ Thanks to Colt McAnlis, for advertising one of my earlier open source texture co
 
 Thanks to Chas Boyd (Microsoft), for inspiring us to work on texture compression full-time. Chas also gave us great feedback about UASTC before it was released.
 
-Thanks to Mark Callow at Edgewise Consulting for his work on glTF and the KTX2 file format.
+
