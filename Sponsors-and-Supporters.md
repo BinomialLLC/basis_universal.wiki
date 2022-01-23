@@ -1,6 +1,4 @@
-A huge thanks to Google for partnering with us and enabling this system to be open sourced.
-
-Another huge thank you to Esri (Environmental Systems Research Institute) for sponsoring the encoder optimization work in the v1.13 release, the KTX2 work in the v1.15 release, and the OpenCL support in the v1.16 release.
+A huge thanks to Google for partnering with us and enabling this system to be open sourced. Another huge thank you to [Esri](https://www.esri.com/en-us/home) (Environmental Systems Research Institute) for sponsoring the encoder optimization work in the v1.13 release, the KTX2 work in the v1.15 release, and the OpenCL support in the v1.16 release.
 
 Thanks to the Khronos Group for building an open ecosystem that supports ETC1S/UASTC.
 
