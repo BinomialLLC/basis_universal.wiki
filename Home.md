@@ -1,3 +1,5 @@
+Most importantly, here's a list of [https://github.com/BinomialLLC/basis_universal/wiki/Sponsors-and-Supporters](Sponsors and Supporters) of this software.
+
 ## Non-Copyrighted (Public Domain) Open Specifications
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
