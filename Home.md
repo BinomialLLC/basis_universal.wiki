@@ -2,38 +2,38 @@ Most importantly, here's the list of [Sponsors and Supporters](wiki/Sponsors-and
 
 ## Non-Copyrighted (Public Domain) Open Specifications
 
-- [Basis File Format and ETC1S Texture/Texture Video Specification](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
+- [Basis File Format and ETC1S Texture/Texture Video Specification](wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 
-- [UASTC Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-Texture-Specification)
+- [UASTC Texture Specification](wiki/UASTC-Texture-Specification)
 
 ## Introductory Pages
 
-- [How to Use and Configure the Transcoder](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Use-and-Configure-the-Transcoder)
+- [How to Use and Configure the Transcoder](wiki/How-to-Use-and-Configure-the-Transcoder)
 
-- [How to Deploy ETC1S Texture Content Using Basis Universal](https://github.com/BinomialLLC/basis_universal/wiki/How-to-Deploy-ETC1S-Texture-Content-Using-Basis-Universal)
+- [How to Deploy ETC1S Texture Content Using Basis Universal](wiki/How-to-Deploy-ETC1S-Texture-Content-Using-Basis-Universal)
 
-- [GPU Texture Format Support](https://github.com/BinomialLLC/basis_universal/wiki/GPU-Texture-Format-Support)
+- [GPU Texture Format Support](wiki/GPU-Texture-Format-Support)
 
-- [.basis File Format Overview](https://github.com/BinomialLLC/basis_universal/wiki/.basis-file-format-overview)
+- [.basis File Format Overview](wiki/.basis-file-format-overview)
 
-- [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels)
+- [ETC1S Compression Effort Levels](wiki/ETC1S-Compression-Effort-Levels)
 
-- [ETC1S Encoder Speed](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Encoder-Speed)
+- [ETC1S Encoder Speed](wiki/ETC1S-Encoder-Speed)
 
 ## Release Notes, References, How To's
 
-- [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes)
+- [Release Notes](wiki/Release-Notes)
 
-- [Legal/IP/License Information](https://github.com/BinomialLLC/basis_universal/wiki/Legal-IP-License-Information)
+- [Legal/IP/License Information](wiki/Legal-IP-License-Information)
 
-- [.basis File Format Forward/Backward Compatibility](https://github.com/BinomialLLC/basis_universal/wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
+- [.basis File Format Forward/Backward Compatibility](wiki/.basis-Format-Forwards-and-Backwards-Compatibility)
 
-- [UASTC Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-implementation-details)
+- [UASTC Implementation Details](wiki/UASTC-implementation-details)
 
-- [Using Basis Universal to decompress any supported GPU texture format](https://github.com/BinomialLLC/basis_universal/wiki/Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
+- [Using Basis Universal to decompress any supported GPU texture format](wiki/Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
 
-- [Transcoder Debugging](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Debugging)
+- [Transcoder Debugging](wiki/Transcoder-Debugging)
 
-- Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
+- Here's a [table](wiki/OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 
-- [How to benchmark or directly call the UASTC functions without using .basis](https://github.com/BinomialLLC/basis_universal/wiki/How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
+- [How to benchmark or directly call the UASTC functions without using .basis](wiki/How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
