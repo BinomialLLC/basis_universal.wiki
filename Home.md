@@ -1,4 +1,4 @@
-Most importantly, here's the list of [Sponsors and Supporters](wiki/Sponsors-and-Supporters) of this software. Without their help we could not have done this.
+Most importantly, here's the list of [Sponsors and Supporters](wiki/Sponsors-and-Supporters) of this software. Without their help this software would not exist.
 
 ## Non-Copyrighted (Public Domain) Open Specifications
 
