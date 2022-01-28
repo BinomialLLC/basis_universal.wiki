@@ -2,7 +2,7 @@
 
 ### 1/28/22 v1.16 release notes:
 
-This is a major release, focusing on smaller code size, less 3rd party dependencies (just Zstd), OpenCL support, faster ETC1S encoding, and fully multithreading/parallel processing.
+This is a major release, focusing on smaller code size, less 3rd party dependencies (just Zstd), OpenCL support, faster ETC1S encoding, and fully multithreading/parallel processing. This work was sponsored by [Esri](https://www.esri.com/en-us/home) (thanks!).
 
 - **ETC1S encoding is now approximately 30% faster.** We added more optimizations to the encoder's backend and more SSE optimizations to the frontend.
 
