@@ -1,5 +1,7 @@
 Most importantly, here's the list of [Sponsors and Supporters](wiki/Sponsors-and-Supporters) of this software. Without their help this software would not exist.
 
+[Release Notes](wiki/Release-Notes)
+
 ## Non-Copyrighted (Public Domain) Open Specifications
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
@@ -20,9 +22,7 @@ Most importantly, here's the list of [Sponsors and Supporters](wiki/Sponsors-and
 
 - [ETC1S Encoder Speed](wiki/ETC1S-Encoder-Speed)
 
-## Release Notes, References, How To's
-
-- [Release Notes](wiki/Release-Notes)
+## References, How To's
 
 - [Legal/IP/License Information](wiki/Legal-IP-License-Information)
 
