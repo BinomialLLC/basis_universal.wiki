@@ -4,7 +4,7 @@
 
 This is a major release, focusing on smaller code size, less 3rd party dependencies (just Zstd), OpenCL support, faster ETC1S encoding, and fully multithreading/parallel processing.
 
-- ETC1S encoding is now approximately 30% faster.
+- ETC1S encoding is now approximately 30% faster. We added more optimizations to the encoder's backend and more SSE optimizations to the frontend.
 
 - Optional OpenCL support has been added to the ETC1S encoder. To enable it, compile with "cmake . -DOPENCL=1 -DSSE=1", then use the -opencl command line option when you run basisu.exe. The command line tool will display "OpenCL support initialized successfully" if OpenCL support is available and enabled. 
 
