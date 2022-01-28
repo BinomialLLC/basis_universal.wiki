@@ -1,6 +1,6 @@
 Most importantly, here's the list of [Sponsors and Supporters](wiki/Sponsors-and-Supporters) of this software. Without their help this software would not exist.
 
-[Release Notes](wiki/Release-Notes)
+Here are the [Release Notes](wiki/Release-Notes).
 
 ## Non-Copyrighted (Public Domain) Open Specifications
 
