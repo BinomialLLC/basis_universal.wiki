@@ -1,5 +1,39 @@
 ## Release Notes
 
+### 1/28/22 v1.16 release notes:
+
+This is a major release, focusing on smaller code size, less 3rd party dependencies (just Zstd), OpenCL support, faster ETC1S encoding, and fully multithreading/parallel processing.
+
+- ETC1S encoding is now approximately 30% faster.
+
+- Optional OpenCL support has been added to the ETC1S encoder. To enable it, compile with "cmake . -DOPENCL=1 -DSSE=1", then use the -opencl command line option when you run basisu.exe. The command line tool will display "OpenCL support initialized successfully" if OpenCL support is available and enabled. 
+
+Note that OpenCL may not be any faster when encoding individual files - it highly depends on your hardware. OpenCL encoding is intended to be used with parallel processing (the -parallel option).
+
+The "BASISU_SUPPORT_OPENCL" macro must be set to 1 to enable OpenCL usage in the encoder. Otherwise it's completely disabled.
+
+- A new encoder option, "-parallel", has been added. Normally, the encoder processes a single file at a time, on a single thread, where it spawns numerous jobs to parallelize specific stages of compression. This is very inefficient due to [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl's_law). "-parallel" causes the encoder to instead spawn a single job per input texture, which can be far more efficient. -opencl and -parallel can be used together for significantly faster ETC1S encoding.
+
+- The default behavior in v1.16 is now to process each source file individually, instead of always generating a texture array like in previous versions. To create a texture array, specify the "-tex_array" command line option.
+
+- Encoder/transcoder test mode: Specify "-test" to have the command line tool invoke the ETC1S/UASTC encoders/transcoders on a known set of test files loaded in the "test_files" subdirectory. Specify "-test_dir X" to override this directory. The process exit status will be set to EXIT_SUCCESS (0) or EXIT_FAILURE (1).
+
+- Other new command line options:
+
+"-max_threads X" - Sets the # of maximum total threads to X if threading is enabled (also see -no_multithreading)
+
+"-ktx_only" - Write only KTX files during unpacking (no PNG's)
+
+- Some old/dead code was removed from the encoder and transcoder: transcoder/basisu_global_selector_palette.h. (The feature supported by these classes in this file were removed during KTX2 standardization.) This impacts the API: All pointers to "etc1_global_selector_codebook" have been removed. The very earliest versions of the ETC1S encoder could output .basis files that used global selector palettes. It's unlikely you have any files this old (we quickly disabled this feature because it was too slow), but if you do you'll have to re-encode them.
+
+- A simplified C-style API has been added to the encoder: See `basis_compress()` and `basis_parallel_compress()` in encoder/basisu.comp.h. 
+
+- The webgl, webgl_videotest, and contrib directories have been updated and re-tested to reflect the API changes (the removal of the global selector codebook related pointers).
+
+- Except for Zstandard, all 3rd party code dependencies have been removed from the repo to simplify certification and code licensing. PNG reading/writing is now handled by new code (pvpngreader.cpp) instead of lodepng, Android's ASTC block unpacker is no longer required to build the encoder (we instead unpack the UASTC pixels directly to 24/32bpp pixels), and BMP loading has been temporarily removed.
+
+The removal of BMP reading is unfortunate - let us know if this is an issue for anyone.
+
 ### 5/28/21 notes:
 - When compiling the encoder with emscripten, be sure to compile in the file encoder/basisu_resample.cpp, otherwise mipmapping will always fail. This is a known problem with emscripten (the link should fail with an undefined symbol, but it silently doesn't and the global g_num_resample_filters will be 0 which is invalid).
 
