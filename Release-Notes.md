@@ -10,7 +10,7 @@ This is a major release, focusing on smaller code size, less 3rd party dependenc
 
 Note that OpenCL may not be any faster when encoding individual files - it highly depends on your hardware. OpenCL encoding is intended (but not required) to be used with parallel processing (see the -parallel option, next).
 
-The "BASISU_SUPPORT_OPENCL" macro must be set to 1 to enable OpenCL usage in the encoder. Otherwise it's completely disabled.
+The `BASISU_SUPPORT_OPENCL` macro must be set to 1 to enable OpenCL usage in the encoder. Otherwise it's completely disabled.
 
 OpenCL support has been tested under Windows using AMD/NVidia/Intel drivers, under Ubuntu Linux using NVidia drivers, and on an Intel OSX MacBook.
 
