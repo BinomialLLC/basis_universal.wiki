@@ -4,9 +4,9 @@
 
 This is a major release, focusing on smaller code size, less 3rd party dependencies (just Zstd), OpenCL support, faster ETC1S encoding, and fully multithreading/parallel processing.
 
-- ETC1S encoding is now approximately 30% faster. We added more optimizations to the encoder's backend and more SSE optimizations to the frontend.
+- **ETC1S encoding is now approximately 30% faster.** We added more optimizations to the encoder's backend and more SSE optimizations to the frontend.
 
-- Optional OpenCL support has been added to the ETC1S encoder. To enable it, compile with "cmake . -DOPENCL=1 -DSSE=1", then use the -opencl command line option when you run basisu.exe. The command line tool will display "OpenCL support initialized successfully" if OpenCL support is available and enabled. 
+- **Optional OpenCL support has been added to the ETC1S encoder.** To enable it, compile with "cmake . -DOPENCL=1 -DSSE=1", then use the -opencl command line option when you run basisu.exe. The command line tool will display "OpenCL support initialized successfully" if OpenCL support is available and enabled. 
 
 Note that OpenCL may not be any faster when encoding individual files - it highly depends on your hardware. OpenCL encoding is intended (but not required) to be used with parallel processing (see the -parallel option, next).
 
@@ -16,13 +16,13 @@ OpenCL support has been tested under Windows using AMD/NVidia/Intel drivers, und
 
 On very old NVidia GPU's the driver may crash during OpenCL encoding. The encoder should transparently fall back to CPU-only processing when this occurs. Also, too much GPU memory may be required when processing very large/long ETC1S videos, in which case it will also fall back to CPU-only encoding.
 
-- We added a new encoder option, "-parallel". Normally the encoder processes a single file at a time, on a single thread, where it spawns numerous jobs to parallelize specific stages of compression. This is very inefficient due to [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl's_law). "-parallel" causes the encoder to instead spawn a single job per input texture, which can be far more efficient. -opencl and -parallel can be used together for significantly faster ETC1S encoding.
+- **We added a new encoder option: "-parallel".** Normally the encoder processes a single file at a time, on a single thread, where it spawns numerous jobs to parallelize specific stages of compression. This is very inefficient due to [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl's_law). "-parallel" causes the encoder to instead spawn a single job per input texture, which can be far more efficient. -opencl and -parallel can be used together for significantly faster ETC1S encoding.
 
-- The default behavior in v1.16 is now to process each source file individually, instead of always generating a texture array like in previous versions. To create a texture array, specify the "-tex_array" command line option.
+- **The default behavior in v1.16 is now to process each source file individually, instead of always generating a texture array like in previous versions.** To create a texture array, specify the "-tex_array" command line option.
 
-- Encoder/transcoder test mode: Specify "-test" to have the command line tool invoke the ETC1S/UASTC encoders/transcoders on a known set of test files loaded in the "test_files" subdirectory. Specify "-test_dir X" to override this directory. The process exit status will be set to EXIT_SUCCESS (0) or EXIT_FAILURE (1).
+- **Encoder/transcoder test mode:** Specify "-test" to have the command line tool invoke the ETC1S/UASTC encoders/transcoders on a known set of test files loaded in the "test_files" subdirectory. Specify "-test_dir X" to override this directory. The process exit status will be set to EXIT_SUCCESS (0) or EXIT_FAILURE (1).
 
-- Other new command line options:
+- **Other new command line options:**
 
 "-max_threads X" - Sets the # of maximum total threads to X if threading is enabled (also see -no_multithreading)
 
@@ -32,13 +32,13 @@ On very old NVidia GPU's the driver may crash during OpenCL encoding. The encode
 
 "-combine rgb.png a.png" - Combines two PNG files into a single 32bpp PNG file
 
-- Some old/dead code was removed from the encoder and transcoder: transcoder/basisu_global_selector_palette.h. (The feature supported by these classes in this file were removed during KTX2 standardization.) This impacts the API: All pointers to "etc1_global_selector_codebook" have been removed. The very earliest versions of the ETC1S encoder could output .basis files that used global selector palettes. It's unlikely you have any files this old (we quickly disabled this feature because it was too slow), but if you do you'll have to re-encode them.
+- **Some old/dead code was removed from the encoder and transcoder:** transcoder/basisu_global_selector_palette.h. (The feature supported by these classes in this file were removed during KTX2 standardization.) This impacts the API: All pointers to "etc1_global_selector_codebook" have been removed. The very earliest versions of the ETC1S encoder could output .basis files that used global selector palettes. It's unlikely you have any files this old (we quickly disabled this feature because it was too slow), but if you do you'll have to re-encode them.
 
-- A simplified C-style API has been added to the encoder: See `basis_compress()` and `basis_parallel_compress()` in encoder/basisu.comp.h. 
+- **A simplified C-style API has been added to the encoder:** See `basis_compress()` and `basis_parallel_compress()` in encoder/basisu.comp.h. 
 
 - The webgl, webgl_videotest, and contrib directories have been updated and re-tested to reflect the API changes (the removal of the global selector codebook related pointers).
 
-- Except for Zstandard, all 3rd party code dependencies have been removed from the repo to simplify certification and code licensing. PNG reading/writing is now handled by new code (pvpngreader.cpp) instead of lodepng, Android's ASTC block unpacker is no longer required to build the encoder (we instead unpack the UASTC pixels directly to 24/32bpp pixels), and BMP loading has been temporarily removed.
+- **Except for Zstandard, all 3rd party code dependencies have been removed from the repo** to simplify certification and code licensing. PNG reading/writing is now handled by new code (pvpngreader.cpp) instead of lodepng, Android's ASTC block unpacker is no longer required to build the encoder (we instead unpack the UASTC pixels directly to 24/32bpp pixels), and BMP loading has been temporarily removed.
 
 The removal of BMP reading is unfortunate - let us know if this is an issue for anyone.
 
