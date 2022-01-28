@@ -28,6 +28,10 @@ On very old NVidia GPU's the driver may crash during OpenCL encoding. The encode
 
 "-ktx_only" - Write only KTX files during unpacking (no PNG's)
 
+"-split X.png" - Splits a PNG file to a 24bpp file and four grayscale PNG files (one each for each component)
+
+"-combine rgb.png a.png" - Combines two PNG files into a single 32bpp PNG file
+
 - Some old/dead code was removed from the encoder and transcoder: transcoder/basisu_global_selector_palette.h. (The feature supported by these classes in this file were removed during KTX2 standardization.) This impacts the API: All pointers to "etc1_global_selector_codebook" have been removed. The very earliest versions of the ETC1S encoder could output .basis files that used global selector palettes. It's unlikely you have any files this old (we quickly disabled this feature because it was too slow), but if you do you'll have to re-encode them.
 
 - A simplified C-style API has been added to the encoder: See `basis_compress()` and `basis_parallel_compress()` in encoder/basisu.comp.h. 
