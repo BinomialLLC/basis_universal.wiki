@@ -42,6 +42,8 @@ On very old NVidia GPU's the driver may crash during OpenCL encoding. The encode
 
 The removal of BMP reading is unfortunate - let us know if this is an issue for anyone.
 
+- The -compare option now displays RGBA histograms.
+
 ### 5/28/21 notes:
 - When compiling the encoder with emscripten, be sure to compile in the file encoder/basisu_resample.cpp, otherwise mipmapping will always fail. This is a known problem with emscripten (the link should fail with an undefined symbol, but it silently doesn't and the global g_num_resample_filters will be 0 which is invalid).
 
