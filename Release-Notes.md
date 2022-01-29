@@ -20,7 +20,7 @@ On very old NVidia GPU's the driver may crash during OpenCL encoding. The encode
 
 - **The default behavior in v1.16 is now to process each source file individually, instead of always generating a texture array like in previous versions.** To create a texture array, specify the "-tex_array" command line option.
 
-- **Encoder/transcoder test mode:** Specify "-test" to have the command line tool invoke the ETC1S/UASTC encoders/transcoders on a known set of test files located in the "test_files" subdirectory. Specify "-test_dir X" to override this directory. The process exit status will be set to EXIT_SUCCESS (0) or EXIT_FAILURE (1).
+- **Encoder/transcoder test mode:** Specify "-test" to have the command line tool invoke the ETC1S/UASTC encoders/transcoders on a known set of test files located in the "test_files" subdirectory. Specify "-test_dir X" to override this directory. The process exit status will be set to EXIT_SUCCESS (0) if the codec test succeeds, or EXIT_FAILURE (1) on any failures.
 
 - **Other new command line options:**
 
