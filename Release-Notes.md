@@ -6,7 +6,7 @@ This is a major release, focusing on smaller code size, less 3rd party dependenc
 
 - **ETC1S encoding is now approximately 30% faster.** We added more optimizations to the encoder's backend and more SSE optimizations to the frontend.
 
-- **Optional OpenCL support has been added to the ETC1S encoder.** To enable it, compile with `cmake . -DOPENCL=1 -DSSE=1`, then use the -opencl command line option when you run basisu.exe. The command line tool will display "OpenCL support initialized successfully" if OpenCL support is available and enabled. 
+- **Optional OpenCL support has been added to the ETC1S encoder.** To enable it, compile with `cmake . -DOPENCL=1`, then use the -opencl command line option when you run basisu.exe. The command line tool will display "OpenCL support initialized successfully" if OpenCL support is available and enabled. 
 
 Note that OpenCL may not be any faster when encoding individual files - it highly depends on your hardware. OpenCL encoding is intended (but not required) to be used with parallel processing (see the -parallel option, next).
 
