@@ -2,7 +2,7 @@
 
 ### 2/24/22 v1.16.3 release notes
 
-- Added SAN option to CMakeLists.txt, which enables clang's undefined behavior and address sanitizer.
+- Added "SAN" option to CMakeLists.txt, which enables clang's undefined behavior and address sanitizer.
 - Fixed an overflow issue in the encoder's color error metric that could have occurred on textures with extreme colors. (As a side note, eventually we're switching to a new OKLAB-based metric.)
 - Disable unaligned reads in transcoder and miniz when UBSAN is enabled. 
 - Removing unnecessary optimization in UASTC transcoder that was causing the address sanitizer to complain
