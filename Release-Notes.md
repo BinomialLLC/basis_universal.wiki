@@ -6,6 +6,8 @@
 - Fixed an overflow issue in the encoder's color error metric that could have occurred on textures with extreme colors. (As a side note, eventually we're switching to a new OKLAB-based metric.)
 - Disable unaligned reads in transcoder and miniz when UBSAN is enabled. 
 - Removing unnecessary optimization in UASTC transcoder that was causing the address sanitizer to complain
+- Rebuilt WASM builds
+- Retested codec with MSVC, clang and gcc
 
 ### 1/28/22 v1.16 release notes:
 
