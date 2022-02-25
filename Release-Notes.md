@@ -1,5 +1,12 @@
 ## Release Notes
 
+### 2/24/22 v1.16.3 release notes
+
+- Added SAN option to CMakeLists.txt, which enables clang's undefined behavior and address sanitizer.
+- Fixed an overflow issue in the encoder's color error metric that could have occurred on textures with extreme colors. (As a side note, eventually we're switching to a new OKLAB-based metric.)
+- Disable unaligned reads in transcoder and miniz when UBSAN is enabled. 
+- Removing unnecessary optimization in UASTC transcoder that was causing the address sanitizer to complain
+
 ### 1/28/22 v1.16 release notes:
 
 This is a major release, focusing on smaller code size, less 3rd party dependencies (just Zstd), OpenCL support, faster ETC1S encoding, and fully multithreading/parallel processing. This work was sponsored by [Esri](https://www.esri.com/en-us/home) (thanks!).
