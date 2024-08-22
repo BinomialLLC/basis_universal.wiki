@@ -63,5 +63,5 @@ UASTC HDR->BC6H is typically lossy (except for solid color blocks), however the 
 
 With the proper encoder, it is possible to encode some blocks to UASTC HDR that, when transcoded to BC6H, actually result in less error vs. the original texture compared to the block's ASTC HDR decoding.
 
-
+[TODO]
 
