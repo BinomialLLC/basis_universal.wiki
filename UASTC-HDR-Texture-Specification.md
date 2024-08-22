@@ -160,7 +160,7 @@ Supported ASTC HDR Void-Extent (Solid Color) Blocks
 
 See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks). Void-Extent blocks must always use HDR FP16 encoding (i.e. Bit 9, the Dynamic Range flag, must always be 0). The FP16 values cannot be negative, and cannot be NaN or Inf. They are encodable without any loss when transcoded to BC6H mode 14 blocks (i.e. 4-bit weights/partition indices, 16.4 Color Endpoints). In other words, UASTC HDR solid color blocks and the transcoded BC6H solid color blocks will always decode to the same FP16 values.
 
-When transcoding HDR Void-Extent blocks to BC6H mode 14, the weight indices should be set to 0, and the Color Endpoints should be set to the nearest blog16 values that represent the FP16 values stored in the void-extent blocks (which is always lossless).
+When transcoding HDR Void-Extent blocks to BC6H mode 14, the weight indices should be set to 0, and the Color Endpoints should be set to the nearest blog16 values (see Appendix A below) that represent the FP16 values stored in the void-extent blocks (which is always lossless).
 
 Standard ASTC ISE Range Table Reference
 ---------------------------------------
@@ -266,7 +266,7 @@ Notes: Because one of these configurations uses quantized (less than 256) endpoi
 Supported 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
 ------------------------------------------------------------------------
 
-Here are the 2-subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR. Note in UASTC HDR, each subset CEM's must be equal (i.e. either both 7 or both 11).
+Here are the 2-subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR. Note in UASTC HDR, both subset's CEM's must be equal (i.e. either both 7 or both 11).
 
 CEM | Weights ISE Range | Endpoints ISE Range
 --- | ----------------- | -------------------
