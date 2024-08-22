@@ -46,7 +46,7 @@ Summary of Constraints
 - No alpha channel support. (ASTC HDR does support alpha, but BC6H doesn't.)
 
 Blocks can utilize:
-- Lossless solid color blocks ([ASTC's HDR “void extent” blocks](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks)). LDR void extent blocks are not supported, only HDR (i.e. the "Dynamic Range" flag must be set to 1, for FP16 values).
+- Lossless solid color blocks ([ASTC's HDR “void-extent” blocks](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks)). LDR void-extent blocks are not supported, only HDR (i.e. the "Dynamic Range" flag must be set to 1, for FP16 values).
 - 1 subset blocks utilizing either [ASTC CEM (Color Endpoint Mode)](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_color_endpoint_mode) 7 (HDR RGB, base+scale) or 11 (HDR RGB, direct) (only). 
 - 2 subset blocks with 27 possible common partition patterns (out of 32 possible for BC6H). Only those patterns in common between both BC6H and ASTC are supported. Each subset can use either CEM 7 or 11 (only). Both subsets must use the same CEM.
 - Only certain [ISE](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) endpoint and weight ranges are supported for each subset/CEM configuration.
@@ -178,12 +178,12 @@ uint32_t bc6h_half_to_blog(half_float h, uint32_t num_bits)
 
 Note: The way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values slightly differ. ASTC HDR's interpolation "is a considerably closer approximation to a logarithmic space than simple 16-bit interpolation" vs. BC6H's. Also, the interpolant values (derived from the block texel weight indices) used by each format can slightly differ. UASTC HDR encoders can work around these differences to minimize transcoding error.
 
-Supported ASTC HDR Void Extent (Solid Color) Blocks
+Supported ASTC HDR Void-Extent (Solid Color) Blocks
 ---------------------------------------------------
 
-See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks). Void Extent blocks must always use HDR FP16 encoding (i.e. Bit 9, the Dynamic Range flag, must always be 0). The FP16 values cannot be negative, and cannot be NaN or Inf. They are encodable without any loss when transcoded to BC6H mode 14 blocks (i.e. 4-bit weights/partition indices, 16.4 Color Endpoints). In other words, UASTC HDR solid color blocks and the transcoded BC6H solid color blocks will always decode to the same FP16 values.
+See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks). Void-Extent blocks must always use HDR FP16 encoding (i.e. Bit 9, the Dynamic Range flag, must always be 0). The FP16 values cannot be negative, and cannot be NaN or Inf. They are encodable without any loss when transcoded to BC6H mode 14 blocks (i.e. 4-bit weights/partition indices, 16.4 Color Endpoints). In other words, UASTC HDR solid color blocks and the transcoded BC6H solid color blocks will always decode to the same FP16 values.
 
-When transcoding HDR Void Extent blocks to BC6H mode 14, the weight indices should be set to 0, and the Color Endpoints should be set to the nearest blog16 values that represent the FP16 values stored in the void extent blocks (which is always lossless).
+When transcoding HDR Void-Extent blocks to BC6H mode 14, the weight indices should be set to 0, and the Color Endpoints should be set to the nearest blog16 values that represent the FP16 values stored in the void-extent blocks (which is always lossless).
 
 Standard ASTC ISE Range Table Reference
 ---------------------------------------
@@ -343,7 +343,7 @@ The exact way ASTC blocks are encoded is complex and outlined in the ASTC specif
 
 As UASTC HDR is only a subset of full ASTC, this process can be optimized to only handle the subset of ASTC configurations UASTC HDR supports.
 
-- If the block is a void extent block, decode the FP16 block color. Then encode this solid color block to BC6H mode 14 (4-bit weights, 16.4 endpoints). Set the weights to 0. This is always a lossless operation.
+- If the block is a void-extent block, decode the FP16 block color. Then encode this solid color block to BC6H mode 14 (4-bit weights, 16.4 endpoints). Set the weights to 0. This is always a lossless operation.
 
 - Otherwise, for 1 or 2 subset blocks, dequantize the block's ISE encoded endpoints, then decode the CEM 7 or 11 endpoints to half-float FP16 values.
 
