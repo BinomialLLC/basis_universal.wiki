@@ -339,7 +339,7 @@ If a BC6H mode would require clamping, the next lowest precision mode is tried. 
 Appendix A: Notes on qlog16 (ASTC HDR) and blog16 (BC6H) Endpoint Values
 ------------------------------------------------------------------------
 
-This document, and the reference transcoder, uses two special terms derived from the ASTC and BC6H specifications:
+This document, as well as the reference encoder and transcoder, uses two special terms derived from the ASTC and BC6H specifications:
 
 - ASTC HDR "qlog16" values: This is ASTC HDR's internal 16-bit pseudo-logarithmic endpoint representation. During ASTC HDR decoding, these internal values (which are 12-bits after CEM decoding) are dequantized to 16-bits, linearly interpolated and these 16-bit results are converted to half float values using a standard function. They are equivalent to the "C" values in [Section 18.19. Weight Application](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc_weight_application). These values are converted to half float FP16 values (Cf) using the procedure outlined in this section.
 
