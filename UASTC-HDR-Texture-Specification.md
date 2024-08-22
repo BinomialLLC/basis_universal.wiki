@@ -14,7 +14,7 @@ Benchmark vs. [GPURealTimeBC6H](https://github.com/knarkowicz/GPURealTimeBC6H)
 -------------------------------
 
 ```
-FP16 PSNR (higher is better):
+FP16 PSNR (higher is better, this is standard RGB average PSNR computed directly on the FP16 values interpreted as 16-bit unsigned integers):
 
             GPURealTimeBC6H HQ  UASTC_HDR->BC6H L4
 yucca       53.256              53.794
