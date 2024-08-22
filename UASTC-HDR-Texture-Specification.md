@@ -40,8 +40,10 @@ In jurisdictions where this declaration does not apply, the [The CC0 Public Doma
 
 Note it is possible to encode high quality UASTC HDR without using [Principle Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis).
 
-Constraints Imposed on full ASTC Specification by UASTC HDR
------------------------------------------------------------
+Summary of UASTC HDR
+--------------------
+
+The full ASTC specification is a large and complex format. UASTC HDR is a simpler subset designed to be easy to encode and transcode to BC6H:
 
 - Only 4x4 texel blocks, so always 8-bits texel.
 - Positive half float inputs only. (BC6H supports a variant allowing negative values, but ASTC HDR doesn't.)
