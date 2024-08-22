@@ -64,7 +64,7 @@ To transcode to BC6H, the ASTC block configuration is first decoded from its low
 
 Void-extent (solid color) blocks are immediately transcoded to solid color BC6H blocks using BC6H mode 14.
 
-Otherwise, the CEM 7 or 11 ISE encoded subset endpoints are dequantized (see [section 18.13 - Endpoint Unquantization of the ASTC spec](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC)) and unpacked to ASTC HDR endpoints (see section 18.15). These endpoint values and then decoded to FP16 values by following the ASTC HDR spec (see section 18.19). Each block has 1 or 2 pairs of RGB endpoint vectors.
+Otherwise, the CEM 7 or 11 ISE encoded subset endpoints are dequantized (see [section 18.13 - Endpoint Unquantization of the ASTC spec](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC)) and unpacked to ASTC HDR endpoints (see section 18.15). These endpoint values are then decoded to FP16 values by following the ASTC HDR spec (see section 18.19). Each block has 1 or 2 pairs of RGB endpoint vectors.
 
 The [BC6H mode](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format) (from 1-14, where 1-10 are 1 subset modes and 11-14 are 2 subsets modes) is determined by finding the highest precision BC6H mode that can delta encode without clamping the ASTC CEM endpoints decoded to FP16 values. The integer 16 texel weight indices are directly translated to BC6H's weight indices by using small fixed standardized 1D lookup tables (which are documented below). For 2 subset blocks, the 10-bit ASTC partition pattern index is translated to one of the 27 BC6H patterns using a fixed standardized 1D lookup table. No expensive per-texel work or partition pattern searching is required to transcode to BC6H.
 
