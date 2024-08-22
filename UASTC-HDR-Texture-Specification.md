@@ -284,6 +284,8 @@ CEM | Weights ISE Range | Endpoints ISE Range
 11 | 7 (12 levels) | 20 (256 levels)
 11 | 8 (16 levels) | 19 (192 levels)
 
+Notes: Because one of these configurations uses quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
+
 Supported 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
 ------------------------------------------------------------------------
 
@@ -299,3 +301,62 @@ CEM | Weights ISE Range | Endpoints ISE Range
 11 | 1 (3 levels) | 14 (64 levels)
 11 | 2 (4 levels) | 12 (40 levels)
 
+Notes: Because some of these configurations use quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
+
+1-Subset UASTC HDR->BC6H Transcode Weight Tables
+------------------------------------------------
+
+The rows in this table specify how to convert ASTC weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3 or 4-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values). 
+
+ISE Weight Range | ASTC Weight Index to BC6H Index Conversion Table/Notes
+---------------- | ------------------------------------------------------
+1 (3 levels) | [ 0, 8, 15 ]
+2 (4 levels) | [ 0, 5, 10, 15 ]
+3 (5 levels) | [ 0, 4, 7, 11, 15 ]
+4 (6 levels) | [ 0, 15, 3, 12, 6, 9 ]
+5 (8 levels) | No change, select a 2-subset BC6H mode and encode the ASTC endpoints to two equal BC6H subsets (which use 3-bit weights)
+6 (10 levels) | [ 0, 15, 2, 13, 3, 12, 5, 10, 6, 9 ]
+7 (12 levels) | [ 0, 15, 4, 11, 1, 14, 5, 10, 2, 13, 6, 9 ]
+8 (16 levels) | No change
+
+Nearly all supported 1-subset ISE weight ranges can be transcoded to 4-bit weight index BC6H modes, except for blocks using ISE weight range 5 (8 levels), which is transcoded to a 3-bit weight index BC6H mode (with both subsets set to use the same endpoints).
+
+2-Subset UASTC HDR->BC6H Transcode Weight Tables
+------------------------------------------------
+
+The rows in this table specify how to convert ASTC weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values).
+
+ISE Weight Range | ASTC Weight Index to BC6H Index Conversion Table/Notes
+---------------- | ------------------------------------------------------
+1 (3 levels) | [ 0, 4, 7 ]
+2 (4 levels) | [ 0, 2, 5, 7 ]
+3 (5 levels) | [ 0, 2, 4, 5, 7 ]
+4 (6 levels) | [ 0, 7, 1, 6, 3, 4 ]
+5 (8 levels) | No change
+
+Suggested UASTC HDR->BC6H Transcoding Process
+---------------------------------------------
+
+- Unpack the ASTC block header, CEM configuration and CEM indices, partition seed index, determine the ISE endpoint range, and ISE decode the endpoints and weights.
+
+The exact way ASTC blocks are encoded is complex and outlined in the ASTC specification. As this is a complex spec, you can also refer to any standard ASTC HDR decoder for how this is done. Alternatively, the reference transcoder library contains a single source file stand-alone C++ header library which can be used as a reference, in transcoder/basisu_astc_helpers.h. See function `unpack_block()`, which unpacks physical ASTC blocks to logical ASTC blocks.
+
+As UASTC HDR is only a subset of full ASTC, this process can be optimized to only handle the subset of ASTC configurations UASTC HDR supports.
+
+- If the block is a void extent block, decode the FP16 block color. Then encode this solid color block to BC6H mode 14 (4-bit weights, 16.4 endpoints). Set the weights to 0. This is always a lossless operation.
+
+- Otherwise, for 1 or 2 subset blocks, dequantize the block's ISE encoded endpoints, then decode the CEM 7 or 11 endpoints to half-float FP16 values.
+
+- 1 subset blocks typically transcode to BC6H modes 11-14, which use 4-bit weights. (The exception are 1-subset blocks which utilize 8 weight levels, which transcodes to BC6H modes 1-10, with both endpoints set to the same values.) Translate the ASTC weight indices to BC6H weight indices using the "1-Subset UASTC HDR->BC6H Transcode Weight Tables" table above.
+
+- 2 subset blocks transcode to BC6H modes 1-10. Translate the ASTC weight indices to BC6H weight indices using the "2-Subset UASTC HDR->BC6H Transcode Weight Tables" table above. 
+
+- Each BC6H mode supports a different base quantization level and number of "delta" bits (see the "Transform Inversion for Endpoint Values" section in the [BC6H spec](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)). The reference transcoder chooses the highest precision BC6H mode that can delta encode the ASTC endpoints (which have been fully decoded to FP16 values) with no clamping required. 
+
+If a BC6H mode would require clamping, the next lowest precision mode is tried. In the worse case, the transcoder falls back to BC6H mode 10 (for 2-subsets) or mode 11 (for 1-subsets), which do not use endpoint value delta encoding.
+
+- The 10-bit ASTC partition seed pattern is converted to a 5-bit BC6H partition pattern using the "UASTC HDR Partition Pattern Table" above. A 10-bit 1D lookup table can be used to accelerate this conversion.
+
+- In BC6H, one weight index value in each subset is encoded to the 128-bit output block using 1 less bit. It may be necessary to swap the endpoint values if the MSB of these weights is set. This is a lossless transformation.
+
+[TODO: Add encoded reference blocks]
