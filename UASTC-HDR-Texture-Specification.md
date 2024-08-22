@@ -185,13 +185,40 @@ See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat
 
 When transcoding HDR Void Extent blocks to BC6H mode 14, the weight indices should be set to 0, and the Color Endpoints should be set to the nearest blog16 values that represent the FP16 values stored in the void extent blocks (which is always lossless).
 
+Standard ASTC ISE Range Table Reference
+---------------------------------------
 
-ISE Range Table Reference
--------------------------
+For the purposes of this specification, here is a table defining all supported [ISE](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) encoding ranges supported by the ASTC specification. Note these are the standard ASTC ISE ranges, presented in a simple table form. UASTC HDR further limits which specific ISE ranges can be utilized by each supported block configuration/CEM mode.
 
-For the purposes of this specification, here is a table defining all supported [ISE](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) encoding ranges supported by the ASTC specification. 
+The UASTC HDR specification refers to these ISE ranges by the ISE Index rows in this table.
 
-The UASTC HDR specification refers to these ISE ranges by the `ise_index` rows in this table.
+ISE Index | Bits | Trits | Quints | Encodable Range | Notes
+| ----------- | ----------- | ----------- | -------- | -------- | ------ |
+0 | 1 | 0 | 0 | 0..1 | min weight ISE index
+1 | 0 | 1 | 0 | 0..2 | 
+2 | 2 | 0 | 0 | 0..3 |
+3 | 0 | 0 | 1 | 0..4 |
+4 | 1 | 1 | 0 | 0..5 | min endpoint ISE index
+5 | 3 | 0 | 0 | 0..7 |
+6 | 1 | 0 | 1 | 0..9 |
+7 | 2 | 1 | 0 | 0..11 |
+8 | 4 | 0 | 0 | 0..15 |
+9 | 2 | 0 | 1 | 0..19 |
+10 | 3 | 1 | 0 | 0..23 |
+11 | 5 | 0 | 0 | 0..31 | max weight ISE index
+12 | 3 | 0 | 1 | 0..39 |
+13 | 4 | 1 | 0 | 0..47 |
+14 | 6 | 0 | 0 | 0..63 |
+15 | 4 | 0 | 1 | 0..79 |
+16 | 5 | 1 | 0 | 0..95 |
+17 | 7 | 0 | 0 | 0..127 |
+18 | 5 | 0 | 1 | 0..159 |
+19 | 6 | 1 | 0 | 0..191 |
+20 | 8 | 0 | 0 | 0..255 | max endpoint ISE index
+
+In the ASTC specification, weight indices are limited to ISE ranges [0,11], and the CEM encoded ASTC endpoint values are limited to ISE ranges [4, 20]. 
+
+As a C-style table:
 
 ```
 // The total number of ASTC ISE range.
@@ -233,15 +260,42 @@ int8_t ise_range_table[TOTAL_ISE_RANGES][3] =
 };
 ```
 
-In the ASTC specification, weight indices are limited to ISE ranges [0,11], and the CEM encoded ASTC endpoint values are limited to ISE ranges [4, 20]. (Note these are standard ASTC constraints, not UASTC HDR constraints. UASTC HDR further limits the specific ISE ranges.)
+Supported 1-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
+------------------------------------------------------------------------
 
-Supported ASTC HDR CEM's (Color Endpoint Modes) and ISE Endpoint/Weight Configurations
---------------------------------------------------------------------------------------
+Here are the single subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR:
 
+CEM | Weights ISE Range | Endpoints ISE Range
+--- | ----------------- | -------------------
+7 | 1 (3 levels) | 20 (256 levels)
+7 | 2 (4 levels) | 20 (256 levels)
+7 | 3 (5 levels) | 20 (256 levels)
+7 | 4 (6 levels) | 20 (256 levels)
+7 | 5 (8 levels) | 20 (256 levels)
+7 | 6 (10 levels) | 20 (256 levels)
+7 | 7 (12 levels) | 20 (256 levels)
+7 | 8 (16 levels) | 20 (256 levels)
+11 | 1 (3 levels) | 20 (256 levels)
+11 | 2 (4 levels) | 20 (256 levels)
+11 | 3 (5 levels) | 20 (256 levels)
+11 | 4 (6 levels) | 20 (256 levels)
+11 | 5 (8 levels) | 20 (256 levels)
+11 | 6 (10 levels) | 20 (256 levels)
+11 | 7 (12 levels) | 20 (256 levels)
+11 | 8 (16 levels) | 19 (192 levels)
 
+Supported 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
+------------------------------------------------------------------------
 
+Here are the 2-subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR. Note in UASTC HDR, each subset CEM's must be equal (i.e. either both 7 or both 11).
 
-
-
-[TODO]
+CEM | Weights ISE Range | Endpoints ISE Range
+--- | ----------------- | -------------------
+7 | 1 (3 levels) | 20 (256 levels)
+7 | 2 (4 levels) | 20 (256 levels)
+7 | 3 (5 levels) | 19 (256 levels)
+7 | 4 (6 levels) | 17 (128 levels)
+7 | 5 (8 levels) | 15 (80 levels)
+11 | 1 (3 levels) | 14 (64 levels)
+11 | 2 (4 levels) | 12 (40 levels)
 
