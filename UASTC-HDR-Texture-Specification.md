@@ -10,6 +10,24 @@ It's possible to modify existing ASTC HDR encoders to support UASTC HDR by limit
 
 It's also possible to do the opposite, and modify existing BC6H encoders to support UASTC HDR.
 
+Benchmark vs. [GPURealTimeBC6H](https://github.com/knarkowicz/GPURealTimeBC6H)
+-------------------------------
+
+```
+FP16 PSNR (higher is better):
+
+            GPURealTimeBC6H HQ  UASTC_HDR->BC6H L4
+yucca       53.256              53.794
+desk        51.702              51.167
+memorial    54.337              54.048
+backyard    63.362              63.656
+atrium      59.023              58.512
+--------------------------------------
+Avg.        56.34 dB            56.24 dB
+```            
+            
+Note GPURealTimeBC6H compares favorably to [Intel's ispc ASTC HDR encoder](https://github.com/GameTechDev/ISPCTextureCompressor) and [DirectXTex's encoder](https://github.com/microsoft/DirectXTex).
+
 Public Domain Declaration
 -------------------------
 
@@ -44,21 +62,5 @@ UASTC HDR->BC6H is typically lossy (except for solid color blocks), however the 
 
 With the proper encoder, it is possible to encode some blocks to UASTC HDR that, when transcoded to BC6H, actually result in less error vs. the original texture compared to the block's ASTC HDR decoding.
 
-Benchmark vs. [GPURealTimeBC6H](https://github.com/knarkowicz/GPURealTimeBC6H)
--------------------------------
 
-```
-FP16 PSNR (higher is better):
-
-            GPURealTimeBC6H HQ  UASTC_HDR->BC6H L4
-yucca       53.256              53.794
-desk        51.702              51.167
-memorial    54.337              54.048
-backyard    63.362              63.656
-atrium      59.023              58.512
---------------------------------------
-Avg.        56.34 dB            56.24 dB
-```            
-            
-Note GPURealTimeBC6H compares favorably to [Intel's ispc ASTC HDR encoder](https://github.com/GameTechDev/ISPCTextureCompressor) and [DirectXTex's encoder](https://github.com/microsoft/DirectXTex).
 
