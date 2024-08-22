@@ -172,7 +172,7 @@ This is UASTC HDR mode #0.
 Standard ASTC ISE Range Table Reference
 ---------------------------------------
 
-For the purposes of this specification and the following UASTC HDR mode tables, here is a table defining all supported [ISE](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) encoding ranges supported by the ASTC specification. Note these are the standard ASTC ISE ranges, presented in a simple table form. UASTC HDR further limits which specific ISE ranges can be utilized by each supported block configuration/CEM mode.
+For the purposes of this specification and the following UASTC HDR mode tables, here is a table defining all supported [ISE](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) encoding ranges supported by the full ASTC specification. Note these are the standard ASTC ISE ranges, presented in a simple table form. UASTC HDR further limits which specific ISE ranges can be utilized by each supported block configuration/CEM mode.
 
 The UASTC HDR specification refers to these ISE ranges by the ISE Index rows in this table.
 
