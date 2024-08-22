@@ -8,6 +8,8 @@ UASTC HDR can also be decoded to various uncompressed HDR formats such as half f
 
 BC6H and ASTC HDR are similar enough that it's possible to write encoders for either format that can be transcoded to the other. It's possible to modify existing ASTC HDR encoders to support UASTC HDR by limiting them to the permitted feature/partition pattern subset described here. (It's also possible to encode UASTC HDR with the encoder not aware of BC6H at all, for IP reasons.) An ideal UASTC HDR encoder will simultaneously minimize both ASTC HDR and transcoded BC6H block error. It's also possible to do the opposite, and modify existing BC6H encoders to support UASTC HDR.
 
+Encoders do not need to support all UASTC HDR modes. It's likely that real-time encoders will only support a handful of modes.
+
 Note any ASTC specification references below refer to this specific [Khronos Data Format Specification v1.1 rev 9, Chapter 18 - ASTC Compressed Texture Image Formats](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC).
 
 UASTC HDR->BC6H Benchmark vs. [GPURealTimeBC6H](https://github.com/knarkowicz/GPURealTimeBC6H)
@@ -38,8 +40,8 @@ In jurisdictions where this declaration does not apply, the [The CC0 Public Doma
 
 Note it is possible to encode high quality UASTC HDR without using [Principle Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis).
 
-Summary of Constraints
-----------------------
+Constraints Imposed on full ASTC Specification by UASTC HDR
+-----------------------------------------------------------
 
 - Only 4x4 texel blocks, so always 8-bits texel.
 - Positive half float inputs only. (BC6H supports a variant allowing negative values, but ASTC HDR doesn't.)
@@ -168,7 +170,7 @@ This is UASTC HDR mode #0.
 Standard ASTC ISE Range Table Reference
 ---------------------------------------
 
-For the purposes of this specification, here is a table defining all supported [ISE](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) encoding ranges supported by the ASTC specification. Note these are the standard ASTC ISE ranges, presented in a simple table form. UASTC HDR further limits which specific ISE ranges can be utilized by each supported block configuration/CEM mode.
+For the purposes of this specification and the following UASTC HDR mode tables, here is a table defining all supported [ISE](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) encoding ranges supported by the ASTC specification. Note these are the standard ASTC ISE ranges, presented in a simple table form. UASTC HDR further limits which specific ISE ranges can be utilized by each supported block configuration/CEM mode.
 
 The UASTC HDR specification refers to these ISE ranges by the ISE Index rows in this table.
 
@@ -339,10 +341,10 @@ If a BC6H mode would require clamping, the next lowest precision mode is tried. 
 
 - In BC6H, one weight index value in each subset is encoded to the 128-bit output block using 1 less bit. It may be necessary to swap the endpoint values if the MSB of these weights is set. This is a lossless transformation.
 
-Appendix A: Notes on qlog16 (ASTC HDR) and blog16 (BC6H) Endpoint Values
-------------------------------------------------------------------------
+Appendix A: Notes on "qlog16" (ASTC HDR) and "blog16" (BC6H) Endpoint Values
+----------------------------------------------------------------------------
 
-This document, as well as the reference encoder and transcoder, uses two special terms derived from the ASTC and BC6H specifications:
+This document, as well as the reference encoder and transcoder, uses two custom terms derived from the ASTC and BC6H specifications:
 
 - ASTC HDR "qlog16" values: This is ASTC HDR's internal 16-bit pseudo-logarithmic endpoint representation. During ASTC HDR decoding, these internal values (which are 12-bits after CEM decoding) are dequantized to 16-bits, linearly interpolated and these 16-bit results are converted to half float values using a standard function. They are equivalent to the "C" values in [Section 18.19. Weight Application](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc_weight_application). These values are converted to half float FP16 values (Cf) using the procedure outlined in this section.
 
