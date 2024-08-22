@@ -362,4 +362,8 @@ uint32_t bc6h_half_to_blog(half_float h, uint32_t num_bits)
 
 Note: The way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values slightly differ. ASTC HDR's interpolation "is a considerably closer approximation to a logarithmic space than simple 16-bit interpolation" vs. BC6H's. Also, the interpolant values (derived from the block texel weight indices) used by each format can slightly differ. UASTC HDR encoders can work around these differences in various ways to minimize transcoding error.
 
-[TODO: Add encoded reference blocks]
+Appendix B: Encoded Reference Blocks
+------------------------------------
+
+TODO
+
