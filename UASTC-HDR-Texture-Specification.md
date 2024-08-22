@@ -63,6 +63,8 @@ Forbidden ASTC features:
 - Any other ASTC HDR feature, or unsupported ISE endpoint/weight range configuration not documented here, **is not valid UASTC HDR**.
 - Any ASTC endpoint values which, when dequantized and decoded by the CEM 7 or 11 decoder, would decode to Inf or NaN FP16 half-float values are forbidden.
 
+A UASTC HDR encoder does not need to utilize all supported modes, or utilize all possible encodable weight levels within a specific mode.
+
 Summary of Transcoding to BC6H
 ------------------------------
 
@@ -269,7 +271,7 @@ UASTC HDR Mode | CEM | Weights ISE Range | Endpoints ISE Range
 15 | 11 | 7 (12 levels) | 20 (256 levels)
 16 | 11 | 8 (16 levels) | 19 (192 levels)
 
-Notes: Because one of these configurations uses quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
+Notes: Because one of these configurations uses quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. 
 
 Supported 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
 ------------------------------------------------------------------------
@@ -286,7 +288,7 @@ UASTC Mode | CEM | Weights ISE Range | Endpoints ISE Range
 22 | 11 | 1 (3 levels) | 14 (64 levels)
 23 | 11 | 2 (4 levels) | 12 (40 levels)
 
-Notes: Because some of these configurations use quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
+Notes: Because some of these configurations use quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. .
 
 1-Subset UASTC HDR->BC6H Transcode Weight Index Translation Tables
 ------------------------------------------------------------------
