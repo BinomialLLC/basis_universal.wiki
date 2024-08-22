@@ -287,7 +287,7 @@ CEM | Weights ISE Range | Endpoints ISE Range
 11 | 7 (12 levels) | 20 (256 levels)
 11 | 8 (16 levels) | 19 (192 levels)
 
-Notes: Because one of these configurations uses quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
+Notes: Because one of these configurations uses quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
 
 Supported 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
 ------------------------------------------------------------------------
