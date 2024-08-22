@@ -1,4 +1,4 @@
-UASTC HDR is a strong constrained subset of the [Khronos lossy ASTC GPU texture specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) (or see Chapter 23 of the [Khronos Data Format Specification](https://registry.khronos.org/DataFormat/specs/1.2/dataformat.1.2.pdf), or [OES_texture_compression_astc](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/OES/OES_texture_compression_astc.txt)). UASTC HDR is designed to be rapidly transcodable (i.e. without ever requiring any expensive per-texel reencoding or recompression) to Microsoft's [BC6H texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format). This enables positive [half-float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) (FP16, or IEEE 754-2008) HDR image and texture content encoded to this subset of ASTC HDR to be efficiently deployed and utilized by virtually any modern GPU.
+UASTC HDR is a strong (24 total modes) constrained subset of the [Khronos lossy ASTC GPU texture specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) (or see Chapter 23 of the [Khronos Data Format Specification](https://registry.khronos.org/DataFormat/specs/1.2/dataformat.1.2.pdf), or [OES_texture_compression_astc](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/OES/OES_texture_compression_astc.txt)). UASTC HDR is designed to be rapidly transcodable (i.e. without ever requiring any expensive per-texel reencoding or recompression) to Microsoft's [BC6H texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format). This enables positive [half-float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) (FP16, or IEEE 754-2008) HDR image and texture content encoded to this subset of ASTC HDR to be efficiently deployed and utilized by virtually any modern GPU.
 
 **UASTC HDR is 100% standard ASTC HDR texture data. No transcoding or special processing is required to deploy UASTC HDR content to GPU's or API's which support ASTC HDR.** UASTC HDR texture data completely follows the ASTC specification, making it compatible with existing GPU's, rendering API's and CPU/compute shader decoders. 
 
@@ -46,6 +46,7 @@ Summary of Constraints
 - No alpha channel support. (ASTC HDR does support alpha, but BC6H doesn't.)
 
 Features supported:
+- 24 total ASTC "modes" (or ASTC CEM+ISE endpoint/weight configurations): 1 solid color, 16 1-subset modes, and 7 2-subset modes
 - Only HDR blocks. (LDR blocks are not permitted in UASTC HDR textures.)
 - Lossless solid color blocks ([ASTC's HDR “void-extent” blocks](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks)). LDR void-extent blocks are not supported, only HDR (i.e. the "Dynamic Range" flag must be set to 1, for FP16 values).
 - 1 subset blocks utilizing either [ASTC CEM (Color Endpoint Mode)](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_color_endpoint_mode) 7 (HDR RGB, base+scale) or 11 (HDR RGB, direct) (only). 
@@ -162,6 +163,8 @@ See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat
 
 When transcoding HDR Void-Extent blocks to BC6H mode 14, the weight indices should be set to 0, and the Color Endpoints should be set to the nearest blog16 values (see Appendix A below) that represent the FP16 values stored in the void-extent blocks (which is always lossless).
 
+This is UASTC HDR mode #0.
+
 Standard ASTC ISE Range Table Reference
 ---------------------------------------
 
@@ -242,24 +245,24 @@ Supported 1-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
 
 Here are the single subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR:
 
-CEM | Weights ISE Range | Endpoints ISE Range
---- | ----------------- | -------------------
-7 | 1 (3 levels) | 20 (256 levels)
-7 | 2 (4 levels) | 20 (256 levels)
-7 | 3 (5 levels) | 20 (256 levels)
-7 | 4 (6 levels) | 20 (256 levels)
-7 | 5 (8 levels) | 20 (256 levels)
-7 | 6 (10 levels) | 20 (256 levels)
-7 | 7 (12 levels) | 20 (256 levels)
-7 | 8 (16 levels) | 20 (256 levels)
-11 | 1 (3 levels) | 20 (256 levels)
-11 | 2 (4 levels) | 20 (256 levels)
-11 | 3 (5 levels) | 20 (256 levels)
-11 | 4 (6 levels) | 20 (256 levels)
-11 | 5 (8 levels) | 20 (256 levels)
-11 | 6 (10 levels) | 20 (256 levels)
-11 | 7 (12 levels) | 20 (256 levels)
-11 | 8 (16 levels) | 19 (192 levels)
+UASTC HDR Mode | CEM | Weights ISE Range | Endpoints ISE Range
+--- | --- | ----------------- | -------------------
+1 | 7 | 1 (3 levels) | 20 (256 levels)
+2 | 7 | 2 (4 levels) | 20 (256 levels)
+3 | 7 | 3 (5 levels) | 20 (256 levels)
+4 | 7 | 4 (6 levels) | 20 (256 levels)
+5 | 7 | 5 (8 levels) | 20 (256 levels)
+6 | 7 | 6 (10 levels) | 20 (256 levels)
+7 | 7 | 7 (12 levels) | 20 (256 levels)
+8 | 7 | 8 (16 levels) | 20 (256 levels)
+9 | 11 | 1 (3 levels) | 20 (256 levels)
+10 | 11 | 2 (4 levels) | 20 (256 levels)
+11 | 11 | 3 (5 levels) | 20 (256 levels)
+12 | 11 | 4 (6 levels) | 20 (256 levels)
+13 | 11 | 5 (8 levels) | 20 (256 levels)
+14 | 11 | 6 (10 levels) | 20 (256 levels)
+15 | 11 | 7 (12 levels) | 20 (256 levels)
+16 | 11 | 8 (16 levels) | 19 (192 levels)
 
 Notes: Because one of these configurations uses quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
 
@@ -268,15 +271,15 @@ Supported 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
 
 Here are the 2-subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR. Note in UASTC HDR, both subset's CEM's must be equal (i.e. either both 7 or both 11).
 
-CEM | Weights ISE Range | Endpoints ISE Range
---- | ----------------- | -------------------
-7 | 1 (3 levels) | 20 (256 levels)
-7 | 2 (4 levels) | 20 (256 levels)
-7 | 3 (5 levels) | 19 (256 levels)
-7 | 4 (6 levels) | 17 (128 levels)
-7 | 5 (8 levels) | 15 (80 levels)
-11 | 1 (3 levels) | 14 (64 levels)
-11 | 2 (4 levels) | 12 (40 levels)
+UASTC Mode | CEM | Weights ISE Range | Endpoints ISE Range
+--- | --- | ----------------- | -------------------
+17 | 7 | 1 (3 levels) | 20 (256 levels)
+18 | 7 | 2 (4 levels) | 20 (256 levels)
+19 | 7 | 3 (5 levels) | 19 (256 levels)
+20 | 7 | 4 (6 levels) | 17 (128 levels)
+21 | 7 | 5 (8 levels) | 15 (80 levels)
+22 | 11 | 1 (3 levels) | 14 (64 levels)
+23 | 11 | 2 (4 levels) | 12 (40 levels)
 
 Notes: Because some of these configurations use quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
 
@@ -362,8 +365,322 @@ uint32_t bc6h_half_to_blog(half_float h, uint32_t num_bits)
 
 Note: The way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values slightly differ. ASTC HDR's interpolation "is a considerably closer approximation to a logarithmic space than simple 16-bit interpolation" vs. BC6H's. Also, the interpolant values (derived from the block texel weight indices) used by each format can slightly differ. UASTC HDR encoders can work around these differences in various ways to minimize transcoding error.
 
-Appendix B: Encoded Reference Blocks
-------------------------------------
+Appendix B: Example UASTC HDR Encoded and Transcoded BC6H Blocks
+----------------------------------------------------------------
 
-TODO
+Solid color mode:
+
+```
+UASTC HDR mode 0:
+  HDR void-extent
+  Example block bytes:
+    - UASTC HDR: { 252, 255, 255, 255, 255, 255, 255, 255, 118, 19, 118, 19, 118, 19, 0, 60 }
+    - BC6H: { 207, 5, 23, 92, 0, 10, 40, 160, 0, 0, 0, 0, 0, 0, 0, 0 }
+    - UASTC HDR: { 252, 255, 255, 255, 255, 255, 255, 255, 0, 60, 0, 60, 0, 60, 0, 60 }
+    - BC6H: { 239, 251, 239, 191, 7, 15, 60, 240, 0, 0, 0, 0, 0, 0, 0, 0 }
+```
+
+1-subset modes:
+
+```
+UASTC HDR mode 1:
+  Num partitions: 1
+  CEM index: 7
+  Weight ISE range: 1 (3 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 81, 224, 44, 65, 64, 144, 1, 0, 0, 0, 0, 0, 0, 196, 0, 0 }
+    - BC6H: { 3, 18, 72, 32, 241, 202, 43, 175, 0, 0, 0, 0, 0, 0, 143, 0 }
+    - UASTC HDR: { 81, 224, 30, 1, 192, 158, 1, 0, 0, 0, 0, 0, 64, 126, 126, 6 }
+    - BC6H: { 3, 0, 0, 0, 152, 102, 154, 105, 0, 0, 255, 255, 255, 255, 255, 255 }
+```
+
+```
+UASTC HDR mode 2:
+  Num partitions: 1
+  CEM index: 7
+  Weight ISE range: 2 (4 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 66, 224, 12, 85, 210, 123, 1, 0, 0, 0, 0, 0, 39, 39, 39, 39 }
+    - BC6H: { 3, 33, 131, 30, 82, 46, 185, 233, 80, 250, 80, 250, 80, 250, 80, 250 }
+    - UASTC HDR: { 66, 224, 58, 1, 128, 58, 1, 0, 0, 0, 0, 0, 208, 65, 0, 65 }
+    - BC6H: { 35, 148, 80, 66, 1, 0, 0, 0, 250, 95, 255, 255, 245, 95, 80, 255 }
+```
+
+```
+UASTC HDR mode 3:
+  Num partitions: 1
+  CEM index: 7
+  Weight ISE range: 3 (5 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 82, 224, 152, 37, 166, 3, 1, 0, 0, 0, 0, 176, 80, 50, 166, 219 }
+    - BC6H: { 235, 189, 251, 24, 197, 23, 95, 124, 73, 72, 139, 139, 139, 136, 143, 184 }
+    - UASTC HDR: { 82, 224, 166, 45, 176, 3, 1, 0, 0, 0, 0, 40, 76, 72, 19, 0 }
+    - BC6H: { 235, 62, 4, 133, 77, 80, 65, 3, 1, 0, 7, 75, 7, 7, 11, 119 }
+```
+
+```
+UASTC HDR mode 4:
+  Num partitions: 1
+  CEM index: 7
+  Weight ISE range: 4 (6 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 67, 224, 46, 65, 64, 244, 1, 0, 0, 0, 128, 84, 33, 130, 75, 74 }
+    - BC6H: { 227, 139, 47, 190, 0, 11, 44, 176, 54, 63, 3, 111, 3, 111, 51, 63 }
+    - UASTC HDR: { 67, 224, 88, 196, 10, 48, 0, 0, 0, 0, 64, 216, 11, 111, 113, 173 }
+    - BC6H: { 139, 80, 64, 243, 116, 214, 217, 103, 157, 153, 150, 153, 150, 153, 150, 153 }
+```
+
+```
+UASTC HDR mode 5:
+  Num partitions: 1
+  CEM index: 7
+  Weight ISE range: 8 (16 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 66, 226, 20, 142, 49, 13, 1, 0, 94, 221, 22, 19, 165, 225, 158, 89 }
+    - BC6H: { 171, 151, 20, 98, 238, 244, 154, 78, 106, 134, 120, 90, 55, 151, 68, 133 }
+    - UASTC HDR: { 66, 226, 250, 141, 50, 166, 0, 0, 127, 91, 55, 65, 169, 136, 8, 156 }
+    - BC6H: { 131, 81, 64, 177, 12, 143, 58, 215, 204, 239, 238, 106, 125, 19, 37, 1 }
+```
+
+```
+UASTC HDR mode 6:
+  Num partitions: 1
+  CEM index: 7
+  Weight ISE range: 6 (10 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 65, 226, 76, 64, 128, 38, 1, 0, 0, 248, 239, 191, 255, 254, 251, 111 }
+    - BC6H: { 107, 247, 221, 119, 71, 1, 5, 20, 170, 170, 170, 170, 170, 170, 170, 170 }
+    - UASTC HDR: { 65, 226, 76, 64, 128, 38, 1, 0, 0, 248, 239, 191, 255, 254, 219, 239 }
+    - BC6H: { 107, 252, 241, 199, 199, 6, 27, 108, 90, 165, 85, 85, 85, 85, 85, 85 }
+```
+
+```
+UASTC HDR mode 7:
+  Num partitions: 1
+  CEM index: 7
+  Weight ISE range: 7 (12 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 81, 226, 92, 67, 132, 166, 1, 0, 128, 150, 161, 218, 172, 106, 165, 186 }
+    - BC6H: { 35, 55, 220, 110, 3, 231, 27, 111, 18, 226, 17, 17, 18, 17, 79, 17 }
+    - UASTC HDR: { 81, 226, 90, 64, 128, 172, 1, 0, 128, 116, 171, 219, 229, 106, 223, 154 }
+    - BC6H: { 7, 63, 252, 240, 67, 13, 53, 212, 20, 84, 18, 34, 33, 17, 18, 226 }
+```
+
+```
+UASTC HDR mode 8:
+  Num partitions: 1
+  CEM index: 7
+  Weight ISE range: 8 (16 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 66, 226, 100, 1, 128, 152, 0, 0, 216, 238, 190, 222, 216, 222, 216, 222 }
+    - BC6H: { 103, 173, 181, 214, 34, 139, 44, 178, 136, 228, 132, 228, 132, 130, 136, 228 }
+    - UASTC HDR: { 66, 226, 36, 1, 128, 44, 1, 0, 125, 221, 0, 13, 215, 125, 221, 0 }
+    - BC6H: { 3, 0, 0, 0, 160, 132, 18, 74, 0, 187, 190, 235, 176, 0, 187, 190 }
+```
+
+```
+UASTC HDR mode 9:
+  Num partitions: 1
+  CEM index: 11
+  Weight ISE range: 1 (3 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 81, 96, 199, 142, 204, 34, 92, 47, 1, 0, 0, 0, 64, 86, 115, 126 }
+    - BC6H: { 131, 164, 34, 118, 177, 108, 180, 188, 0, 0, 0, 0, 112, 0, 255, 0 }
+    - UASTC HDR: { 81, 96, 47, 9, 124, 112, 126, 254, 0, 0, 0, 0, 64, 122, 134, 129 }
+    - BC6H: { 163, 166, 90, 134, 105, 105, 133, 93, 254, 255, 119, 255, 15, 0, 15, 0 }
+```
+
+```
+UASTC HDR mode 10:
+  Num partitions: 1
+  CEM index: 11
+  Weight ISE range: 2 (4 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 66, 96, 247, 184, 16, 185, 130, 83, 1, 0, 0, 0, 0, 85, 255, 255 }
+    - BC6H: { 35, 175, 188, 160, 202, 47, 70, 11, 1, 0, 0, 0, 85, 85, 255, 255 }
+    - UASTC HDR: { 66, 96, 1, 201, 28, 213, 136, 99, 1, 0, 0, 0, 255, 170, 0, 0 }
+    - BC6H: { 3, 66, 36, 99, 212, 108, 54, 201, 0, 0, 0, 0, 85, 85, 255, 255 }
+```
+
+```
+  UASTC HDR mode 11:
+  Num partitions: 1
+  CEM index: 11
+  Weight ISE range: 3 (5 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 82, 96, 9, 211, 16, 199, 126, 81, 1, 0, 0, 100, 167, 135, 73, 118 }
+    - BC6H: { 195, 195, 24, 13, 132, 205, 50, 165, 64, 255, 64, 255, 64, 255, 64, 255 }
+    - UASTC HDR: { 82, 96, 191, 138, 41, 202, 122, 120, 0, 0, 0, 248, 243, 26, 253, 219 }
+    - BC6H: { 11, 234, 82, 17, 136, 238, 61, 252, 72, 184, 4, 248, 132, 68, 64, 68 }
+```
+
+```
+UASTC HDR mode 12:
+  Num partitions: 1
+  CEM index: 11
+  Weight ISE range: 4 (6 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 67, 96, 193, 134, 37, 188, 0, 8, 0, 0, 64, 230, 249, 209, 109, 164 }
+    - BC6H: { 75, 107, 97, 157, 8, 111, 60, 225, 156, 207, 105, 3, 57, 198, 6, 147 }
+    - UASTC HDR: { 67, 96, 245, 43, 102, 246, 107, 32, 0, 0, 64, 170, 2, 15, 85, 148 }
+    - BC6H: { 75, 68, 220, 76, 122, 182, 221, 121, 97, 207, 96, 207, 144, 207, 96, 156 }
+```
+
+```
+UASTC HDR mode 13:
+  Num partitions: 1
+  CEM index: 11
+  Weight ISE range: 5 (8 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 83, 96, 39, 144, 13, 174, 126, 122, 0, 0, 59, 245, 171, 166, 2, 8 }
+    - BC6H: { 78, 162, 134, 118, 73, 238, 0, 195, 18, 0, 160, 159, 50, 43, 64, 65 }
+    - UASTC HDR: { 83, 96, 251, 132, 172, 38, 1, 85, 0, 0, 159, 228, 212, 139, 251, 80 }
+    - BC6H: { 106, 41, 211, 12, 147, 102, 2, 150, 5, 0, 152, 161, 91, 214, 81, 10 }
+```
+
+```
+UASTC HDR mode 14:
+  Num partitions: 1
+  CEM index: 11
+  Weight ISE range: 6 (10 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 65, 98, 91, 63, 178, 78, 59, 69, 0, 228, 51, 44, 243, 217, 170, 203 }
+    - BC6H: { 235, 156, 207, 166, 82, 46, 184, 219, 52, 50, 51, 86, 32, 3, 207, 102 }
+    - UASTC HDR: { 65, 98, 229, 178, 100, 164, 81, 180, 0, 96, 5, 44, 129, 46, 232, 51 }
+    - BC6H: { 43, 220, 52, 123, 162, 145, 73, 19, 49, 201, 32, 250, 32, 252, 32, 252 }
+```
+
+```
+UASTC HDR mode 15:
+  Num partitions: 1
+  CEM index: 11
+  Weight ISE range: 7 (12 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 81, 98, 247, 16, 234, 94, 61, 125, 128, 59, 245, 206, 170, 72, 122, 66 }
+    - BC6H: { 75, 8, 148, 158, 73, 168, 162, 132, 24, 149, 17, 225, 246, 154, 214, 171 }
+    - UASTC HDR: { 81, 98, 79, 241, 45, 197, 14, 98, 128, 11, 208, 6, 112, 1, 112, 0 }
+    - BC6H: { 39, 222, 90, 145, 164, 67, 16, 42, 0, 245, 0, 182, 0, 149, 0, 164 }
+```
+
+```
+UASTC HDR mode 16:
+  Num partitions: 1
+  CEM index: 11
+  Weight ISE range: 8 (16 levels)
+  Endpoint ISE range: 19 (192 levels)
+  Example block bytes:
+    - UASTC HDR: { 66, 98, 89, 167, 60, 234, 94, 65, 123, 119, 247, 183, 255, 219, 234, 12 }
+    - BC6H: { 39, 165, 26, 90, 63, 179, 76, 66, 48, 87, 219, 255, 237, 239, 238, 222 }
+    - UASTC HDR: { 66, 98, 77, 232, 12, 46, 2, 95, 242, 238, 122, 110, 25, 106, 5, 82 }
+    - BC6H: { 199, 170, 148, 188, 199, 122, 232, 173, 186, 95, 169, 103, 137, 161, 136, 176 }
+```
+
+2-subset modes (both subset CEM's are equal):
+
+```
+UASTC HDR mode 17:
+  Num partitions: 2
+  CEM index: 7
+  Weight ISE range: 1 (3 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 81, 40, 2, 78, 90, 161, 75, 48, 58, 97, 43, 16, 0, 195, 3, 97 }
+    - BC6H: { 170, 235, 154, 215, 109, 145, 1, 174, 90, 186, 177, 127, 255, 79, 224, 39 }
+    - UASTC HDR: { 81, 8, 2, 46, 93, 129, 76, 241, 95, 193, 236, 16, 128, 202, 121, 21 }
+    - BC6H: { 242, 111, 189, 217, 36, 112, 152, 33, 241, 89, 128, 143, 248, 142, 239, 248 }
+```
+
+```
+UASTC HDR mode 18:
+  Num partitions: 2
+  CEM index: 7
+  Weight ISE range: 2 (4 levels)
+  Endpoint ISE range: 20 (256 levels)
+  Example block bytes:
+    - UASTC HDR: { 66, 232, 4, 174, 190, 161, 173, 48, 251, 160, 203, 16, 216, 255, 170, 0 }
+    - BC6H: { 146, 13, 52, 186, 26, 152, 252, 225, 158, 232, 1, 64, 146, 254, 255, 21 }
+    - UASTC HDR: { 66, 104, 13, 174, 130, 80, 21, 41, 66, 176, 20, 9, 32, 8, 165, 127 }
+    - BC6H: { 178, 210, 201, 221, 198, 21, 23, 252, 120, 194, 8, 188, 109, 15, 1, 2 }
+```
+
+```
+UASTC HDR mode 19:
+  Num partitions: 2
+  CEM index: 7
+  Weight ISE range: 3 (5 levels)
+  Endpoint ISE range: 19 (192 levels)
+  Example block bytes:
+    - UASTC HDR: { 82, 232, 4, 46, 216, 200, 214, 83, 40, 79, 5, 128, 243, 158, 1, 0 }
+    - BC6H: { 193, 54, 154, 92, 16, 80, 80, 161, 146, 229, 1, 0, 0, 222, 246, 5 }
+    - UASTC HDR: { 82, 200, 9, 206, 97, 38, 77, 110, 141, 73, 21, 229, 237, 31, 22, 104 }
+    - BC6H: { 1, 10, 33, 112, 217, 111, 175, 93, 147, 195, 129, 125, 235, 37, 64, 18 }
+```
+
+```
+UASTC HDR mode 20:
+  Num partitions: 2
+  CEM index: 7
+  Weight ISE range: 4 (6 levels)
+  Endpoint ISE range: 17 (128 levels)
+  Example block bytes:
+    - UASTC HDR: { 67, 136, 85, 238, 154, 126, 225, 184, 235, 87, 132, 97, 75, 229, 150, 178 }
+    - BC6H: { 221, 218, 108, 171, 230, 159, 15, 254, 129, 56, 15, 0, 25, 55, 255, 49 }
+    - UASTC HDR: { 67, 40, 2, 110, 61, 154, 128, 205, 39, 140, 70, 191, 16, 239, 182, 190 }
+    - BC6H: { 161, 216, 160, 113, 144, 107, 174, 217, 38, 161, 189, 13, 25, 71, 31, 217 }
+```
+
+```
+UASTC HDR mode 21:
+  Num partitions: 2
+  CEM index: 7
+  Weight ISE range: 5 (8 levels)
+  Endpoint ISE range: 15 (80 levels)
+  Example block bytes:
+    - UASTC HDR: { 83, 136, 3, 78, 242, 175, 250, 9, 242, 245, 156, 170, 177, 10, 107, 115 }
+    - BC6H: { 117, 153, 228, 108, 190, 209, 238, 251, 211, 23, 228, 77, 166, 100, 75, 117 }
+    - UASTC HDR: { 83, 200, 9, 110, 6, 104, 61, 242, 111, 61, 255, 103, 203, 18, 221, 214 }
+    - BC6H: { 189, 198, 90, 97, 54, 216, 40, 3, 255, 219, 221, 150, 110, 89, 50, 0 }
+```
+
+```
+UASTC HDR mode 22:
+  Num partitions: 2
+  CEM index: 11
+  Weight ISE range: 1 (3 levels)
+  Endpoint ISE range: 14 (64 levels)
+  Example block bytes:
+    - UASTC HDR: { 81, 40, 2, 150, 184, 130, 106, 248, 236, 2, 64, 134, 65, 248, 0, 114 }
+    - BC6H: { 1, 23, 28, 96, 223, 25, 151, 27, 28, 163, 1, 224, 255, 255, 31, 0 }
+    - UASTC HDR: { 81, 136, 2, 22, 131, 211, 10, 0, 96, 65, 98, 31, 74, 35, 184, 166 }
+    - BC6H: { 2, 219, 67, 75, 204, 42, 129, 4, 3, 44, 188, 31, 251, 129, 239, 24 }
+```
+
+```
+UASTC HDR mode 23:
+  Num partitions: 2
+  CEM index: 11
+  Weight ISE range: 2 (4 levels)
+  Endpoint ISE range: 12 (40 levels)
+  Example block bytes:
+    - UASTC HDR: { 66, 40, 2, 22, 229, 136, 130, 104, 69, 64, 136, 8, 247, 130, 0, 95 }
+    - BC6H: { 225, 182, 27, 94, 239, 61, 159, 123, 30, 164, 41, 224, 255, 251, 23, 16 }
+    - UASTC HDR: { 66, 136, 31, 118, 66, 50, 19, 104, 66, 58, 214, 16, 229, 93, 222, 252 }
+    - BC6H: { 162, 220, 87, 223, 220, 206, 8, 208, 128, 61, 2, 14, 161, 18, 132, 74 }
+```
+
 
