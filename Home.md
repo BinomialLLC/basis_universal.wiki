@@ -7,6 +7,7 @@ Here are the [Release Notes](wiki/Release-Notes).
 - [Basis File Format and ETC1S Texture/Texture Video Specification](wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 
 - [UASTC Texture Specification](wiki/UASTC-Texture-Specification)
+- [UASTC HDR Texture Specification](UASTC-HDR-Texture-Specification)
 
 ## Introductory Pages
 
