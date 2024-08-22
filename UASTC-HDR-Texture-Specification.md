@@ -46,6 +46,7 @@ Summary of Constraints
 - No alpha channel support. (ASTC HDR does support alpha, but BC6H doesn't.)
 
 Blocks can utilize:
+- Only HDR blocks. (LDR blocks are not permitted in UASTC HDR textures.)
 - Lossless solid color blocks ([ASTC's HDR “void-extent” blocks](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks)). LDR void-extent blocks are not supported, only HDR (i.e. the "Dynamic Range" flag must be set to 1, for FP16 values).
 - 1 subset blocks utilizing either [ASTC CEM (Color Endpoint Mode)](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_color_endpoint_mode) 7 (HDR RGB, base+scale) or 11 (HDR RGB, direct) (only). 
 - 2 subset blocks with 27 possible common partition patterns (out of 32 possible for BC6H). Only those patterns in common between both BC6H and ASTC are supported. Each subset can use either CEM 7 or 11 (only). Both subsets must use the same CEM.
