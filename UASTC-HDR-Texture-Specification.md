@@ -10,7 +10,7 @@ BC6H and ASTC HDR are similar enough that it's possible to write encoders for ei
 
 Encoders do not need to support all UASTC HDR modes. It's likely that real-time encoders will only support a handful of modes.
 
-Note all ASTC specification references below refer to this specific Khronos ASTC specification: [Khronos Data Format Specification v1.1 rev 9, Chapter 18 - ASTC Compressed Texture Image Formats](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC).
+Note all following ASTC specification references refer to this specific Khronos ASTC specification document: [Khronos Data Format Specification v1.1 rev 9, Chapter 18 - ASTC Compressed Texture Image Formats](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC).
 
 UASTC HDR->BC6H Benchmark vs. [GPURealTimeBC6H](https://github.com/knarkowicz/GPURealTimeBC6H)
 ----------------------------------------------------------------------------------------------
