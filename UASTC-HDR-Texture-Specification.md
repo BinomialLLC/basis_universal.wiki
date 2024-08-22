@@ -11,7 +11,7 @@ BC6H and ASTC HDR are similar enough that it's possible to write encoders for ei
 Note any ASTC specification references below refer to this specific [Khronos Data Format Specification v1.1 rev 9, Chapter 18 - ASTC Compressed Texture Image Formats](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC).
 
 UASTC HDR->BC6H Benchmark vs. [GPURealTimeBC6H](https://github.com/knarkowicz/GPURealTimeBC6H)
--------------------------------
+----------------------------------------------------------------------------------------------
 
 ```
 FP16 PSNR (higher is better, this is standard RGB average PSNR computed 
@@ -32,7 +32,7 @@ Note GPURealTimeBC6H compares favorably to [Intel's ispc ASTC HDR encoder](https
 Public Domain Declaration
 -------------------------
 
-The UASTC HDR specification is explicitly not copyrighted by any entity. It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby waives all claim of copyright (economic and moral) in this work and immediately places it in the Public Domain; it may be used or distributed in any manner whatsoever without further attribution or notice to the creator.
+The UASTC HDR specification is explicitly not copyrighted by any entity. It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby waives all claim of copyright (economic and moral) in this work and immediately places it in the Public Domain; it may be used, deployed, implemented or distributed in any manner whatsoever without further attribution or notice to the creator.
 
 In jurisdictions where this declaration does not apply, the [The CC0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/) applies.
 
