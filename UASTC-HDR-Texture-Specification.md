@@ -155,32 +155,6 @@ Here are the UASTC HDR partition patterns as a C-style table (each line is one 4
  { 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1 }
 ```
 
-Important Notes on qlog16 (ASTC HDR) and blog16 (BC6H) Endpoint Values
-----------------------------------------------------------------------
-
-This document, and the reference transcoder, uses two special terms derived from the ASTC and BC6H specifications:
-
-- ASTC HDR "qlog16" values: This is ASTC HDR's internal 16-bit pseudo-logarithmic endpoint representation. During ASTC HDR decoding, these internal values (which are 12-bits after CEM decoding) are dequantized to 16-bits, linearly interpolated and these 16-bit results are converted to half float values using a standard function. They are equivalent to the "C" values in [Section 18.19. Weight Application](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc_weight_application). These values are converted to half float FP16 values (Cf) using the procedure outlined in this section.
-
-More details: Internally in ASTC HDR decoding, the 12-bit endpoint C0 and C1 values ("blog12") are shifted left by 4 bits, then interpolation occurs, then the interpolated value C (which this UASTC HDR spec calls "qlog16") is converted to FP16: "In HDR mode, the color components from each endpoint, C0 and C1, are initially shifted left 4 bits to become 16-bit integer values and these are interpolated in the same way as LDR. The 16-bit value C is then decomposed into the top five bits, E, and the bottom 11 bits M, which are then processed and recombined with E to form the final value Cf."
-
-During transcoding to BC6H, the ASTC HDR endpoint values must be converted from qlog16 values to half float FP16 values in the same way a ASTC HDR decoder does, so they can be converted to BC6H "blog16" values (and then potentially further quantized as needed by the chosen BC6H mode).
-
-- BC6H "blog16" values: These are 16-bit endpoint values which have been dequantized (using function `unquantize()` in the [BC6H documentation](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)), then interpolated (using function `generate_palette_unquantized()`). These values can then be converted to half float values using function `finish_unquantize()`.
-
-The BC6H spec defines how to convert blog16 values to FP16, but importantly it does not specify how to convert FP16 values to blog16 (the inverse), which is necessary during transcoding from UASTC HDR. The following inverse function is utilized by the reference transcoder:
-
-```
-uint32_t bc6h_half_to_blog(half_float h, uint32_t num_bits)
-{
-    return (h * 64 + 30) / (31 * (1 << (16 - num_bits)));
-}
-```
-
-`num_bits` may range from 6 to 16 (depending on the BC6H mode). half_float is uint16_t (i.e. the half float values reinterpreted as an unsigned short integer).
-
-Note: The way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values slightly differ. ASTC HDR's interpolation "is a considerably closer approximation to a logarithmic space than simple 16-bit interpolation" vs. BC6H's. Also, the interpolant values (derived from the block texel weight indices) used by each format can slightly differ. UASTC HDR encoders can work around these differences in various ways to minimize transcoding error.
-
 Supported ASTC HDR Void-Extent (Solid Color) Blocks
 ---------------------------------------------------
 
@@ -361,5 +335,31 @@ If a BC6H mode would require clamping, the next lowest precision mode is tried. 
 - The 10-bit ASTC partition seed pattern is converted to a 5-bit BC6H partition pattern using the "UASTC HDR Partition Pattern Table" above. A 10-bit 1D lookup table can be used to accelerate this conversion.
 
 - In BC6H, one weight index value in each subset is encoded to the 128-bit output block using 1 less bit. It may be necessary to swap the endpoint values if the MSB of these weights is set. This is a lossless transformation.
+
+Appendix A: Notes on qlog16 (ASTC HDR) and blog16 (BC6H) Endpoint Values
+------------------------------------------------------------------------
+
+This document, and the reference transcoder, uses two special terms derived from the ASTC and BC6H specifications:
+
+- ASTC HDR "qlog16" values: This is ASTC HDR's internal 16-bit pseudo-logarithmic endpoint representation. During ASTC HDR decoding, these internal values (which are 12-bits after CEM decoding) are dequantized to 16-bits, linearly interpolated and these 16-bit results are converted to half float values using a standard function. They are equivalent to the "C" values in [Section 18.19. Weight Application](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc_weight_application). These values are converted to half float FP16 values (Cf) using the procedure outlined in this section.
+
+More details: Internally in ASTC HDR decoding, the 12-bit endpoint C0 and C1 values ("blog12") are shifted left by 4 bits, then interpolation occurs, then the interpolated value C (which this UASTC HDR spec calls "qlog16") is converted to FP16: "In HDR mode, the color components from each endpoint, C0 and C1, are initially shifted left 4 bits to become 16-bit integer values and these are interpolated in the same way as LDR. The 16-bit value C is then decomposed into the top five bits, E, and the bottom 11 bits M, which are then processed and recombined with E to form the final value Cf."
+
+During transcoding to BC6H, the ASTC HDR endpoint values must be converted from qlog16 values to half float FP16 values in the same way a ASTC HDR decoder does, so they can be converted to BC6H "blog16" values (and then potentially further quantized as needed by the chosen BC6H mode).
+
+- BC6H "blog16" values: These are 16-bit endpoint values which have been dequantized (using function `unquantize()` in the [BC6H documentation](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)), then interpolated (using function `generate_palette_unquantized()`). These values can then be converted to half float values using function `finish_unquantize()`.
+
+The BC6H spec defines how to convert blog16 values to FP16, but importantly it does not specify how to convert FP16 values to blog16 (the inverse), which is necessary during transcoding from UASTC HDR. The following inverse function is utilized by the reference transcoder:
+
+```
+uint32_t bc6h_half_to_blog(half_float h, uint32_t num_bits)
+{
+    return (h * 64 + 30) / (31 * (1 << (16 - num_bits)));
+}
+```
+
+`num_bits` may range from 6 to 16 (depending on the BC6H mode). half_float is uint16_t (i.e. the half float values reinterpreted as an unsigned short integer).
+
+Note: The way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values slightly differ. ASTC HDR's interpolation "is a considerably closer approximation to a logarithmic space than simple 16-bit interpolation" vs. BC6H's. Also, the interpolant values (derived from the block texel weight indices) used by each format can slightly differ. UASTC HDR encoders can work around these differences in various ways to minimize transcoding error.
 
 [TODO: Add encoded reference blocks]
