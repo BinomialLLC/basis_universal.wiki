@@ -45,7 +45,7 @@ Summary of Constraints
 - Positive half float inputs only. (BC6H supports a variant allowing negative values, but ASTC HDR doesn't.)
 - No alpha channel support. (ASTC HDR does support alpha, but BC6H doesn't.)
 
-Blocks can utilize:
+Features supported:
 - Only HDR blocks. (LDR blocks are not permitted in UASTC HDR textures.)
 - Lossless solid color blocks ([ASTC's HDR “void-extent” blocks](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks)). LDR void-extent blocks are not supported, only HDR (i.e. the "Dynamic Range" flag must be set to 1, for FP16 values).
 - 1 subset blocks utilizing either [ASTC CEM (Color Endpoint Mode)](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_color_endpoint_mode) 7 (HDR RGB, base+scale) or 11 (HDR RGB, direct) (only). 
