@@ -306,8 +306,8 @@ CEM | Weights ISE Range | Endpoints ISE Range
 
 Notes: Because some of these configurations use quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. Also, an encoder does not need to utilize all possible encodable weight levels.
 
-1-Subset UASTC HDR->BC6H Transcode Weight Tables
-------------------------------------------------
+1-Subset UASTC HDR->BC6H Transcode Weight Index Translation Tables
+------------------------------------------------------------------
 
 The rows in this table specify how to convert ASTC weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3 or 4-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values). 
 
@@ -324,8 +324,8 @@ ISE Weight Range | ASTC Weight Index to BC6H Index Conversion Table/Notes
 
 Nearly all supported 1-subset ISE weight ranges can be transcoded to 4-bit weight index BC6H modes, except for blocks using ISE weight range 5 (8 levels), which is transcoded to a 3-bit weight index BC6H mode (with both subsets set to use the same endpoints).
 
-2-Subset UASTC HDR->BC6H Transcode Weight Tables
-------------------------------------------------
+2-Subset UASTC HDR->BC6H Transcode Weight Index Translation Tables
+------------------------------------------------------------------
 
 The rows in this table specify how to convert ASTC weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values).
 
