@@ -26,6 +26,8 @@ Public Domain Declaration
 
 The UASTC specification and block format is explicitly not copyrighted by any entity, and to our knowledge is patent free. It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby waives all claim of copyright (economic and moral) in this work and immediately places it in the public domain; it may be used, distorted or destroyed in any manner whatsoever without further attribution or notice to the creator.
 
+In jurisdictions where this declaration does not apply, the [The CC0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/) applies.
+
 Note it is possible to encode high quality UASTC without using [Principle Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis).
 
 Visualizations of the Common ASTC/BC7 Partition Pattern Tables
