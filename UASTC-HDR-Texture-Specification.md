@@ -368,6 +368,8 @@ Note: The way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values 
 Appendix B: Example UASTC HDR Encoded and Transcoded BC6H Blocks
 ----------------------------------------------------------------
 
+See example/example.cpp, function `block_unpack_and_transcode_example()` in the Basis Universal library for a simple C++ example of how to unpack these physical ASTC HDR blocks to logical blocks, and how to use the built-in BC6H transcoder to transcode these blocks.
+
 Solid color mode:
 
 ```
@@ -438,13 +440,13 @@ UASTC HDR mode 4:
 UASTC HDR mode 5:
   Num partitions: 1
   CEM index: 7
-  Weight ISE range: 8 (16 levels)
+  Weight ISE range: 5 (8 levels)
   Endpoint ISE range: 20 (256 levels)
   Example block bytes:
-    - UASTC HDR: { 66, 226, 20, 142, 49, 13, 1, 0, 94, 221, 22, 19, 165, 225, 158, 89 }
-    - BC6H: { 171, 151, 20, 98, 238, 244, 154, 78, 106, 134, 120, 90, 55, 151, 68, 133 }
-    - UASTC HDR: { 66, 226, 250, 141, 50, 166, 0, 0, 127, 91, 55, 65, 169, 136, 8, 156 }
-    - BC6H: { 131, 81, 64, 177, 12, 143, 58, 215, 204, 239, 238, 106, 125, 19, 37, 1 }
+    - UASTC HDR: { 83, 224, 2, 128, 128, 40, 1, 0, 0, 0, 118, 163, 46, 204, 20, 183 }
+    - BC6H: { 108, 173, 181, 214, 162, 136, 2, 138, 40, 0, 168, 177, 97, 150, 106, 218 }
+    - UASTC HDR: { 83, 224, 120, 64, 0, 48, 1, 0, 0, 0, 36, 73, 146, 35, 57, 146 }
+    - BC6H: { 160, 150, 90, 106, 113, 192, 113, 23, 64, 23, 148, 56, 137, 147, 36, 73 }
 ```
 
 ```
