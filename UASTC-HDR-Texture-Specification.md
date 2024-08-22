@@ -368,6 +368,8 @@ Note: The way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values 
 Appendix B: Example UASTC HDR Encoded and Transcoded BC6H Blocks
 ----------------------------------------------------------------
 
+This appendix has, for each of the 24 supported ASTC HDR configurations (or UASTC HDR modes), 2 encoded example ASTC and corresponding transcoded BC6H blocks. Each block is 16 bytes, or 128-bits, and each is encoded according to the ASTC and BC6H specifications.
+
 See example/example.cpp, function `block_unpack_and_transcode_example()` in the Basis Universal library for a simple C++ example of how to unpack these physical ASTC HDR blocks to logical blocks, and how to use the built-in BC6H transcoder to transcode these blocks.
 
 Solid color mode:
