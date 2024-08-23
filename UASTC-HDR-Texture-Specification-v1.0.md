@@ -288,7 +288,7 @@ UASTC Mode | CEM | Weights ISE Range | Endpoints ISE Range
 22 | 11 | 1 (3 levels) | 14 (64 levels)
 23 | 11 | 2 (4 levels) | 12 (40 levels)
 
-Notes: Because some of these configurations use quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. .
+Notes: Because some of these configurations use quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden.
 
 1-Subset UASTC HDR->BC6H Transcode Weight Index Translation Tables
 ------------------------------------------------------------------
