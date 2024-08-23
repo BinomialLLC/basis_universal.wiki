@@ -278,7 +278,7 @@ Supported 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
 
 Here are the 2-subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR. Note in UASTC HDR, both subset's CEM's must be equal (i.e. either both 7 or both 11).
 
-UASTC Mode | CEM | Weights ISE Range | Endpoints ISE Range
+UASTC HDR Mode | CEM | Weights ISE Range | Endpoints ISE Range
 --- | --- | ----------------- | -------------------
 17 | 7 | 1 (3 levels) | 20 (256 levels)
 18 | 7 | 2 (4 levels) | 20 (256 levels)
