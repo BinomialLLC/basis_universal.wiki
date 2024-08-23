@@ -29,7 +29,7 @@ atrium      59.023              58.512
 Avg.        56.34 dB            56.24 dB
 ```            
             
-Note GPURealTimeBC6H compares favorably to [Intel's ispc ASTC HDR encoder](https://github.com/GameTechDev/ISPCTextureCompressor) and [DirectXTex's encoder](https://github.com/microsoft/DirectXTex).
+Note GPURealTimeBC6H compares well to [Intel's ispc ASTC HDR encoder](https://github.com/GameTechDev/ISPCTextureCompressor) and [DirectXTex's encoder](https://github.com/microsoft/DirectXTex).
 
 Public Domain Declaration
 -------------------------
