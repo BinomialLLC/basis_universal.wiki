@@ -359,7 +359,7 @@ During transcoding to BC6H, the ASTC HDR endpoint values must be converted from 
 
 - BC6H "blog16" values: These are 16-bit endpoint values which have been dequantized (using function `unquantize()` in the [BC6H documentation](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)), then interpolated (using function `generate_palette_unquantized()`). These values can then be converted to half float values using function `finish_unquantize()`.
 
-The BC6H spec defines how to convert blog16 values to FP16, but importantly it does not specify how to convert FP16 values to blog16 (the inverse), which is necessary during transcoding from UASTC HDR. The following inverse function is utilized by the reference transcoder:
+The BC6H spec defines how to convert blog16 values to FP16, but importantly it does not specify how to convert FP16 values to blog16 (the inverse). This is necessary during transcoding from UASTC HDR. The following inverse function is utilized by the reference transcoder:
 
 ```
 uint32_t bc6h_half_to_blog(half_float h, uint32_t num_bits)
