@@ -166,7 +166,7 @@ Here are the UASTC HDR partition patterns as a C-style table (each line is one 4
 Supported ASTC HDR Void-Extent (Solid Color) Blocks
 ---------------------------------------------------
 
-See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks). Void-Extent blocks must always use HDR FP16 encoding (i.e. Bit 9, the Dynamic Range flag, must always be 0). The FP16 values cannot be negative, and cannot be NaN or Inf. They are encodable without any loss when transcoded to BC6H mode 14 blocks (i.e. 4-bit weights/partition indices, 16.4 Color Endpoints). In other words, UASTC HDR solid color blocks and the transcoded BC6H solid color blocks will always decode to the same FP16 values.
+See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks). Void-Extent blocks must always use HDR FP16 encoding (i.e. Bit 9, the Dynamic Range flag, must always be 1). The FP16 values cannot be negative, and cannot be NaN or Inf. They are encodable without any loss when transcoded to BC6H mode 14 blocks (i.e. 4-bit weights/partition indices, 16.4 Color Endpoints). In other words, UASTC HDR solid color blocks and the transcoded BC6H solid color blocks will always decode to the same FP16 values.
 
 When transcoding HDR Void-Extent blocks to BC6H mode 14, the weight indices should be set to 0, and the Color Endpoints should be set to the nearest blog16 values (see Appendix A below) that represent the FP16 values stored in the void-extent blocks (which is always lossless).
 
