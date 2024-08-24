@@ -61,7 +61,7 @@ Features supported:
 Forbidden ASTC features:
 - No other CEM's, no dual plane, and no weight grid upsampling (ASTC weight infill).
 - Any other ASTC HDR feature, or unsupported ISE endpoint/weight range configuration not documented here, **is not valid UASTC HDR**.
-- Any ASTC endpoint values which, when dequantized and decoded by the CEM 7 or 11 decoder, would decode to Inf or NaN FP16 half-float values are forbidden.
+- Any ASTC endpoint values which, when dequantized and decoded by the CEM 7 or 11 decoder, would decode to Inf or NaN half-float values are forbidden.
 
 A UASTC HDR encoder does not need to utilize all supported modes, or utilize all possible encodable weight levels within a specific mode.
 
