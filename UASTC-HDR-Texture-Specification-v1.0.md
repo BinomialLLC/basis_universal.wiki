@@ -8,7 +8,7 @@ UASTC HDR can also be decoded to various uncompressed HDR formats such as half f
 
 BC6H and ASTC HDR are similar enough that it's possible to write encoders for either format that can be transcoded to the other. It's possible to modify existing ASTC HDR encoders to support UASTC HDR by limiting them to the permitted feature/partition pattern subset described here. (It's also possible to encode UASTC HDR with the encoder not aware of BC6H at all, for IP reasons.) An ideal UASTC HDR encoder will simultaneously minimize both ASTC HDR and transcoded BC6H block error. It's also possible to do the opposite, and modify existing BC6H encoders to support UASTC HDR.
 
-Encoders do not need to support all UASTC HDR modes. It's likely that real-time encoders will only support a handful of modes.
+Encoders don't need to support all UASTC HDR modes. It's likely that real-time encoders will only support a handful of modes.
 
 Note all following ASTC specification references refer to this specific Khronos ASTC specification document: [Khronos Data Format Specification v1.1 rev 9, Chapter 18 - ASTC Compressed Texture Image Formats](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC).
 
