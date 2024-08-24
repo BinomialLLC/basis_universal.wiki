@@ -1,4 +1,4 @@
-UASTC HDR is a strong (24 total mode) constrained subset of the [Khronos lossy ASTC GPU texture specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) (or see Chapter 23 of the [Khronos Data Format Specification](https://registry.khronos.org/DataFormat/specs/1.2/dataformat.1.2.pdf), or [OES_texture_compression_astc](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/OES/OES_texture_compression_astc.txt)). UASTC HDR is designed to be rapidly transcodable (i.e. without ever requiring any expensive per-texel reencoding or recompression) to Microsoft's [BC6H texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format). This enables positive [half-float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) (FP16, or IEEE 754-2008) HDR image and texture content encoded to this subset of ASTC HDR to be efficiently deployed and utilized by virtually any modern GPU.
+UASTC HDR is a strong (24 total mode) constrained subset of the [Khronos lossy ASTC GPU texture specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC). UASTC HDR is designed to be rapidly transcodable (i.e. without requiring any expensive per-texel reencoding or recompression) to Microsoft's [BC6H HDR GPU texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format). This enables positive [half-float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) (FP16, or IEEE 754-2008) HDR image and texture content encoded to this subset of ASTC HDR to be efficiently deployed and utilized by virtually any modern GPU.
 
 **UASTC HDR is 100% standard ASTC HDR texture data. No transcoding or special processing is required to deploy UASTC HDR content to GPU's or API's which support ASTC HDR.** UASTC HDR texture data completely follows the ASTC specification, making it compatible with existing GPU's, rendering API's and CPU/compute shader decoders. 
 
@@ -699,4 +699,8 @@ External References
 
 [Khronos Data Format Specification v1.1 rev 9 - Section 18: ASTC Compressed Texture Image Formats](https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#ASTC)
 
+[Khronos Data Format Specification v1.2 rev 1](https://registry.khronos.org/DataFormat/specs/1.2/dataformat.1.2.pdf) - See Chapter 23
+
 [Microsoft BC6H Texture Format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)
+
+[OES_texture_compression_astc](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/OES/OES_texture_compression_astc.txt)
