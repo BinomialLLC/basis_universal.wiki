@@ -47,8 +47,8 @@ The full ASTC specification is a large and complex format. UASTC HDR is a simple
 
 - Only 4x4 texel blocks, so always 8-bits texel.
 - Only HDR ASTC blocks. (LDR blocks are permitted in full ASTC HDR textures, but are not permitted in UASTC HDR textures.)
-- Positive half float inputs only. (This is not a limitation of UASTC HDR, but ASTC HDR. BC6H supports a variant allowing negative values, but ASTC HDR doesn't.)
 - No alpha channel support. (ASTC HDR does support alpha, but BC6H doesn't.)
+- Positive half float inputs and outputs only. (This is not a limitation of UASTC HDR, but ASTC HDR. BC6H supports a variant allowing negative values, but ASTC HDR doesn't.) Transcoding is only supported to DXGI_FORMAT_BC6H_UF16.
 
 Features supported:
 - 24 total ASTC modes (or ASTC CEM+ISE endpoint/weight configurations): 1 solid color, 16 1-subset modes, and 7 2-subset modes.
