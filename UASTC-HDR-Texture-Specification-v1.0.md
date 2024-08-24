@@ -694,4 +694,9 @@ UASTC HDR mode 23:
     - BC6H: { 162, 220, 87, 223, 220, 206, 8, 208, 128, 61, 2, 14, 161, 18, 132, 74 }
 ```
 
+External References
+-------------------
 
+[Khronos Data Format Specification v1.1 rev 9 - Section 18: ASTC Compressed Texture Image Formats](https://www.khronos.org/registry/DataFormat/specs/1.1/dataformat.1.1.html#ASTC)
+
+[Microsoft BC6H Texture Format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)
