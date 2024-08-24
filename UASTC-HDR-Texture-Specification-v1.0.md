@@ -46,12 +46,12 @@ Summary of UASTC HDR
 The full ASTC specification is a large and complex format. UASTC HDR is a simpler subset designed to be easy to encode and transcode to BC6H:
 
 - Only 4x4 texel blocks, so always 8-bits texel.
-- Positive half float inputs only. (BC6H supports a variant allowing negative values, but ASTC HDR doesn't.)
+- Only HDR ASTC blocks. (LDR blocks are permitted in full ASTC HDR textures, but are not permitted in UASTC HDR textures.)
+- Positive half float inputs only. (This is not a limitation of UASTC HDR, but ASTC HDR. BC6H supports a variant allowing negative values, but ASTC HDR doesn't.)
 - No alpha channel support. (ASTC HDR does support alpha, but BC6H doesn't.)
-- Only HDR ASTC blocks. (ASTC LDR blocks are permitted in full ASTC HDR textures, but are not permitted in UASTC HDR textures.)
 
 Features supported:
-- 24 total ASTC "modes" (or ASTC CEM+ISE endpoint/weight configurations): 1 solid color, 16 1-subset modes, and 7 2-subset modes.
+- 24 total ASTC modes (or ASTC CEM+ISE endpoint/weight configurations): 1 solid color, 16 1-subset modes, and 7 2-subset modes.
 - Lossless solid color blocks ([ASTC's HDR “void-extent” blocks](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks)). LDR void-extent blocks are not supported, only HDR (i.e. the "Dynamic Range" flag must be set to 1, for FP16 values).
 - 1 subset blocks utilizing either [ASTC CEM (Color Endpoint Mode)](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_color_endpoint_mode) 7 (HDR RGB, base+scale) or 11 (HDR RGB, direct) (only). 
 - 2 subset blocks with 27 possible common partition patterns (out of 32 possible for BC6H). Only those patterns in common between both BC6H and ASTC are supported. Each subset can use either CEM 7 or 11 (only). Both subsets must use the same CEM.
