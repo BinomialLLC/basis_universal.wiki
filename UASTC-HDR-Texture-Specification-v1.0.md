@@ -705,8 +705,8 @@ External References
 
 [Microsoft BC6H Texture Format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)
 
-Tools
------
+Tools/Libraries
+---------------
 
 [AMD Compressonator github repo](https://github.com/GPUOpen-Tools/compressonator)
 
