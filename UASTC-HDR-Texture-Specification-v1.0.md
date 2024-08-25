@@ -720,6 +720,8 @@ Tools
 
 [bcdec - github repo](https://github.com/iOrange/bcdec) - Small header-only C library to decompress any BC compressed image
 
+[GPURealTimeBC6H](https://github.com/knarkowicz/GPURealTimeBC6H) - Real-time BC6H compressor which runs on a GPU
+
 Papers/Further Reading
 ----------------------
 
