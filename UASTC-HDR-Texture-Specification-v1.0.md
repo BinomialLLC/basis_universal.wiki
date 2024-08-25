@@ -6,7 +6,7 @@ The input to the reference encoder is 48-bits/texel (positive-only FP16 RGB). UA
 
 Like ASTC HDR, UASTC HDR can also be decoded to various uncompressed HDR formats such as half float, float, or [RGB_9E5](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_shared_exponent.txt). 
 
-Fundamentally, BC6H and ASTC HDR are based off similar approaches, making it possible to write encoders for either format that can be transcoded to the other. It's possible to modify existing ASTC HDR encoders to support UASTC HDR by limiting them to the permitted feature/partition pattern subset described here. An ideal UASTC HDR encoder will simultaneously minimize both ASTC HDR and transcoded BC6H block error. It's also possible to do the opposite and modify existing BC6H encoders to encode UASTC HDR. (For IP reasons, it's also possible to encode UASTC HDR with the encoder not aware of the BC6H texture format at all.)
+Fundamentally, BC6H and ASTC HDR are based off similar approaches, making it possible to write encoders for either format that can be transcoded to the other. It's possible to modify existing ASTC HDR encoders to support UASTC HDR by limiting them to the standardized feature/partition pattern subset described here. An ideal UASTC HDR encoder will simultaneously minimize both ASTC HDR and transcoded BC6H block error. It's also possible to do the opposite and modify existing BC6H encoders to encode UASTC HDR. (For IP reasons, it's also possible to encode UASTC HDR with the encoder not aware of the BC6H texture format at all.)
 
 Encoders don't need to support all the UASTC HDR modes described here. It's likely that real-time encoders will only support a handful of modes, or even just one mode.
 
