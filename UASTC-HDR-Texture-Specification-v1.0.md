@@ -718,7 +718,7 @@ Tools
 
 [Khronos KTX-Software github repo](https://github.com/KhronosGroup/KTX-Software)
 
-[bcdec - Small header-only C library to decompress any BC compressed image](https://github.com/iOrange/bcdec)
+[bcdec - github repo](https://github.com/iOrange/bcdec) - Small header-only C library to decompress any BC compressed image
 
 Papers/Further Reading
 ----------------------
