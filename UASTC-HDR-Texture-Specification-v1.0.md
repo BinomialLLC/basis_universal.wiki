@@ -83,14 +83,14 @@ It's possible to encode some blocks to UASTC HDR that, when transcoded to BC6H, 
 
 Note the reference BC6H transcoding method described in this specification is only a recommendation and not a requirement. Other potentially higher quality methods may be found and implemented in the future.
 
-UASTC HDR Partition Pattern Table
----------------------------------
+UASTC HDR Common Partition Pattern Table
+----------------------------------------
 
-Here's a visualization of the supported 27 UASTC HDR patterns. Red pixels mean ASTC subset 0, and green means ASTC subset 1:
+Here's a visualization of the supported 27 UASTC HDR patterns. These are the partition patterns in common between ASTC HDR and BC6H. Red pixels mean ASTC subset 0, and green means ASTC subset 1:
 
 ![image](https://github.com/user-attachments/assets/f9f96813-dd23-4772-a719-a1169a874a12)
 
-A table of supported partition patterns and their ASTC and BC6H indices:
+Here's a table of the supported partition patterns:
 
 UASTC HDR Pattern Index | ASTC Pattern Seed Index | BC6H Partition Index | Invert Subsets Flag 
 | ----------- | ----------- | ----------- | -------- | 
