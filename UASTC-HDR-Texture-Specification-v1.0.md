@@ -48,7 +48,7 @@ UASTC HDR is a simpler ASTC HDR subset designed to be relatively easy to encode 
 - Only 4x4 texel blocks, so it's always 8-bits texel. (ASTC supports several larger block sizes and lower bitrates, but BC6H doesn't.)
 - Only HDR ASTC blocks. (LDR blocks are permitted in full ASTC HDR textures, but are not permitted in UASTC HDR textures. BC6H is always HDR.)
 - No alpha channel support. (ASTC HDR does support alpha, but BC6H doesn't.)
-- Only 1 or 2 subsets/partitions (ASTC HDR supports more, but BC6H only supports 1 or 2).
+- Only 1 or 2 subsets/partitions. (ASTC HDR supports more, but BC6H only supports 1 or 2.)
 - Positive half float inputs and outputs only. (This is not a limitation of UASTC HDR, but ASTC HDR. BC6H supports a signed variant, but ASTC HDR doesn't.) Transcoding is only supported to DXGI_FORMAT_BC6H_UF16.
 
 ASTC HDR features supported:
