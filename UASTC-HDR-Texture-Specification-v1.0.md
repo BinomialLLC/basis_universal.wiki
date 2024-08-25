@@ -1,14 +1,14 @@
-UASTC HDR is a strong (24 total mode) constrained subset of the [Khronos lossy ASTC GPU texture specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC). UASTC HDR is designed to be rapidly transcodable (i.e. without requiring any expensive per-texel reencoding or recompression) to Microsoft's [BC6H HDR GPU texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format). This enables positive [half-float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) (FP16, or IEEE 754-2008) HDR image and texture content encoded to this subset of ASTC HDR to be efficiently deployed and utilized by virtually any modern GPU.
+UASTC HDR is a 24 total mode 8-bits/texel constrained subset of the [Khronos lossy ASTC GPU texture specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC). What makes UASTC HDR unique is that it's designed to be rapidly transcodable (i.e. without requiring any expensive per-texel reencoding or recompression steps) to Microsoft's [BC6H HDR GPU texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format). This enables positive [half-float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) (FP16, or IEEE 754-2008) HDR texture and image content encoded to this subset of ASTC HDR to be efficiently deployed and utilized by virtually any modern GPU.
 
-**UASTC HDR is 100% standard ASTC HDR texture data. No transcoding or special processing is required to deploy UASTC HDR content to GPU's or API's which support ASTC HDR.** UASTC HDR texture data completely follows the ASTC specification, making it compatible with existing GPU's, rendering API's and CPU/compute shader decoders. 
+**UASTC HDR is 100% standard ASTC HDR texture data. No transcoding or special processing is required to deploy UASTC HDR content to GPU's or API's which support ASTC HDR.** UASTC HDR texture data completely follows the ASTC specification, making it compatible with existing GPU's, rendering API's and CPU/compute shader decoders.
 
-The input to the reference encoder is 48-bits/texel (positive-only FP16 RGB). UASTC HDR is 8-bits/texel, resulting in 6:1 compression for HDR texture content.
+The input to the reference encoder is 48-bits/texel (positive-only FP16 RGB). UASTC HDR is 8-bits/texel, resulting in 6:1 compression for HDR texture/image content.
 
-UASTC HDR can also be decoded to various uncompressed HDR formats such as half float, float, or [RGB_9E5](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_shared_exponent.txt) (just like ASTC HDR). 
+Like ASTC HDR, UASTC HDR can also be decoded to various uncompressed HDR formats such as half float, float, or [RGB_9E5](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_shared_exponent.txt). 
 
-BC6H and ASTC HDR are similar enough that it's possible to write encoders for either format that can be transcoded to the other. It's possible to modify existing ASTC HDR encoders to support UASTC HDR by limiting them to the permitted feature/partition pattern subset described here. (It's also possible to encode UASTC HDR with the encoder not aware of BC6H at all, for IP reasons.) An ideal UASTC HDR encoder will simultaneously minimize both ASTC HDR and transcoded BC6H block error. It's also possible to do the opposite, and modify existing BC6H encoders to support UASTC HDR.
+Fundamentally, BC6H and ASTC HDR are based off similar approaches, making it possible to write encoders for either format that can be transcoded to the other. It's possible to modify existing ASTC HDR encoders to support UASTC HDR by limiting them to the permitted feature/partition pattern subset described here. An ideal UASTC HDR encoder will simultaneously minimize both ASTC HDR and transcoded BC6H block error. It's also possible to do the opposite and modify existing BC6H encoders to encode UASTC HDR. (For IP reasons, it's also possible to encode UASTC HDR with the encoder not aware of the BC6H texture format at all.)
 
-Encoders don't need to support all UASTC HDR modes. It's likely that real-time encoders will only support a handful of modes.
+Encoders don't need to support all the UASTC HDR modes described here. It's likely that real-time encoders will only support a handful of modes, or even just one mode.
 
 Note all following ASTC specification references refer to this specific Khronos ASTC specification document: [Khronos Data Format Specification v1.1 rev 9, Chapter 18 - ASTC Compressed Texture Image Formats](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC).
 
@@ -43,42 +43,42 @@ Note it is possible to encode high quality UASTC HDR without using [Principle Co
 Summary of UASTC HDR
 --------------------
 
-The full ASTC specification is a large and complex format. UASTC HDR is a simpler subset designed to be easy to encode and transcode to BC6H:
+UASTC HDR is a simpler ASTC HDR subset designed to be relatively easy to encode and rapidly transcode to BC6H:
 
-- Only 4x4 texel blocks, so always 8-bits texel.
-- Only HDR ASTC blocks. (LDR blocks are permitted in full ASTC HDR textures, but are not permitted in UASTC HDR textures.)
+- Only 4x4 texel blocks, so it's always 8-bits texel. (ASTC supports several larger block sizes and lower bitrates, but BC6H doesn't.)
+- Only HDR ASTC blocks. (LDR blocks are permitted in full ASTC HDR textures, but are not permitted in UASTC HDR textures. BC6H is always HDR.)
 - No alpha channel support. (ASTC HDR does support alpha, but BC6H doesn't.)
-- Positive half float inputs and outputs only. (This is not a limitation of UASTC HDR, but ASTC HDR. BC6H supports a variant allowing negative values, but ASTC HDR doesn't.) Transcoding is only supported to DXGI_FORMAT_BC6H_UF16.
+- Positive half float inputs and outputs only. (This is not a limitation of UASTC HDR, but ASTC HDR. BC6H supports a signed variant, but ASTC HDR doesn't.) Transcoding is only supported to DXGI_FORMAT_BC6H_UF16.
 
-Features supported:
-- 24 total ASTC modes (or ASTC CEM+ISE endpoint/weight configurations): 1 solid color, 16 1-subset modes, and 7 2-subset modes.
-- Lossless solid color blocks ([ASTC's HDR “void-extent” blocks](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks)). LDR void-extent blocks are not supported, only HDR (i.e. the "Dynamic Range" flag must be set to 1, for FP16 values).
-- 1 subset blocks utilizing either [ASTC CEM (Color Endpoint Mode)](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_color_endpoint_mode) 7 (HDR RGB, base+scale) or 11 (HDR RGB, direct) (only). 
-- 2 subset blocks with 27 possible common partition patterns (out of 32 possible for BC6H). Only those patterns in common between both BC6H and ASTC are supported. Each subset can use either CEM 7 or 11 (only). Both subsets must use the same CEM.
-- Only certain combinations of [ISE](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) endpoint and weight ranges are supported for each total subset/CEM configuration.
-- For CEM 7, all submodes (0-5) are supported. For CEM 11, all submodes (0-7) and the "direct" encoding are supported. (See 18.15 - HDR Endpoint Decoding.)
+ASTC HDR features supported:
+- 24 total ASTC modes (or ASTC [CEM (Color Endpoint Mode)](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_color_endpoint_mode)+[ISE (Integer Sequence Encoding)](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-integer-sequence-encoding) endpoint/weight configurations): one solid color mode, sixteen 1-subset/partition modes, and seven 2-subset/partition modes.
+- Lossless solid color blocks ([ASTC's HDR “void-extent” blocks](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks)). LDR void-extent blocks are not supported, only HDR (i.e. the ASTC header's "Dynamic Range" flag must be set to 1, for FP16 values).
+- 1 subset/partition blocks utilizing either ASTC CEM 7 (HDR RGB, base+scale) or 11 (HDR RGB, direct) (only). 
+- 2 subset/partition blocks with 27 possible common partition patterns (out of 32 possible for BC6H). Only those patterns in common between both BC6H and ASTC HDR are supported. Each subset can use either CEM 7 or 11 (only). Both subsets must use the same CEM index.
 
-Forbidden ASTC features:
-- No other CEM's, no dual plane, and no weight grid upsampling (ASTC weight infill).
-- Any other ASTC HDR feature, or unsupported ISE endpoint/weight range configuration not documented here, **is not valid UASTC HDR**.
-- Any ASTC endpoint values which, when dequantized and decoded by the CEM 7 or 11 decoder, would decode to Inf or NaN half-float values are forbidden.
+- For CEM 7, all encoding modes (or "submodes" in this document) (0-5) are supported. For CEM 11, all submodes (0-7) and the "direct" encoding are supported. (See [18.15 - HDR Endpoint Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_hdr_endpoint_decoding).)
 
-A UASTC HDR encoder does not need to utilize all supported modes, or utilize all possible encodable weight levels within a specific mode.
+Forbidden ASTC HDR features:
+- No 3 or 4 partitions, no other CEM modes, no dual plane, and no weight grid upsampling (ASTC weight infill).
+- Any other ASTC HDR feature, or unsupported ISE endpoint/weight range configuration
+- ASTC HDR CEM 7/11 encoded endpoint values which, when dequantized and decoded by the ASTC HDR CEM 7 or 11 decoder to endpoint vector pairs, would decode to Inf or NaN half-float values are forbidden.
 
 Summary of Transcoding to BC6H
 ------------------------------
 
-To transcode to BC6H, the ASTC block configuration is first decoded from its low-level physical encoding to a higher-level logical representation. This involves examining the ASTC header, decoding the CEM configuration and partition pattern seed index, and unpacking the ISE (Integer Sequence Encoding) encoded per-subset endpoints and the 16 texel weights. 
+To transcode to BC6H, the ASTC block configuration is first decoded from its low-level physical encoding to a higher-level logical representation. This involves examining the ASTC header, decoding the CEM configuration and 10-bit partition pattern seed index, and unpacking the ISE (Integer Sequence Encoding) encoded per-subset endpoints and the 16 texel weights. 
 
 Void-extent (solid color) blocks are immediately transcoded to solid color BC6H blocks using BC6H mode 14.
 
-Otherwise, the CEM 7 or 11 ISE encoded subset endpoints are dequantized (see [section 18.13 - Endpoint Unquantization of the ASTC spec](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC)) and unpacked to ASTC HDR endpoints (see section 18.15). These endpoint values are then decoded to FP16 values by following the ASTC HDR spec (see section 18.19). Non-solid blocks have 1 or 2 pairs of RGB endpoint vectors.
+Otherwise, the CEM 7 or 11 ISE encoded subset endpoint values are dequantized (see [section 18.13 - Endpoint Unquantization of the ASTC spec](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC)) and unpacked to ASTC HDR endpoint vectors (see section 18.15). These endpoint vector pairs are then decoded to FP16 values by following the ASTC HDR spec (see section 18.19). Non void-extent blocks will always have 1 or 2 pairs of RGB endpoint vectors.
 
-The [BC6H mode](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format) (from 1-14, where 1-10 are 1 subset modes and 11-14 are 2 subsets modes) is determined by finding the highest precision BC6H mode that can delta encode without clamping the ASTC CEM endpoints decoded to FP16 values. The integer 16 texel weight indices are directly translated to BC6H's weight indices by using small fixed standardized 1D lookup tables (which are documented below). For 2 subset blocks, the 10-bit ASTC partition pattern index is translated to one of the 27 BC6H patterns using a fixed standardized 1D lookup table. No expensive per-texel work or partition pattern searching is required to transcode to BC6H.
+The [BC6H mode](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format) (which ranges from 1-14, where 1-10 are 1 subset modes and 11-14 are 2 subsets modes) is determined by finding the highest precision BC6H mode that can delta encode without clamping the ASTC HDR endpoint vector pair(s) decoded to FP16. 
 
-UASTC HDR->BC6H is typically lossy (except for solid color blocks), however the extra error introduced by transcoding to BC6H is typically a fraction of a dB PSNR (in 16-bit half-float space, with the FP16 values interpreted as uint16_t's) with a good encoder. An encoder that simultaneously tracks both ASTC HDR and transcoded BC6H error can minimize any extra error introduced when transcoding to BC6H. Because some BC6H and ASTC HDR weight interpolants slightly differ, an encoder can also choose to not utilize some ASTC weights in a block in order to minimize overall block error after transcoding.
+The 16 ASTC HDR texel weight indices are directly translated to BC6H's weight indices by using small standardized 1D lookup tables (which are documented below). For 2 subset blocks, the 10-bit ASTC partition pattern index is translated to one of the 27 BC6H patterns using a small standardized 1D lookup table (also below).
 
-It is possible to encode some blocks to UASTC HDR that, when transcoded to BC6H, actually result in less error vs. the original texture compared to the block's ASTC HDR decoding.
+UASTC HDR->BC6H is typically lossy (except for solid color blocks). However, with a good encoder, the extra error introduced by transcoding to BC6H is typically a fraction of a dB PSNR (in 16-bit half-float space, with the FP16 values interpreted as uint16_t's). An encoder that simultaneously tracks both UASTC HDR and transcoded BC6H error can minimize any extra error introduced when transcoding to BC6H. Because some BC6H and ASTC HDR weight interpolants slightly differ, an encoder can also choose to not utilize some ASTC weights in a block in order to minimize overall block error after transcoding.
+
+It's possible to encode some blocks to UASTC HDR that, when transcoded to BC6H, actually result in less error vs. the original texture compared to the block's ASTC HDR decoding.
 
 Note the reference BC6H transcoding method described in this specification is only a recommendation and not a requirement. Other potentially higher quality methods may be found and implemented in the future.
 
@@ -88,6 +88,8 @@ UASTC HDR Partition Pattern Table
 Here's a visualization of the supported 27 UASTC HDR patterns. Red pixels mean ASTC subset 0, and green means ASTC subset 1:
 
 ![image](https://github.com/user-attachments/assets/f9f96813-dd23-4772-a719-a1169a874a12)
+
+A table of supported partition patterns and their ASTC and BC6H indices:
 
 UASTC HDR Pattern Index | ASTC Pattern Seed Index | BC6H Partition Index | Invert Subsets Flag 
 | ----------- | ----------- | ----------- | -------- | 
@@ -130,8 +132,7 @@ Here are the { ASTC seed index, BC6H partition index, invert flag } entries as a
 { 684, 25, 1 }, { 359, 26, 0 }, { 246, 29, 1 }
 ```
 
-
-Here are the UASTC HDR partition patterns as a C-style table (each line is one 4x4 pattern):
+Here are the UASTC HDR partition pattern shapes as a C-style table (each line contains one 4x4 pattern):
 
 ```
  { 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1 },
@@ -163,14 +164,16 @@ Here are the UASTC HDR partition patterns as a C-style table (each line is one 4
  { 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1 }
 ```
 
-Supported ASTC HDR Void-Extent (Solid Color) Blocks
----------------------------------------------------
+Note the BC6H partition patterns are the same as the first 32 2-subset patterns in Microsoft's [BC7 GPU texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format).
 
-See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks). Void-Extent blocks must always use HDR FP16 encoding (i.e. Bit 9, the Dynamic Range flag, must always be 1). The FP16 values cannot be negative, and cannot be NaN or Inf. They are encodable without any loss when transcoded to BC6H mode 14 blocks (i.e. 4-bit weights/partition indices, 16.4 Color Endpoints). In other words, UASTC HDR solid color blocks and the transcoded BC6H solid color blocks will always decode to the same FP16 values.
+UASTC HDR Mode 0: Supported ASTC HDR Void-Extent (Solid Color) Blocks
+---------------------------------------------------------------------
 
-When transcoding HDR Void-Extent blocks to BC6H mode 14, the weight indices should be set to 0, and the Color Endpoints should be set to the nearest blog16 values (see Appendix A below) that represent the FP16 values stored in the void-extent blocks (which is always lossless).
+See [Section 18.23](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc-void-extent-blocks). Void-Extent blocks must always use the HDR FP16 encoding (i.e. Bit 9, the Dynamic Range flag, must always be 1). The FP16 values cannot be negative, NaN or Inf. 
 
-This is UASTC HDR mode #0.
+Solid color ASTC HDR blocks are easily transcodable without any loss to BC6H mode 14 blocks (which uses 4-bit weights and "16.4" Color Endpoints). UASTC HDR Void-Extent blocks and the corresponding transcoded BC6H solid color blocks will always decode to the same FP16 values.
+
+When transcoding HDR Void-Extent blocks to BC6H mode 14, the block's weight indices should all be set to 0, and the Color Endpoints should be set to the nearest BC6H "blog16" values (see Appendix A below) that represent the FP16 values stored in the ASTC HDR void-extent blocks.
 
 Standard ASTC ISE Range Table Reference
 ---------------------------------------
@@ -247,8 +250,8 @@ int8_t ise_range_table[TOTAL_ISE_RANGES][3] =
 };
 ```
 
-Supported 1-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
-------------------------------------------------------------------------
+UASTC HDR Modes 1-16: 1-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
+------------------------------------------------------------------------------------
 
 Here are the single subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR:
 
@@ -271,10 +274,10 @@ UASTC HDR Mode | CEM | Weights ISE Range | Endpoints ISE Range
 15 | 11 | 7 (12 levels) | 20 (256 levels)
 16 | 11 | 8 (16 levels) | 19 (192 levels)
 
-Notes: Because one of these configurations uses quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden. 
+Note: Because one of these configurations (mode 16) uses quantized (less than 256) endpoint values, it's possible for endpoint value quantization error to cause the decoded CEM 11 endpoint vector pairs to be invalid (Inf/Nan) values. These encodings are forbidden in UASTC HDR.
 
-Supported 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
-------------------------------------------------------------------------
+UASTC HDR Modes 17-23: 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
+-------------------------------------------------------------------------------------
 
 Here are the 2-subset ASTC CEM's and corresponding weight/endpoint ISE ranges supported by UASTC HDR. Note in UASTC HDR, both subset's CEM's must be equal (i.e. either both 7 or both 11).
 
@@ -288,14 +291,14 @@ UASTC HDR Mode | CEM | Weights ISE Range | Endpoints ISE Range
 22 | 11 | 1 (3 levels) | 14 (64 levels)
 23 | 11 | 2 (4 levels) | 12 (40 levels)
 
-Notes: Because some of these configurations use quantized (less than 256) endpoint values, it's possible for quantization error to cause the decoded CEM 7/11 endpoints to result in invalid (Inf/Nan) values. These encodings are forbidden.
+Note: Because some of these configurations (modes 20-23) use quantized (less than 256) endpoint values, it's possible for endpoint value quantization error to cause the decoded CEM 7/11 endpoint vector pairs to be invalid (Inf/Nan) values. These encodings are forbidden in UASTC HDR.
 
 1-Subset UASTC HDR->BC6H Transcode Weight Index Translation Tables
 ------------------------------------------------------------------
 
-The rows in this table specify how to convert ASTC weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3 or 4-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values). 
+The rows in this table specify how to convert ASTC HDR weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3 or 4-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values). 
 
-ISE Weight Range | ASTC Weight Index to BC6H Index Conversion Table/Notes
+ISE Weight Range | ASTC HDR Weight Index to BC6H Index Conversion Table/Notes
 ---------------- | ------------------------------------------------------
 1 (3 levels) | [ 0, 8, 15 ]
 2 (4 levels) | [ 0, 5, 10, 15 ]
@@ -306,14 +309,14 @@ ISE Weight Range | ASTC Weight Index to BC6H Index Conversion Table/Notes
 7 (12 levels) | [ 0, 15, 4, 11, 1, 14, 5, 10, 2, 13, 6, 9 ]
 8 (16 levels) | No change
 
-Nearly all supported 1-subset ISE weight ranges can be transcoded to 4-bit weight index BC6H modes, except for blocks using ISE weight range 5 (8 levels), which is transcoded to a 3-bit weight index BC6H mode (with both subsets set to use the same endpoints).
+Nearly all supported 1-subset ISE weight ranges can be transcoded to 1-subset 4-bit weight index BC6H modes, except for blocks using ISE weight range 5 (8 levels), which is transcoded to a 2-subset 3-bit weight index BC6H mode (with the endpoint pairs of both BC6H subsets set to equal vectors, effectively converting the BC6H 2-subset block into a single subset block).
 
 2-Subset UASTC HDR->BC6H Transcode Weight Index Translation Tables
 ------------------------------------------------------------------
 
-The rows in this table specify how to convert ASTC weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values).
+The rows in this table specify how to convert ASTC HDR weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values).
 
-ISE Weight Range | ASTC Weight Index to BC6H Index Conversion Table/Notes
+ISE Weight Range | ASTC HDR Weight Index to BC6H Index Conversion Table/Notes
 ---------------- | ------------------------------------------------------
 1 (3 levels) | [ 0, 4, 7 ]
 2 (4 levels) | [ 0, 2, 5, 7 ]
@@ -324,58 +327,55 @@ ISE Weight Range | ASTC Weight Index to BC6H Index Conversion Table/Notes
 Suggested UASTC HDR->BC6H Transcoding Process
 ---------------------------------------------
 
-- Unpack the ASTC block header, CEM configuration and CEM indices, partition seed index, determine the ISE endpoint range, and ISE decode the endpoints and weights.
+- Unpack the ASTC block header, CEM configuration and CEM indices, partition seed index, determine the ISE endpoint range, and ISE decode the endpoint and weight values. As UASTC HDR is only a subset of full ASTC, this process can be optimized to only handle the subset of ASTC configurations UASTC HDR supports.
 
-The exact way ASTC blocks are encoded is complex and outlined in the ASTC specification. As this is a complex spec, you can also refer to any standard ASTC HDR decoder for how this is done. Alternatively, the reference transcoder library contains a single source file stand-alone C++ header library which can be used as a reference, in transcoder/basisu_astc_helpers.h. See function `unpack_block()`, which unpacks physical ASTC blocks to logical ASTC blocks.
-
-As UASTC HDR is only a subset of full ASTC, this process can be optimized to only handle the subset of ASTC configurations UASTC HDR supports.
+The exact way ASTC blocks are encoded is complex and outlined in the ASTC specification. Alternatively, the reference transcoder library contains a single source file stand-alone C++ header library which can be used as a reference, in transcoder/basisu_astc_helpers.h. See function `unpack_block()`, which unpacks physical ASTC blocks to a high-level logical ASTC block description structure.
 
 - If the block is a void-extent block, decode the FP16 block color. Then encode this solid color block to BC6H mode 14 (4-bit weights, 16.4 endpoints). Set the weights to 0. This is always a lossless operation.
 
-- Otherwise, for 1 or 2 subset blocks, dequantize the block's ISE encoded endpoints, then decode the CEM 7 or 11 endpoints to half-float FP16 values.
+- Otherwise, for 1 or 2 subset blocks, dequantize the block's ISE encoded endpoint values, then decode the CEM 7 or 11 endpoints to half-float endpoint pair RGB vector(s).
 
 - 1 subset blocks typically transcode to BC6H modes 11-14, which use 4-bit weights. (The exception are 1-subset blocks which utilize 8 weight levels, which transcodes to BC6H modes 1-10, with both endpoints set to the same values.) Translate the ASTC weight indices to BC6H weight indices using the "1-Subset UASTC HDR->BC6H Transcode Weight Tables" table above.
 
 - 2 subset blocks transcode to BC6H modes 1-10. Translate the ASTC weight indices to BC6H weight indices using the "2-Subset UASTC HDR->BC6H Transcode Weight Tables" table above. 
 
+The 10-bit ASTC partition seed pattern is converted to a 5-bit BC6H partition pattern using the "UASTC HDR Partition Pattern Table" above. A 10-bit 1D lookup table can be used to accelerate this conversion.
+
 - Each BC6H mode supports a different base quantization level and number of "delta" bits (see the "Transform Inversion for Endpoint Values" section in the [BC6H spec](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)). The reference transcoder chooses the highest precision BC6H mode that can delta encode the ASTC endpoints (which have been fully decoded to FP16 values) with no clamping required. 
 
 If a BC6H mode would require clamping, the next lowest precision mode is tried. In the worse case, the transcoder falls back to BC6H mode 10 (for 2-subsets) or mode 11 (for 1-subsets), which do not use endpoint value delta encoding.
 
-- The 10-bit ASTC partition seed pattern is converted to a 5-bit BC6H partition pattern using the "UASTC HDR Partition Pattern Table" above. A 10-bit 1D lookup table can be used to accelerate this conversion.
-
-- In BC6H, one weight index value in each subset is encoded to the 128-bit output block using 1 less bit. It may be necessary to swap the endpoint values if the MSB of these weights is set. This is a lossless transformation.
+- In BC6H, a weight index value from each subset is encoded to the 128-bit output block using 1 less output bit. (For 2-subset BC6H blocks, the specific weight index that is encoded to 1 less bit depends on the block's partition pattern.) It may be necessary to swap the endpoint values if the MSB of these weights is set. This is a lossless transformation.
 
 Appendix A: Notes on "qlog16" (ASTC HDR) and "blog16" (BC6H) Endpoint Values
 ----------------------------------------------------------------------------
 
 This document, as well as the reference encoder and transcoder, uses two custom terms derived from the ASTC and BC6H specifications:
 
-- ASTC HDR "qlog16" values: This is ASTC HDR's internal 16-bit pseudo-logarithmic endpoint representation. During ASTC HDR decoding, these internal values (which are 12-bits after CEM decoding) are dequantized to 16-bits, linearly interpolated and these 16-bit results are converted to half float values using a standard function. They are equivalent to the "C" values in [Section 18.19. Weight Application](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc_weight_application). These values are converted to half float FP16 values (Cf) using the procedure outlined in this section.
+- ASTC HDR "qlog16" values: This is ASTC HDR's internal 16-bit pseudo-logarithmic endpoint representation. During ASTC HDR decoding, these internal values (which are 12-bits after CEM decoding) are dequantized to 16-bits, linearly interpolated, and then these 16-bit results are converted to half float output values ("Cf" in the ASTC specification) using a standard function to determine the FP16 exponent and mantissa values. They are equivalent to the "C0" and "C1" values in [Section 18.19. Weight Application](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#astc_weight_application). 
 
-More details: Internally in ASTC HDR decoding, the 12-bit endpoint C0 and C1 values ("blog12") are shifted left by 4 bits, then interpolation occurs, then the interpolated value C (which this UASTC HDR spec calls "qlog16") is converted to FP16: "In HDR mode, the color components from each endpoint, C0 and C1, are initially shifted left 4 bits to become 16-bit integer values and these are interpolated in the same way as LDR. The 16-bit value C is then decomposed into the top five bits, E, and the bottom 11 bits M, which are then processed and recombined with E to form the final value Cf."
+During transcoding to BC6H, the ASTC HDR endpoint vector pairs must be converted from qlog16 values to half float FP16 values in the same way a ASTC HDR decoder does, so they can be converted to BC6H "blog16" values (and then potentially further quantized as needed by the chosen BC6H mode).
 
-During transcoding to BC6H, the ASTC HDR endpoint values must be converted from qlog16 values to half float FP16 values in the same way a ASTC HDR decoder does, so they can be converted to BC6H "blog16" values (and then potentially further quantized as needed by the chosen BC6H mode).
+- BC6H "blog16" values: These are 16-bit endpoint values which have been dequantized (using function `unquantize()` in the [BC6H documentation](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)), then interpolated (using function `generate_palette_unquantized()`). These values can then be converted to half float output values using function `finish_unquantize()`.
 
-- BC6H "blog16" values: These are 16-bit endpoint values which have been dequantized (using function `unquantize()` in the [BC6H documentation](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)), then interpolated (using function `generate_palette_unquantized()`). These values can then be converted to half float values using function `finish_unquantize()`.
-
-The BC6H spec defines how to convert blog16 values to FP16, but importantly it does not specify how to convert FP16 values to blog16 (the inverse). This is necessary during transcoding from UASTC HDR. The following inverse function is utilized by the reference transcoder:
+The BC6H spec defines how to convert internal blog16 values to FP16, but importantly it does not specify how to convert FP16 values to blog16 (the inverse). This is necessary during transcoding from UASTC HDR to BC6H. The following inverse function is utilized by the reference transcoder:
 
 ```
+typedef uint16_t half_float;
 uint32_t bc6h_half_to_blog(half_float h, uint32_t num_bits)
 {
     return (h * 64 + 30) / (31 * (1 << (16 - num_bits)));
 }
 ```
 
-`num_bits` may range from 6 to 16 (depending on the BC6H mode). half_float is uint16_t (i.e. the half float values reinterpreted as an unsigned short integer).
+`num_bits` may range from 6 to 16, depending on the BC6H mode. half_float is uint16_t (i.e. the half float value's bits reinterpreted as an unsigned short integer).
 
-- The way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values slightly differ. ASTC HDR's interpolation "is a considerably closer approximation to a logarithmic space than simple 16-bit interpolation" vs. BC6H's. Also, the interpolant values (derived from the block texel weight indices) used by each format can slightly differ. UASTC HDR encoders can work around these differences to minimize overall ASTC HDR+transcoded BC6H error.
+- Note the way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values slightly differ. ASTC HDR's interpolation "is a considerably closer approximation to a logarithmic space than simple 16-bit interpolation" vs. BC6H's. Also, the interpolant values (derived from the block texel weight indices) used by each format can slightly differ. UASTC HDR encoders can work around these differences to minimize the overall ASTC HDR+transcoded BC6H error.
 
 Appendix B: Example UASTC HDR Encoded and Transcoded BC6H Blocks
 ----------------------------------------------------------------
 
-This appendix has, for each of the 24 supported ASTC HDR configurations (or UASTC HDR modes), 2 encoded example ASTC and corresponding transcoded BC6H blocks. Each block is 16 bytes, or 128-bits, and each is encoded according to the ASTC and BC6H specifications.
+This appendix has, for each of the 24 supported ASTC HDR configurations (or UASTC HDR modes), 2 encoded example ASTC HDR and corresponding transcoded BC6H blocks. Each block is 16 bytes, or 128-bits, and each is encoded according to the ASTC and BC6H specifications.
 
 See example/example.cpp, function `block_unpack_and_transcode_example()` in the Basis Universal library for a simple C++ example of how to unpack these physical ASTC HDR blocks to logical blocks, and how to use the built-in BC6H transcoder to transcode these blocks.
 
@@ -701,6 +701,33 @@ External References
 
 [Khronos Data Format Specification v1.2 rev 1](https://registry.khronos.org/DataFormat/specs/1.2/dataformat.1.2.pdf) - See Chapter 23
 
+[Khronos OES_texture_compression_astc](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/OES/OES_texture_compression_astc.txt)
+
 [Microsoft BC6H Texture Format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)
 
-[OES_texture_compression_astc](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/OES/OES_texture_compression_astc.txt)
+Tools
+-----
+
+[AMD Compressonator github repo](https://github.com/GPUOpen-Tools/compressonator)
+
+[ARM astc-encoder github repo](https://github.com/ARM-software/astc-encoder)
+
+[Intel ispc Texture Compressor github repo](https://github.com/GameTechDev/ISPCTextureCompressor)
+
+[Microsoft DirectXTex github repo](https://github.com/microsoft/DirectXTex)
+
+[Khronos KTX-Software github repo](https://github.com/KhronosGroup/KTX-Software)
+
+[bcdec - Small header-only C library to decompress any BC compressed image](https://github.com/iOrange/bcdec)
+
+Papers/Further Reading
+----------------------
+
+["Adaptive Scalable Texture Compression" by Nystad et al.](https://www.cs.cmu.edu/afs/cs/academic/class/15869-f11/www/readings/nystad12_astc.pdf)
+
+["ASTC: The Future of Texture Compression" by Tom Olson](https://armkeil.blob.core.windows.net/developerbackupapr/Files/pdf/graphics-and-multimedia/ASTC-GDC2013.pdf)
+
+["Understanding BCn Texture Compression Formats" by Nathan Reed](https://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/)
+
+["Compressed GPU texture formats – a review and compute shader decoders – part 3/3"](https://themaister.net/blog/2021/08/29/compressed-gpu-texture-formats-a-review-and-compute-shader-decoders-part-3-3/)
+
