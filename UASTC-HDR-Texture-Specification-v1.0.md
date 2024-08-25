@@ -59,9 +59,9 @@ ASTC HDR features supported:
 - For CEM 7, all encoding modes (or "submodes" in this document) (0-5) are supported. For CEM 11, all submodes (0-7) and the "direct" encoding are supported. (See [18.15 - HDR Endpoint Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_hdr_endpoint_decoding).)
 
 Forbidden ASTC HDR features:
-- No 3 or 4 partitions, no other CEM modes, no dual plane, and no weight grid upsampling (ASTC weight infill).
+- No 3 or 4 partitions, no other CEM modes, no dual plane, and no weight grid upsampling (ASTC weight infill)
 - Any other ASTC HDR feature, or unsupported ISE endpoint/weight range configuration
-- Any ASTC HDR CEM 7/11 encoded endpoint values, when dequantized and decoded by the ASTC HDR CEM 7 or 11 decoder to endpoint RGB vector pairs, would decode to FP16 Inf or NaN half-float values, are forbidden.
+- Any ASTC HDR CEM 7/11 encoded endpoint values, when dequantized and decoded by the ASTC HDR CEM 7 or 11 decoder to endpoint RGB vector pairs, would decode to FP16 Inf or NaN half-float values, are forbidden
 
 Summary of Transcoding to BC6H
 ------------------------------
