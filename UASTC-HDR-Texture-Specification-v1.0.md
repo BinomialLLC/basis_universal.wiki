@@ -122,7 +122,9 @@ UASTC HDR Pattern Index | ASTC Pattern Seed Index | BC6H Partition Index | Inver
 25 | 359 | 26 | 0
 26 | 246 | 29 | 1 
 
-Note: When the "Invert Subsets Flag" is 1, it means the BC6H subset index (from the [BC6H Partition Set tables](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)) should be inverted to derive the ASTC HDR subset index.
+Notes: When the "Invert Subsets Flag" is 1, it means the BC6H subset index (from the [BC6H Partition Set tables](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)) should be inverted to derive the ASTC HDR subset index.
+
+ASTC's procedural partition pattern generator can output the same patterns given different seed values. Importantly, **only the above ASTC partition pattern seed values are supported by UASTC HDR.**
 
 Here are the { ASTC seed index, BC6H partition index, invert flag } entries as a C-style table:
 
