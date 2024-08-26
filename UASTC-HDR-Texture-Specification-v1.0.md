@@ -340,7 +340,7 @@ The exact way ASTC blocks are encoded is complex and outlined in the ASTC specif
 
 - Otherwise, for 1 or 2 subset blocks, dequantize the block's ISE encoded endpoint values, then decode the CEM 7 or 11 endpoints to half-float endpoint pair RGB vector(s).
 
-- 1 subset blocks typically transcode to BC6H modes 11-14, which use 4-bit weights. (The exception are 1-subset ASTC HDR blocks which utilize 8 weight levels, which transcodes to the 2-subset BC6H modes 1-10, with the 3-bit weights copied unchanged, and with both BC6H subsets set to the same endpoint pair vectors.) Translate the ASTC weight indices to BC6H weight indices using the "1-Subset UASTC HDR->BC6H Transcode Weight Tables" table above.
+- 1 subset blocks typically transcode to BC6H modes 11-14, which use 4-bit weights. Translate the ASTC weight indices to BC6H weight indices using the "1-Subset UASTC HDR->BC6H Transcode Weight Tables" table above. The one exception are 1-subset ASTC HDR blocks which utilize 8 weight levels, which transcode to 2-subset BC6H modes 1-10, with the 3-bit weights translated to BC6H weights unchanged, and with both BC6H subsets set to the same endpoint pair vectors (effectively turning the 2-subset BC6H block into a single subset). 
 
 - 2 subset blocks transcode to BC6H modes 1-10. Translate the ASTC weight indices to BC6H weight indices using the "2-Subset UASTC HDR->BC6H Transcode Weight Tables" table above. 
 
