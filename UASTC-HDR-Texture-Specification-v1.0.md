@@ -43,7 +43,7 @@ Note it is possible to encode high quality UASTC HDR without using [Principle Co
 Summary of UASTC HDR
 --------------------
 
-UASTC HDR is a simpler ASTC HDR subset designed to be relatively easy to encode and rapidly transcode to BC6H:
+UASTC HDR is a simplified ASTC HDR subset designed to be relatively easy to encode and compatible with rapid transcoding directly to BC6H:
 
 - Only 4x4 texel blocks, so it's always 8-bits texel. (ASTC supports several larger block sizes and lower bitrates, but BC6H doesn't.)
 - Only HDR ASTC blocks. (LDR blocks are permitted in full ASTC HDR textures, but are not permitted in UASTC HDR textures. BC6H is always HDR.)
