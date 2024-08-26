@@ -1691,3 +1691,8 @@ https://docs.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-program
 https://github.com/ARM-software/astc-encoder/blob/master/Docs/FormatOverview.md
 
 https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt
+
+----------------
+
+This non-copyrighted, Public Domain document was written by Richard Geldreich Jr., Binomial LLC. See the "Public Domain Declaration" above.
+
