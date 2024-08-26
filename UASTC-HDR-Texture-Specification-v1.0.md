@@ -76,7 +76,7 @@ Otherwise, the CEM 7 or 11 ISE encoded subset endpoint values are dequantized (s
 
 The [BC6H mode](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format) (which ranges from 1-14, where 1-10 are 1 subset modes and 11-14 are 2 subsets modes) is determined by finding the highest precision BC6H mode that can delta encode without clamping the ASTC HDR endpoint vector pair(s) decoded to FP16. 
 
-The 16 ASTC HDR texel weight indices are directly translated to BC6H's weight indices by using small standardized 1D lookup tables (which are documented below). For 2 subset blocks, the 10-bit ASTC partition pattern index is translated to one of the 27 BC6H patterns using a small standardized 1D lookup table (also below).
+The 16 ASTC HDR texel weight indices are directly translated to BC6H's weight indices by using small standardized 1D lookup tables (which are documented below). For 2 subset blocks, the 10-bit ASTC partition pattern seed index is translated to one of the 27 BC6H patterns using a small standardized 1D lookup table (also below).
 
 UASTC HDR->BC6H is typically lossy (except for solid color blocks). However, with a good encoder, the extra error introduced by transcoding to BC6H is typically a fraction of a dB PSNR (in 16-bit half-float space, with the FP16 values interpreted as uint16_t's). An encoder that simultaneously tracks both UASTC HDR and transcoded BC6H error can minimize any extra error introduced when transcoding to BC6H. Because some BC6H and ASTC HDR weight interpolants slightly differ, an encoder can also choose to not utilize some ASTC weights in a block in order to minimize overall block error after transcoding.
 
