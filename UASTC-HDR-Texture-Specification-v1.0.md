@@ -225,7 +225,7 @@ int8_t ise_range_table[TOTAL_ISE_RANGES][3] =
     //b  t  q
     //2  3  5    // rng    ise_index    notes
 
-    // Note: These ranges by be utilized by only ASTC weights.
+    // Note: These ranges can be utilized by only ASTC weights.
     { 1, 0, 0 }, // 0..1   0            min weight ISE index
     { 0, 1, 0 }, // 0..2   1
     { 2, 0, 0 }, // 0..3   2
