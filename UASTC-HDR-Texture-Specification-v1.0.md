@@ -360,7 +360,7 @@ This document, as well as the reference encoder and transcoder, uses two custom 
 
 During transcoding to BC6H, the ASTC HDR endpoint vector pairs must be converted from qlog16 values to FP16 values in the same way a ASTC HDR decoder does, so they can be converted to BC6H "blog16" values (and then potentially further quantized as needed by the chosen BC6H mode).
 
-- BC6H "blog16" values: These are 16-bit endpoint values which have been dequantized (using function `unquantize()` in the [BC6H documentation](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)), then interpolated (using function `generate_palette_unquantized()`). These values can then be converted to half float output values using function `finish_unquantize()`.
+- BC6H "blog16" values: These are 16-bit endpoint values which have been dequantized (using function `unquantize()` in the [BC6H documentation](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format)), then interpolated (using function `generate_palette_unquantized()`). These values can then be converted to FP16 output values using function `finish_unquantize()`.
 
 The BC6H spec defines how to convert internal blog16 values to FP16, but importantly it does not specify how to convert FP16 values to blog16 (the inverse). This is necessary during transcoding from UASTC HDR to BC6H. The following inverse function is utilized by the reference transcoder:
 
@@ -372,7 +372,7 @@ uint32_t bc6h_half_to_blog(half_float h, uint32_t num_bits)
 }
 ```
 
-`num_bits` may range from 6 to 16, depending on the BC6H mode. half_float is uint16_t (i.e. the half float value's bits reinterpreted as an unsigned short integer).
+`num_bits` may range from 6 to 16, depending on the BC6H mode. half_float is uint16_t (i.e. the half float/FP16's value's bits reinterpreted as an unsigned short integer).
 
 - Note the way BC6H and ASTC HDR internally interpolate blog16 vs. qlog16 values slightly differ. ASTC HDR's interpolation "is a considerably closer approximation to a logarithmic space than simple 16-bit interpolation" vs. BC6H's. Also, the interpolant values (derived from the block texel weight indices) used by each format can slightly differ. UASTC HDR encoders can work around these differences to minimize the overall ASTC HDR+transcoded BC6H error.
 
