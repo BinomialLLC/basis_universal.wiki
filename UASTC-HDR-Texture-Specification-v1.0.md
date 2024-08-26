@@ -290,7 +290,7 @@ UASTC HDR Mode | CEM | Weights ISE Range | Endpoints ISE Range
 --- | --- | ----------------- | -------------------
 17 | 7 | 1 (3 levels) | 20 (256 levels)
 18 | 7 | 2 (4 levels) | 20 (256 levels)
-19 | 7 | 3 (5 levels) | 19 (256 levels)
+19 | 7 | 3 (5 levels) | 19 (192 levels)
 20 | 7 | 4 (6 levels) | 17 (128 levels)
 21 | 7 | 5 (8 levels) | 15 (80 levels)
 22 | 11 | 1 (3 levels) | 14 (64 levels)
