@@ -738,3 +738,4 @@ Papers/Further Reading
 
 ["Compressed GPU texture formats – a review and compute shader decoders – part 3/3"](https://themaister.net/blog/2021/08/29/compressed-gpu-texture-formats-a-review-and-compute-shader-decoders-part-3-3/)
 
+["High Dynamic Range Image Encodings" by Greg Ward](http://www.anyhere.com/gward/hdrenc/hdr_encodings.html)
