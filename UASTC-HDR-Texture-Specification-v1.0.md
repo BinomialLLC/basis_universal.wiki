@@ -61,7 +61,7 @@ Forbidden ASTC HDR features:
 - No 3 or 4 partitions, no other CEM modes, no dual plane, and no weight grid upsampling (ASTC weight infill).
 - Any combination of ISE endpoint/weight ranges not listed in this specification (i.e. only ISE endpoint/weight configurations supported by UASTC HDR modes 1-23 are supported).
 - Any ASTC HDR CEM 7/11 encoded endpoint values, when dequantized and decoded by the ASTC HDR CEM 7 or 11 decoder to endpoint RGB vector pairs, would decode to FP16 Inf or NaN half-float values, are forbidden. (BC6H supports floating point denormalization, but it doesn't support Inf (infinity) and NaN (not a number) values.)
-- Only 27 specific ASTC HDR partition pattern seed values are supported, and any other seed values are forbidden even if they would decode to one of the common UASTC HDR partition patterns. (See the UASTC HDR partition pattern table below.)
+- Only 27 specific ASTC HDR partition pattern seed values are supported. Any other (redundant) seed values are forbidden, even if they would still decode to one of the common UASTC HDR partition patterns. (See the UASTC HDR partition pattern table below.)
 
 Summary of Transcoding to BC6H
 ------------------------------
