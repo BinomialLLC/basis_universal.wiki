@@ -1,0 +1,135 @@
+Here are some example .HDR/.EXR images compressed to UASTC HDR (8 bits/texel) .KTX2 files. Most were compressed using the default options (UASTC HDR level 1). The .KTX2 output was then transcoded to ASTC HDR and BC6H, then uncompressed to .EXR using software decoders. These HDR files were then [Reinhard tonemapped](https://en.wikipedia.org/wiki/Tone_mapping) for easy display on standard webpages and saved to 24-bit .PNG's.
+
+Compression timings are from an ASUS Zenbook 14X, Raptor Lake, Core i7 13700H. Quality statistics are FP16 avg. RGB (i.e. standard RGB average PSNR's, with the decoded output half-float bits interpreted as unsigned int16_t's) -- higher is better.
+
+Command line:
+
+```
+basisu -stats image.exr
+basisu image.ktx2
+basisu -tonemap image_hdr_unpacked_rgb_BC6H_face_0_layer_0000.exr
+basisu -tonemap image_hdr_unpacked_rgb_ASTC_HDR_RGBA_face_0_layer_0000.exr
+```
+
+## Desk.exr
+
+```
+Dimensions: 644x874
+Compression time: .371 seconds
+ASTC: PSNR: 50.539391 dB
+BC6H: PSNR: 50.529366 dB
+UASTC HDR Level 1
+```
+
+Tonemap exposure scale: x1
+
+- Tonemapped ASTC HDR:  
+![image](https://github.com/user-attachments/assets/b96fb10d-2cf8-4e7f-95aa-04a8476be4f8)
+
+- Tonemapped BC6H:  
+![image](https://github.com/user-attachments/assets/9d55fc08-75c1-42e5-a704-08364fd0e1a9)
+
+## Desk.exr - UASTC HDR Level 4, uber mode
+
+```
+Dimensions: 644x874
+Compression time: 20.647 seconds
+ASTC: PSNR: 51.254608 dB
+BC6H: PSNR: 51.234970 dB
+UASTC HDR Level 4
+```
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/45457900-b482-4b8c-a33c-eaeefb50bc19)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/4dee1ce9-f942-48e4-bb4f-7df3bba3b503)
+
+
+## CandleGlass.exr
+
+```
+Dimensions: 1000x810
+Compression time: 1.989 seconds
+ASTC: PSNR: 60.459099 dB
+BC6H: PSNR: 60.397514 dB
+UASTC HDR Level 1
+```
+
+Tonemap exposure scale: x4
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/6a9a5baa-b419-4c72-9e48-14f059f8235f)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/ece1a332-1392-4e20-8d6c-f4f571db24be)
+
+## office.hdr
+
+```
+Dimensions: 2000x1312
+Compression time: 1.777 seconds
+ASTC PSNR: 60.984371 dB
+BC6H PSNR: 60.851002 dB
+UASTC HDR Level 1
+```
+
+- Tonemapped ASTC HDR:  
+![image](https://github.com/user-attachments/assets/b41e396a-7315-4bc9-a2e4-614bb2a233fd)
+
+- Tonemapped BC6H:  
+![image](https://github.com/user-attachments/assets/c887d2c9-4fa6-401f-ba0e-77b46fcd7187)
+
+## yucca.exr
+
+```
+Dimensions: 1296x972
+Compression time: .765 seconds
+ASTC PSNR: 53.553314 dB
+BC6H PSNR: 53.533680 dB
+UASTC HDR Level 1
+```
+
+Tonemap exposure scale: x1
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/99102f23-afc8-49de-b5a9-7540ea7cf253)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/6e75757f-7cb1-4484-b055-c717f1752387)
+
+## memorial.exr
+
+```
+Dimensions: 512x768
+Compression time: .235 seconds
+ASTC PSNR: 53.896767 dB
+BC6H PSNR: 53.877651 dB
+UASTC HDR Level 1
+```
+
+Tonemap exposure scale: x4
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/b09ab913-f223-48e0-b502-57458a6fb368)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/3160ee0a-239f-4e6b-b67e-5d01353a16bd)
+
+## MtTamWest.exr, UASTC HDR Level 3
+
+```
+Dimensions: 1214x732
+Compression time: 3.163 seconds
+ASTC PSNR: 54.267570 dB
+BC6H PSNR: 54.253075 dB
+```
+
+Tonemap exposure scale: x4
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/6ae95477-3621-47b9-8957-d8a2553392fd)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/7bde338d-8aa3-4e13-96b0-0d566d194172)
+
