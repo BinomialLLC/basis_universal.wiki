@@ -32,7 +32,7 @@ Note GPURealTimeBC6H compares well to [Intel's ispc ASTC HDR encoder](https://gi
 Public Domain Declaration
 -------------------------
 
-The UASTC HDR specification is explicitly not copyrighted by any entity. It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby waives all claim of copyright (economic and moral) in this work and immediately places it in the Public Domain; it may be used, deployed, implemented or distributed in any manner whatsoever without further attribution or notice to the creator.
+The **UASTC HDR specification is explicitly not copyrighted by any entity**. It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby waives all claim of copyright (economic and moral) in this work and immediately places it in the Public Domain; it may be used, deployed, implemented or distributed in any manner whatsoever without further attribution or notice to the creator.
 
 In jurisdictions where this declaration does not apply, the [The CC0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/) applies.
 
