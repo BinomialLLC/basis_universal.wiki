@@ -24,10 +24,10 @@ BC6H: PSNR: 50.529366 dB
 
 Tonemap exposure scale: x1
 
-- Tonemapped ASTC HDR:  
+- ASTC HDR:  
 ![image](https://github.com/user-attachments/assets/b96fb10d-2cf8-4e7f-95aa-04a8476be4f8)
 
-- Tonemapped BC6H:  
+- BC6H:  
 ![image](https://github.com/user-attachments/assets/9d55fc08-75c1-42e5-a704-08364fd0e1a9)
 
 ## Desk.exr, UASTC HDR Level 4, -hdr_uber_mode
@@ -73,10 +73,10 @@ BC6H PSNR: 60.851002 dB
 UASTC HDR Level 1
 ```
 
-- Tonemapped ASTC HDR:  
+- ASTC HDR:  
 ![image](https://github.com/user-attachments/assets/b41e396a-7315-4bc9-a2e4-614bb2a233fd)
 
-- Tonemapped BC6H:  
+- BC6H:  
 ![image](https://github.com/user-attachments/assets/c887d2c9-4fa6-401f-ba0e-77b46fcd7187)
 
 ## yucca.exr, UASTC HDR Level 1
