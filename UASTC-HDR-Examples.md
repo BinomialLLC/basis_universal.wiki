@@ -135,3 +135,21 @@ Tonemap exposure scale: x4
 - BC6H:  
 ![image](https://github.com/user-attachments/assets/7bde338d-8aa3-4e13-96b0-0d566d194172)
 
+## BarHarborSunrise.exr (resampled by .75 with a box filter for GitHub, before compression), UASTC Level 3
+
+```
+Dimensions: 3216x1809
+Compression time: 26.018 seconds
+ASTC PSNR: 54.267570 dB
+BC6H PSNR: 54.253075 dB
+```
+
+Note: Level 1 compression time is 4.123 seconds, and level 0 is 2.188 seconds.
+
+Tonemap exposure scale: x1
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/c4d05efc-e8af-4a56-b48a-0e609c85f5b9)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/ae1c25a8-c7d4-41ab-b802-67042629a1be)
