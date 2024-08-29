@@ -11,14 +11,13 @@ basisu -tonemap image_hdr_unpacked_rgb_BC6H_face_0_layer_0000.exr
 basisu -tonemap image_hdr_unpacked_rgb_ASTC_HDR_RGBA_face_0_layer_0000.exr
 ```
 
-## Desk.exr
+## Desk.exr, UASTC HDR Level 1
 
 ```
 Dimensions: 644x874
 Compression time: .371 seconds
 ASTC: PSNR: 50.539391 dB
 BC6H: PSNR: 50.529366 dB
-UASTC HDR Level 1
 ```
 
 Tonemap exposure scale: x1
@@ -29,14 +28,13 @@ Tonemap exposure scale: x1
 - Tonemapped BC6H:  
 ![image](https://github.com/user-attachments/assets/9d55fc08-75c1-42e5-a704-08364fd0e1a9)
 
-## Desk.exr - UASTC HDR Level 4, uber mode
+## Desk.exr, UASTC HDR Level 4, -hdr_uber_mode
 
 ```
 Dimensions: 644x874
 Compression time: 20.647 seconds
 ASTC: PSNR: 51.254608 dB
 BC6H: PSNR: 51.234970 dB
-UASTC HDR Level 4
 ```
 
 - ASTC HDR:  
@@ -46,14 +44,13 @@ UASTC HDR Level 4
 ![image](https://github.com/user-attachments/assets/4dee1ce9-f942-48e4-bb4f-7df3bba3b503)
 
 
-## CandleGlass.exr
+## CandleGlass.exr, UASTC HDR Level 1
 
 ```
 Dimensions: 1000x810
 Compression time: 1.989 seconds
 ASTC: PSNR: 60.459099 dB
 BC6H: PSNR: 60.397514 dB
-UASTC HDR Level 1
 ```
 
 Tonemap exposure scale: x4
@@ -64,7 +61,7 @@ Tonemap exposure scale: x4
 - BC6H:  
 ![image](https://github.com/user-attachments/assets/ece1a332-1392-4e20-8d6c-f4f571db24be)
 
-## office.hdr
+## office.hdr, UASTC HDR Level 1
 
 ```
 Dimensions: 2000x1312
@@ -80,14 +77,13 @@ UASTC HDR Level 1
 - Tonemapped BC6H:  
 ![image](https://github.com/user-attachments/assets/c887d2c9-4fa6-401f-ba0e-77b46fcd7187)
 
-## yucca.exr
+## yucca.exr, UASTC HDR Level 1
 
 ```
 Dimensions: 1296x972
 Compression time: .765 seconds
 ASTC PSNR: 53.553314 dB
 BC6H PSNR: 53.533680 dB
-UASTC HDR Level 1
 ```
 
 Tonemap exposure scale: x1
@@ -98,7 +94,7 @@ Tonemap exposure scale: x1
 - BC6H:  
 ![image](https://github.com/user-attachments/assets/6e75757f-7cb1-4484-b055-c717f1752387)
 
-## memorial.exr
+## memorial.exr, UASTC HDR Level 1
 
 ```
 Dimensions: 512x768
