@@ -1,4 +1,6 @@
-Here are some example .HDR/.EXR images compressed to [UASTC HDR (8 bits/texel) .KTX2 files](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-Texture-Specification-v1.0). Most were compressed using the default options (UASTC HDR level 1). The .KTX2 output was then transcoded to ASTC HDR and BC6H, then uncompressed to .EXR using software decoders. These HDR files were then [Reinhard tonemapped](https://en.wikipedia.org/wiki/Tone_mapping) for easy display on standard webpages and saved to 24-bit .PNG's.
+Here are some example .HDR/.EXR images compressed to [UASTC HDR (8 bits/texel) .KTX2 files](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-Texture-Specification-v1.0). Most were compressed using the default options (UASTC HDR level 1). The .KTX2 output was then transcoded to BC6H, then the ASTC HDR and BC6H textures were uncompressed to half-float .EXR using software decoders. 
+
+These HDR files were then [Reinhard tonemapped](https://en.wikipedia.org/wiki/Tone_mapping) at various exposures for easy display on standard webpages and saved to 24-bit .PNG's.
 
 Compression timings are from an ASUS Zenbook 14X, Raptor Lake, Core i7 13700H. Quality statistics are FP16 avg. RGB (i.e. standard RGB average PSNR's, with the decoded output half-float bits interpreted as unsigned int16_t's) -- higher is better.
 
