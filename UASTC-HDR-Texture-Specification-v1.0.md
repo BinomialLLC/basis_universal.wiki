@@ -55,7 +55,7 @@ ASTC HDR features supported:
 - 1 subset/partition blocks utilizing either ASTC CEM 7 (HDR RGB, base+scale) or 11 (HDR RGB, direct) (only). 
 - 2 subset/partition blocks with 27 possible common partition patterns (out of 32 possible for BC6H). Only those patterns in common between both BC6H and ASTC HDR are supported. Each subset can use either CEM 7 or 11 (only). Both subsets must use the same CEM index.
 
-- For CEM 7, all encoding modes (or "submodes" in this document) (0-5) are supported. For CEM 11, all submodes (0-7) and the "direct" encoding are supported. (See [18.15 - HDR Endpoint Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_hdr_endpoint_decoding).)
+- For CEM 7, all RGB endpoint encoding modes (or "submodes" in this document) (0-5) are supported. For CEM 11, all submodes (0-7) and the "direct" encoding are supported. (See [18.15 - HDR Endpoint Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_hdr_endpoint_decoding).)
 
 Forbidden ASTC HDR features:
 - No 3 or 4 partitions, no other CEM modes, no dual plane, and no weight grid upsampling (ASTC weight infill).
