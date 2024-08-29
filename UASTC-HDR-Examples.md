@@ -39,6 +39,8 @@ ASTC: PSNR: 51.254608 dB
 BC6H: PSNR: 51.234970 dB
 ```
 
+Tonemap exposure scale: x1
+
 - ASTC HDR:  
 ![image](https://github.com/user-attachments/assets/45457900-b482-4b8c-a33c-eaeefb50bc19)
 
@@ -72,6 +74,8 @@ ASTC PSNR: 60.984371 dB
 BC6H PSNR: 60.851002 dB
 UASTC HDR Level 1
 ```
+
+Tonemap exposure scale: x4
 
 - ASTC HDR:  
 ![image](https://github.com/user-attachments/assets/b41e396a-7315-4bc9-a2e4-614bb2a233fd)
