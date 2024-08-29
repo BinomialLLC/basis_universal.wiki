@@ -301,8 +301,8 @@ Note: Because some of these configurations (modes 20-23) use quantized (less tha
 
 The rows in this table specify how to convert ASTC HDR weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3 or 4-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values). 
 
-ISE Weight Range | ASTC HDR Weight Index to BC6H Index Conversion Table/Notes
----------------- | ------------------------------------------------------
+ISE Weight Range | ASTC HDR Weight Index to BC6H Weight Index Conversion Table/Notes
+---------------- | -----------------------------------------------------------------
 1 (3 levels) | [ 0, 8, 15 ]
 2 (4 levels) | [ 0, 5, 10, 15 ]
 3 (5 levels) | [ 0, 4, 7, 11, 15 ]
@@ -319,8 +319,8 @@ Nearly all supported 1-subset ISE weight ranges can be transcoded to 1-subset 4-
 
 The rows in this table specify how to convert ASTC HDR weight indices (which are encoded and do not always correspond to monotonically increasing interpolant weights, see [Section 18.16 - Weight Decoding](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#_weight_decoding)) to 3-bit BC6H weight indices (which do always correspond to monotonically increasing interpolant values).
 
-ISE Weight Range | ASTC HDR Weight Index to BC6H Index Conversion Table/Notes
----------------- | ------------------------------------------------------
+ISE Weight Range | ASTC HDR Weight Index to BC6H Weight Index Conversion Table/Notes
+---------------- | -----------------------------------------------------------------
 1 (3 levels) | [ 0, 4, 7 ]
 2 (4 levels) | [ 0, 2, 5, 7 ]
 3 (5 levels) | [ 0, 2, 4, 5, 7 ]
