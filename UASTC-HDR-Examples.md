@@ -94,10 +94,10 @@ BC6H: PSNR: 60.397514 dB
 
 Tonemap exposure scale: x0.0625
 
-ASTC HDR:  
+- ASTC HDR:  
 ![image](https://github.com/user-attachments/assets/547c8728-0a1d-440d-91fe-2fe759abe831)
 
-BC6H:  
+- BC6H:  
 ![image](https://github.com/user-attachments/assets/622b0d25-d0bb-42ea-9aed-0f337b82441d)
 
 Tonemap exposure scale: x4
@@ -110,10 +110,10 @@ Tonemap exposure scale: x4
 
 Tonemap exposure scale: x32
 
-ASTC HDR:  
+- ASTC HDR:  
 ![image](https://github.com/user-attachments/assets/c475b98a-914a-4642-bde8-201d412f68c1)
 
-BC6H:  
+- BC6H:  
 ![image](https://github.com/user-attachments/assets/9dc70ad0-d0bc-4ad7-890f-01b6068e9a83)
 
 ## office.hdr, UASTC HDR Level 1
