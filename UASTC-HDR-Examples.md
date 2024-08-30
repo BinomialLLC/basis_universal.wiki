@@ -13,6 +13,41 @@ basisu -tonemap image_hdr_unpacked_rgb_BC6H_face_0_layer_0000.exr
 basisu -tonemap image_hdr_unpacked_rgb_ASTC_HDR_RGBA_face_0_layer_0000.exr
 ```
 
+## BarHarborSunrise.exr (resampled by .75 with a box filter for GitHub, before compression), UASTC Level 3
+
+```
+Dimensions: 3216x1809
+Compression time: 26.018 seconds
+ASTC PSNR: 54.267570 dB
+BC6H PSNR: 54.253075 dB
+```
+
+Note: Level 1 compression time is 4.123 seconds, and level 0 is 2.188 seconds.
+
+Tonemap exposure scale: x.25
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/a28e4318-dc87-4972-8e75-8fae076fdbaa)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/05d2f61f-8ced-4a0e-bfb3-300cc049dd2a)
+
+Tonemap exposure scale: x1
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/c4d05efc-e8af-4a56-b48a-0e609c85f5b9)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/ae1c25a8-c7d4-41ab-b802-67042629a1be)
+
+Tonemap exposure scale: x8
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/c3adb249-7eb8-486d-a943-4a4f40a78ca5)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/f64ef74c-5776-4696-8211-16c2518a8cd7)
+
 ## Desk.exr, UASTC HDR Level 1
 
 ```
@@ -134,39 +169,3 @@ Tonemap exposure scale: x4
 
 - BC6H:  
 ![image](https://github.com/user-attachments/assets/7bde338d-8aa3-4e13-96b0-0d566d194172)
-
-## BarHarborSunrise.exr (resampled by .75 with a box filter for GitHub, before compression), UASTC Level 3
-
-```
-Dimensions: 3216x1809
-Compression time: 26.018 seconds
-ASTC PSNR: 54.267570 dB
-BC6H PSNR: 54.253075 dB
-```
-
-Note: Level 1 compression time is 4.123 seconds, and level 0 is 2.188 seconds.
-
-Tonemap exposure scale: x.25
-
-- ASTC HDR:  
-![image](https://github.com/user-attachments/assets/a28e4318-dc87-4972-8e75-8fae076fdbaa)
-
-- BC6H:  
-![image](https://github.com/user-attachments/assets/05d2f61f-8ced-4a0e-bfb3-300cc049dd2a)
-
-Tonemap exposure scale: x1
-
-- ASTC HDR:  
-![image](https://github.com/user-attachments/assets/c4d05efc-e8af-4a56-b48a-0e609c85f5b9)
-
-- BC6H:  
-![image](https://github.com/user-attachments/assets/ae1c25a8-c7d4-41ab-b802-67042629a1be)
-
-Tonemap exposure scale: x8
-
-- ASTC HDR:  
-![image](https://github.com/user-attachments/assets/c3adb249-7eb8-486d-a943-4a4f40a78ca5)
-
-- BC6H:  
-![image](https://github.com/user-attachments/assets/f64ef74c-5776-4696-8211-16c2518a8cd7)
-
