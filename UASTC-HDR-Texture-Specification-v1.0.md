@@ -4,7 +4,7 @@ UASTC HDR is an 8-bits/texel 24 mode constrained subset of the [Khronos lossy AS
 
 Here are [some example compressed images](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-Examples).
 
-Like ASTC HDR, UASTC HDR can also be decoded to various uncompressed HDR formats such as half float, float, or the [RGB_9E5](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_shared_exponent.txt) texture format. On GPU's not supporting either ASTC HDR or BC6H, this can be done using the CPU or a GPU compute shader.
+Like ASTC HDR, UASTC HDR can also be decoded to various uncompressed HDR formats such as half float, float, or the [RGB_9E5](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_shared_exponent.txt) texture format. On GPU's not supporting either ASTC HDR or BC6H, UASTC HDR can be decoded to uncompressed formats using the CPU or with a GPU compute shader.
 
 Fundamentally, BC6H and ASTC HDR are based off similar approaches, making it possible to write encoders for either format that output GPU texture data which can be efficiently transcoded to the other. It's possible to modify existing ASTC HDR and BC6H encoders to support UASTC HDR by limiting them to the standardized feature/partition pattern subset described here. For IP reasons, it's also possible to encode UASTC HDR with the encoder not aware of the BC6H texture format at all. Compute shader UASTC HDR->BC6H transcoders are also possible.
 
