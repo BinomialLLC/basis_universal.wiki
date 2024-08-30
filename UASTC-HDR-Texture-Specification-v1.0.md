@@ -732,6 +732,8 @@ Tools/Libraries
 Papers/Further Reading
 ----------------------
 
+[astc-encoder's ASTC Format Overview](https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md)
+
 ["Adaptive Scalable Texture Compression" by Nystad et al.](https://www.cs.cmu.edu/afs/cs/academic/class/15869-f11/www/readings/nystad12_astc.pdf)
 
 ["ASTC: The Future of Texture Compression" by Tom Olson](https://armkeil.blob.core.windows.net/developerbackupapr/Files/pdf/graphics-and-multimedia/ASTC-GDC2013.pdf)
