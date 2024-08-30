@@ -350,7 +350,7 @@ The exact way ASTC blocks are encoded is complex and outlined in the ASTC specif
 
 If a BC6H mode would require clamping, the next lowest precision mode is tried. In the worse case, the transcoder falls back to BC6H mode 10 (for 2-subsets) or mode 11 (for 1-subsets), which do not use endpoint value delta encoding.
 
-- In BC6H, the first texel's weight index value is encoded to the 128-bit output block using 1 less output bit. For 2-subset BC6H blocks, one of the second subset's weight indices is also encoded to 1 less bit. (Which one depends on the block's partition pattern.) It may be necessary to invert a subset's endpoints, and invert the subset's weight indices, if the MSB of the corresponding weight is set to encode to BC6H. (This is always lossless.)
+- In BC6H, the first texel's weight index value is encoded to the 128-bit output block using 1 less output bit. For 2-subset BC6H blocks, one of the second subset's weight indices is also encoded to 1 less bit. (Which one depends on the block's partition pattern.) It may be necessary to invert a subset's endpoints and weight indices if the MSB of the corresponding weight is set to encode to BC6H. (This is always lossless.)
 
 Appendix A: Notes on "qlog16" (ASTC HDR) and "blog16" (BC6H) Endpoint Values
 ----------------------------------------------------------------------------
