@@ -1,6 +1,6 @@
 Here are some example .HDR/.EXR images compressed to [UASTC HDR (8 bits/texel)](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-Texture-Specification-v1.0) Khronos [.KTX2 files](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html). Many were compressed using the encoder's default options (UASTC HDR level 1). The .KTX2 files were then transcoded to BC6H (no transcoding is needed to ASTC HDR, because UASTC HDR is standard ASTC HDR data), then the ASTC HDR and BC6H textures were uncompressed to half-float .EXR using software decoders. 
 
-These HDR files were then [Reinhard tonemapped](https://en.wikipedia.org/wiki/Tone_mapping) at various exposures for easy display on standard webpages and saved to 24-bit .PNG's. The Reinhard global tonemap function was individually applied to each RGB channel. The tonemapped result was converted to sRGB 8-bits with plain rounding (no dithering).
+These half-float HDR images were then [Reinhard tonemapped](https://en.wikipedia.org/wiki/Tone_mapping) at various exposures for easy display on standard webpages and saved to 24-bit .PNG's. The Reinhard global tonemap function was individually applied to each RGB channel. The tonemapped result was converted to sRGB 8-bits with plain rounding (no dithering).
 
 Compression timings are from an ASUS Zenbook 14X, Raptor Lake, Core i7 13700H. Quality statistics are HDR FP16 avg. RGB (i.e. standard RGB average PSNR's, with the decoded output half-float bits interpreted as unsigned int16_t's) -- higher is better.
 
