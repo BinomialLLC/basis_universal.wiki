@@ -153,3 +153,12 @@ Tonemap exposure scale: x1
 
 - BC6H:  
 ![image](https://github.com/user-attachments/assets/ae1c25a8-c7d4-41ab-b802-67042629a1be)
+
+Tonemap exposure scale: x8
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/c3adb249-7eb8-486d-a943-4a4f40a78ca5)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/f64ef74c-5776-4696-8211-16c2518a8cd7)
+
