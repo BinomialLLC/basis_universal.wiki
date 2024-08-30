@@ -24,7 +24,7 @@ BC6H PSNR: 54.253075 dB
 
 Note: Level 1 compression time is 4.123 seconds, and level 0 is 2.188 seconds.
 
-Tonemap exposure scale: x.25
+Tonemap exposure scale: x0.25
 
 - ASTC HDR:  
 ![image](https://github.com/user-attachments/assets/a28e4318-dc87-4972-8e75-8fae076fdbaa)
