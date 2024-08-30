@@ -161,6 +161,14 @@ BC6H PSNR: 53.877651 dB
 UASTC HDR Level 1
 ```
 
+Tonemap exposure scale: x0.125
+
+- ASTC HDR:  
+![image](https://github.com/user-attachments/assets/01b238f9-9d2c-4023-aa49-dff3a49fe017)
+
+- BC6H:  
+![image](https://github.com/user-attachments/assets/afac7955-9861-4d6a-9ed5-a97630fc6b42)
+
 Tonemap exposure scale: x4
 
 - ASTC HDR:  
