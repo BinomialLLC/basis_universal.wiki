@@ -279,7 +279,7 @@ UASTC HDR Mode | CEM | Weights ISE Range | Endpoints ISE Range
 15 | 11 | 7 (12 levels) | 20 (256 levels)
 16 | 11 | 8 (16 levels) | 19 (192 levels)
 
-Note: Because one of these configurations (mode 16) uses quantized (less than 256) endpoint values, it's possible for endpoint value quantization error to cause the decoded CEM 11 endpoint vector pairs to be invalid (Inf/Nan) values. These encodings are forbidden in UASTC HDR.
+Note: Because one of these configurations (mode 16) uses quantized (less than 256) CEM 7/11 encoded endpoint values, it's possible for endpoint value quantization error to cause the decoded CEM 11 endpoint vector pairs to be invalid (Inf/Nan) values. These encodings are forbidden in UASTC HDR.
 
 UASTC HDR Modes 17-23: 2-Subset ASTC HDR CEM's and ISE Endpoint/Weight Configurations
 -------------------------------------------------------------------------------------
@@ -296,7 +296,7 @@ UASTC HDR Mode | CEM | Weights ISE Range | Endpoints ISE Range
 22 | 11 | 1 (3 levels) | 14 (64 levels)
 23 | 11 | 2 (4 levels) | 12 (40 levels)
 
-Note: Because some of these configurations (modes 20-23) use quantized (less than 256) endpoint values, it's possible for endpoint value quantization error to cause the decoded CEM 7/11 endpoint vector pairs to be invalid (Inf/Nan) values. These encodings are forbidden in UASTC HDR.
+Note: Because some of these configurations (modes 19-23) use quantized (less than 256) CEM 7/11 encoded endpoint values, it's possible for endpoint value quantization error to cause the decoded CEM 7/11 endpoint vector pairs to be invalid (Inf/Nan) values. These encodings are forbidden in UASTC HDR.
 
 1-Subset UASTC HDR->BC6H Transcode Weight Index Translation Tables
 ------------------------------------------------------------------
