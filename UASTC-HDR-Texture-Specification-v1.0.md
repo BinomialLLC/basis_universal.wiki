@@ -68,7 +68,7 @@ Forbidden ASTC HDR features:
 Summary of Transcoding to BC6H
 ------------------------------
 
-To transcode to BC6H, the ASTC block configuration is first decoded from its low-level physical encoding to a higher-level logical representation. This involves examining the ASTC header, decoding the CEM configuration and 10-bit partition pattern seed index, and unpacking the ISE (Integer Sequence Encoding) encoded per-subset endpoints and the 16 texel weights. 
+To transcode to BC6H, the ASTC block configuration is first decoded from its low-level physical encoding to a higher-level logical representation. This involves examining the ASTC header, decoding the CEM configuration and 10-bit partition pattern seed index, and unpacking the ISE (Integer Sequence Encoding) CEM 7/11 encoded endpoint values and the 16 texel weights. 
 
 Void-extent (solid color) blocks are immediately transcoded to solid color BC6H blocks using BC6H mode 14.
 
