@@ -87,7 +87,7 @@ Note the reference BC6H transcoding method described in this specification is on
 UASTC HDR Common Partition Pattern Table
 ----------------------------------------
 
-Here's a visualization of the supported 27 UASTC HDR partition patterns (or shapes). These are the partition patterns in common between ASTC HDR and BC6H. Red pixels indicate ASTC partition/subset 0, and green pixels indicate ASTC partition/subset 1:
+Here's a visualization of the 27 supported UASTC HDR partition patterns (or shapes). These are the partition patterns in common between ASTC HDR and BC6H. Red pixels indicate ASTC partition/subset 0, and green pixels indicate ASTC partition/subset 1:
 
 ![image](https://github.com/user-attachments/assets/f9f96813-dd23-4772-a719-a1169a874a12)
 
