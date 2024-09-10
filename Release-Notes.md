@@ -1,5 +1,19 @@
 ## Release Notes
 
+### 9/10/24 v1.50.0 release notes
+
+- Added UASTC HDR mode to C/C++ encoder and transcoder libraries. (Existing API is unchanged.)
+- Added .EXR (via TinyEXR) and .HDR image file loading support.
+- Added HDR mipmap generation support.
+- Modified WebGL wrappers (in webgl/transcoder/basis_wrappers.cpp) to support UASTC HDR API's.
+- Command line tool now defaults to writing .KTX2 files (previous it defaulted to .basis). Use -basis to get old behavior.
+- Added support for reading and writing .DDS texture files
+- Add simple C++ encoder/transcoder library API examples (in "example" folder)
+- Moved 3rd party code used by encoder to encoder/3rdparty
+- Encoder is now its own library
+- Integrated Android's test ASTC encoder into encoder library (in encoder/3rdparty/andoir_astc_decomp.cpp/.h), tested in HDR mode.
+- More WebGL demo work
+
 ### 2/24/22 v1.16.3 release notes
 
 - Added "SAN" option to CMakeLists.txt, which enables clang's undefined behavior and address sanitizer.
