@@ -15,6 +15,7 @@
 - Integrated Android's test ASTC encoder into encoder library (in encoder/3rdparty/andoir_astc_decomp.cpp/.h), tested in HDR mode.
 - More WebGL demo work
 - Updated CMakeLists.txt file. Building is now done under "build" folder.
+- Added -compare_hdr and -tonemap options
 
 ### 2/24/22 v1.16.3 release notes
 
