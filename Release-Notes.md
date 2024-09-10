@@ -3,7 +3,8 @@
 ### 9/10/24 v1.50.0 release notes
 
 - Added UASTC HDR mode to C/C++ encoder and transcoder libraries. (Existing API is unchanged.)
-- Added .EXR (via TinyEXR) and .HDR image file loading support.
+- Added .EXR (via [TinyEXR](https://github.com/syoyo/tinyexr)) and .HDR image file loading support.
+- Added [.QOI image](https://qoiformat.org/) loading support.
 - Added HDR mipmap generation support.
 - Modified WebGL wrappers (in webgl/transcoder/basis_wrappers.cpp) to support UASTC HDR API's.
 - Command line tool now defaults to writing .KTX2 files (previous it defaulted to .basis). Use -basis to get old behavior.
