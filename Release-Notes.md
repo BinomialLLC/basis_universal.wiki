@@ -3,6 +3,7 @@
 ### 9/10/24 v1.50.0 release notes
 
 - Added UASTC HDR mode to C/C++ encoder and transcoder libraries. (Existing API is unchanged.)
+- We actually had two builds by the release date: a ~40% faster one in UASTC HDR levels 0-1, and the one we released which was more tested/stable. The next update will have this faster encoder.
 - Added .EXR (via [TinyEXR](https://github.com/syoyo/tinyexr)) and .HDR image file support.
 - Added [.QOI image](https://qoiformat.org/) loading support.
 - Added HDR mipmap generation support.
