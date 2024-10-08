@@ -180,18 +180,18 @@ The UASTC HDR specification refers to these ISE ranges by the ISE Index rows in 
 
 ISE Index | Bits | Trits | Quints | Encodable Range | Notes
 | ----------- | ----------- | ----------- | -------- | -------- | ------ |
-0 | 1 | 0 | 0 | 0..1 | min weight ISE index
+0 | 1 | 0 | 0 | 0..1 | ASTC min weight ISE index
 1 | 0 | 1 | 0 | 0..2 | 
 2 | 2 | 0 | 0 | 0..3 |
 3 | 0 | 0 | 1 | 0..4 |
-4 | 1 | 1 | 0 | 0..5 | min endpoint ISE index
+4 | 1 | 1 | 0 | 0..5 | ASTC min endpoint ISE index
 5 | 3 | 0 | 0 | 0..7 |
 6 | 1 | 0 | 1 | 0..9 |
 7 | 2 | 1 | 0 | 0..11 |
 8 | 4 | 0 | 0 | 0..15 |
 9 | 2 | 0 | 1 | 0..19 |
 10 | 3 | 1 | 0 | 0..23 |
-11 | 5 | 0 | 0 | 0..31 | max weight ISE index
+11 | 5 | 0 | 0 | 0..31 | ASTC max weight ISE index
 12 | 3 | 0 | 1 | 0..39 |
 13 | 4 | 1 | 0 | 0..47 |
 14 | 6 | 0 | 0 | 0..63 |
@@ -200,7 +200,7 @@ ISE Index | Bits | Trits | Quints | Encodable Range | Notes
 17 | 7 | 0 | 0 | 0..127 |
 18 | 5 | 0 | 1 | 0..159 |
 19 | 6 | 1 | 0 | 0..191 |
-20 | 8 | 0 | 0 | 0..255 | max endpoint ISE index
+20 | 8 | 0 | 0 | 0..255 | ASTC max endpoint ISE index
 
 In the ASTC specification, weight indices are limited to ISE ranges [0,11], and the CEM encoded ASTC endpoint values are limited to ISE ranges [4, 20]. 
 
@@ -218,20 +218,20 @@ int8_t ise_range_table[TOTAL_ISE_RANGES][3] =
     //2  3  5    // range  ise_index    notes
 
     // Note: These ranges can be utilized by only ASTC weights.
-    { 1, 0, 0 }, // 0..1   0            min weight ISE index
+    { 1, 0, 0 }, // 0..1   0            ASTC min weight ISE index
     { 0, 1, 0 }, // 0..2   1
     { 2, 0, 0 }, // 0..3   2
     { 0, 0, 1 }, // 0..4   3
 
     // Note: These ISE ranges can be utilized by both ASTC weights and endpoints.
-    { 1, 1, 0 }, // 0..5   4            min endpoint ISE index
+    { 1, 1, 0 }, // 0..5   4            ASTC min endpoint ISE index
     { 3, 0, 0 }, // 0..7   5
     { 1, 0, 1 }, // 0..9   6
     { 2, 1, 0 }, // 0..11  7
     { 4, 0, 0 }, // 0..15  8
     { 2, 0, 1 }, // 0..19  9
     { 3, 1, 0 }, // 0..23  10
-    { 5, 0, 0 }, // 0..31  11           max weight ISE index
+    { 5, 0, 0 }, // 0..31  11           ASTC max weight ISE index
     
     // Note: These remaining ISE ranges can only be utilized by ASTC endpoints, not weights.
     { 3, 0, 1 }, // 0..39  12
@@ -242,7 +242,7 @@ int8_t ise_range_table[TOTAL_ISE_RANGES][3] =
     { 7, 0, 0 }, // 0..127 17
     { 5, 0, 1 }, // 0..159 18
     { 6, 1, 0 }, // 0..191 19
-    { 8, 0, 0 }, // 0..255 20           max endpoint ISE index
+    { 8, 0, 0 }, // 0..255 20           ASTC max endpoint ISE index
 };
 ```
 
