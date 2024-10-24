@@ -42,7 +42,7 @@ Reinhard tonemapped, Core i7 (Raptor Lake):
 [BC6H](https://github.com/richgel999/junkdrawer/blob/main/aft_lounge_4k_bc6h_exp_3_0.png):  
 ![BC6H](https://github.com/richgel999/junkdrawer/blob/main/aft_lounge_4k_bc6h_exp_3_0.png)
 
-- xmen (LDR, no tonemapping), 1000x1482, 2.99 bits/pixel, 11ms decode to ASTC, 51.5ms transcode to BC6H
+- xmen.png (LDR, no tonemapping), 1000x1482, 2.99 bits/pixel, 11ms decode to ASTC, 51.5ms transcode to BC6H
 
 [ASTC HDR 6x6](https://github.com/user-attachments/assets/54b764c7-d90f-4ff1-a76a-a90530cb5577)  
 ![image](https://github.com/user-attachments/assets/54b764c7-d90f-4ff1-a76a-a90530cb5577)
