@@ -17,13 +17,13 @@ BC6H:
 - aft_lounge_4k.exr, 4096x2048, 2.28 bits/pixel, 55ms decode to ASTC, 370ms transcode to BC6H 
 
 ASTC HDR 6x6:  
-![ASTC 6x6](https://www.subquantumtech.com/aft_lounge_4k_astc_6x6_exp_1_6.png)
+![ASTC 6x6](https://github.com/richgel999/junkdrawer/blob/main/aft_lounge_4k_astc_6x6_exp_1_6.png)
 
 BC6H:  
-![BC6H](https://www.subquantumtech.com/aft_lounge_4k_bc6h_exp_1_6.png)
+![BC6H](https://github.com/richgel999/junkdrawer/blob/main/aft_lounge_4k_bc6h_exp_1_6.png)
 
 ASTC HDR 6x6:  
-![ASTC 6x6](https://www.subquantumtech.com/aft_lounge_4k_astc_6x6_exp_3_0.png)
+![ASTC 6x6](https://github.com/richgel999/junkdrawer/blob/main/aft_lounge_4k_astc_6x6_exp_3_0.png)
 
 BC6H:  
-![BC6H](https://www.subquantumtech.com/aft_lounge_4k_bc6h_exp_3_0.png)
+![BC6H](https://github.com/richgel999/junkdrawer/blob/main/aft_lounge_4k_bc6h_exp_3_0.png)
