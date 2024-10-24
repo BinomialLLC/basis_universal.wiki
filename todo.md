@@ -1,5 +1,7 @@
 Reinhard tonemapped, Core i7 (Raptor Lake). Features: 48 ASTC HDR 6x6 modes, 1 or 2 subsets, weight grid upsampling, CEM 7/11, ICtCp colorspace error metrics, Lagrangian Rate-Distortion Optimization with perceptual weighting, endpoint DPCM, ASTC configuration reuse.
 
+Note the LDR examples below were converted from sRGB to linear light and then multiplied by 100 nits before encoding as HDR.
+
 - candleglass.exr, 1000x810, 1.36 bits/pixel, 4.4ms decode to ASTC, 27.7ms transcode to BC6H
 
 [ASTC HDR 6x6](https://github.com/user-attachments/assets/cf5832c1-03d8-437d-8047-3a4054e2797a)  
