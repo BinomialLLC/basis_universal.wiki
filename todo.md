@@ -1,4 +1,4 @@
-Reinhard tonemapped, Core i7 (Raptor Lake). Features: 48 ASTC HDR 6x6 modes, 1 or 2 subsets, weight grid upsampling, CEM 7/11, ICtCp colorspace error metrics, Lagrangian Rate-Distortion Optimization with perceptual weighting, endpoint DPCM, ASTC configuration reuse.
+Reinhard tonemapped, Core i7 (Raptor Lake). Features: 48 ASTC HDR 6x6 modes, 1 or 2 subsets, weight grid upsampling, CEM 7/11, [ICtCp colorspace](https://en.wikipedia.org/wiki/ICtCp) error metrics, Lagrangian Rate-Distortion Optimization with perceptual weighting, endpoint DPCM, ASTC configuration reuse.
 
 Note the LDR examples below were converted from sRGB to linear light and then multiplied by 100 nits before encoding as HDR.
 
