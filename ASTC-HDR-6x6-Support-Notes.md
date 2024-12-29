@@ -1,14 +1,16 @@
-As of Dec. 2024, the system now supports encoding to, and transcoding from, two additional formats. The first is 100% standard [ASTC](https://www.khronos.org/opengl/wiki/ASTC_Texture_Compression) HDR 6x6 (3.56 bits/pixel or texel, RGB only), and the second is a custom variable block size compressed intermediate format that is rapidly transcodable to ASTC HDR 6x6. Both formats can be rapidly transcoded to [BC6H](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format), or to a variety of uncompressed pixel formats for GPU devices or API's that don't support ASTC HDR.
+As of Dec. 2024, the system now supports encoding to, and transcoding from, two additional high quality formats. The first is 100% standard [ASTC](https://www.khronos.org/opengl/wiki/ASTC_Texture_Compression) HDR 6x6 (3.56 bits/pixel or texel, RGB only), and the second is a custom variable block size compressed intermediate format that is rapidly transcodable to ASTC HDR 6x6. Both formats can be rapidly transcoded to [BC6H](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format) in real-time, or to a variety of uncompressed pixel formats for GPU devices or API's that don't support ASTC HDR.
 
-Our ASTC 6x6 HDR encoder was designed to handle a wide range of HDR/LDR photographic content. It goes to great lengths to reduce block artifacts, and has been extensively tested on a wide range of positive half-float HDR and upconverted LDR/SDR content. It's not just a texture compressor, but a high quality LDR/HDR photo compressor.
+Our ASTC 6x6 HDR encoder can handle a wide range of HDR/LDR photographic content. It goes to great lengths to reduce block artifacts, and has been extensively tested on a variety of positive half-float HDR and upconverted LDR/SDR content. Internally it operates in the [ICtCp HDR colorspace](https://en.wikipedia.org/wiki/ICtCp), and also utilizes the [delta E ITP color difference metric](https://lightillusion.com/chasing_delta-e.html). 
+
+Our future plans include extending this "GPU photo" compressor to support a more powerful intermediate format (adding entropy coding and more effective weight grid compression), and to also support other ASTC HDR block sizes.
 
 The two new formats:
 
 - `basis_tex_format::cASTC_HDR_6x6`: 100% standard [ASTC](https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression) HDR 6x6 (3.56 bits/texel), with or without RDO (Rate-distortion optimization). RDO support in this mode is fairly basic at the moment, as most of our implementation effort was focused on the custom intermediate format. Only RGB inputs are currently supported (ASTC HDR 6x6 supports alpha, but BC6H doesn't.)
 
-- `basis_tex_format::cASTC_HDR_6x6_INTERMEDIATE`: A custom compressed intermediate format which can achieve smaller bitrates (roughly 1.2-3 bits/texel). Internally, this custom variable block size format is designed to be rapidly transcodable to the fixed block size ASTC 6x6 HDR format. It is approximately 20% smaller than an equivalent ASTC HDR 6x6 encoding followed by LZMA.
+- `basis_tex_format::cASTC_HDR_6x6_INTERMEDIATE`: A custom compressed intermediate format which can achieve smaller bitrates (roughly 1.2-3 bits/texel). Internally, this custom variable block size format is designed to be rapidly transcodable to the fixed block size ASTC 6x6 HDR format. It is roughly 20% smaller than an equivalent ASTC HDR 6x6 encoding followed by [LZMA](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Markov_chain_algorithm).
 
-The compressor can write both .basis and .KTX2 files in these two texture formats. 
+The compressor can write both .basis and .KTX2 files in these two texture formats, although .KTX2 is now our default file format. Both formats internally utilize the same 75 mode ASTC HDR compressor, which supports upsampled ASTC weight grids, 1-3 subsets, single or dual planes, and Color Endpoint Modes (CEM's) 7 and 11.
 
 ### Transcoder GPU Texture/Pixel Format Support
 
@@ -18,9 +20,9 @@ The transcoder can output the following GPU texture or pixel formats from either
 - BC6H (8 bits/texel) - Real time transcoded/encoded. The `basisu_decode_flags::cDecodeFlagsHighQuality` decode flag controls max BC6H quality (1 or 2 subsets).
 - RGB half float (48 bits/texel)
 - RGBA half float (64 bits/texel, A is always 1.0)
-- [RGB9E5](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt) (32 bits/texel)
+- [RGB9E5](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt) (32 bits/texel). A shared exponent format supported by some GPU's. Also see [here](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_texture_shared_exponent.txt).
 
-### basisu command line tool options 
+### basisu Command Line Tool Options 
 
 Note these map directly to low-level codec configuration settings in `basis_compressor_params` (in `encoder/basisu_comp.h`):
 
