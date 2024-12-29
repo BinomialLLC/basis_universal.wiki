@@ -1,6 +1,6 @@
-This page shows a few .EXR/.PNG images compressed to .KTX2 ASTC 6x6 HDR or ASTC 6x6 HDR intermediate at various codec settings. Some images were compressed to plain ASTC HDR 6x6 (3.56 bpp), and some to our intermediate format which rapidly transcodes to ASTC HDR 6x6.
+This page shows a few .EXR/.PNG images compressed to .KTX2 ASTC 6x6 HDR or ASTC 6x6 HDR intermediate, using the Basis Universal ASTC HDR 6x6 codec, at various settings. Some images were compressed to plain ASTC HDR 6x6 (3.56 bpp), and some to our custom intermediate format which rapidly transcodes to ASTC HDR 6x6.
 
-LDR/SDR inputs were upconverted to HDR by first converting them from [sRGB](https://en.wikipedia.org/wiki/SRGB) to linear light RGB, then multiplying by a luminance of [100 nits](https://en.wikipedia.org/wiki/Candela_per_square_metre) (typical SDR monitors range from 80-100 nits).
+LDR/SDR inputs were upconverted to HDR by first converting each pixel from [sRGB](https://en.wikipedia.org/wiki/SRGB) to linear light RGB, then multiplying by a luminance of [100 nits](https://en.wikipedia.org/wiki/Candela_per_square_metre) (typical SDR monitors range from 80-100 nits).
 
 For easy viewing on the web, the HDR images are [tone mapped](https://en.wikipedia.org/wiki/Tone_mapping) using a simple per-component global Reinhard tone mapping operator at various exposures. The tone mapped result was converted to 8-bit sRGB with no dithering.
 
