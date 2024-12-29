@@ -1,6 +1,7 @@
 ## Release Notes
 
 ### 1/1/25 v1.60.0 release notes (note: this version is not yet public, it's in the approval pipeline)
+- C++17 compiler support is now required
 - Added support for ASTC HDR 6x6, RDO ASTC HDR 6x6, and ASTC HDR 6x6 intermediate support. Each format can be transcoded to ASTC HDR 6x6, BC6H, RGB9E5 or RGB/RGBA half.
 - ETC1S->BC7 transcoder now supports real-time chroma filtering (ETC1S->ASTC planned in a future version), for greatly reduced chroma artifacts.
 - UASTC HDR 4x4 encoder is now faster at the lower comp levels, and has slightly higher average quality.
