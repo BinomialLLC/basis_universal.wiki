@@ -1,5 +1,16 @@
 ## Release Notes
 
+### 1/1/25 v1.60.0 release notes (note: this version is not yet public, it's in the approval pipeline)
+- Added support for ASTC HDR 6x6, RDO ASTC HDR 6x6, and ASTC HDR 6x6 intermediate support. Each format can be transcoded to ASTC HDR 6x6, BC6H, RGB9E5 or RGB/RGBA half.
+- ETC1S->BC7 transcoder now supports real-time chroma filtering (ETC1S->ASTC planned in a future version), for greatly reduced chroma artifacts.
+- UASTC HDR 4x4 encoder is now faster at the lower comp levels, and has slightly higher average quality.
+- Added 6x6 HDR tests (-test_hdr_6x6 and -test_hdr_6x6i), 4x4 HDR test option renamed to -test_hdr_4x4. Updated help text.
+- Optional WASM multithreading is now supported by all encoders, and by the WASM wrappers.
+- Updated ktx2_encode_test WASM sample to support the ASTC HDR 6x6 formats and optional WASM multithreading.
+- Updated texture format naming conventions throughout library and command line tool. The supported modes are named "ETC1S", "UASTC LDR 4x4", "UASTC HDR 4x4", "ASTC HDR 6x6", and "ASTC HDR 6x6 intermediate".
+- Low-level container classes and printf-style formatting updated to utilize C++17, custom vector replacement supports large (64-bit size_t) arrays.
+- Note the KTX2 file format support for our custom ASTC HDR 6x6 format is not finalized with Khronos yet - some minor header/enum changes may be needed.
+
 ### 9/10/24 v1.50.0 release notes
 
 - Added UASTC HDR mode to C/C++ encoder and transcoder libraries. (Existing API is unchanged.)
