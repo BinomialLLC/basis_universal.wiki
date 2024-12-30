@@ -41,7 +41,7 @@ The comp level setting controls the maximum number of ASTC modes and partition p
 
 - `-rec_2020`: Indicates the input image uses the [Rec. 2020 color gamut](https://en.wikipedia.org/wiki/Rec._2020), vs. the default [Rec. 709](https://en.wikipedia.org/wiki/Rec._709) color gamut. This setting controls how the input image is internally transformed into the [ICtCp colorspace](https://en.wikipedia.org/wiki/ICtCp).
 
-- `-hdr_6x6_jnd X`: Enabled Just Noticeable Difference (JND) mode during rate-distortion optimization, for potentially high compression gains. Good values for X to try are .5-2.0. Works best on LDR/SDR inputs. If set too high, noticeable artifacts/noise can be introduced into smooth image areas. Disabled by default.
+- `-hdr_6x6_jnd X`: Enable "Just Noticeable Difference" (JND) mode during rate-distortion optimization, for potentially high compression gains. Good values for X to try are .5-2.0. Works best on LDR/SDR inputs. If set too high, noticeable artifacts/noise can be introduced into smooth image areas. Disabled by default.
 
 - `-hdr_ldr_no_srgb_to_linear` and `-hdr_ldr_upconversion_nit_multiplier X`: These settings control the LDR/SDR to HDR upconverter. -hdr_ldr_no_srgb_to_linear disables sRGB to linear conversion (i.e. it's assumed the LDR input image is already in linear light), and -hdr_ldr_upconversion_nit_multiplier X controls how the normalized [0,1] linear RGB values are converted to luminance in [nits](https://en.wikipedia.org/wiki/Luminance) (candelas per sq. meter). The default nit multiplier setting is 100 nits. (Typical SDR monitors range from 80-100 nits. Some systems/API's use a multiplier of 80 nits.)
 
