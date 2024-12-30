@@ -2,7 +2,7 @@ As of Dec. 2024, the system now supports encoding to, and transcoding from, two 
 
 Our ASTC 6x6 HDR encoder can handle a wide range of HDR/LDR photographic content. It goes to great lengths to reduce block artifacts, and has been extensively tested on a variety of positive half-float HDR and upconverted LDR/SDR content. Internally it operates in the [ICtCp HDR colorspace](https://en.wikipedia.org/wiki/ICtCp), and also utilizes the [delta E ITP color difference metric](https://lightillusion.com/chasing_delta-e.html) (or see [here](https://www.portrait.com/resource-center/ictcp-color-difference-metric/)). It's also our first encoder to use [SSIM](https://en.wikipedia.org/wiki/Structural_similarity_index_measure). Here's a [comparison](https://github.com/richgel999/junkdrawer/wiki/ASTC-6x6-HDR:-astcenc-%E2%80%90thorough-%E2%80%90exhausive-vs.-basis-universal-comp_level-3) showing the quality difference between ARM's astcenc encoder vs. ours.
 
-Our future plans include extending this "GPU photo" compressor to support a more powerful intermediate format (adding entropy coding and more effective weight grid compression), and to also support other ASTC HDR block sizes.
+Our future plans include extending this "GPU photo" compressor to support a more powerful intermediate format (adding entropy coding and more effective weight grid compression), and to also support other ASTC HDR block sizes and alpha channels.
 
 The two new formats:
 
