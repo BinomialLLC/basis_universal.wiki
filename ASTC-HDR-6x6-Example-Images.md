@@ -125,7 +125,7 @@ Command line: `basisu -lambda 20000 -hdr_6x6i_level 5 -debug_images -stats C:\de
 - Original rain_1k.png, 1024x685  
 ![image](https://github.com/user-attachments/assets/e015b725-fb9a-4b54-8ff9-614d10442855)
 
-- Upconverted to linear light (100 nits), compressed to ASTC 6x6 .KTX2, uncompressed to ASTC 6x6 HDR, decoded and converted back to sRGB:  
+- Upconverted to linear light (100 nits), compressed to ASTC 6x6 HDR .KTX2, decoded and converted back to sRGB:  
 Command line: `basisu -hdr_6x6_level 8 -debug_images -stats -debug C:\dev\test_images\rain_1k.png`  
 ![image](https://github.com/user-attachments/assets/fcee5168-0363-4c02-bf68-8eba91d95628)
 
