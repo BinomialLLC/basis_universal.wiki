@@ -1,0 +1,228 @@
+This document describes the low-level file structure of ASTC 6x6 HDR intermediate files, first supported by Basis Universal v1.60 (Jan. 2025 release, project internal name "GPU Photo 6x6"). This is a compressed intermediate format which can be rapidly transcoded to ASTC HDR 6x6. The system's typical bitrate is 1.5-3.0 bits/pixel. This intermediate format uses a command code for each 6x6 block, and is heavily derived from the ASTC format. A deep understanding of the Khronos ASTC format specification is recommended to understand this document.
+
+Variable bit length codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the ETC1S texture format, or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy decoding (such as Huffman coding) is required to unpack these files.
+
+# Header
+
+The header contains 3 fields: an ID, width, and height. Each field is 16 bits.
+
+The first code in the header is a 16 bit compression type ID field. It must always be 0xABCD. Therefore, the first byte in the stream will always be 0xCD, and the subsequent byte in the stream will be 0xAB.
+
+The next two codes are also 16 bits each, or 32 bits total. These fields are the width and height of the texture, in texels. This values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. 
+
+The number of unpacked ASTC HDR 6x6 blocks in the file will be ((width + 5) / 6) * ((height + 5) / 6).
+
+# Blocks
+
+Immediately following the header are the block commands describing the ASTC HDR 6x6 blocks. There can be, at most, one block command per ASTC HDR 6x6 block, but in practice there will be less due to runs of repeated blocks. The blocks are decoded in simple 2D raster order, starting from the top-left and ending at the bottom-right. Each row of blocks is decoded in left to right order.
+
+There must be at least one command, and the total number of blocks output by all the commands cannot exceed and must match the number of unpacked ASTC HDR 6x6 blocks computed from the header's width and height using the equation above.
+
+There are 4 command types:
+
+- RUN: Code length 3: value: 0b000
+- SOLID: Code length: 3, value: 0b100
+- REUSE: Code length: 2, value: 0b10
+- BLOCK: Code length: 1, value: 0b1
+
+## RUN Command
+
+A run command cannot appear until at least one decoded block has been decoded and written to the output.
+
+The total number of blocks in a run command is stored using a simple 5-bit VLC (Variable Length Code) scheme. The run's length is stored using one or more 6-bit packets. Bits 0-4 of each packet contain additional run length bits, starting from the LSB of the run length. Bit 5 of each packet indicates whether another 6-bit packet follows or not. The total number of decoded run length bits cannot exceed 32.
+
+The previously decoded block in the output is repeated run length times. This block may lie on the current row, or at the very end (or far right) of the previous row.
+
+## SOLID command
+
+This command describes a solid color block (or an ASTC void extent block). Three 15-bit codes follow, containing the positive half float R, G, and B values to use for all texels in the block. Alpha will always be the half float representation of 1.0.
+
+## REUSE command
+
+
+# Appendix A - Supported ASTC 6x6 HDR Block Configurations
+
+There are 75 supported ASTC 6x6 HDR configurations, each assigned an index between [0,74]:
+
+```
+struct block_mode_desc
+{
+	bool m_dp; // Dual plane flag
+	uint32_t m_cem; // ASTC Color Endpoint Mode
+	uint32_t m_num_partitions; // Number of partitions, [1,3]
+	uint32_t m_grid_x; // Grid width: [2,6]
+	uint32_t m_grid_y; // Grid height: [2,6]
+
+	// The coding ISE ranges (which may not be valid ASTC ranges for this configuration).
+        // See the UASTC LDR specification for the array of ISE ranges.
+	uint32_t m_endpoint_ise_range;
+	uint32_t m_weight_ise_range;
+
+	// The physical/output ASTC decompression ISE ranges (i.e. what the decompressor must output).
+	uint32_t m_transcode_endpoint_ise_range;
+	uint32_t m_transcode_weight_ise_range;
+
+	uint32_t m_flags; // Flags, see BASIST_HDR_6x6_LEVEL0, etc.
+	int m_dp_channel; // Dual plane mode channel
+};
+
+const uint32_t BASIST_HDR_6X6_LEVEL0 = 1;
+const uint32_t BASIST_HDR_6X6_LEVEL1 = 2;
+const uint32_t BASIST_HDR_6X6_LEVEL2 = 4;
+
+```
+
+```
+const block_mode_desc g_block_mode_descs[TOTAL_BLOCK_MODE_DECS] =
+{
+	// ------ CEM 11
+	{ false, 11, 1, 6, 6, BISE_256_LEVELS, BISE_3_LEVELS, BISE_256_LEVELS, BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 11, 1, 6, 6, BISE_80_LEVELS, BISE_4_LEVELS,   BISE_80_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	{ false, 11, 1, 6, 5, BISE_96_LEVELS, BISE_5_LEVELS,  BISE_96_LEVELS, BISE_5_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 11, 1, 5, 6, BISE_96_LEVELS, BISE_5_LEVELS,  BISE_96_LEVELS, BISE_5_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	{ false, 11, 1, 6, 4, BISE_80_LEVELS, BISE_8_LEVELS,   BISE_80_LEVELS, BISE_8_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 11, 1, 4, 6, BISE_80_LEVELS, BISE_8_LEVELS,   BISE_80_LEVELS, BISE_8_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	{ false, 11, 1, 6, 3, BISE_80_LEVELS, BISE_16_LEVELS,   BISE_80_LEVELS, BISE_16_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 11, 1, 3, 6, BISE_80_LEVELS, BISE_16_LEVELS,   BISE_80_LEVELS, BISE_16_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	{ false, 11, 1, 5, 5, BISE_64_LEVELS, BISE_8_LEVELS,  BISE_64_LEVELS, BISE_8_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 11, 1, 4, 4, BISE_192_LEVELS, BISE_16_LEVELS,  BISE_192_LEVELS, BISE_16_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	{ false, 11, 1, 3, 3, BISE_256_LEVELS, BISE_16_LEVELS, BISE_256_LEVELS, BISE_16_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// ------ CEM 7
+	{ false, 7, 1, 6, 6, BISE_96_LEVELS, BISE_5_LEVELS,   BISE_96_LEVELS,  BISE_5_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	{ false, 7, 1, 6, 6, BISE_256_LEVELS, BISE_3_LEVELS,  BISE_256_LEVELS, BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 1, 6, 6, BISE_256_LEVELS, BISE_4_LEVELS,  BISE_256_LEVELS, BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	{ false, 7, 1, 5, 6, BISE_256_LEVELS, BISE_6_LEVELS,   BISE_256_LEVELS,  BISE_6_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 1, 6, 5, BISE_256_LEVELS, BISE_6_LEVELS,   BISE_256_LEVELS,  BISE_6_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	{ false, 7, 1, 3, 6, BISE_256_LEVELS, BISE_20_LEVELS,   BISE_256_LEVELS,  BISE_20_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 1, 6, 3, BISE_256_LEVELS, BISE_20_LEVELS,   BISE_256_LEVELS,  BISE_20_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// ------ CEM 11, 2 subset
+	{ false, 11, 2, 6, 6, BISE_32_LEVELS, BISE_2_LEVELS,  BISE_32_LEVELS, BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 6x3/3x6
+	{ false, 11, 2, 6, 3, BISE_48_LEVELS, BISE_3_LEVELS,  BISE_48_LEVELS, BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 11, 2, 3, 6, BISE_48_LEVELS, BISE_3_LEVELS,  BISE_48_LEVELS, BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 3x6/6x3
+	{ false, 11, 2, 3, 6, BISE_32_LEVELS, BISE_4_LEVELS,  BISE_32_LEVELS, BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 11, 2, 6, 3, BISE_32_LEVELS, BISE_4_LEVELS,  BISE_32_LEVELS, BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 3x6/6x3
+	{ false, 11, 2, 4, 6, BISE_32_LEVELS, BISE_3_LEVELS,  BISE_32_LEVELS, BISE_3_LEVELS, 0, 0 },
+	{ false, 11, 2, 6, 4, BISE_32_LEVELS, BISE_3_LEVELS,  BISE_32_LEVELS, BISE_3_LEVELS, 0, 0 },
+
+	// ------ CEM 7, 2 subset
+
+	// 6x5/5x6
+	{ false, 7, 2, 5, 6, BISE_80_LEVELS, BISE_3_LEVELS,   BISE_80_LEVELS,  BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 2, 6, 5, BISE_80_LEVELS, BISE_3_LEVELS,   BISE_80_LEVELS,  BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 6x4/4x6
+	{ false, 7, 2, 4, 6, BISE_80_LEVELS, BISE_4_LEVELS,   BISE_80_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 2, 6, 4, BISE_80_LEVELS, BISE_4_LEVELS,   BISE_80_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 6x6
+	{ false, 7, 2, 6, 6, BISE_32_LEVELS, BISE_3_LEVELS,   BISE_32_LEVELS,  BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 6x6
+	{ false, 7, 2, 6, 6, BISE_192_LEVELS, BISE_2_LEVELS,   BISE_192_LEVELS,  BISE_2_LEVELS, 0, 0 },
+
+	// 5x5
+	{ false, 7, 2, 5, 5, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_64_LEVELS,  BISE_4_LEVELS, 0, 0 },
+
+	// 6x3/3x6
+	{ false, 7, 2, 3, 6, BISE_48_LEVELS, BISE_8_LEVELS,   BISE_48_LEVELS,  BISE_8_LEVELS, 0, 0 },
+	{ false, 7, 2, 6, 3, BISE_48_LEVELS, BISE_8_LEVELS,   BISE_48_LEVELS,  BISE_8_LEVELS, 0, 0 },
+
+	// 6x3/3x6 mode 7
+	{ false, 7, 2, 3, 6, BISE_80_LEVELS, BISE_6_LEVELS,   BISE_80_LEVELS,  BISE_6_LEVELS, 0, 0 },
+	{ false, 7, 2, 6, 3, BISE_80_LEVELS, BISE_6_LEVELS,   BISE_80_LEVELS,  BISE_6_LEVELS, 0, 0 },
+
+	// ------ Dual Plane
+
+	// 3x6
+	{ true, 11, 1, 3, 6, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_64_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ true, 11, 1, 3, 6, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_64_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 1 },
+	{ true, 11, 1, 3, 6, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_64_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 2 },
+
+	// 6x3
+	{ true, 11, 1, 6, 3, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_64_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ true, 11, 1, 6, 3, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_64_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 1 },
+	{ true, 11, 1, 6, 3, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_64_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 2 },
+
+	// 3x3
+	{ true, 11, 1, 3, 3, BISE_64_LEVELS, BISE_16_LEVELS,   BISE_64_LEVELS,  BISE_16_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ true, 11, 1, 3, 3, BISE_64_LEVELS, BISE_16_LEVELS,   BISE_64_LEVELS,  BISE_16_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 1 },
+	{ true, 11, 1, 3, 3, BISE_64_LEVELS, BISE_16_LEVELS,   BISE_64_LEVELS,  BISE_16_LEVELS, BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 2 },
+
+	// 4x4
+	{ true, 11, 1, 4, 4, BISE_48_LEVELS, BISE_5_LEVELS,   BISE_48_LEVELS,  BISE_5_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ true, 11, 1, 4, 4, BISE_48_LEVELS, BISE_5_LEVELS,   BISE_48_LEVELS,  BISE_5_LEVELS, BASIST_HDR_6X6_LEVEL2, 1 },
+	{ true, 11, 1, 4, 4, BISE_48_LEVELS, BISE_5_LEVELS,   BISE_48_LEVELS,  BISE_5_LEVELS, BASIST_HDR_6X6_LEVEL2, 2 },
+
+	// 5x5
+	{ true, 11, 1, 5, 5, BISE_256_LEVELS, BISE_2_LEVELS,   BISE_256_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ true, 11, 1, 5, 5, BISE_256_LEVELS, BISE_2_LEVELS,   BISE_256_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 1 },
+	{ true, 11, 1, 5, 5, BISE_256_LEVELS, BISE_2_LEVELS,   BISE_256_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 2 },
+
+	// ------ 2x2 modes for RDO
+	// note 2x2 modes will be upsampled to 4x4 during transcoding (the min # of weight bits is 7 in ASTC)
+	{ true, 11, 1, 2, 2, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_256_LEVELS,  BISE_8_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+	{ true, 11, 1, 2, 2, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_256_LEVELS,  BISE_8_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 1 },
+	{ true, 11, 1, 2, 2, BISE_64_LEVELS, BISE_4_LEVELS,   BISE_256_LEVELS,  BISE_8_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 2 },
+	{ false, 11, 1, 2, 2, BISE_128_LEVELS, BISE_2_LEVELS,   BISE_256_LEVELS, BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL0 | BASIST_HDR_6X6_LEVEL1 | BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// ------ 3 subsets
+
+	// 6x6
+	{ false, 7, 3, 6, 6, BISE_32_LEVELS, BISE_2_LEVELS,   BISE_32_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 5x5
+	{ false, 7, 3, 5, 5, BISE_64_LEVELS, BISE_2_LEVELS,   BISE_64_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 4x4
+	{ false, 7, 3, 4, 4, BISE_64_LEVELS, BISE_3_LEVELS,   BISE_64_LEVELS,  BISE_3_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 3, 4, 4, BISE_40_LEVELS, BISE_4_LEVELS,   BISE_40_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 3, 4, 4, BISE_32_LEVELS, BISE_5_LEVELS,   BISE_32_LEVELS,  BISE_5_LEVELS, 0, 0 },
+
+	// 3x3
+	{ false, 7, 3, 3, 3, BISE_64_LEVELS, BISE_8_LEVELS,   BISE_64_LEVELS,  BISE_8_LEVELS, 0, 0 },
+
+	// 6x4 
+	{ false, 7, 3, 6, 4, BISE_64_LEVELS, BISE_2_LEVELS,   BISE_64_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 3, 4, 6, BISE_64_LEVELS, BISE_2_LEVELS,   BISE_64_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 6x4
+	{ false, 7, 3, 6, 4, BISE_32_LEVELS, BISE_3_LEVELS,   BISE_32_LEVELS,  BISE_3_LEVELS, 0, 0 },
+	{ false, 7, 3, 4, 6, BISE_32_LEVELS, BISE_3_LEVELS,   BISE_32_LEVELS,  BISE_3_LEVELS, 0, 0 },
+
+	// 6x5
+	{ false, 7, 3, 6, 5, BISE_48_LEVELS, BISE_2_LEVELS,   BISE_48_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 3, 5, 6, BISE_48_LEVELS, BISE_2_LEVELS,   BISE_48_LEVELS,  BISE_2_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 6x3
+	{ false, 7, 3, 6, 3, BISE_48_LEVELS, BISE_3_LEVELS,   BISE_48_LEVELS,  BISE_3_LEVELS, 0, 0 },
+	{ false, 7, 3, 3, 6, BISE_48_LEVELS, BISE_3_LEVELS,   BISE_48_LEVELS,  BISE_3_LEVELS, 0, 0 },
+
+	// 6x3
+	{ false, 7, 3, 6, 3, BISE_32_LEVELS, BISE_4_LEVELS,   BISE_32_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+	{ false, 7, 3, 3, 6, BISE_32_LEVELS, BISE_4_LEVELS,   BISE_32_LEVELS,  BISE_4_LEVELS, BASIST_HDR_6X6_LEVEL2, 0 },
+
+	// 6x3
+	{ false, 7, 3, 6, 3, BISE_24_LEVELS, BISE_5_LEVELS,   BISE_24_LEVELS,  BISE_5_LEVELS, 0, 0 },
+	{ false, 7, 3, 3, 6, BISE_24_LEVELS, BISE_5_LEVELS,   BISE_24_LEVELS,  BISE_5_LEVELS, 0, 0 },
+
+	// 5x4
+	{ false, 7, 3, 5, 4, BISE_40_LEVELS, BISE_3_LEVELS,   BISE_40_LEVELS,  BISE_3_LEVELS, 0, 0 },
+	{ false, 7, 3, 4, 5, BISE_40_LEVELS, BISE_3_LEVELS,   BISE_40_LEVELS,  BISE_3_LEVELS, 0, 0 },
+};
+```
