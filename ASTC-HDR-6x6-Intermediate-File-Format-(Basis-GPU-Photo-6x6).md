@@ -22,7 +22,7 @@ This document refers to the ISE tables in the [UASTC HDR 4x4 specification](http
 
 # Storage of Variable Length Bit Codes
 
-Variable length bit codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the [ETC1S supercompressed texture format](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification), or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy decoding (such as Huffman coding) is utilized anywhere in this format, however [Truncated Binary encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding) is used.
+Variable length bit codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the [ETC1S supercompressed texture format](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification), or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy decoding (such as Huffman coding) is utilized anywhere in this format, however [Truncated Binary encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (also called phase-in codes, or economy codes) are utilized.
 
 # Header
 
