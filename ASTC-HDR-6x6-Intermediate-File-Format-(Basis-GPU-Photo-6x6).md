@@ -69,7 +69,7 @@ The referenced block's block configuration index [0,74] is reused for this block
 
 ## BLOCK command
 
-BLOCK commands code a single ASTC block. Immediately following the BLOCK command is the block configuration [0,74], which is stored using [Truncated Binary](https://en.wikipedia.org/wiki/Truncated_binary_encoding) encoding.
+BLOCK commands code a single ASTC block. Immediately following the BLOCK command is the block configuration [0,74], which is stored using [Truncated Binary encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
 Immediately following the block configuration is the Endpoint Mode [0,4], which is also stored using Truncated Binary coding. The supported Endpoint Modes are:
 
