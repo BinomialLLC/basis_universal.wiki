@@ -115,6 +115,7 @@ struct block_mode_desc
 	int m_dp_channel; // Dual plane mode channel
 };
 
+// Flags (only used by the encoder, here for reference):
 const uint32_t BASIST_HDR_6X6_LEVEL0 = 1;
 const uint32_t BASIST_HDR_6X6_LEVEL1 = 2;
 const uint32_t BASIST_HDR_6X6_LEVEL2 = 4;
