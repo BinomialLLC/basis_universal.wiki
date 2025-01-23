@@ -28,7 +28,7 @@ The header, which is always at the very beginning of the compressed data stream,
 
 The first code in the header is a 16 bit compression type ID field. It must always be 0xABCD. Therefore, the first byte in the stream will always be 0xCD, and the subsequent byte in the stream will be 0xAB.
 
-The next two codes are also 16 bits each, or 32 bits total. These fields are the width and height of the texture, in texels. This values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions.
+The next two codes are also 16 bits each, or 32 bits total. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels on either dimension are typically padded by replicating rows or columns.
 
 The number of unpacked ASTC HDR 6x6 blocks in the file will be floor((width + 5) / 6) * floor((height + 5) / 6).
 
