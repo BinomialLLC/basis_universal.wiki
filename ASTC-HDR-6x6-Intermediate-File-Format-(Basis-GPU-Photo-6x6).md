@@ -1,4 +1,4 @@
-_Note: This is a preliminary specification and subject to change._
+_Note: This is a preliminary and in-progress specification and is subject to change._
 
 This document describes the low-level file structure of ASTC 6x6 HDR Intermediate format files, first supported by Basis Universal v1.60 (Jan. 2025 release, project internal name "Basis GPU Photo 6x6"). This is a relatively simple (not entropy decoding required) compressed intermediate format which can be rapidly transcoded to ASTC HDR 6x6. The system's typical bitrate is 1.5-3.0 bits/pixel. This intermediate format uses a command code for each 6x6 block, and is heavily derived from the ASTC format. A deep understanding of the Khronos ASTC format specification is recommended to understand this document.
 
