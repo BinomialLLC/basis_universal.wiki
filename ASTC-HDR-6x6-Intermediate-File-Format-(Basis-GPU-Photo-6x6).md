@@ -63,9 +63,9 @@ The block's alpha will always be the half float representation of 1.0.
 
 ## REUSE command
 
-This command reuses the block configuration of a previously emitted block. A 5-bit code is sent which indicates which block's block configuration to reuse. (See Appendix B - Reuse XY "Delta" Codes.) The referenced block cannot be a solid (void extent) block. The referenced block cannot be an invalidate coordinate (i.e. it must reference a block already decoded, and it cannot refer to a block before the leftmost column or the uppermost row).
+This command reuses the block configuration of a previously emitted block. A 5-bit code is sent which indicates which block's block configuration to reuse. (See Appendix B - Reuse XY "Delta" Codes.) The referenced block cannot be a solid (void extent) block. The referenced block cannot be an invalidate decoded block coordinate (i.e. it must reference a block already decoded, and it cannot refer to a block before the leftmost column or the uppermost row).
 
-The referenced block's block configuration index [0,74] is reused for this block. The block's ISE encoded weight values will immediately follow the 5-bit reuse delta code. The block's ISE encoded endpoint values may need to be requantized, and the ISE encoded weight grid values may need to be requantized and upsampled.
+The referenced block's block configuration index [0,74] is reused for this block, as well as the endpoint values, and the partition index (if 2-3 subsets). The block's ISE encoded weight values will immediately follow the 5-bit reuse delta code. The block's ISE encoded endpoint values may need to be requantized, and the ISE encoded weight grid values may need to be requantized and upsampled.
 
 ## BLOCK command
 
