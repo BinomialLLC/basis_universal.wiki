@@ -57,7 +57,7 @@ The previously decoded block in the output is repeated run length times. This re
 
 ## SOLID command
 
-This command describes a solid color block (or an ASTC Void Extent block). Three 15-bit codes follow, containing the positive [half float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) R, G, and B values to use for all texels in the block. The sign bit, which must always be 0, is not stored. This representation does not permit negative values, and the half float value cannot be infinity or NaN, but may be denormal.
+This command describes a solid color (or ASTC Void Extent) block. Three 15-bit codes follow, containing the positive [half float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) R, G, and B values to use for all texels in the block. The sign bit, which must always be 0, is not stored. This representation does not permit negative values, and the half float value cannot be infinity or NaN, but may be denormal.
 
 The block's alpha will always be the half float representation of 1.0.
 
