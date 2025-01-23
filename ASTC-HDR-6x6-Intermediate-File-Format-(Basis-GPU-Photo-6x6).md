@@ -4,15 +4,15 @@ _Note: This is a preliminary and in-progress draft specification, and is subject
 
 This document describes the low-level file structure of our custom supercompressed ASTC HDR 6x6 texture "intermediate" format files, first supported by Basis Universal v1.60 (Jan. 2025 release, project internal name "Basis GPU Photo 6x6"). With a good encoder, the system's typical compressed bitrate ranges from .75 - 3.0 bits/pixel. The actual compressed bitrate depends heavily on the image's content and the amount of [Rate-distortion optimization](https://en.wikipedia.org/wiki/Rate%E2%80%93distortion_optimization) applied. The decoded bitrate is always 3.56 bits/pixel (i.e. standard ASTC HDR 6x6). 
 
-This format supports a strong subset of ASTC features: 75 unique ASTC block configurations, single or dual planes, 1-3 subsets, all unique 2 or 3 subset ASTC partition patterns, and weight grid upsampling. It has been developed and heavily tested with both LDR/SDR image and texture content (stored in linear light RGB, typically scaled to 80-100 [nits](https://en.wikipedia.org/wiki/Candela_per_square_metre)), or positive linear light RGB HDR content. 
+This format supports a robust subset of ASTC features: 75 unique ASTC block configurations, single or dual planes, 1-3 subsets, all unique 2- or 3-subset ASTC partition patterns, and weight grid upsampling. It has been developed and heavily tested with both LDR/SDR image and texture content (stored in linear light RGB, typically scaled to 80-100 [nits](https://en.wikipedia.org/wiki/Candela_per_square_metre)), or positive linear light RGB HDR content. 
 
 This format is quite usable on a wide range of LDR/SDR and HDR photographic content with a strong ([SSIM](https://en.wikipedia.org/wiki/Structural_similarity_index_measure)-based) encoder using various aggressive block artifact reduction techniques.
 
 # High-Level Format Description
 
-This is a relatively simple compressed intermediate format which can be rapidly transcoded to RGB-only [standard ASTC HDR 6x6 blocks](https://www.khronos.org/opengl/wiki/ASTC_Texture_Compression). No entropy decoding is utilized. This intermediate format uses a small number of variable bit length command codes which can output one or more blocks, and which can reuse parts of previously encoded blocks. A deep understanding of the [Khronos ASTC format specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) and [Integer Sequence Encoding](https://chromium.googlesource.com/external/github.com/ARM-software/astc-encoder/+/HEAD/Docs/FormatOverview.md) is highly recommended to understand this format.
+This is a relatively simple compressed intermediate format which can be rapidly transcoded into RGB-only [standard ASTC HDR 6x6 blocks](https://www.khronos.org/opengl/wiki/ASTC_Texture_Compression). No entropy decoding is utilized. This intermediate format uses a small number of variable bit length command codes which can output one or more blocks, and which can reuse parts of previously encoded blocks. A deep understanding of the [Khronos ASTC format specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) and [Integer Sequence Encoding](https://chromium.googlesource.com/external/github.com/ARM-software/astc-encoder/+/HEAD/Docs/FormatOverview.md) is highly recommended to understand this format.
 
-A decoder for this format outputs a 2D array of "physical" (or "transcoded") standard ASTC HDR 6x6 blocks. However, internally a decoder also needs to store the previously decoded 4 rows of "logical" ASTC HDR 6x6 blocks (or 5 rows total, including the current row being decoded). Coded logical blocks may use ISE endpoint/weight grid ISE ranges, or smaller weight grid sizes, that are not valid in standard ASTC until the ISE values are requantized and/or the weight grid values are upsampled. An encoder can reference and reuse various ISE encoded values from these previously sent logical ASTC blocks to greatly increase compression.
+A decoder for this format outputs a 2D array of "physical" (or "transcoded") standard ASTC HDR 6x6 blocks. However, internally a decoder also needs to store the previously decoded four rows of "logical" ASTC HDR 6x6 blocks (or five rows total, including the current row being decoded). Coded logical blocks may use ISE endpoint/weight grid ISE ranges, or smaller weight grid sizes, that are not valid in standard ASTC until the ISE values are requantized and/or the weight grid values are upsampled. An encoder can reference and reuse various ISE encoded values from these previously sent logical ASTC blocks to greatly increase compression.
 
 This document is a high-level description of the file format. There are some concepts, such as how ISE endpoint/weight grid values are "requantized", or how weight grids are upsampled, that are not documented here yet. The 6x6 HDR transcoder's C++ source code (in `transcoder/basisu_transcoder.cpp`) is in function `decode_6x6_hdr()`, and the encoder is in file `encoder/basisu_astc_hdr_6x6_enc.cpp`.
 
@@ -28,17 +28,17 @@ Variable length bit codes are packed into the output stream starting at the LSB 
 
 The header, which is always at the very beginning of the compressed data stream, contains 3 fields: an ID, width, and height. Each field is 16 bits.
 
-The first code in the header is a 16 bit compression type ID field. It must always be 0xABCD. Therefore, the first byte in the stream will always be 0xCD, and the subsequent byte in the stream will be 0xAB.
+The first code in the header is a 16-bit compression type ID field. It must always be 0xABCD. Therefore, the first byte in the stream will always be 0xCD, and the subsequent byte in the stream will be 0xAB.
 
-The next two codes are also 16 bits each, or 32 bits total. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels on either dimension are typically padded by replicating rows or columns.
+The next two codes are also 16 bits each, or totaling 32 bits. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels on either dimension are typically padded by replicating rows or columns.
 
 The number of unpacked ASTC HDR 6x6 blocks in the file will be floor((width + 5) / 6) * floor((height + 5) / 6).
 
 # Blocks
 
-Immediately following the header are the block commands describing the ASTC HDR 6x6 blocks. There can be, at most, one block command per ASTC HDR 6x6 block, but in practice there will be less due to runs of repeated blocks. The blocks are decoded in simple 2D raster order, starting from the top-left ASTC block and ending at the bottom-right ASTC block. Each row of blocks is decoded in left to right order.
+Immediately following the header are the block commands describing the ASTC HDR 6x6 blocks. There can be, at most, one block command per ASTC HDR 6x6 block, but in practice there will be less due to runs of repeated blocks. The blocks are decoded in simple 2D raster order, starting from the top-left ASTC block and ending at the bottom-right ASTC block. Each row of blocks is decoded in left-to-right order.
 
-There must be at least one command, and the total number of blocks output by all the commands cannot exceed and must match the number of unpacked ASTC HDR 6x6 blocks computed from the header's width and height using the equation above.
+There must be at least one command, and the total number of blocks output by all commands must not exceed and must match the number of unpacked ASTC HDR 6x6 blocks, as computed from the header's width and height using the equation above.
 
 There are 4 command types:
 
@@ -63,7 +63,7 @@ The block's alpha will always be the half float representation of 1.0.
 
 ## REUSE command
 
-This command reuses the block configuration of a previously emitted block. A 5-bit code is sent which indicates which block's block configuration to reuse. (See Appendix B - Reuse XY "Delta" Codes.) The referenced block cannot be a solid (void extent) block. The referenced block cannot be at an invalidate decoded 2D block coordinate (i.e. it must reference a block already decoded, and it cannot refer to a block before the leftmost column or the uppermost row).
+This command reuses the block configuration of a previously emitted block. A 5-bit code is sent which indicates which block's block configuration to reuse. (See Appendix B - Reuse XY "Delta" Codes.) The referenced block cannot be a solid (void extent) block. The referenced block cannot be at an invalid decoded 2D block coordinate (i.e. it must reference a block already decoded, and it cannot refer to a block before the leftmost column or the uppermost row).
 
 The referenced block's block configuration index [0,74] is reused for this block, as well as the endpoint values, and the partition index (if 2-3 subsets). The block's ISE encoded weight values will immediately follow the 5-bit reuse delta code. The block's logical ISE encoded endpoint values may need to be requantized, and the ISE encoded weight grid values may need to be requantized and upsampled, in order to output a valid (standard) physical ASTC block.
 
@@ -102,7 +102,7 @@ struct block_mode_desc
 	uint32_t m_grid_x; // Grid width: [2,6]
 	uint32_t m_grid_y; // Grid height: [2,6]
 
-	// The coding ISE ranges (which may not be valid ASTC ranges for this configuration).
+	// The coding ISE ranges (which may not be valid ASTC ranges for this configuration):
         // See the UASTC LDR specification for the array of ISE ranges.
 	uint32_t m_endpoint_ise_range;
 	uint32_t m_weight_ise_range;
@@ -111,7 +111,7 @@ struct block_mode_desc
 	uint32_t m_transcode_endpoint_ise_range;
 	uint32_t m_transcode_weight_ise_range;
 
-	uint32_t m_flags; // Flags, see BASIST_HDR_6x6_LEVEL0, etc.
+	uint32_t m_flags; // Flags (see BASIST_HDR_6x6_LEVEL0, etc.)
 	int m_dp_channel; // Dual plane mode channel
 };
 
