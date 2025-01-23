@@ -1,12 +1,16 @@
 _Note: This is a preliminary and in-progress draft specification, and is subject to change._
 
-This document describes the low-level file structure of ASTC 6x6 HDR Intermediate format files, first supported by Basis Universal v1.60 (Jan. 2025 release, project internal name "Basis GPU Photo 6x6"). This is a relatively simple (not entropy decoding required) compressed intermediate format which can be rapidly transcoded to ASTC HDR 6x6. The system's typical bitrate is 1.5-3.0 bits/pixel. This intermediate format uses a command code for each 6x6 block, and is heavily derived from the ASTC format. A deep understanding of the Khronos ASTC format specification is recommended to understand this document.
+# Intro
 
-This document refers to the ISE tables in the [UASTC HDR 4x4 specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification-v1.0). See "Standard ASTC ISE Range Table Reference". Also, this document references the [UASTC LDR 4x4 specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification), see "UASTC BISE Encoding Example". The way weight grid values are ISE coded in this specification matches the way UASTC LDR 4x4 ISE codes endpoint values.
+This document describes the low-level file structure of ASTC 6x6 HDR Intermediate format files, first supported by Basis Universal v1.60 (Jan. 2025 release, project internal name "Basis GPU Photo 6x6"). This is a relatively simple (not entropy decoding required) compressed intermediate format which can be rapidly transcoded to ASTC HDR 6x6. The system's typical bitrate is 1.5-3.0 bits/pixel. This intermediate format uses a command code for each 6x6 block, and is heavily derived from the ASTC format. A deep understanding of the Khronos ASTC format specification is recommended to understand this document.
 
 A decoder for this format outputs a 2D array of "physical" (or "transcoded") standard ASTC HDR 6x6 blocks. However, internally a decoder also needs to store the previously decoded 4 rows of "logical" ASTC 6x6 blocks (or 5 rows total, including the current row being decoded). Logical blocks may use ISE endpoint/weight grid ISE ranges, or smaller weight grid sizes, that are not valid in standard ASTC until the ISE values are requantized and/or the weight grid values are upsampled. An encoder can reference and reuse various values from these previously sent logical ASTC blocks to greatly increase compression.
 
 This document is a high-level description of the file format. There are some concepts, such as how ISE endpoint/weight grid values are quantized, or how weight grids are upsampled, that are not documented here yet. The 6x6 HDR transcoder's C++ source code (in `transcoder/basisu_transcoder.cpp`) is in function `decode_6x6_hdr()`. 
+
+# Referenced Documents
+
+This document refers to the ISE tables in the [UASTC HDR 4x4 specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification-v1.0). See "Standard ASTC ISE Range Table Reference". Also, this document references the [UASTC LDR 4x4 specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification), see "UASTC BISE Encoding Example". The way weight grid values are ISE coded in this specification matches the way UASTC LDR 4x4 ISE codes endpoint values.
 
 # Storage of Variable Length Bit Codes
 
