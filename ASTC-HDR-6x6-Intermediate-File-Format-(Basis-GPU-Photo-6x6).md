@@ -102,8 +102,8 @@ struct block_mode_desc
 	uint32_t m_grid_x; // Grid width: [2,6]
 	uint32_t m_grid_y; // Grid height: [2,6]
 
-	// The coding ISE ranges (which may not be valid ASTC ranges for this configuration):
-        // See the UASTC LDR specification for the array of ISE ranges.
+	// The logical or coding ISE ranges (which may not be valid ASTC ranges for this configuration):
+        // See the UASTC LDR 4x4 specification for the array of ISE ranges.
 	uint32_t m_endpoint_ise_range;
 	uint32_t m_weight_ise_range;
 
