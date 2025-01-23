@@ -7,7 +7,7 @@ Here are the [Release Notes](Release-Notes).
 - [Basis File Format and ETC1S Texture/Texture Video Specification](.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 
 - [UASTC LDR 4x4 Texture Specification](UASTC-LDR-4x4-Texture-Specification)
-- [UASTC HDR 4x4 Texture Specification](UASTC-HDR-Texture-Specification-v1.0)
+- [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification-v1.0)
 
 ## Introductory Pages
 
