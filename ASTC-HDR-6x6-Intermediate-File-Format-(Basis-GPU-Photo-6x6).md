@@ -22,7 +22,7 @@ This document refers to the ISE tables in the [UASTC HDR 4x4 specification](http
 
 # Storage of Variable Length Bit Codes
 
-Variable length bit codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the [ETC1S supercompressed texture format](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification), or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy decoding (such as Huffman coding) is utilized anywhere in this format, however [Truncated Binary encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (also called phase-in codes, or economy codes) are utilized.
+Variable length bit codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the [ETC1S supercompressed texture format](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification), or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy decoding (such as Huffman coding) is utilized anywhere in this format, however [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (also called phase-in codes, or economy codes) are utilized.
 
 # Header
 
@@ -69,9 +69,9 @@ The referenced block's block configuration index [0,74] is reused for this block
 
 ## BLOCK command
 
-BLOCK commands code a single ASTC block. Immediately following the BLOCK command is the block configuration [0,74], which is stored using [Truncated Binary encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
+BLOCK commands code a single ASTC block. Immediately following the BLOCK command is the block configuration [0,74], which is stored using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
-Immediately following the block configuration is the Endpoint Mode [0,4], which is also stored using Truncated Binary encoding. The supported Endpoint Modes are:
+Immediately following the block configuration is the Endpoint Mode [0,4], which is also stored using Truncated Binary Encoding. The supported Endpoint Modes are:
 
 0. Use Left: Reuse endpoints from the left block (cannot be used on the leftmost column of blocks), followed by ISE encoded weight grid samples. Only 1-subset blocks can use this Endpoint Mode.
 1. Use Upper: Reuse endpoints from the upper block (cannot be used the first row of blocks), followed by ISE encoded weight grid samples. Only 1-subset blocks can use this Endpoint Mode.
