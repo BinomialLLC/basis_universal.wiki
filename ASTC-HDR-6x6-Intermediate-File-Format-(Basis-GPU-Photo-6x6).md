@@ -2,11 +2,13 @@ _Note: This is a preliminary and in-progress specification and is subject to cha
 
 This document describes the low-level file structure of ASTC 6x6 HDR Intermediate format files, first supported by Basis Universal v1.60 (Jan. 2025 release, project internal name "Basis GPU Photo 6x6"). This is a relatively simple (not entropy decoding required) compressed intermediate format which can be rapidly transcoded to ASTC HDR 6x6. The system's typical bitrate is 1.5-3.0 bits/pixel. This intermediate format uses a command code for each 6x6 block, and is heavily derived from the ASTC format. A deep understanding of the Khronos ASTC format specification is recommended to understand this document.
 
-Variable bit length codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the ETC1S texture format, or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy decoding (such as Huffman coding) is required to unpack these files.
+Variable bit length codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the [ETC1S supercompressed texture format](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification), or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy decoding (such as Huffman coding) is utilized anywhere in this format, however [Truncated Binary encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding) is used.
 
 Note this document refers to the ISE tables in the [UASTC HDR 4x4 specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification-v1.0). See "Standard ASTC ISE Range Table Reference". Also, this document references the [UASTC LDR 4x4 specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification), see "UASTC BISE Encoding Example". The way weight grid values are ISE coded in this specification matches the way UASTC LDR 4x4 ISE codes endpoint values.
 
 A decoder for this format outputs a 2D array of "physical" (or "transcoded") standard ASTC HDR 6x6 blocks. However, internally a decoder also needs to store the previously decoded 4 rows of "logical" ASTC 6x6 blocks (or 5 rows total, including the current row being decoded). Logical blocks may use ISE endpoint/weight grid ISE ranges, or smaller weight grid sizes, that are not valid in standard ASTC until the ISE values are requantized and/or the weight grid values are upsampled. An encoder can reference and reuse various values from these previously sent logical ASTC blocks to greatly increase compression.
+
+Note this document is a high-level description of the file format. There are some concepts, such as how ISE endpoint/weight grid values are quantized, or how weight grids are upsampled, that are not documented here yet. The 6x6 HDR transcoder's C++ source code (in `transcoder/basisu_transcoder.cpp`) is in function `decode_6x6_hdr()`. 
 
 # Header
 
@@ -51,22 +53,21 @@ The referenced block's block configuration index [0,74] is reused for this block
 
 ## BLOCK command
 
-BLOCK commands code a single ASTC block.
-Immediately following the BLOCK command is the block configuration [0,74], which is stored using [Truncated Binary](https://en.wikipedia.org/wiki/Truncated_binary_encoding) encoding.
+BLOCK commands code a single ASTC block. Immediately following the BLOCK command is the block configuration [0,74], which is stored using [Truncated Binary](https://en.wikipedia.org/wiki/Truncated_binary_encoding) encoding.
 
-The endpoint mode [0,4] is also stored using Truncated Binary coding. The supported endpoint modes are:
+The endpoint mode [0,4] is also stored using Truncated Binary coding, which follows the block configuration. The supported Endpoint Modes are:
 
 0. Use Left: Reuse endpoints from the left block (cannot be used on the leftmost column of blocks)
 1. Use Upper: Reuse endpoints from the upper block (cannot be used the first row of blocks)
-2. Use Left Delta: Reuse endpoints from the left block with deltas applied
-3. Use Upper Delta: Reuse endpoints from the upper block with deltas applied
-4. Raw: Full endpoints set using ISE coding
+2. Use Left Delta: Reuse endpoints from the left block with deltas applied (cannot be used on the leftmost column of blocks)
+3. Use Upper Delta: Reuse endpoints from the upper block with deltas applied (cannot be used the first row of blocks)
+4. Raw: Full endpoints set using ISE coding, followed by ISE encoded weight grid
 
-Importantly, the ISE encoded values (for both endpoints and weights) stored in the compressed stream don't always match the ISE encoded endpoints the decompressor must output. The ASTC specification places various limitations on which ISE encoded endpoint/weight grid ranges are valid to use, which are sometimes suboptimal for the purposes of rate-distortion optimization. In these cases, the ISE values must be "requantized" to the nearest representable quantized ISE values. Additionally, some block configurations store a smaller weight grid than is codable using standard ASTC. In these cases, the weight grid is upsampled. (TODO: Document this further.)
+Importantly, **the ISE encoded values (for both endpoints and weights) stored in the compressed stream don't always match the ISE encoded endpoints the decompressor must output**. The ASTC specification places various limitations on which ISE encoded endpoint/weight grid ranges are valid to use, which are sometimes suboptimal for the purposes of rate-distortion optimization. In these cases, the ISE values must be "requantized" to the nearest representable quantized ISE values. Additionally, some block configurations store a smaller weight grid than is codable using standard ASTC. In these cases, the weight grid is upsampled.
 
 - For endpoint modes [0,1] (use left or upper): The ISE encoded weight grid samples are decoded, potentially requantized, and potentially upsampled.
 
-- For endpoint modes [2,3] (use left or upper delta): 5-bit codes, representing deltas [-16,15], will be applied to the referenced block's coded endpoints.  These deltas are immediately followed by the ISE encoded weight grid samples, which 
+- For endpoint modes [2,3] (use left or upper delta): 5-bit codes, representing [DPCM deltas](https://en.wikipedia.org/wiki/Differential_pulse-code_modulation) [-16,15], will be applied to the referenced block's coded endpoint values. These delta codes are immediately followed by the ISE encoded weight grid samples. The final ISE encoded endpoints may need to be requantized, and the weight grid may need to be requantized and/or upsampled.
 
 - For endpoint mode 4 (raw), both the endpoints and weight grid values are stored using ISE coding. These values may need to be requantized and potentially upsampled.
 
