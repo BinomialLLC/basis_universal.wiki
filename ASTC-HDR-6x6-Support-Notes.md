@@ -16,7 +16,7 @@ Note that .KTX2 files utilizing our custom intermediate format for ASTC 6x6 HDR 
 
 ### Transcoder GPU Texture/Pixel Format Support
 
-The transcoder can output the following GPU texture or pixel formats from either type of ASTC 6x6 HDR texture (standard of intermediate):
+The transcoder can output the following GPU texture or pixel formats from either type of ASTC 6x6 HDR texture (standard or intermediate):
 
 - ASTC HDR 6x6 (3.56 bits/texel): RGB only.
 - BC6H (8 bits/texel) - Real time transcoded/encoded. The `basisu_decode_flags::cDecodeFlagsHighQuality` decode flag controls max BC6H quality (1 or 2 subsets).
