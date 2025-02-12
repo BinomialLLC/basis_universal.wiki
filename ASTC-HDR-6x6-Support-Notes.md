@@ -12,6 +12,8 @@ The two new formats:
 
 The compressor can write both .basis and .KTX2 files in these two texture formats, although .KTX2 is now our default file format. Both formats internally utilize the same 75 mode ASTC HDR compressor, which supports upsampled ASTC weight grids, 1-3 subsets, single or dual planes, and Color Endpoint Modes (CEM's) 7 and 11.
 
+Note that .KTX2 files utilizing our custom intermediate format for ASTC 6x6 HDR are likely only readable using our library/tools. We're still working with Khronos on the header ID's used by this format.
+
 ### Transcoder GPU Texture/Pixel Format Support
 
 The transcoder can output the following GPU texture or pixel formats from either type of ASTC 6x6 HDR texture (standard of intermediate):
