@@ -53,7 +53,7 @@ A run command cannot appear until at least one block has been decoded and writte
 
 The total number of blocks in a run command is stored using a simple 5-bit VLC (Variable Length Code) scheme. The run's length is stored using one or more 6-bit packets. Bits 0-4 of each packet contain additional run length bits, starting from the LSB of the run length. Bit 5 of each packet indicates whether another 6-bit packet follows or not. The total number of decoded run length bits cannot exceed 30-bits (or 6 packets). The actual run length stored will be run_length-1.
 
-The previously decoded block in the output is repeated run length times. This referenced/repeated block may lie on the current row, or at the very end (or the rightmost block) in the previous row of blocks.
+The previously output block is repeated run length times. This referenced/repeated block may lie on the current row, or at the very end (or the rightmost block) in the previous row of blocks.
 
 ## SOLID command
 
