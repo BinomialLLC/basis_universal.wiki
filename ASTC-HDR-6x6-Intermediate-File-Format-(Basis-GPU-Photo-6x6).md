@@ -83,7 +83,7 @@ Importantly, **the ISE encoded values (for both endpoints and weights) stored in
 
 - For endpoint modes [0,1] (use left or upper): The left or upper logical (or coded) endpoint values are reused in the current block. The ISE encoded weight grid samples are decoded, potentially requantized, and potentially upsampled.
 
-- For endpoint modes [2,3] (use left or upper delta): 5-bit codes, representing [DPCM deltas](https://en.wikipedia.org/wiki/Differential_pulse-code_modulation) ranging between [-16,15], will be applied to the referenced block's logical (or coded) endpoint values. These delta codes are immediately followed by the ISE encoded weight grid samples. The final ISE encoded endpoints may need to be requantized, and the weight grid may need to be requantized and/or upsampled.
+- For endpoint modes [2,3] (use left or upper delta): 5-bit codes, representing [DPCM deltas](https://en.wikipedia.org/wiki/Differential_pulse-code_modulation) ranging between [-16,15], will be applied to the referenced block's logical (or coded) endpoint values. (Note the endpoint values are ISE coded, so the actual ISE values may not be in a monotonic order depending on the range. Lookup tables can be used to compensate.) These delta codes are immediately followed by the ISE encoded weight grid samples. The final ISE encoded endpoints may need to be requantized, and the weight grid may need to be requantized and/or upsampled.
 
 - For endpoint mode 4 (raw), both the endpoints and weight grid values are stored using ISE coding. These values may need to be requantized and potentially upsampled.
 
