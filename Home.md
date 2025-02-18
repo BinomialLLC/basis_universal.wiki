@@ -24,6 +24,8 @@ Here are the [Release Notes](Release-Notes).
 
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
 
+- [UASTC HDR 6x6 Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
+
 ## References, How To's
 
 - [Legal/IP/License Information](Legal-IP-License-Information)
