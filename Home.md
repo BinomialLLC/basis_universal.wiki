@@ -8,7 +8,7 @@ Here are the [Release Notes](Release-Notes).
 
 - [UASTC LDR 4x4 Texture Specification](UASTC-LDR-4x4-Texture-Specification)
 - [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification-v1.0)
-- [UASTC HDR 6x6 Intermediate Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6))
+- [UASTC HDR 6x6 Intermediate Texture/Image Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6))
 
 ## Introductory Pages
 
