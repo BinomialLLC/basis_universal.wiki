@@ -2,13 +2,13 @@
 
 ### 1/21/25 v1.60.0 release notes
 - C++17 compiler support is now required.
-- Added support for ASTC HDR 6x6, RDO ASTC HDR 6x6, and ASTC HDR 6x6 using a custom intermediate support. Each of these formats format can be transcoded to ASTC HDR 6x6, BC6H, RGB9E5 or RGB/RGBA half.
+- Added support for UASTC HDR 6x6, RDO UASTC HDR 6x6, and UASTC HDR 6x6 using a custom intermediate file format ("GPU Photo"). Each of these modes can be transcoded to ASTC HDR 6x6, BC6H, RGB9E5 or RGB/RGBA half (the same list of tex/pixel formats as UASTC HDR 4x4).
 - ETC1S->BC7 transcoder now supports real-time chroma filtering (ETC1S->ASTC planned in a future version), for greatly reduced chroma artifacts.
 - UASTC HDR 4x4 encoder is now faster at the lower comp levels, and has slightly higher average quality.
 - Added 6x6 HDR tests (-test_hdr_6x6 and -test_hdr_6x6i), 4x4 HDR test option renamed to -test_hdr_4x4. Updated help text.
 - Optional WASM multithreading is now supported by all encoders, and by the WASM wrappers.
 - Updated ktx2_encode_test WASM sample to support the ASTC HDR 6x6 formats and optional WASM multithreading.
-- Updated texture format naming conventions throughout library and command line tool. The supported modes are named "ETC1S", "UASTC LDR 4x4", "UASTC HDR 4x4", "ASTC HDR 6x6", and "ASTC HDR 6x6 intermediate".
+- Updated texture format naming conventions throughout library and command line tool. The supported modes are named "ETC1S", "UASTC LDR 4x4", "UASTC HDR 4x4", "ASTC HDR 6x6", and "ASTC HDR 6x6 intermediate". (Note these last two should be named "UASTC HDR 6x6" and "UASTC HDR 6x6 Intermediate", which we'll be fixing in the next release.)
 - Low-level container classes and printf-style formatting updated to utilize C++17, custom vector replacement supports large (64-bit size_t) arrays.
 - Note the KTX2 file format support for our custom ASTC HDR 6x6 format is not finalized with Khronos yet - some minor header/enum changes are likely.
 - Note the LDR to HDR upconversion nit multiplier is now 100 nits for UASTC HDR 4x4. Previously, it was 1 nit. (This can be controlled via codec or command line options.) The default LDR->HDR upconversion nit multipler is 100 nits for all HDR modes (4x4, 6x6 or 6x6i).
