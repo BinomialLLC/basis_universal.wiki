@@ -1,7 +1,7 @@
 ## Release Notes
 
 ### 2/19/25 v1.60.0 release notes
-- Added Windows ARM support to Visual Studio .sln/vcproj files (not cmake yet)
+- Added Windows ARM support to Visual Studio .sln/vcproj files (not looked at cmake yet)
 
 ### 1/21/25 v1.60.0 release notes
 - C++17 compiler support is now required.
