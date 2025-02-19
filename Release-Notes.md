@@ -1,5 +1,8 @@
 ## Release Notes
 
+### 2/19/25 v1.60.0 release notes
+- Added Windows ARM support to Visual Studio .sln/vcproj files (not cmake yet)
+
 ### 1/21/25 v1.60.0 release notes
 - C++17 compiler support is now required.
 - Added support for UASTC HDR 6x6, RDO UASTC HDR 6x6, and UASTC HDR 6x6 using a custom intermediate file format ("GPU Photo"). Each of these modes can be transcoded to ASTC HDR 6x6, BC6H, RGB9E5 or RGB/RGBA half (the same list of tex/pixel formats as UASTC HDR 4x4).
