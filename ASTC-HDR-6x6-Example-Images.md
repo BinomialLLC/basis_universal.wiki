@@ -4,6 +4,8 @@ LDR/SDR inputs were upconverted to HDR by first converting each pixel from [sRGB
 
 For easy viewing on the web, the HDR images are [tone mapped](https://en.wikipedia.org/wiki/Tone_mapping) using a simple per-component global Reinhard tone mapping operator at various exposures. The tone mapped result was converted to 8-bit sRGB with no dithering.
 
+Note: Example images used in this wiki are the property of their respective copyright holders and are used here under the doctrine of Fair Use for illustrative, research and educational purposes in a non-commercial, open source context.
+
 --------
 
 - Original tree.exr, 928x906, Reinhard tone mapped, log2 exposure scale=1:  
