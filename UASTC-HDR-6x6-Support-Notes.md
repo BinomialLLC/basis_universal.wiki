@@ -1,4 +1,4 @@
-Basis Universal now supports a powerful GPU-native HDR photo codec that can handle both scene-referred and display-referred content.
+Basis Universal now supports a powerful GPU-native HDR photo codec that can handle both scene-referred and display-referred content at competitive bitrates: around 1.2-3 bpp for transmission and 3.56 bpp (ASTC HDR) or 8 bpp (BC6H) in GPU memory.
 
 As of Dec. 2024, the system now supports encoding to, and transcoding from, two additional high quality formats. The first is 100% standard [ASTC](https://www.khronos.org/opengl/wiki/ASTC_Texture_Compression) HDR 6x6 (3.56 bits/pixel or texel, RGB only) with or without RDO ([Rate-distortion optimization](https://en.wikipedia.org/wiki/Rate%E2%80%93distortion_optimization)), and the second is a custom variable block size compressed intermediate format that is rapidly transcodable to ASTC HDR 6x6. Both formats can also be rapidly transcoded to [BC6H](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format) in real-time, or to a variety of uncompressed pixel formats for GPU devices or API's that don't support ASTC HDR or BC6H.
 
