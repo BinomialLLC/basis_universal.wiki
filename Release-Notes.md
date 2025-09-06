@@ -1,5 +1,9 @@
 ## Release Notes
 
+### 9/5/2025
+- Fixed super rare issue in the thread pool class in encoder/basisu_enc.cpp, class `job_pool::job_thread` that could cause the thread pool's destructor to wait forever. Over many years of testing on a variety of machines (and in WASM) this code was fine, but with latest MSVC the problem showed up. Also made the main thread pool function itself more conservative, timing out every second which shouldn't be a big deal as this pool is only active during compression.
+- Fixed a very minor ASTC mode triage issue in the HDR 6x6 encoder. Only would have impacted blocks containing 1 or 2 active/used channels, causing the compressor to use dual plane mode a bit less than it could have.
+
 ### 2/19/25 v1.60.0 release notes
 - Added Windows ARM support to Visual Studio .sln/vcproj files (not looked at cmake yet). The platform is ARM64EC, but this can be changed to ARM64 (we don't have any 3rd party dependencies). 
 
