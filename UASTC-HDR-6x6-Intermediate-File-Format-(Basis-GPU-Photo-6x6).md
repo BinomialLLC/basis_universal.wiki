@@ -34,13 +34,13 @@ The next two codes are also 16 bits each, or totaling 32 bits. These fields are 
 
 The number of unpacked ASTC HDR 6x6 blocks in the file will be floor((width + 5) / 6) * floor((height + 5) / 6).
 
-# Block Commands
+# High-Level Block Commands
 
 Immediately following the header are the block commands describing the ASTC HDR 6x6 blocks. There can be, at most, one block command per ASTC HDR 6x6 block, but in practice there will be less due to runs of repeated blocks. The blocks are decoded in simple 2D raster order, starting from the top-left ASTC block and ending at the bottom-right ASTC block. Each row of blocks is decoded in left-to-right order.
 
 There must be at least one command, and the total number of blocks output by all commands must not exceed and must match the number of unpacked ASTC HDR 6x6 blocks, as computed from the header's width and height using the equation above.
 
-There are 4 command types:
+There are 4 high-level command types:
 
 - RUN: Code length 3 bits: code value: 0b000
 - SOLID: Code length: 3 bits, code value: 0b100
