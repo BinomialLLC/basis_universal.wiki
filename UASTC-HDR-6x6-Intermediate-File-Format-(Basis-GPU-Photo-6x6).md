@@ -22,7 +22,7 @@ This document refers to the ISE tables in the [UASTC HDR 4x4 specification](http
 
 # Storage of Variable Length Bit Codes
 
-Variable length bit codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the [ETC1S supercompressed texture format](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification), or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy coding (such as Huffman coding) is utilized in this format, however [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (also called phase-in codes, or economy codes) are utilized.
+Variable length bit codes are packed into the output stream starting at the LSB (Least Significant Bit) of each output byte, matching how codes are packed in the [ETC1S supercompressed texture format](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification), or [zlib (RFC 1951)](https://www.rfc-editor.org/rfc/rfc1951). No entropy coding (such as Huffman coding) is utilized in this format, however [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (also called phase-in codes, or economy codes) are utilized. Additionally, a variant of [BISE (Bounded Integer Sequence Encoding) from ASTC](https://developer.arm.com/documentation/102162/latest/The-ASTC-format) is also used to store quantized weight grids efficiently.
 
 # Header
 
