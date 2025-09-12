@@ -96,23 +96,23 @@ There are 75 supported ASTC HDR 6x6 configurations, each assigned an index betwe
 ```
 struct block_mode_desc
 {
-	bool m_dp; // Dual plane flag
-	uint32_t m_cem; // ASTC Color Endpoint Mode
-	uint32_t m_num_partitions; // Number of partitions, [1,3]
-	uint32_t m_grid_x; // Grid width: [2,6]
-	uint32_t m_grid_y; // Grid height: [2,6]
+    bool m_dp; // Dual plane flag
+    uint32_t m_cem; // ASTC Color Endpoint Mode
+    uint32_t m_num_partitions; // Number of partitions, [1,3]
+    uint32_t m_grid_x; // Grid width: [2,6]
+    uint32_t m_grid_y; // Grid height: [2,6]
 
-	// The logical or coding ISE ranges (which may not be valid ASTC ranges for this configuration):
-        // See the UASTC LDR 4x4 specification for the array of ISE ranges.
-	uint32_t m_endpoint_ise_range;
-	uint32_t m_weight_ise_range;
+    // The logical or coding ISE ranges (which may not be valid ASTC ranges for this configuration):
+    // See the UASTC LDR 4x4 specification for the array of ISE ranges.
+    uint32_t m_endpoint_ise_range;
+    uint32_t m_weight_ise_range;
 
-	// The physical/output ASTC decompression ISE ranges (i.e. what the decompressor must output).
-	uint32_t m_transcode_endpoint_ise_range;
-	uint32_t m_transcode_weight_ise_range;
+    // The physical/output ASTC decompression ISE ranges (i.e. what the decompressor must output).
+    uint32_t m_transcode_endpoint_ise_range;
+    uint32_t m_transcode_weight_ise_range;
 
-	uint32_t m_flags; // Flags (see BASIST_HDR_6x6_LEVEL0, etc.)
-	int m_dp_channel; // Dual plane mode channel
+    uint32_t m_flags; // Flags (see BASIST_HDR_6x6_LEVEL0, etc.)
+    int m_dp_channel; // Dual plane mode channel
 };
 
 // Flags (only used by the encoder, here for reference):
