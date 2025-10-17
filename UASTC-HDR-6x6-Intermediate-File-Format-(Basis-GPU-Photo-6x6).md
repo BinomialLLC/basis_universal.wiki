@@ -306,6 +306,9 @@ In UASTC HDR 6x6, ISE encoded values are packed in the same way as by [UASTC LDR
 Bitstream values are stored in the same way as in [ETC1S](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) or [Deflate](https://datatracker.ietf.org/doc/html/rfc1951), i.e. ordered from lowest to highest bits in each byte. Truncated Binary Encoding is [described here](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
 ```
+// Number of ASTC ISE encoded values for CEM 11 and 7.
+const uint32_t NUM_MODE11_ENDPOINTS = 6, NUM_MODE7_ENDPOINTS = 4;
+
 // Maps unique 2 subset 6x6 partition indices to 10-bit ASTC partition seed values.
 const uint32_t g_part2_unique_index_to_seed[NUM_UNIQUE_PARTITIONS2] =
 {
@@ -456,7 +459,7 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
 }
 
 // Decode a simplified variant of ISE (this is the same method used by UASTC LDR 4x4).
-bool decode_values(basist::bitwise_decoder& decoder, uint32_t total_values, uint32_t ise_range, uint8_t* pValues)
+bool decode_values(bitwise_decoder& decoder, uint32_t total_values, uint32_t ise_range, uint8_t* pValues)
 {
 	assert(ise_range <= astc_helpers::BISE_256_LEVELS);
 
@@ -572,7 +575,7 @@ void requantize_ise_endpoints(uint32_t cem, uint32_t src_ise_endpoint_range, con
 	// must be >=12 ISE levels for g_quantize_tables_preserve2 etc.
 	assert(dst_ise_endpoint_range >= astc_helpers::BISE_12_LEVELS);
 
-	const uint32_t n = (cem == 11) ? basist::NUM_MODE11_ENDPOINTS : basist::NUM_MODE7_ENDPOINTS;
+	const uint32_t n = (cem == 11) ? NUM_MODE11_ENDPOINTS : NUM_MODE7_ENDPOINTS;
 
 	if (src_ise_endpoint_range == dst_ise_endpoint_range)
 	{
@@ -580,10 +583,10 @@ void requantize_ise_endpoints(uint32_t cem, uint32_t src_ise_endpoint_range, con
 		return;
 	}
 
-	uint8_t temp_endpoints[basist::NUM_MODE11_ENDPOINTS];
+	uint8_t temp_endpoints[NUM_MODE11_ENDPOINTS];
 	if (src_ise_endpoint_range != astc_helpers::BISE_256_LEVELS)
 	{
-		assert(n <= basist::NUM_MODE11_ENDPOINTS);
+		assert(n <= NUM_MODE11_ENDPOINTS);
 
 		const auto& endpoint_dequant_tab = astc_helpers::g_dequant_tables.get_endpoint_tab(src_ise_endpoint_range).m_ISE_to_val;
 
@@ -676,7 +679,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 	if (comp_data.size() <= 2*3)
 		return false;
 
-	basist::bitwise_decoder decoder;
+	bitwise_decoder decoder;
 	if (!decoder.init(comp_data.data(), comp_data.size_u32()))
 		return false;
 
@@ -765,9 +768,9 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 		}
 		case encoding_type::cSolid:
 		{
-			const basist::half_float rh = (basist::half_float)decoder.get_bits(15);
-			const basist::half_float gh = (basist::half_float)decoder.get_bits(15);
-			const basist::half_float bh = (basist::half_float)decoder.get_bits(15);
+			const half_float rh = (half_float)decoder.get_bits(15);
+			const half_float gh = (half_float)decoder.get_bits(15);
+			const half_float bh = (half_float)decoder.get_bits(15);
 
 			astc_helpers::log_astc_block& log_blk = decoded_log_blocks(cur_bx, cur_by);
 
@@ -776,7 +779,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 			log_blk.m_solid_color[0] = rh;
 			log_blk.m_solid_color[1] = gh;
 			log_blk.m_solid_color[2] = bh;
-			log_blk.m_solid_color[3] = basist::float_to_half(1.0f);
+			log_blk.m_solid_color[3] = float_to_half(1.0f);
 
 			bool status = astc_helpers::pack_astc_block(decoded_blocks(cur_bx, cur_by), log_blk);
 			if (!status)
