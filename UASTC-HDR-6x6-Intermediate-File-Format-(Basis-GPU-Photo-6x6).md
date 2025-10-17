@@ -703,6 +703,7 @@ void requantize_ise_endpoints(uint32_t cem, uint32_t src_ise_endpoint_range, con
 	}
 }
 
+// Transcodes a UASTC HDR 6x6 stream to a 2D array of ASTC logical blocks descriptors (which can then be losslessly packed to standard physical ASTC blocks).
 static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_block>& decoded_blocks, uint32_t &width, uint32_t &height)
 {
 	interval_timer tm;
