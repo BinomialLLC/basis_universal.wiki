@@ -87,6 +87,10 @@ Importantly, **the ISE encoded values (for both endpoints and weights) stored in
 
 - For endpoint mode 4 (raw), both the endpoints and weight grid values are stored using ISE coding. These values may need to be requantized and potentially upsampled.
 
+## Final marker
+
+A 16-bit value, 0xA742, will be present at the end of the stream.
+
 ***
 
 # Appendix A - Supported ASTC HDR 6x6 Block Configurations
@@ -306,6 +310,8 @@ In UASTC HDR 6x6, ISE encoded values are packed in the same way as by [UASTC LDR
 Bitstream values are stored in the same way as in [ETC1S](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) or [Deflate](https://datatracker.ietf.org/doc/html/rfc1951), i.e. ordered from lowest to highest bits in each byte. Truncated Binary Encoding is [described here](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
 ```
+const uint32_t MAX_BLOCK_W = 6, MAX_BLOCK_H = 6;
+
 // Number of ASTC ISE encoded values for CEM 11 and 7.
 const uint32_t NUM_MODE11_ENDPOINTS = 6, NUM_MODE7_ENDPOINTS = 4;
 
@@ -313,6 +319,9 @@ const uint32_t RUN_CODE = 0b000, RUN_CODE_LEN = 3;
 const uint32_t SOLID_CODE = 0b100, SOLID_CODE_LEN = 3;
 const uint32_t REUSE_CODE = 0b10, REUSE_CODE_LEN = 2;
 const uint32_t BLOCK_CODE = 0b1, BLOCK_CODE_LEN = 1;
+
+const uint32_t NUM_UNIQUE_PARTITIONS2 = 521;
+const uint32_t NUM_UNIQUE_PARTITIONS3 = 333;
 
 enum class endpoint_mode
 {
@@ -602,6 +611,75 @@ void requantize_astc_weights(uint32_t n, const uint8_t* pSrc_ise_vals, uint32_t 
 		pDst_ise_vals[i] = quant_tab[dequant_tab[pSrc_ise_vals[i]]];
 }
 
+uint8_t g_quantize_tables_preserve2[21 - 1][256]; // astc_helpers::TOTAL_ISE_RANGES=21, valid for >= BISE_6_LEVELS
+uint8_t g_quantize_tables_preserve3[21 - 1][256]; // valid for >= BISE_8_LEVELS
+
+// Initializes g_quantize_tables_preserve2[] and g_quantize_tables_preserve3[] (also used by ASTC encoders).
+static void init_quantize_tables()
+{
+	for (uint32_t ise_range = astc_helpers::BISE_192_LEVELS; ise_range >= astc_helpers::BISE_6_LEVELS; ise_range--)
+	{
+		const uint32_t num_levels = astc_helpers::get_ise_levels(ise_range);
+		const auto& ise_to_val_tab = astc_helpers::g_dequant_tables.get_endpoint_tab(ise_range).m_ISE_to_val;
+
+		for (uint32_t desired_val = 0; desired_val < 256; desired_val++)
+		{
+			{
+				uint32_t best_err = UINT32_MAX;
+				int best_ise_val = -1;
+
+				for (uint32_t ise_val = 0; ise_val < num_levels; ise_val++)
+				{
+					const uint32_t quant_val = ise_to_val_tab[ise_val];
+
+					if ((quant_val & 0b11000000) != (desired_val & 0b11000000))
+						continue;
+
+					uint32_t err = basisu::squarei((int)quant_val - (int)desired_val);
+					if (err < best_err)
+					{
+						best_err = err;
+						best_ise_val = ise_val;
+					}
+
+				} // ise_val
+
+				assert(best_ise_val != -1);
+
+				g_quantize_tables_preserve2[ise_range][desired_val] = (uint8_t)best_ise_val;
+			}
+
+			if (ise_range >= astc_helpers::BISE_8_LEVELS)
+			{
+				uint32_t best_err = UINT32_MAX;
+				int best_ise_val = -1;
+
+				for (uint32_t ise_val = 0; ise_val < num_levels; ise_val++)
+				{
+					const uint32_t quant_val = ise_to_val_tab[ise_val];
+
+					if ((quant_val & 0b11100000) != (desired_val & 0b11100000))
+						continue;
+
+					uint32_t err = basisu::squarei((int)quant_val - (int)desired_val);
+					if (err < best_err)
+					{
+						best_err = err;
+						best_ise_val = ise_val;
+					}
+
+				} // ise_val
+
+				assert(best_ise_val != -1);
+
+				g_quantize_tables_preserve3[ise_range][desired_val] = (uint8_t)best_ise_val;
+			}
+
+		} // desired_val
+
+	} // ise_range
+}
+
 // Maps ASTC ISE encoded endpoints from a source to destination range, preserving MSB's as needed.
 void requantize_ise_endpoints(uint32_t cem, uint32_t src_ise_endpoint_range, const uint8_t* pSrc_endpoints, uint32_t dst_ise_endpoint_range, uint8_t* pDst_endpoints)
 {
@@ -642,7 +720,6 @@ void requantize_ise_endpoints(uint32_t cem, uint32_t src_ise_endpoint_range, con
 	const auto& quant_tab = astc_helpers::g_dequant_tables.get_endpoint_tab(dst_ise_endpoint_range).m_val_to_ise;
 
 	const auto& dequant_tab = astc_helpers::g_dequant_tables.get_endpoint_tab(dst_ise_endpoint_range).m_ISE_to_val;
-	BASISU_NOTE_UNUSED(dequant_tab);
 
 	// A smarter value quantization that preserves the key upper bits. (If these bits get corrupted, the entire meaning of the encoding can get lost.)
 	if (cem == 11)
@@ -1163,7 +1240,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 
 	if (decoder.get_bits(16) != 0xA742)
 	{
-		fmt_error_printf("End marker not found!\n");
+		// Expected end marker not found
 		return false;
 	}
 
