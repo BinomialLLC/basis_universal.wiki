@@ -301,9 +301,53 @@ const reuse_xy_delta g_reuse_xy_deltas[NUM_REUSE_XY_DELTAS] =
 
 This function `decode_file()` is used by the encoder to validate encoded files. It uses a set of low-level ASTC texture format helper functions located in [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h). 
 
-ISE encoded values are packed in the same way as [UASTC LDR 4x4](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification).
+ISE encoded values are packed in the same way as [UASTC LDR 4x4](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification). Bitstream values are stored in the same way as in [ETC1S](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) or [Deflate](https://datatracker.ietf.org/doc/html/rfc1951), i.e. ordered from lowest to highest bits in each byte. Truncated Binary Encoding is [described here](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
 ```
+uint32_t basist::bitwise_decoder::decode_truncated_binary(uint32_t n)
+{
+	assert(n >= 2);
+
+	const uint32_t k = basisu::floor_log2i(n);
+	const uint32_t u = (1 << (k + 1)) - n;
+
+	uint32_t result = get_bits(k);
+
+	if (result >= u)
+		result = ((result << 1) | get_bits(1)) - u;
+
+	return result;
+}
+
+inline uint32_t basist::bitwise_decoder::decode_vlc(uint32_t chunk_bits)
+{
+	assert(chunk_bits);
+
+	const uint32_t chunk_size = 1 << chunk_bits;
+	const uint32_t chunk_mask = chunk_size - 1;
+			
+	uint32_t v = 0;
+	uint32_t ofs = 0;
+
+	for ( ; ; )
+	{
+		uint32_t s = get_bits(chunk_bits + 1);
+		v |= ((s & chunk_mask) << ofs);
+		ofs += chunk_bits;
+
+		if ((s & chunk_size) == 0)
+			break;
+		
+		if (ofs >= 32)
+		{
+			assert(0);
+			break;
+		}
+	}
+
+	return v;
+}
+
 void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const uint8_t* transcode_weights, astc_helpers::log_astc_block& decomp_blk)
 {
 	assert(decomp_blk.m_weight_ise_range >= astc_helpers::BISE_2_LEVELS);
