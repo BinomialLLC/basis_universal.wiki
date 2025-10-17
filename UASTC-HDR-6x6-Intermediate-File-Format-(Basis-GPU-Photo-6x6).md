@@ -301,7 +301,7 @@ const reuse_xy_delta g_reuse_xy_deltas[NUM_REUSE_XY_DELTAS] =
 
 The below function `decode_file()` decodes a compressed UASTC 6x6 HDR stream to "logical" ASTC blocks. It leverages a set of low-level ASTC texture format helper functions located in [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h). These helper functions handle packing and unpacking standard format "physical" 128-bit ASTC LDR/HDR format blocks. Refer to the [ASTC standard](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) for details on how ASTC blocks are stored. (Reproducing these helpers here would essentially be reproducing in pseudo-code what is already fully documented in the specification.)
 
-In UASTC HDR 6x6, ISE encoded values are packed in the same way as by [UASTC LDR 4x4](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification). This is a simplified, but slightly more efficient variant of the type of ISE encoding used by full ASTC. 
+In UASTC HDR 6x6, ISE encoded values are packed in the same way as by [UASTC LDR 4x4](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification). This is a simplified, but slightly more efficient variant of the type of ISE used by full ASTC. 
 
 Bitstream values are stored in the same way as in [ETC1S](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) or [Deflate](https://datatracker.ietf.org/doc/html/rfc1951), i.e. ordered from lowest to highest bits in each byte. Truncated Binary Encoding is [described here](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
