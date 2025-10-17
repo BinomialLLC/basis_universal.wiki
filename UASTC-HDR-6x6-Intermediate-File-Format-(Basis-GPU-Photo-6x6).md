@@ -304,7 +304,8 @@ This function `decode_file()` is used by the encoder to validate encoded files. 
 ISE encoded values are packed in the same way as [UASTC LDR 4x4](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification). Bitstream values are stored in the same way as in [ETC1S](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) or [Deflate](https://datatracker.ietf.org/doc/html/rfc1951), i.e. ordered from lowest to highest bits in each byte. Truncated Binary Encoding is [described here](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
 ```
-uint32_t basist::bitwise_decoder::decode_truncated_binary(uint32_t n)
+// Read truncated binary value from bitstream
+uint32_t bitwise_decoder::decode_truncated_binary(uint32_t n)
 {
 	assert(n >= 2);
 
@@ -319,7 +320,8 @@ uint32_t basist::bitwise_decoder::decode_truncated_binary(uint32_t n)
 	return result;
 }
 
-inline uint32_t basist::bitwise_decoder::decode_vlc(uint32_t chunk_bits)
+// Read a simple variable length code (VLC) from a bitstream.
+inline uint32_t bitwise_decoder::decode_vlc(uint32_t chunk_bits)
 {
 	assert(chunk_bits);
 
