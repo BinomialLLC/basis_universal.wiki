@@ -309,6 +309,8 @@ In UASTC HDR 6x6, ISE encoded values are packed in the same way as by [UASTC LDR
 
 Bitstream values are stored in the same way as in [ETC1S](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) or [Deflate](https://datatracker.ietf.org/doc/html/rfc1951), i.e. ordered from lowest to highest bits in each byte. Truncated Binary Encoding is [described here](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
+Class `vector2D` below is a resizable 2D array of objects, stored in row (or scanline) major order.
+
 ```
 const uint32_t MAX_BLOCK_W = 6, MAX_BLOCK_H = 6;
 
