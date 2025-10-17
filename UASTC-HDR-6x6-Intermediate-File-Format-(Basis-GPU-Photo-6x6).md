@@ -334,6 +334,16 @@ enum class block_mode
 	cBMTotalModes = TOTAL_BLOCK_MODE_DECS
 };
 
+enum class encoding_type
+{
+	cInvalid = -1,
+	cRun = 0,
+	cSolid = 1,
+	cReuse = 2,
+	cBlock = 3,
+	cTotal
+};
+
 const uint32_t NUM_ENDPOINT_DELTA_BITS = 5;
 
 // Maps unique 2 subset 6x6 partition indices to 10-bit ASTC partition seed values.
