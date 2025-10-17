@@ -348,6 +348,7 @@ inline uint32_t basist::bitwise_decoder::decode_vlc(uint32_t chunk_bits)
 	return v;
 }
 
+// Copy weights, possibly upsampling to 4x4 and requantizing if the grid size is 2x2.
 void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const uint8_t* transcode_weights, astc_helpers::log_astc_block& decomp_blk)
 {
 	assert(decomp_blk.m_weight_ise_range >= astc_helpers::BISE_2_LEVELS);
@@ -404,7 +405,7 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
 	}
 }
 
-// Decode a simplified variant of ISE (same method as UASTC LDR 4x4).
+// Decode a simplified variant of ISE (this is the same method used by UASTC LDR 4x4).
 bool decode_values(basist::bitwise_decoder& decoder, uint32_t total_values, uint32_t ise_range, uint8_t* pValues)
 {
 	assert(ise_range <= astc_helpers::BISE_256_LEVELS);
@@ -769,7 +770,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 
 			const uint32_t total_grid_weights = log_blk.m_grid_width * log_blk.m_grid_height * (log_blk.m_dual_plane ? 2 : 1);
 
-			bool status = basist::astc_6x6_hdr::decode_values(decoder, total_grid_weights, log_blk.m_weight_ise_range, log_blk.m_weights);
+			bool status = decode_values(decoder, total_grid_weights, log_blk.m_weight_ise_range, log_blk.m_weights);
 			if (!status)
 				return false;
 
