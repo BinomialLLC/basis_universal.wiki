@@ -804,7 +804,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 	width = decoder.get_bits(16);
 	height = decoder.get_bits(16);
 		
-	if (!width || !height || (width > MAX_ASTC_HDR_6X6_DIM) || (height > MAX_ASTC_HDR_6X6_DIM))
+	if (!width || !height)
 		return false;
 
 	const uint32_t num_blocks_x = (width + BLOCK_W - 1) / BLOCK_W;
