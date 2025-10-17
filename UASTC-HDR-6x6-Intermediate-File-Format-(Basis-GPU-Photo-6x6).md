@@ -449,11 +449,6 @@ inline uint32_t bitwise_decoder::decode_vlc(uint32_t chunk_bits)
 	return v;
 }
 
-bool in_bounds(int v, int l, int h)
-{
-	return (v >= l) && (v < h);
-}
-
 // Copy weights, possibly upsampling to 4x4 and requantizing if the grid size is 2x2.
 void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const uint8_t* transcode_weights, astc_helpers::log_astc_block& decomp_blk)
 {
@@ -489,7 +484,7 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
 						if (!sample.m_weights[yo][xo])
 							continue;
 
-						total_weight += dequant_weight[transcode_weights[in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo];
+						total_weight += dequant_weight[transcode_weights[(x + xo) + (y + yo) * grid_x]] * sample.m_weights[yo][xo];
 					} // x
 				} // y
 
