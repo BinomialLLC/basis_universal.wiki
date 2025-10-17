@@ -467,7 +467,8 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
 
 		astc_helpers::weighted_sample weights[16];
 
-		compute_upsample_weights(4, 4, 2, 2, weights);
+                // Compute standard ASTC upsample weights for 2x2 grid to 4x4 block size.
+		astc_helpers::compute_upsample_weights(4, 4, 2, 2, weights);
 
 		for (uint32_t y = 0; y < 4; y++)
 		{
@@ -484,7 +485,7 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
 						if (!sample.m_weights[yo][xo])
 							continue;
 
-						total_weight += dequant_weight[transcode_weights[(x + xo) + (y + yo) * grid_x]] * sample.m_weights[yo][xo];
+						total_weight += dequant_weight[transcode_weights[(sample.m_src_x + xo) + (sample.m_src_y + yo) * grid_x]] * sample.m_weights[yo][xo];
 					} // x
 				} // y
 
