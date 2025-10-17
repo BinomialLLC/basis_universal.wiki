@@ -309,7 +309,7 @@ In UASTC HDR 6x6, ISE encoded values are packed in the same way as by [UASTC LDR
 
 Bitstream values are stored in the same way as in [ETC1S](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) or [Deflate](https://datatracker.ietf.org/doc/html/rfc1951), i.e. ordered from lowest to highest bits in each byte. Truncated Binary Encoding is [described here](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
-Class `vector2D` below is a resizable 2D array of objects, stored in row (or scanline) major order.
+Class `vector2D` below is a resizable 2D array of objects, stored in row (or scanline) major order. Class `uint8_vec` is a vector of `uint8_t`'s. 
 
 ```
 const uint32_t MAX_BLOCK_W = 6, MAX_BLOCK_H = 6;
@@ -449,6 +449,11 @@ inline uint32_t bitwise_decoder::decode_vlc(uint32_t chunk_bits)
 	return v;
 }
 
+bool in_bounds(int v, int l, int h)
+{
+	return (v >= l) && (v < h);
+}
+
 // Copy weights, possibly upsampling to 4x4 and requantizing if the grid size is 2x2.
 void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const uint8_t* transcode_weights, astc_helpers::log_astc_block& decomp_blk)
 {
@@ -484,7 +489,7 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
 						if (!sample.m_weights[yo][xo])
 							continue;
 
-						total_weight += dequant_weight[transcode_weights[basisu::in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo];
+						total_weight += dequant_weight[transcode_weights[in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo];
 					} // x
 				} // y
 
@@ -682,6 +687,15 @@ static void init_quantize_tables()
 	} // ise_range
 }
 
+void pack_bit(
+	int& dst, int dst_bit,
+	int src_val, int src_bit = 0)
+{
+	assert(dst_bit >= 0 && dst_bit <= 31);
+	int bit = get_bit(src_val, src_bit);
+	dst |= (bit << dst_bit);
+}
+
 // Maps ASTC ISE encoded endpoints from a source to destination range, preserving MSB's as needed.
 void requantize_ise_endpoints(uint32_t cem, uint32_t src_ise_endpoint_range, const uint8_t* pSrc_endpoints, uint32_t dst_ise_endpoint_range, uint8_t* pDst_endpoints)
 {
@@ -785,9 +799,6 @@ void requantize_ise_endpoints(uint32_t cem, uint32_t src_ise_endpoint_range, con
 // Transcodes a UASTC HDR 6x6 stream to a 2D array of ASTC logical blocks descriptors (which can then be losslessly packed to standard physical ASTC blocks).
 static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_block>& decoded_blocks, uint32_t &width, uint32_t &height)
 {
-	interval_timer tm;
-	tm.start();
-
 	const uint32_t BLOCK_W = 6, BLOCK_H = 6;
 
 	width = 0;
