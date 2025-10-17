@@ -309,6 +309,33 @@ Bitstream values are stored in the same way as in [ETC1S](https://github.com/Bin
 // Number of ASTC ISE encoded values for CEM 11 and 7.
 const uint32_t NUM_MODE11_ENDPOINTS = 6, NUM_MODE7_ENDPOINTS = 4;
 
+const uint32_t RUN_CODE = 0b000, RUN_CODE_LEN = 3;
+const uint32_t SOLID_CODE = 0b100, SOLID_CODE_LEN = 3;
+const uint32_t REUSE_CODE = 0b10, REUSE_CODE_LEN = 2;
+const uint32_t BLOCK_CODE = 0b1, BLOCK_CODE_LEN = 1;
+
+enum class endpoint_mode
+{
+	cInvalid = -1,
+
+	cRaw = 0,
+	cUseLeft,
+	cUseUpper,
+	cUseLeftDelta,
+	cUseUpperDelta,
+
+	cTotal
+};
+
+enum class block_mode
+{
+	cInvalid = -1,
+
+	cBMTotalModes = TOTAL_BLOCK_MODE_DECS
+};
+
+const uint32_t NUM_ENDPOINT_DELTA_BITS = 5;
+
 // Maps unique 2 subset 6x6 partition indices to 10-bit ASTC partition seed values.
 const uint32_t g_part2_unique_index_to_seed[NUM_UNIQUE_PARTITIONS2] =
 {
