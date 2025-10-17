@@ -1,7 +1,7 @@
 ## Release Notes
 
 ### 10/17/2025 - upcoming release note
-- The next major update (scheduled in early 2026) will likely be making a slight quality improvement to the UASTC 6x6 HDR transcoder (specifically, a minor fix to how 2x2 weight grids are upsampled to 4x4). We're going to rev the UASTC 6x6 HDR file format, but keep backwards compatibility with files compressed with older versions of the transcoder library.
+- The next major update (scheduled in early 2026) will likely be making a slight quality improvement to the UASTC 6x6 HDR transcoder (specifically, a minor fix to how 2x2 weight grids, used when lambda is higher than 0, are upsampled to 4x4). We're going to rev the UASTC 6x6 HDR file format, but keep backwards compatibility with files compressed with older versions of the transcoder library.
 
 ### 9/5/2025 release note
 - Fixed super rare issue in the thread pool class in encoder/basisu_enc.cpp, class `job_pool::job_thread` that could cause the thread pool's destructor to wait forever. Over many years of testing on a variety of machines (and in WASM) this code was fine, but with latest MSVC the problem showed up. Also made the main thread pool function itself more conservative, timing out every second which shouldn't be a big deal as this pool is only active during compression.
