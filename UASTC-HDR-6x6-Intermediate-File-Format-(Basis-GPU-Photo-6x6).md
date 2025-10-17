@@ -14,7 +14,7 @@ This is a relatively simple compressed intermediate format which can be rapidly 
 
 A decoder for this format outputs a 2D array of "physical" (or "transcoded") standard ASTC HDR 6x6 blocks. However, internally a decoder also needs to store the previously decoded four rows of "logical" ASTC HDR 6x6 blocks (or five rows total, including the current row being decoded). Coded logical blocks may use endpoint/weight grid ISE ranges, or smaller weight grid sizes, that are not valid in standard ASTC until the ISE values are requantized and/or the weight grid values are upsampled. An encoder can reference and reuse various ISE encoded values from these previously decoded logical ASTC blocks to greatly increase compression.
 
-A pseudo-code version of a transcoder is [below](#ASTC-HDR-6x6-Intermediate-Transcoder-Pseudo-Code).
+A pseudo-code version of a transcoder is [below](#UASTC-HDR-6x6-Intermediate-Transcoder-Pseudo-Code).
 
 # Referenced Documents
 
