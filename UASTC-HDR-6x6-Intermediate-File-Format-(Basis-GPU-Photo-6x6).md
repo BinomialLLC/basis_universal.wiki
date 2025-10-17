@@ -782,7 +782,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 				return false;
 			
 			uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
-			basist::astc_6x6_hdr::requantize_astc_weights(total_grid_weights, log_blk.m_weights, log_blk.m_weight_ise_range, transcode_weights, decomp_blk.m_weight_ise_range);
+			requantize_astc_weights(total_grid_weights, log_blk.m_weights, log_blk.m_weight_ise_range, transcode_weights, decomp_blk.m_weight_ise_range);
 
 			copy_weight_grid(log_blk.m_dual_plane, log_blk.m_grid_width, log_blk.m_grid_height, transcode_weights, decomp_blk);
 
@@ -860,10 +860,10 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 				decomp_blk.m_dual_plane = bmd.m_dp;
 				decomp_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
 
-				basist::astc_6x6_hdr::requantize_ise_endpoints(bmd.m_cem, log_blk.m_endpoint_ise_range, log_blk.m_endpoints, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints);
+				requantize_ise_endpoints(bmd.m_cem, log_blk.m_endpoint_ise_range, log_blk.m_endpoints, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints);
 
 				uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
-				basist::astc_6x6_hdr::requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
+				requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
 
 				copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
 
@@ -913,7 +913,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 				log_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
 				
 				log_blk.m_endpoint_ise_range = (uint8_t)bmd.m_endpoint_ise_range;
-				basist::astc_6x6_hdr::requantize_ise_endpoints(bmd.m_cem, neighbor_blk.m_endpoint_ise_range, neighbor_blk.m_endpoints, bmd.m_endpoint_ise_range, log_blk.m_endpoints);
+				requantize_ise_endpoints(bmd.m_cem, neighbor_blk.m_endpoint_ise_range, neighbor_blk.m_endpoints, bmd.m_endpoint_ise_range, log_blk.m_endpoints);
 
 				const int total_endpoint_delta_vals = 1 << NUM_ENDPOINT_DELTA_BITS;
 				const int low_delta_limit = -(total_endpoint_delta_vals / 2); // high_delta_limit = (total_endpoint_delta_vals / 2) - 1;
@@ -955,10 +955,10 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 				decomp_blk.m_dual_plane = (uint8_t)bmd.m_dp;
 				decomp_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
 
-				basist::astc_6x6_hdr::requantize_ise_endpoints(bmd.m_cem, log_blk.m_endpoint_ise_range, log_blk.m_endpoints, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints);
+				requantize_ise_endpoints(bmd.m_cem, log_blk.m_endpoint_ise_range, log_blk.m_endpoints, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints);
 
 				uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
-				basist::astc_6x6_hdr::requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
+				requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
 
 				copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
 
@@ -1035,10 +1035,10 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
 				decomp_blk.m_weight_ise_range = (uint8_t)bmd.m_transcode_weight_ise_range;
 
 				for (uint32_t p = 0; p < bmd.m_num_partitions; p++)
-					basist::astc_6x6_hdr::requantize_ise_endpoints(bmd.m_cem, bmd.m_endpoint_ise_range, log_blk.m_endpoints + num_endpoint_values * p, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints + num_endpoint_values * p);
+					requantize_ise_endpoints(bmd.m_cem, bmd.m_endpoint_ise_range, log_blk.m_endpoints + num_endpoint_values * p, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints + num_endpoint_values * p);
 
 				uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
-				basist::astc_6x6_hdr::requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
+				requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
 
 				copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
 
