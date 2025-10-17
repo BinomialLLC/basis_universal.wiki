@@ -297,3 +297,740 @@ const reuse_xy_delta g_reuse_xy_deltas[NUM_REUSE_XY_DELTAS] =
   { 3, -4 }, { 2, -4 }, { 1, -4 }, { 0, -4 }
 };
 ```
+# ASTC HDR 6x6 Intermediate Transcoder Psuedo-Code
+
+This function `decode_file()` is used by the encoder to validate encoded files. It uses a set of low-level ASTC texture format helper functions located in [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h). 
+
+ISE encoded values are packed in the same way as [UASTC LDR 4x4](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification).
+
+```
+void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const uint8_t* transcode_weights, astc_helpers::log_astc_block& decomp_blk)
+{
+	assert(decomp_blk.m_weight_ise_range >= astc_helpers::BISE_2_LEVELS);
+	assert(decomp_blk.m_weight_ise_range <= astc_helpers::BISE_32_LEVELS);
+
+	// Special case for 2x2 which isn't typically valid ASTC (too few weight bits without dual plane). Upsample to 4x4.
+	if ((!dual_plane) && (grid_x == 2) && (grid_y == 2))
+	{
+		decomp_blk.m_grid_width = 4;
+		decomp_blk.m_grid_height = 4;
+
+		//const uint32_t total_weight_levels = astc_helpers::bise_levels(decomp_blk.m_weight_ise_range);
+		const auto& dequant_weight = astc_helpers::g_dequant_tables.get_weight_tab(decomp_blk.m_weight_ise_range).m_ISE_to_val;
+		const auto& quant_weight = astc_helpers::g_dequant_tables.get_weight_tab(decomp_blk.m_weight_ise_range).m_val_to_ise;
+
+		astc_helpers::weighted_sample weights[16];
+
+		compute_upsample_weights(4, 4, 2, 2, weights);
+
+		for (uint32_t y = 0; y < 4; y++)
+		{
+			for (uint32_t x = 0; x < 4; x++)
+			{
+				const astc_helpers::weighted_sample& sample = weights[x + y * 4];
+
+				uint32_t total_weight = 8;
+
+				for (uint32_t yo = 0; yo < 2; yo++)
+				{
+					for (uint32_t xo = 0; xo < 2; xo++)
+					{
+						if (!sample.m_weights[yo][xo])
+							continue;
+
+						total_weight += dequant_weight[transcode_weights[basisu::in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo];
+					} // x
+				} // y
+
+				total_weight >>= 4;
+
+				assert(total_weight <= 64);
+
+				decomp_blk.m_weights[x + y * 4] = quant_weight[total_weight];
+			}
+		}
+	}
+	else
+	{
+		const uint32_t num_planes = dual_plane ? 2 : 1;
+
+		decomp_blk.m_grid_width = (uint8_t)grid_x;
+		decomp_blk.m_grid_height = (uint8_t)grid_y;
+		memcpy(decomp_blk.m_weights, transcode_weights, grid_x * grid_y * num_planes);
+	}
+}
+
+// Decode a simplified variant of ISE (same method as UASTC LDR 4x4).
+bool decode_values(basist::bitwise_decoder& decoder, uint32_t total_values, uint32_t ise_range, uint8_t* pValues)
+{
+	assert(ise_range <= astc_helpers::BISE_256_LEVELS);
+
+	const uint32_t ep_bits = astc_helpers::g_ise_range_table[ise_range][0];
+	const uint32_t ep_trits = astc_helpers::g_ise_range_table[ise_range][1];
+	const uint32_t ep_quints = astc_helpers::g_ise_range_table[ise_range][2];
+
+	uint32_t total_tqs = 0;
+	uint32_t bundle_size = 0, mul = 0;
+	if (ep_trits)
+	{
+		total_tqs = (total_values + 4) / 5;
+		bundle_size = 5;
+		mul = 3;
+	}
+	else if (ep_quints)
+	{
+		total_tqs = (total_values + 2) / 3;
+		bundle_size = 3;
+		mul = 5;
+	}
+
+	const uint32_t MAX_TQ_VALUES = 32;
+	assert(total_tqs <= MAX_TQ_VALUES);
+	uint32_t tq_values[MAX_TQ_VALUES];
+
+	for (uint32_t i = 0; i < total_tqs; i++)
+	{
+		uint32_t num_bits = ep_trits ? 8 : 7;
+
+		if (i == (total_tqs - 1))
+		{
+			uint32_t num_remaining = total_values - (total_tqs - 1) * bundle_size;
+			if (ep_trits)
+			{
+				switch (num_remaining)
+				{
+				case 1: num_bits = 2; break;
+				case 2: num_bits = 4; break;
+				case 3: num_bits = 5; break;
+				case 4: num_bits = 7; break;
+				default: break;
+				}
+			}
+			else if (ep_quints)
+			{
+				switch (num_remaining)
+				{
+				case 1: num_bits = 3; break;
+				case 2: num_bits = 5; break;
+				default: break;
+				}
+			}
+		}
+
+		tq_values[i] = (uint32_t)decoder.get_bits(num_bits);
+	} // i
+
+	uint32_t accum = 0;
+	uint32_t accum_remaining = 0;
+	uint32_t next_tq_index = 0;
+
+	for (uint32_t i = 0; i < total_values; i++)
+	{
+		uint32_t value = (uint32_t)decoder.get_bits(ep_bits);
+
+		if (total_tqs)
+		{
+			if (!accum_remaining)
+			{
+				assert(next_tq_index < total_tqs);
+				accum = tq_values[next_tq_index++];
+				accum_remaining = bundle_size;
+			}
+
+			uint32_t v = accum % mul;
+			accum /= mul;
+			accum_remaining--;
+
+			value |= (v << ep_bits);
+		}
+
+		pValues[i] = (uint8_t)value;
+	}
+
+	return true;
+}
+
+// Maps ASTC ISE encoded weights from a source to destination range.
+void requantize_astc_weights(uint32_t n, const uint8_t* pSrc_ise_vals, uint32_t from_ise_range, uint8_t* pDst_ise_vals, uint32_t to_ise_range)
+{
+	if (from_ise_range == to_ise_range)
+	{
+		if (pDst_ise_vals != pSrc_ise_vals)
+			memcpy(pDst_ise_vals, pSrc_ise_vals, n);
+		return;
+	}
+
+	const auto& dequant_tab = astc_helpers::g_dequant_tables.get_weight_tab(from_ise_range).m_ISE_to_val;
+	const auto& quant_tab = astc_helpers::g_dequant_tables.get_weight_tab(to_ise_range).m_val_to_ise;
+
+	for (uint32_t i = 0; i < n; i++)
+		pDst_ise_vals[i] = quant_tab[dequant_tab[pSrc_ise_vals[i]]];
+}
+
+// Maps ASTC ISE encoded endpoints from a source to destination range, preserving MSB's as needed.
+void requantize_ise_endpoints(uint32_t cem, uint32_t src_ise_endpoint_range, const uint8_t* pSrc_endpoints, uint32_t dst_ise_endpoint_range, uint8_t* pDst_endpoints)
+{
+	assert(pSrc_endpoints != pDst_endpoints);
+	assert((src_ise_endpoint_range >= astc_helpers::FIRST_VALID_ENDPOINT_ISE_RANGE) && (src_ise_endpoint_range <= astc_helpers::LAST_VALID_ENDPOINT_ISE_RANGE));
+	assert((dst_ise_endpoint_range >= astc_helpers::FIRST_VALID_ENDPOINT_ISE_RANGE) && (dst_ise_endpoint_range <= astc_helpers::LAST_VALID_ENDPOINT_ISE_RANGE));
+
+	// must be >=12 ISE levels for g_quantize_tables_preserve2 etc.
+	assert(dst_ise_endpoint_range >= astc_helpers::BISE_12_LEVELS);
+
+	const uint32_t n = (cem == 11) ? basist::NUM_MODE11_ENDPOINTS : basist::NUM_MODE7_ENDPOINTS;
+
+	if (src_ise_endpoint_range == dst_ise_endpoint_range)
+	{
+		memcpy(pDst_endpoints, pSrc_endpoints, n);
+		return;
+	}
+
+	uint8_t temp_endpoints[basist::NUM_MODE11_ENDPOINTS];
+	if (src_ise_endpoint_range != astc_helpers::BISE_256_LEVELS)
+	{
+		assert(n <= basist::NUM_MODE11_ENDPOINTS);
+
+		const auto& endpoint_dequant_tab = astc_helpers::g_dequant_tables.get_endpoint_tab(src_ise_endpoint_range).m_ISE_to_val;
+
+		for (uint32_t i = 0; i < n; i++)
+			temp_endpoints[i] = endpoint_dequant_tab[pSrc_endpoints[i]];
+
+		pSrc_endpoints = temp_endpoints;
+	}
+
+	if (dst_ise_endpoint_range == astc_helpers::BISE_256_LEVELS)
+	{
+		memcpy(pDst_endpoints, pSrc_endpoints, n);
+		return;
+	}
+
+	const auto& quant_tab = astc_helpers::g_dequant_tables.get_endpoint_tab(dst_ise_endpoint_range).m_val_to_ise;
+
+	const auto& dequant_tab = astc_helpers::g_dequant_tables.get_endpoint_tab(dst_ise_endpoint_range).m_ISE_to_val;
+	BASISU_NOTE_UNUSED(dequant_tab);
+
+	// A smarter value quantization that preserves the key upper bits. (If these bits get corrupted, the entire meaning of the encoding can get lost.)
+	if (cem == 11)
+	{
+		assert(n == 6);
+
+		int maj_comp = 0;
+		pack_bit(maj_comp, 0, pSrc_endpoints[4], 7);
+		pack_bit(maj_comp, 1, pSrc_endpoints[5], 7);
+
+		if (maj_comp == 3)
+		{
+			// Direct
+			pDst_endpoints[0] = quant_tab[pSrc_endpoints[0]];
+			pDst_endpoints[1] = quant_tab[pSrc_endpoints[1]];
+			pDst_endpoints[2] = quant_tab[pSrc_endpoints[2]];
+			pDst_endpoints[3] = quant_tab[pSrc_endpoints[3]];
+			// No need for preserve1 tables, we can use the regular quantization tables because they preserve the MSB.
+			pDst_endpoints[4] = quant_tab[pSrc_endpoints[4]];
+			pDst_endpoints[5] = quant_tab[pSrc_endpoints[5]];
+
+			assert((dequant_tab[pDst_endpoints[4]] & 128) == (pSrc_endpoints[4] & 128));
+			assert((dequant_tab[pDst_endpoints[5]] & 128) == (pSrc_endpoints[5] & 128));
+		}
+		else
+		{
+			pDst_endpoints[0] = quant_tab[pSrc_endpoints[0]];
+			pDst_endpoints[1] = g_quantize_tables_preserve2[dst_ise_endpoint_range][pSrc_endpoints[1]];
+			pDst_endpoints[2] = g_quantize_tables_preserve2[dst_ise_endpoint_range][pSrc_endpoints[2]];
+			pDst_endpoints[3] = g_quantize_tables_preserve2[dst_ise_endpoint_range][pSrc_endpoints[3]];
+			pDst_endpoints[4] = g_quantize_tables_preserve3[dst_ise_endpoint_range][pSrc_endpoints[4]];
+			pDst_endpoints[5] = g_quantize_tables_preserve3[dst_ise_endpoint_range][pSrc_endpoints[5]];
+
+			assert((dequant_tab[pDst_endpoints[1]] & 0b11000000) == (pSrc_endpoints[1] & 0b11000000));
+			assert((dequant_tab[pDst_endpoints[2]] & 0b11000000) == (pSrc_endpoints[2] & 0b11000000));
+			assert((dequant_tab[pDst_endpoints[3]] & 0b11000000) == (pSrc_endpoints[3] & 0b11000000));
+			assert((dequant_tab[pDst_endpoints[4]] & 0b11100000) == (pSrc_endpoints[4] & 0b11100000));
+			assert((dequant_tab[pDst_endpoints[5]] & 0b11100000) == (pSrc_endpoints[5] & 0b11100000));
+		}
+	}
+	else if (cem == 7)
+	{
+		assert(n == 4);
+
+		pDst_endpoints[0] = g_quantize_tables_preserve2[dst_ise_endpoint_range][pSrc_endpoints[0]];
+		pDst_endpoints[1] = g_quantize_tables_preserve3[dst_ise_endpoint_range][pSrc_endpoints[1]];
+		pDst_endpoints[2] = g_quantize_tables_preserve3[dst_ise_endpoint_range][pSrc_endpoints[2]];
+		pDst_endpoints[3] = g_quantize_tables_preserve3[dst_ise_endpoint_range][pSrc_endpoints[3]];
+
+		assert((dequant_tab[pDst_endpoints[0]] & 0b11000000) == (pSrc_endpoints[0] & 0b11000000));
+		assert((dequant_tab[pDst_endpoints[1]] & 0b11100000) == (pSrc_endpoints[1] & 0b11100000));
+		assert((dequant_tab[pDst_endpoints[2]] & 0b11100000) == (pSrc_endpoints[2] & 0b11100000));
+		assert((dequant_tab[pDst_endpoints[3]] & 0b11100000) == (pSrc_endpoints[3] & 0b11100000));
+	}
+	else
+	{
+		assert(0);
+	}
+}
+
+static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_block>& decoded_blocks, uint32_t &width, uint32_t &height)
+{
+	interval_timer tm;
+	tm.start();
+
+	const uint32_t BLOCK_W = 6, BLOCK_H = 6;
+
+	width = 0;
+	height = 0;
+
+	if (comp_data.size() <= 2*3)
+		return false;
+
+	basist::bitwise_decoder decoder;
+	if (!decoder.init(comp_data.data(), comp_data.size_u32()))
+		return false;
+
+	if (decoder.get_bits(16) != 0xABCD)
+		return false;
+
+	width = decoder.get_bits(16);
+	height = decoder.get_bits(16);
+		
+	if (!width || !height || (width > MAX_ASTC_HDR_6X6_DIM) || (height > MAX_ASTC_HDR_6X6_DIM))
+		return false;
+
+	const uint32_t num_blocks_x = (width + BLOCK_W - 1) / BLOCK_W;
+	const uint32_t num_blocks_y = (height + BLOCK_H - 1) / BLOCK_H;
+	const uint32_t total_blocks = num_blocks_x * num_blocks_y;
+
+	decoded_blocks.resize(num_blocks_x, num_blocks_y);
+
+	vector2D<astc_helpers::log_astc_block> decoded_log_blocks(num_blocks_x, num_blocks_y);
+
+	uint32_t cur_bx = 0, cur_by = 0;
+		
+	while (cur_by < num_blocks_y)
+	{
+		if (decoder.get_bits_remaining() < 1)
+			return false;
+
+		encoding_type et = encoding_type::cBlock;
+
+		uint32_t b0 = decoder.get_bits(1);
+		if (!b0)
+		{
+			uint32_t b1 = decoder.get_bits(1);
+			if (b1)
+				et = encoding_type::cReuse;
+			else
+			{
+				uint32_t b2 = decoder.get_bits(1);
+				if (b2)
+					et = encoding_type::cSolid;
+				else
+					et = encoding_type::cRun;
+			}
+		}
+
+		switch (et)
+		{
+		case encoding_type::cRun:
+		{
+			if (!cur_bx && !cur_by)
+				return false;
+
+			const uint32_t run_len = decoder.decode_vlc(5) + 1;
+			
+			uint32_t num_blocks_remaining = total_blocks - (cur_bx + cur_by * num_blocks_x);
+			if (run_len > num_blocks_remaining)
+				return false;
+						
+			uint32_t prev_bx = cur_bx, prev_by = cur_by;
+
+			if (cur_bx)
+				prev_bx--;
+			else
+			{
+				prev_bx = num_blocks_x - 1;
+				prev_by--;
+			}
+
+			const astc_helpers::log_astc_block& prev_log_blk = decoded_log_blocks(prev_bx, prev_by);
+			const astc_helpers::astc_block& prev_phys_blk = decoded_blocks(prev_bx, prev_by);
+
+			for (uint32_t i = 0; i < run_len; i++)
+			{
+				decoded_log_blocks(cur_bx, cur_by) = prev_log_blk;
+				decoded_blocks(cur_bx, cur_by) = prev_phys_blk;
+
+				cur_bx++;
+				if (cur_bx == num_blocks_x)
+				{
+					cur_bx = 0;
+					cur_by++;
+				}
+			}
+
+			break;
+		}
+		case encoding_type::cSolid:
+		{
+			const basist::half_float rh = (basist::half_float)decoder.get_bits(15);
+			const basist::half_float gh = (basist::half_float)decoder.get_bits(15);
+			const basist::half_float bh = (basist::half_float)decoder.get_bits(15);
+
+			astc_helpers::log_astc_block& log_blk = decoded_log_blocks(cur_bx, cur_by);
+
+			log_blk.clear();
+			log_blk.m_solid_color_flag_hdr = true;
+			log_blk.m_solid_color[0] = rh;
+			log_blk.m_solid_color[1] = gh;
+			log_blk.m_solid_color[2] = bh;
+			log_blk.m_solid_color[3] = basist::float_to_half(1.0f);
+
+			bool status = astc_helpers::pack_astc_block(decoded_blocks(cur_bx, cur_by), log_blk);
+			if (!status)
+				return false;
+
+			cur_bx++;
+			if (cur_bx == num_blocks_x)
+			{
+				cur_bx = 0;
+				cur_by++;
+			}
+			
+			break;
+		}
+		case encoding_type::cReuse:
+		{
+			if (!cur_bx && !cur_by)
+				return false;
+
+			const uint32_t reuse_delta_index = decoder.get_bits(REUSE_XY_DELTA_BITS);
+
+			const int reuse_delta_x = g_reuse_xy_deltas[reuse_delta_index].m_x;
+			const int reuse_delta_y = g_reuse_xy_deltas[reuse_delta_index].m_y;
+
+			const int prev_bx = cur_bx + reuse_delta_x, prev_by = cur_by + reuse_delta_y;
+			if ((prev_bx < 0) || (prev_bx >= (int)num_blocks_x))
+				return false;
+			if (prev_by < 0)
+				return false;
+			
+			const astc_helpers::log_astc_block& prev_log_blk = decoded_log_blocks(prev_bx, prev_by);
+			const astc_helpers::astc_block& prev_phys_blk = decoded_blocks(prev_bx, prev_by);
+
+			if (prev_log_blk.m_solid_color_flag_hdr)
+				return false;
+
+			astc_helpers::log_astc_block& log_blk = decoded_log_blocks(cur_bx, cur_by);
+			astc_helpers::astc_block& phys_blk = decoded_blocks(cur_bx, cur_by);
+			
+			log_blk = prev_log_blk;
+
+			const uint32_t total_grid_weights = log_blk.m_grid_width * log_blk.m_grid_height * (log_blk.m_dual_plane ? 2 : 1);
+
+			bool status = basist::astc_6x6_hdr::decode_values(decoder, total_grid_weights, log_blk.m_weight_ise_range, log_blk.m_weights);
+			if (!status)
+				return false;
+
+			astc_helpers::log_astc_block decomp_blk;
+			status = astc_helpers::unpack_block(&prev_phys_blk, decomp_blk, BLOCK_W, BLOCK_H);
+			if (!status)
+				return false;
+			
+			uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
+			basist::astc_6x6_hdr::requantize_astc_weights(total_grid_weights, log_blk.m_weights, log_blk.m_weight_ise_range, transcode_weights, decomp_blk.m_weight_ise_range);
+
+			copy_weight_grid(log_blk.m_dual_plane, log_blk.m_grid_width, log_blk.m_grid_height, transcode_weights, decomp_blk);
+
+			status = astc_helpers::pack_astc_block(phys_blk, decomp_blk);
+			if (!status)
+				return false;
+
+			cur_bx++;
+			if (cur_bx == num_blocks_x)
+			{
+				cur_bx = 0;
+				cur_by++;
+			}
+
+			break;
+		}
+		case encoding_type::cBlock:
+		{
+			const block_mode bm = (block_mode)decoder.decode_truncated_binary((uint32_t)block_mode::cBMTotalModes);
+			const endpoint_mode em = (endpoint_mode)decoder.decode_truncated_binary((uint32_t)endpoint_mode::cTotal);
+
+			switch (em)
+			{
+			case endpoint_mode::cUseLeft:
+			case endpoint_mode::cUseUpper:
+			{
+				int neighbor_bx = cur_bx, neighbor_by = cur_by;
+				
+				if (em == endpoint_mode::cUseLeft)
+					neighbor_bx--;
+				else
+					neighbor_by--;
+
+				if ((neighbor_bx < 0) || (neighbor_by < 0))
+					return false;
+
+				const astc_helpers::log_astc_block& neighbor_blk = decoded_log_blocks(neighbor_bx, neighbor_by);
+				if (!neighbor_blk.m_color_endpoint_modes[0])
+					return false;
+
+				const block_mode_desc& bmd = g_block_mode_descs[(uint32_t)bm];
+				const uint32_t num_endpoint_values = get_num_endpoint_vals(bmd.m_cem);
+
+				if (bmd.m_cem != neighbor_blk.m_color_endpoint_modes[0])
+					return false;
+
+				astc_helpers::log_astc_block& log_blk = decoded_log_blocks(cur_bx, cur_by);
+				astc_helpers::astc_block& phys_blk = decoded_blocks(cur_bx, cur_by);
+
+				log_blk.clear();
+				log_blk.m_num_partitions = 1;
+				log_blk.m_color_endpoint_modes[0] = (uint8_t)bmd.m_cem;
+				log_blk.m_endpoint_ise_range = neighbor_blk.m_endpoint_ise_range;
+				log_blk.m_weight_ise_range = (uint8_t)bmd.m_weight_ise_range;
+				log_blk.m_grid_width = (uint8_t)bmd.m_grid_x;
+				log_blk.m_grid_height = (uint8_t)bmd.m_grid_y;
+				log_blk.m_dual_plane = (uint8_t)bmd.m_dp;
+				log_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
+
+				memcpy(log_blk.m_endpoints, neighbor_blk.m_endpoints, num_endpoint_values);
+
+				const uint32_t total_grid_weights = bmd.m_grid_x * bmd.m_grid_y * (bmd.m_dp ? 2 : 1);
+
+				bool status = decode_values(decoder, total_grid_weights, bmd.m_weight_ise_range, log_blk.m_weights);
+				if (!status)
+					return false;
+
+				astc_helpers::log_astc_block decomp_blk;
+				decomp_blk.clear();
+
+				decomp_blk.m_num_partitions = 1;
+				decomp_blk.m_color_endpoint_modes[0] = (uint8_t)bmd.m_cem;
+				decomp_blk.m_endpoint_ise_range = (uint8_t)bmd.m_transcode_endpoint_ise_range;
+				decomp_blk.m_weight_ise_range = (uint8_t)bmd.m_transcode_weight_ise_range;
+				decomp_blk.m_dual_plane = bmd.m_dp;
+				decomp_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
+
+				basist::astc_6x6_hdr::requantize_ise_endpoints(bmd.m_cem, log_blk.m_endpoint_ise_range, log_blk.m_endpoints, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints);
+
+				uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
+				basist::astc_6x6_hdr::requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
+
+				copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
+
+				status = astc_helpers::pack_astc_block(phys_blk, decomp_blk);
+				if (!status)
+					return false;
+
+				cur_bx++;
+				if (cur_bx == num_blocks_x)
+				{
+					cur_bx = 0;
+					cur_by++;
+				}
+
+				break;
+			}
+			case endpoint_mode::cUseLeftDelta:
+			case endpoint_mode::cUseUpperDelta:
+			{
+				int neighbor_bx = cur_bx, neighbor_by = cur_by;
+
+				if (em == endpoint_mode::cUseLeftDelta)
+					neighbor_bx--;
+				else
+					neighbor_by--;
+
+				if ((neighbor_bx < 0) || (neighbor_by < 0))
+					return false;
+
+				const astc_helpers::log_astc_block& neighbor_blk = decoded_log_blocks(neighbor_bx, neighbor_by);
+				if (!neighbor_blk.m_color_endpoint_modes[0])
+					return false;
+
+				const block_mode_desc& bmd = g_block_mode_descs[(uint32_t)bm];
+				const uint32_t num_endpoint_values = get_num_endpoint_vals(bmd.m_cem);
+
+				if (bmd.m_cem != neighbor_blk.m_color_endpoint_modes[0])
+					return false;
+
+				astc_helpers::log_astc_block& log_blk = decoded_log_blocks(cur_bx, cur_by);
+				astc_helpers::astc_block& phys_blk = decoded_blocks(cur_bx, cur_by);
+
+				log_blk.clear();
+				log_blk.m_num_partitions = 1;
+				log_blk.m_color_endpoint_modes[0] = (uint8_t)bmd.m_cem;
+				log_blk.m_dual_plane = bmd.m_dp;
+				log_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
+				
+				log_blk.m_endpoint_ise_range = (uint8_t)bmd.m_endpoint_ise_range;
+				basist::astc_6x6_hdr::requantize_ise_endpoints(bmd.m_cem, neighbor_blk.m_endpoint_ise_range, neighbor_blk.m_endpoints, bmd.m_endpoint_ise_range, log_blk.m_endpoints);
+
+				const int total_endpoint_delta_vals = 1 << NUM_ENDPOINT_DELTA_BITS;
+				const int low_delta_limit = -(total_endpoint_delta_vals / 2); // high_delta_limit = (total_endpoint_delta_vals / 2) - 1;
+
+				const auto& ise_to_rank = astc_helpers::g_dequant_tables.get_endpoint_tab(log_blk.m_endpoint_ise_range).m_ISE_to_rank;
+				const auto& rank_to_ise = astc_helpers::g_dequant_tables.get_endpoint_tab(log_blk.m_endpoint_ise_range).m_rank_to_ISE;
+				const int total_endpoint_levels = astc_helpers::get_ise_levels(log_blk.m_endpoint_ise_range);
+
+				for (uint32_t i = 0; i < num_endpoint_values; i++)
+				{
+					int cur_val = ise_to_rank[log_blk.m_endpoints[i]];
+					
+					int delta = (int)decoder.get_bits(NUM_ENDPOINT_DELTA_BITS) + low_delta_limit;
+
+					cur_val += delta;
+					if ((cur_val < 0) || (cur_val >= total_endpoint_levels))
+						return false;
+
+					log_blk.m_endpoints[i] = rank_to_ise[cur_val];
+				}
+
+				log_blk.m_weight_ise_range = (uint8_t)bmd.m_weight_ise_range;
+				log_blk.m_grid_width = (uint8_t)bmd.m_grid_x;
+				log_blk.m_grid_height = (uint8_t)bmd.m_grid_y;
+
+				const uint32_t total_grid_weights = bmd.m_grid_x * bmd.m_grid_y * (bmd.m_dp ? 2 : 1);
+
+				bool status = decode_values(decoder, total_grid_weights, bmd.m_weight_ise_range, log_blk.m_weights);
+				if (!status)
+					return false;
+
+				astc_helpers::log_astc_block decomp_blk;
+				decomp_blk.clear();
+
+				decomp_blk.m_num_partitions = 1;
+				decomp_blk.m_color_endpoint_modes[0] = (uint8_t)bmd.m_cem;
+				decomp_blk.m_endpoint_ise_range = (uint8_t)bmd.m_transcode_endpoint_ise_range;
+				decomp_blk.m_weight_ise_range = (uint8_t)bmd.m_transcode_weight_ise_range;
+				decomp_blk.m_dual_plane = (uint8_t)bmd.m_dp;
+				decomp_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
+
+				basist::astc_6x6_hdr::requantize_ise_endpoints(bmd.m_cem, log_blk.m_endpoint_ise_range, log_blk.m_endpoints, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints);
+
+				uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
+				basist::astc_6x6_hdr::requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
+
+				copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
+
+				status = astc_helpers::pack_astc_block(phys_blk, decomp_blk);
+				if (!status)
+					return false;
+
+				cur_bx++;
+				if (cur_bx == num_blocks_x)
+				{
+					cur_bx = 0;
+					cur_by++;
+				}
+
+				break;
+			}
+			case endpoint_mode::cRaw:
+			{
+				const block_mode_desc& bmd = g_block_mode_descs[(uint32_t)bm];
+
+				const uint32_t num_endpoint_values = get_num_endpoint_vals(bmd.m_cem);
+
+				astc_helpers::log_astc_block& log_blk = decoded_log_blocks(cur_bx, cur_by);
+				astc_helpers::astc_block& phys_blk = decoded_blocks(cur_bx, cur_by);
+
+				log_blk.clear();
+				log_blk.m_num_partitions = (uint8_t)bmd.m_num_partitions;
+				
+				for (uint32_t p = 0; p < bmd.m_num_partitions; p++)
+					log_blk.m_color_endpoint_modes[p] = (uint8_t)bmd.m_cem;
+
+				log_blk.m_endpoint_ise_range = (uint8_t)bmd.m_endpoint_ise_range;
+				log_blk.m_weight_ise_range = (uint8_t)bmd.m_weight_ise_range;
+
+				log_blk.m_grid_width = (uint8_t)bmd.m_grid_x;
+				log_blk.m_grid_height = (uint8_t)bmd.m_grid_y;
+				log_blk.m_dual_plane = (uint8_t)bmd.m_dp;
+				log_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
+
+				if (bmd.m_num_partitions == 2)
+				{
+					const uint32_t unique_partition_index = decoder.decode_truncated_binary(NUM_UNIQUE_PARTITIONS2);
+					log_blk.m_partition_id = (uint16_t)g_part2_unique_index_to_seed[unique_partition_index];
+				}
+				else if (bmd.m_num_partitions == 3)
+				{
+					const uint32_t unique_partition_index = decoder.decode_truncated_binary(NUM_UNIQUE_PARTITIONS3);
+					log_blk.m_partition_id = (uint16_t)g_part3_unique_index_to_seed[unique_partition_index];
+				}
+				
+				bool status = decode_values(decoder, num_endpoint_values * bmd.m_num_partitions, bmd.m_endpoint_ise_range, log_blk.m_endpoints);
+				if (!status)
+					return false;
+
+				const uint32_t total_grid_weights = bmd.m_grid_x * bmd.m_grid_y * (bmd.m_dp ? 2 : 1);
+
+				status = decode_values(decoder, total_grid_weights, bmd.m_weight_ise_range, log_blk.m_weights);
+				if (!status)
+					return false;
+
+				astc_helpers::log_astc_block decomp_blk;
+				decomp_blk.clear();
+				
+				decomp_blk.m_dual_plane = bmd.m_dp;
+				decomp_blk.m_color_component_selector = (uint8_t)bmd.m_dp_channel;
+				decomp_blk.m_partition_id = log_blk.m_partition_id;
+								
+				decomp_blk.m_num_partitions = (uint8_t)bmd.m_num_partitions;
+				
+				for (uint32_t p = 0; p < bmd.m_num_partitions; p++)
+					decomp_blk.m_color_endpoint_modes[p] = (uint8_t)bmd.m_cem;
+
+				decomp_blk.m_endpoint_ise_range = (uint8_t)bmd.m_transcode_endpoint_ise_range;
+				decomp_blk.m_weight_ise_range = (uint8_t)bmd.m_transcode_weight_ise_range;
+
+				for (uint32_t p = 0; p < bmd.m_num_partitions; p++)
+					basist::astc_6x6_hdr::requantize_ise_endpoints(bmd.m_cem, bmd.m_endpoint_ise_range, log_blk.m_endpoints + num_endpoint_values * p, bmd.m_transcode_endpoint_ise_range, decomp_blk.m_endpoints + num_endpoint_values * p);
+
+				uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
+				basist::astc_6x6_hdr::requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
+
+				copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
+
+				status = astc_helpers::pack_astc_block(phys_blk, decomp_blk);
+				if (!status)
+					return false;
+
+				cur_bx++;
+				if (cur_bx == num_blocks_x)
+				{
+					cur_bx = 0;
+					cur_by++;
+				}
+
+				break;
+			}
+			default:
+			{
+				assert(0);
+				return false;
+			}
+			}
+
+			break;
+		}
+		default:
+		{
+			assert(0);
+			return false;
+		}
+		}
+	}
+
+	if (decoder.get_bits(16) != 0xA742)
+	{
+		fmt_error_printf("End marker not found!\n");
+		return false;
+	}
+
+	return true;
+}
+```
