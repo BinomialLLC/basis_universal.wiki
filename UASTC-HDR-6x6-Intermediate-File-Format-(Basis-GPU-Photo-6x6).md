@@ -299,7 +299,7 @@ const reuse_xy_delta g_reuse_xy_deltas[NUM_REUSE_XY_DELTAS] =
 ```
 # ASTC HDR 6x6 Intermediate Transcoder Pseudo-Code
 
-This function `decode_file()` is used by the encoder to validate encoded files. It uses a set of low-level ASTC texture format helper functions located in [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h). 
+This function `decode_file()` is used by the encoder to validate encoded files. It uses a set of low-level ASTC texture format helper functions located in [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h). These helper functions handle packing and unpacking standard format ASTC LDR/HDR format blocks. Refer to the ASTC standard for details on how this is done.
 
 ISE encoded values are packed in the same way as [UASTC LDR 4x4](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification). Bitstream values are stored in the same way as in [ETC1S](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) or [Deflate](https://datatracker.ietf.org/doc/html/rfc1951), i.e. ordered from lowest to highest bits in each byte. Truncated Binary Encoding is [described here](https://en.wikipedia.org/wiki/Truncated_binary_encoding).
 
