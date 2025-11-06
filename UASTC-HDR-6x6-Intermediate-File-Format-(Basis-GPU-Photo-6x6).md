@@ -460,6 +460,48 @@ bool is_in_bounds(int v, int l, int h)
     return (v >= l) && (v < h);
 }
 
+struct weighted_sample
+{
+	uint8_t m_src_x;
+	uint8_t m_src_y;
+	uint8_t m_weights[2][2]; // [y][x], scaled by 16, round by adding 8
+};
+
+// Computes standard ASTC upsample weights
+void astc_helpers::compute_upsample_weights(
+	int block_width, int block_height,
+	int weight_grid_width, int weight_grid_height,
+	weighted_sample* pWeights) // there will be block_width * block_height bilinear samples
+{
+	const uint32_t scaleX = (1024 + block_width / 2) / (block_width - 1);
+	const uint32_t scaleY = (1024 + block_height / 2) / (block_height - 1);
+
+	for (int texelY = 0; texelY < block_height; texelY++)
+	{
+		for (int texelX = 0; texelX < block_width; texelX++)
+		{
+			const uint32_t gX = (scaleX * texelX * (weight_grid_width - 1) + 32) >> 6;
+			const uint32_t gY = (scaleY * texelY * (weight_grid_height - 1) + 32) >> 6;
+			const uint32_t jX = gX >> 4;
+			const uint32_t jY = gY >> 4;
+			const uint32_t fX = gX & 0xf;
+			const uint32_t fY = gY & 0xf;
+			const uint32_t w11 = (fX * fY + 8) >> 4;
+			const uint32_t w10 = fY - w11;
+			const uint32_t w01 = fX - w11;
+			const uint32_t w00 = 16 - fX - fY + w11;
+
+			weighted_sample& s = pWeights[texelX + texelY * block_width];
+			s.m_src_x = (uint8_t)jX;
+			s.m_src_y = (uint8_t)jY;
+			s.m_weights[0][0] = (uint8_t)w00;
+			s.m_weights[0][1] = (uint8_t)w01;
+			s.m_weights[1][0] = (uint8_t)w10;
+			s.m_weights[1][1] = (uint8_t)w11;
+		}
+	}
+}
+
 // Copy weights, possibly upsampling to 4x4 and requantizing if the grid size is 2x2.
 void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const uint8_t* transcode_weights, astc_helpers::log_astc_block& decomp_blk)
 {
