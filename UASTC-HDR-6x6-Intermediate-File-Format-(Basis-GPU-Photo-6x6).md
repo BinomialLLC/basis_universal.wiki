@@ -460,7 +460,7 @@ bool is_in_bounds(int v, int l, int h)
     return (v >= l) && (v < h);
 }
 
-struct weighted_sample
+struct astc_helpers::weighted_sample
 {
 	uint8_t m_src_x;
 	uint8_t m_src_y;
