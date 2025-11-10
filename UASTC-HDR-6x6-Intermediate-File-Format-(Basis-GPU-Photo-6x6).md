@@ -81,9 +81,9 @@ Immediately following the block configuration is the Endpoint Mode [0,4], which 
 
 0. Raw: For 2 or 3 subset configurations, the unique partition pattern index is decoded using Truncated Binary Encoding. This unique pattern index is then converted to a standard 10-bit ASTC partition pattern seed value using a table lookup. The full endpoints are decoded using ISE coding, followed by the ISE encoded weight grid samples.
 1. Use Left: Reuse endpoints from the left block (cannot be used on the leftmost column of blocks), followed by ISE encoded weight grid samples. Only 1-subset blocks can use this Endpoint Mode.
-2. Use Upper: Reuse endpoints from the upper block (cannot be used the first row of blocks), followed by ISE encoded weight grid samples. Only 1-subset blocks can use this Endpoint Mode.
+2. Use Upper: Reuse endpoints from the upper block (cannot be used on the first row of blocks), followed by ISE encoded weight grid samples. Only 1-subset blocks can use this Endpoint Mode.
 3. Use Left Delta: Reuse endpoints from the left block with 5-bit DPCM deltas applied (cannot be used on the leftmost column of blocks), followed by ISE encoded weight grid samples. Only 1-subset blocks can use this Endpoint Mode.
-4. Use Upper Delta: Reuse endpoints from the upper block with 5-bit DPCM deltas applied (cannot be used the first row of blocks), followed by ISE encoded weight grid samples. Only 1-subset blocks can use this Endpoint Mode.
+4. Use Upper Delta: Reuse endpoints from the upper block with 5-bit DPCM deltas applied (cannot be used on the first row of blocks), followed by ISE encoded weight grid samples. Only 1-subset blocks can use this Endpoint Mode.
 
 Importantly, **the ISE encoded values (for both endpoints and weights) stored in the compressed stream for logical blocks don't always match the ISE encoded endpoints the decompressor must output for physical blocks**. The ASTC specification places various limitations on which ISE encoded endpoint/weight grid ranges are valid to use, which are sometimes suboptimal for the purposes of rate-distortion optimization. In these cases, the ISE values must be requantized to the nearest representable quantized ISE values. Additionally, some block configurations store a smaller weight grid than is codable using standard ASTC. In these cases, the weight grid is upsampled.
 
