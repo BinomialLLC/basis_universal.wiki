@@ -235,11 +235,11 @@ function renorm(dec):
 
 ***
 
-## Mid-Level: Basic Decoding Operations
+# Mid-Level: Basic Decoding Operations
 
 These routines provide fundamental non-adaptive bit extraction, serving as primitives for higher-level decoders. They directly manipulate the decoder state's range without models, narrowing it based on the decoded bits and triggering renormalization as needed. They are building blocks for truncated binary, Rice, and even adaptive methods.
 
-### Decode Single Bit (`get_bit`)
+## Decode Single Bit (`get_bit`)
 This decodes a single bit by halving the range and checking where the value falls. If it's in the upper half, it's a 1 and the range shifts down; otherwise, 0. Renormalization follows if needed. It's the simplest operation, used extensively in unary prefixes or binary tails.
 
 ```
@@ -253,7 +253,7 @@ function get_bit(dec):
   return bit
 ```
 
-### Decode Multiple Bits (`get_bits`, `num_bits` from 1 to `MAX_PUT_BITS_LEN`=20)
+## Decode Multiple Bits (`get_bits`, `num_bits` from 1 to `MAX_PUT_BITS_LEN`=20)
 
 This extracts a fixed-length integer by dividing the range into 2^num_bits parts and finding the sub-range containing the value. It updates the state accordingly and renormalizes. It's efficient for small fixed-bit fields, like remainders in Rice coding.
 
@@ -271,11 +271,11 @@ function get_bits(dec, num_bits):
 
 ***
 
-## Higher Level: Specialized Non-Adaptive Decoders
+# Higher Level: Specialized Non-Adaptive Decoders
 
 These build on basic bit operations to decode variable-length codes for non-negative integers, without adaptation. They are self-contained but can be used in contexts where models aren't needed, and they interact with the decoder state via `get_bit` and `get_bits`.
 
-### Decode [Truncated Binary](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (`decode_truncated_binary`, n >=2)
+## Decode [Truncated Binary](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (`decode_truncated_binary`, n >=2)
 
 This efficiently decodes a uniform value from 0 to n-1 using a variable number of bits (floor(log2(n)) or one more). It computes a threshold and potentially decodes an extra bit, minimizing bits for non-power-of-2 ranges. It's a low-level optimizer for bounded integers.
 
@@ -290,7 +290,7 @@ function decode_truncated_binary(dec, n):
   return result
 ```
 
-### Decode Rice (`decode_rice`, m >0)
+## Decode Rice (`decode_rice`, m >0)
 
 Rice coding decodes large values efficiently: a unary quotient (sequence of 1s ended by 0) followed by a fixed m-bit remainder. It uses `get_bit` for the unary part and `get_bits` for the binary, with a sanity limit on quotient size. Useful for geometric distributions.
 
@@ -309,11 +309,11 @@ function decode_rice(dec, m):
 
 *** 
 
-## Highest Level: Adaptive and Gamma Decoders
+# Highest Level: Adaptive and Gamma Decoders
 
 These top-level routines incorporate adaptation or contexts, updating models after each decode. They represent the full power of the system for compressed streams.
 
-### Decode Adaptive Bit (`decode_bit`, using `arith_bit_model` data model)
+## Decode Adaptive Bit (`decode_bit`, using `arith_bit_model` data model)
 
 This decodes a bit using the model's current probability to split the range asymmetrically. After decoding, it updates counts and potentially the model. It combines range coding with adaptation for binary streams.
 
@@ -336,7 +336,7 @@ function decode_bit(dec, dm):
   return bit
 ```
 
-### Decode Gamma (`decode_gamma`, using `arith_gamma_contexts ctxs`)
+## Decode Gamma (`decode_gamma`, using `arith_gamma_contexts ctxs`)
 
 Gamma decoding handles variable-length codes for positives: adaptive unary prefix (using prefix contexts) determines bit length k, then adaptive binary suffix (using tail contexts) fills the value. It uses decode_bit for each, adapting per position for better efficiency on power-law data.
 
@@ -354,7 +354,7 @@ function decode_gamma(dec, ctxs):
   return n
 ```
 
-### Decode Adaptive Symbol (`decode_sym`, using `arith_data_model` data model)
+## Decode Adaptive Symbol (`decode_sym`, using `arith_data_model` data model)
 
 This decodes a symbol by binary-searching the model's cumulatives to find the matching sub-range, then narrowing the decoder's range. Post-decode, it increments frequency and potentially updates the model. Ideal for arbitrary alphabets with changing probabilities.
 
@@ -388,7 +388,7 @@ function decode_sym(dec, dm)
   return low_idx
 ```
 
-## Final Notes
+# Final Notes
 
 * No flush operation in decoder; decode until application end.
 * Models must be initialized/reset per use case.
