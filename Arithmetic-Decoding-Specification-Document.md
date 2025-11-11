@@ -12,9 +12,7 @@ Specialized decoders like Gamma or Rice build on basic bit decoding but incorpor
 
 This spec is structured from the lowest level (constants and basic structures) to the highest level (specialized decoding methods). 
 
-***
-
-# License: None. Public Domain or [Creative Commons CC0](https://creativecommons.org/public-domain/cc0/)
+License: None. Public Domain or [Creative Commons CC0](https://creativecommons.org/public-domain/cc0/)
 
 ***
 
