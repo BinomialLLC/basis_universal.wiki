@@ -392,6 +392,6 @@ function decode_sym(dec, dm)
 * Models must be initialized/reset per use case.
 * For floor_log2(n): for n>0, return highest bit position (e.g., 31 - `clz(n)` in C).
 * All asserts are sanity checks; handle errors as needed in implementation.
-* This spec includes every detail from the code for full reimplementation in transcoder/basisu_transcoder_internal.h.
+* This spec includes every detail from the code for full reimplementation in `transcoder/basisu_transcoder_internal.h`.
 
-
+## License: None. Public Domain or [Creative Commons CC0](https://creativecommons.org/public-domain/cc0/)
