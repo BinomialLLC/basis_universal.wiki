@@ -180,11 +180,11 @@ function init_gamma_contexts(ctxs):
 
 ***
 
-## Decoder State (`arith_dec`)
+# Decoder State (`arith_dec`)
 
 The decoder state encapsulates the input buffer and current range (value and length). It serves as the central hub, providing the context for all decoding operations. Basic bit decoders modify the range directly, while adaptive ones use models to guide splits. Renormalization is called from within decoding routines when length drops too low, loading more input bytes.
 
-### Fields:
+## Fields:
 * `p_data_buf`: const uint8_t*, start of input buffer.
 * `p_data_buf_last_byte`: const uint8_t*, last byte of buffer.
 * `p_data_buf_cur`: const uint8_t*, current read position.
@@ -192,7 +192,7 @@ The decoder state encapsulates the input buffer and current range (value and len
 * `value`: uint32_t, current code value.
 * `length`: uint32_t, current range length.
 
-### Clear/Reset:
+## Clear/Reset:
 This clears all state, preparing for a new initialization. It's useful for reusing the decoder object.
 
 ```
@@ -205,7 +205,7 @@ function clear_decoder(dec):
   dec.length = 0
 ```
 
-### Initialization:
+## Initialization:
 This sets up the decoder with an input buffer, loading the initial 32-bit value and setting the full range. It skips the first 4 bytes for the initial value load, assuming the stream starts with encoded data. This is the starting point for any decoding session.
 
 ```
@@ -221,7 +221,7 @@ function init_decoder(dec, pBuf, buf_size):
   return true
 ```
 
-### Renormalization (`renorm`)
+## Renormalization (`renorm`)
 
 Renormalization is a core utility routine that expands the decoding range when it becomes too narrow for precise subdivision. It's called inline from all decoding operations whenever length falls below `ARITH_MIN_LEN`, shifting in 8 bits (a byte) from the input stream each time. If the end of the buffer is reached, it pads with 0s. This maintains the decoder's precision and allows continued operation on long streams without overflow.
 
