@@ -14,6 +14,10 @@ This spec is structured from the lowest level (constants and basic structures) t
 
 ***
 
+# License: None. Public Domain or [Creative Commons CC0](https://creativecommons.org/public-domain/cc0/)
+
+***
+
 # Lowest Level: Constants and Limits
 
 These constants define the fundamental limits and scaling factors for the entire decoder system. They ensure consistent behavior across models and decoding operations, preventing overflows and setting thresholds for renormalization. For example, shifts like `DM_LEN_SHIFT` and `BM_LEN_SHIFT` determine the precision of probability scaling in multi-symbol and binary models, respectively, while `ARITH_MIN_LEN` triggers renormalization in the core decoder to maintain numerical stability. These values are used throughout the classes and routines to bound arrays, scale probabilities, and control loop behaviors.
@@ -394,4 +398,4 @@ function decode_sym(dec, dm)
 * All asserts are sanity checks; handle errors as needed in implementation.
 * This spec includes every detail from the code for full reimplementation in `transcoder/basisu_transcoder_internal.h`.
 
-## License: None. Public Domain or [Creative Commons CC0](https://creativecommons.org/public-domain/cc0/)
+
