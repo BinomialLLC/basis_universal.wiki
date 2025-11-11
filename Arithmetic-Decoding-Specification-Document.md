@@ -269,11 +269,11 @@ function get_bits(dec, num_bits):
 
 ***
 
-### Higher Level: Specialized Non-Adaptive Decoders
+## Higher Level: Specialized Non-Adaptive Decoders
 
 These build on basic bit operations to decode variable-length codes for non-negative integers, without adaptation. They are self-contained but can be used in contexts where models aren't needed, and they interact with the decoder state via `get_bit` and `get_bits`.
 
-## Decode [Truncated Binary](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (`decode_truncated_binary`, n >=2)
+### Decode [Truncated Binary](https://en.wikipedia.org/wiki/Truncated_binary_encoding) (`decode_truncated_binary`, n >=2)
 
 This efficiently decodes a uniform value from 0 to n-1 using a variable number of bits (floor(log2(n)) or one more). It computes a threshold and potentially decodes an extra bit, minimizing bits for non-power-of-2 ranges. It's a low-level optimizer for bounded integers.
 
@@ -288,7 +288,7 @@ function decode_truncated_binary(dec, n):
   return result
 ```
 
-## Decode Rice (`decode_rice`, m >0)
+### Decode Rice (`decode_rice`, m >0)
 
 Rice coding decodes large values efficiently: a unary quotient (sequence of 1s ended by 0) followed by a fixed m-bit remainder. It uses `get_bit` for the unary part and `get_bits` for the binary, with a sanity limit on quotient size. Useful for geometric distributions.
 
