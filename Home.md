@@ -41,3 +41,5 @@ Here are the [Release Notes](Release-Notes).
 - Here's a [table](OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 
 - [How to benchmark or directly call the UASTC functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
+
+- [Arithmetic Decoding Specification Document](https://github.com/BinomialLLC/basis_universal/wiki/Arithmetic-Decoding-Specification-Document)
