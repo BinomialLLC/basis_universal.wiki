@@ -26,6 +26,8 @@ Here are the [Release Notes](Release-Notes).
 
 - [UASTC HDR 6x6 Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
 
+- [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC)
+
 ## References, How To's
 
 - [Legal/IP/License Information](Legal-IP-License-Information)
