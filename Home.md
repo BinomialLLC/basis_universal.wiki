@@ -13,33 +13,20 @@ Here are the [Release Notes](Release-Notes).
 ## Introductory Pages
 
 - [How to Use and Configure the Transcoder](How-to-Use-and-Configure-the-Transcoder)
-
 - [How to Deploy ETC1S Texture Content Using Basis Universal](How-to-Deploy-ETC1S-Texture-Content-Using-Basis-Universal)
-
 - [GPU Texture Format Support](GPU-Texture-Format-Support)
-
 - [.basis File Format Overview](.basis-file-format-overview)
-
 - [ETC1S Compression Effort Levels](ETC1S-Compression-Effort-Levels)
-
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
-
 - [UASTC HDR 6x6 Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
-
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC)
 
 ## References, How To's
 
 - [Legal/IP/License Information](Legal-IP-License-Information)
-
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
-
 - [UASTC Implementation Details](UASTC-implementation-details)
-
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
-
 - [Transcoder Debugging](Transcoder-Debugging)
-
 - Here's a [table](OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
-
 - [How to benchmark or directly call the UASTC functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
