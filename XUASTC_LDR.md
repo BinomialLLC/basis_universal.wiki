@@ -1,0 +1,20 @@
+# XUASTC LDR Intro: Moving JPEG Up a Level
+
+XUASTC LDR did not begin as an attempt to replicate JPEG. It emerged organically from solving a practical problem: how to compress ASTC blocks as efficiently as possible while preserving full hardware compatibility. But when the format is viewed as a whole, a deeper pattern becomes clear - one that mirrors the architecture of the most successful block-based image codec ever deployed.
+
+As the author, having implemented multiple JPEG encoders and decoders since the early 1990s, the realization came only while writing this specification: XUASTC is essentially JPEG applied to ASTC’s internal image model. The transform–predict–quantize pipeline that JPEG applies to pixel blocks maps almost perfectly onto ASTC blocks when viewed through the right lens. ASTC endpoints function as per-block decorrelation transforms; endpoint DPCM provides cross-block DC prediction; ASTC interpolation weights form a sort of miniature quantized grayscale image; and a DCT-II/DCT-III pair, combined with an adaptively scaled JPEG quant table, performs transform coding on that image.
+
+In effect, XUASTC moves JPEG “up a level” in the graphics pipeline. **Instead of compressing raw RGB pixel blocks, it compresses the structures that generate those pixels - ASTC endpoints, partitions, and weight grids.** These structures are already highly correlated and spatially coherent, making them an ideal substrate for JPEG’s decades-proven strategies. The result is a supercompressed ASTC intermediate format that feels natural, because it is built from the same principles that made JPEG so enduringly successful.
+
+This perspective is not merely philosophical; it explains why XUASTC works as well as it does. ASTC’s internal representation behaves like a low-resolution, per-block image signal - exactly the kind of signal that JPEG’s machinery is designed to exploit. Compressing this signal directly yields the efficiency of a transform codec while retaining full compatibility with billions of hardware ASTC decoders already deployed worldwide.
+
+In hindsight, this alignment seems obvious. But the insight only becomes visible after viewing ASTC not as a compression format to be mimicked, but as an implicit image domain ripe for transform coding. XUASTC LDR is the product of that realization.
+
+* [JPEG for ASTC (or what XUASTC LDR is, from a JPEG perspective)](https://github.com/BinomialLLC/xuastc_preview/wiki/JPEG-for-ASTC)
+* [XUASTC LDR - Specification](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-Specification-v1.0)
+* [XUASTC LDR - Arithmetic Profile](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTD-LDR-%E2%80%90-Arithmetic-Profile)
+* [XUASTC LDR - Endpoint Conversion for DPCM Prediction](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction)
+* [XUASTC LDR - Weight Grid DCT](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT)
+* [XUASTC LDR - Arithmetic/Range Coding](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
+* [XUASTC LDR - Logical ASTC Block Structure](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure)
+* [Transcoder Internals: Analytical Real-time Encoders](https://github.com/BinomialLLC/xuastc_preview/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders)

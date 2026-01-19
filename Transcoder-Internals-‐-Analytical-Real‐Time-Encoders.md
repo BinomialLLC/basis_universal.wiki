@@ -1,0 +1,65 @@
+Several low-level, portable (no SIMD required), and thread-safe real-time analytical/predictive GPU texture block encoders are available in the single file .cpp library transcoder module [`transcoder/basisu_transcoder.cpp`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.cpp). These encoders are used internally by various transcoders, but are available for external use.
+
+The transcoder module MUST be initialized first (by calling `basist::basisu_transcoder_init()`) before using these block encoding functions. 
+
+Note: We may change these currently _internal_ API's at any time in the future, but the core functionality will remain.
+
+---
+
+## bc6hf
+
+`void basist::astc_6x6_hdr::fast_encode_bc6h(const basist::half_float* pPixels, basist::bc6h_block* pBlock, const fast_bc6h_params &params);`
+
+Encodes a 4x4 block of FP16 positive half float values to 1-2 subset BC6H (unsigned, high precision variant only) using the bc6hf encoder. Supports all BC6H modes.
+
+---
+
+## bc7f
+
+`uint32_t basist::bc7f::fast_pack_bc7_auto_rgba(uint8_t* pBlock, const color_rgba* pPixels, uint32_t flags);`
+
+Encodes a 4x4 block of LDR/SDR RGBA pixel values to BC7 using the bc7f encoder. The entire BC7 format is supported. See the bc7f flags in this namespace for low-level control over the encoder. This encoder supports a fully analytical mode, or a higher PSNR but slower partially analytical mode (see the flags).
+
+bc7f is several times faster than our [b7ce.ispc encoder](https://github.com/richgel999/bc7enc_rdo) at level 1, with a slightly lower average PSNR. bc7f is essentially like bc7e.ispc level ~.8, but shockingly faster because it's analytical/predictive. It uses closed form expressions to very rapidly estimate endpoint and weight MSE for each BC7 mode, based off elementary block statistics (block covariance, per-channel variances, channel pair Pearson correlation coefficients, etc.), that must be computed anyway. It also heavily exploits divergence between blocks, something bc7e.ispc can't do due to SIMD.
+
+Note PSNR isn't the whole story: unlike bc7e.ispc level 1, bc7f heavily exploits the **entire BC7 format**: all modes, all dual plane channels, all mode 4/5 index options, and all partition patterns. bc7f works fine without SIMD, but there are optional SIMD optimizations available in the code which are currently disabled.
+
+Note a fast but low quality encoder that uses bc7f in mode 6 only mode, and transcodes the results to ASTC 4x4 LDR is available here: `void fast_pack_astc(void* pBlock, const color_rgba* pPixels)`. (Currently disabled in the code because we don't use it for anything, but it's there.)
+
+---
+
+## etc1f
+
+`void basist::etc1f::pack_etc1_solid(uint8_t* pBlock, const color_rgba& color, pack_etc1_state& state, bool init_flag = false);`  
+`void pack_etc1(uint8_t* pBlock, const color_rgba* pPixels, pack_etc1_state& state);`  
+`void pack_etc1_grayscale(uint8_t* pBlock, const uint8_t* pPixels, pack_etc1_state& state);`  
+
+Packs a block of 4x4 LDR/SDR RGBA pixel values to ETC1 using etc1f. etc1f is significantly faster and more portable than [etcpak](https://github.com/wolfpld/etcpak), with substantially higher visual quality, especially on smooth (low variance) blocks. etc1f is also significantly faster than our previous ETC1 encoders, such as [rg_etc1](https://github.com/richgel999/rg-etc1/tree/master).
+
+---
+
+## PVRTC1 4bpp RGB/RGBA
+
+`void basist::encode_pvrtc1(block_format fmt, void* pDst_blocks, const basisu::vector2D<color32>& temp_image, uint32_t dst_num_blocks_x, uint32_t dst_num_blocks_y, bool from_alpha);`
+
+Fast, but low quality PVRTC1 4bpp encoder for block_format::cPVRTC1_4_RGB and block_format::cPVRTC1_4_RGBA formats. Quality is good enough for basic uses, especially as a fallback.
+
+---
+
+## BC1-5
+
+`void basist::encode_bc1(void* pDst, const uint8_t* pPixels, uint32_t flags);`  
+`void basist::encode_bc1_alt(void* pDst, const uint8_t* pPixels, uint32_t flags);`  
+`void basist::encode_bc1_solid_block(void* pDst, uint32_t fr, uint32_t fg, uint32_t fb);`  
+`void basist::encode_bc4(void* pDst, const uint8_t* pPixels, uint32_t stride);`  
+
+Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Eventually, using techniques from bc7f, we can make these encoders noticeably faster on average.
+
+---
+
+## ETC2 EAC (alpha portion)
+
+`static void basist::pack_eac(eac_block& blk, const uint8_t* pPixels, uint32_t stride)`  
+`static void basist::pack_eac_high_quality(eac_block& blk, const uint8_t* pPixels, uint32_t stride)`
+
+The alpha portion of ETC2 RGBA. You can use ETC1 for color, which is compatible with ETC2. Also useful for ETC2 EAC R11 and ETC2 EAC RG11, if you don't need more than 8-bit component precision. These older encoders are less modern, and currently only partially analytical, so they're slower than the others.
