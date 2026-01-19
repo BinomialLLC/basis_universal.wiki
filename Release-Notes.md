@@ -4,7 +4,6 @@
 - Main CMakeLists.txt file: options now begin with `BASISU_` prefixes, but the previous options should still work (with warnings)
 - Added Python support for encoding/transcoding
 - Encoder, WebGL encoder wrappers, WebGL KTX2 testbed, and the basisu command line tool now fully supports unified and simplified `-quality` [1,100] and `-effort` [0,10] options. These unified/high level settings will be automatically converted to low-level codec-specific options. (The older codec-specific quality/effort related options still work as before.)
-- Zstd library updated to latest version
 - WASM WASI executables are now supported, tested with [wasmtime](https://wasmtime.dev/) under Linux and Windows so far
 - Added full ASTC LDR support (`-ldr_4x4` or `-astc_ldr_4x4` etc. command line options), supports all standard ASTC block sizes, with fast transcoding to all other LDR texture formats.
 - Added XUASTC LDR support (supercompressed ASTC with Weight Grid DCT, `-ldr_4x4i` or `-xuastc_ldr_4x4` etc. command line options), supports all standard ASTC block sizes, arithmetic and Zstd profiles, with optional real-time deblocking when transcoding to BC7
@@ -12,6 +11,7 @@
 - KTX2 WebGL testbed updated to support ASTC and XUASTC LDR at all block sizes
 - Other changes: basisu tool help text updated/cleanup, more CMakeLists.txt improves/fixes/cleanup, gcc/clang compiler warnings fixed
 - Added pure C API to encoder library, see `example_capi`. Also used for Python support (note the C API is completely independent of Python).
+- Zstd library updated to latest version
 
 ### 10/17/2025 - upcoming release note
 - The next major update (scheduled in early 2026) will likely be making a slight quality improvement to the UASTC 6x6 HDR transcoder (specifically, a minor fix to how 2x2 weight grids, used when lambda is higher than 0, are upsampled to 4x4). We're going to rev the UASTC 6x6 HDR file format, but keep backwards compatibility with files compressed with older versions of the transcoder library.
