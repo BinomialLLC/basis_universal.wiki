@@ -8,9 +8,9 @@
 - Added full ASTC LDR support (`-ldr_4x4` or `-astc_ldr_4x4` etc. command line options), supports all standard ASTC block sizes, with fast transcoding to all other LDR texture formats.
 - Added XUASTC LDR support (supercompressed ASTC with Weight Grid DCT, `-ldr_4x4i` or `-xuastc_ldr_4x4` etc. command line options), supports all standard ASTC block sizes, arithmetic and Zstd profiles, with optional real-time deblocking when transcoding to BC7
 - UASTC 6x6 HDR: Encoder currently only outputs files that are compatible with v2.0 of the library, however older format files are still completely supported for decoding/transcoding (we may change this to also support generating older format files if there's any interest)
-- KTX2 WebGL testbed updated to support ASTC and XUASTC LDR at all block sizes
+- KTX2 WebGL testbed updated to support ASTC and XUASTC LDR at all block sizes, UI improvements, direct loading/viewing of already compressed KTX2 files
 - Added bc7f and etc1f: very high speed full-featured analytical BC7 and ETC1 encoders. These encoders are significantly faster than other SIMD encoders, including our own previous SIMD encoders such as bc7e.ispc. bc7f supports the entire BC7 texture format (RGB or RGBA, all modes/all features/all component swizzles).
-- Other changes: basisu tool help text updated/cleanup, more CMakeLists.txt improves/fixes/cleanup, gcc/clang compiler warnings fixed
+- Other changes: basisu tool help text updated/cleanup, more CMakeLists.txt improves/fixes/cleanup, gcc/clang compiler warnings fixed, APIs and enums updated to support ASTC LDR/XUASTC LDR, `basis_compress()` API updated to support unified effort/quality levels.
 - Added a pure C API to the encoder/transcoder libraries, see `example_capi`. The pure C API is also used for Python support (note the C API is completely independent of Python).
 - Zstd library updated to latest version
 
