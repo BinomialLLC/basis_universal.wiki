@@ -9,7 +9,7 @@ The arithmetic/range coding profile supports two modes:
 
 [Said-style range coding](https://github.com/richgel999/FastAC) is used by the arithmetic profile because it's extremely flexible and efficiently supports hundreds of contexts. The full low-level entropy decoder referenced by this document is described here:
 
-* [XUASTC LDR ‐ Range Coding](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
+* [XUASTC LDR ‐ Range Coding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
 
 The range coder supports binary and multi-alphabet symbols with adaptive context modeling, unsigned integers using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding), and plain bits or unsigned integers of various bit lengths.
 
@@ -28,7 +28,7 @@ enum xuastc_ldr_syntax
 };
 ```
 
-If the first byte is `cFullArith` (0), the full arithmetic profile is used, and if `cHybridArithZstd` (1) the hybrid arithmetic+Zstd profile is used. This document covers these two cases, and the other case (`cFullZstd`, which doesn't use Said-style arithmetic coding at all) is covered [here](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-Specification-v1.0#system-header).
+If the first byte is `cFullArith` (0), the full arithmetic profile is used, and if `cHybridArithZstd` (1) the hybrid arithmetic+Zstd profile is used. This document covers these two cases, and the other case (`cFullZstd`, which doesn't use Said-style arithmetic coding at all) is covered [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#system-header).
 
 # Profile Header - Full Arithmetic
 
@@ -95,7 +95,7 @@ struct xuastc_ldr_arith_header
 
 # System Header (Both Profiles)
 
-The following small System Header is always present at the beginning of the arithmetic coded section. It's coded using raw bits (using [`arith_dec::get_bits()`](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#decode-multiple-bits-get_bits-num_bits-from-1-to-max_put_bits_len20) (i.e. through the arithmetic/range coder, not directly):
+The following small System Header is always present at the beginning of the arithmetic coded section. It's coded using raw bits (using [`arith_dec::get_bits()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#decode-multiple-bits-get_bits-num_bits-from-1-to-max_put_bits_len20) (i.e. through the arithmetic/range coder, not directly):
 
 | Field                 | Bits         |
 | --------------------- | ------------ |
@@ -108,17 +108,17 @@ The following small System Header is always present at the beginning of the arit
 | Use DCT               | 1            |
 | DCT Q (dct_q)×2       | 8 (optional) |
 
-This header is interpreted in the same way as the Zstd profile's [System Header](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-Specification-v1.0#system-header). The Stream Version must be 1.
+This header is interpreted in the same way as the Zstd profile's [System Header](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#system-header). The Stream Version must be 1.
 
 ---
 
 # Arithmetic Decoding Models
 
-The following [arithmetic models](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
+The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
 
 The `astc_helpers` namespace, which is directly based off the ASTC specification, is [defined here](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h).
 
-Also see the [Reuse XY Delta Table here](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
+Also see the [Reuse XY Delta Table here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
 
 ```
 const uint32_t REUSE_XY_DELTA_BITS = 5;
@@ -237,7 +237,7 @@ arith::arith_data_model part3_hash_index_model(PART_HASH_SIZE, true);
 
 The following temporary state is used during decompression. `num_blocks_x`, and `num_blocks_y` are computed from the System Header fields.
 
-See the `log_astc_block` structure [here](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure).
+See the `log_astc_block` structure [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure).
 
 ```
 basisu::vector2D<astc_helpers::log_astc_block> log_blocks;
