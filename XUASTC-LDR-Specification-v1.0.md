@@ -28,7 +28,7 @@ _Note: This is a preliminary and in-progress draft specification, and is subject
 - [Appendix 2: Encoded XUASTC LDR Block Configuration Table](#appendix-2-encoded-xuastc-ldr-configuration-table)
 - [Appendix 3: Reuse XY Delta Table](#appendix-3-reuse-xy-delta-table)
 
-# Intro: XUASTC LDR, or ["JPEG for ASTC"](https://github.com/BinomialLLC/xuastc_preview/wiki/JPEG-for-ASTC)
+# Intro: XUASTC LDR, or ["JPEG for ASTC"](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC)
 This document describes the format of XUASTC ("Supercompressed Universal ASTC") LDR, a supercompressed GPU texture/image format designed for rapid direct transcoding to [ASTC LDR](https://grokipedia.com/page/Adaptive_scalable_texture_compression), [BC7](https://grokipedia.com/page/S3_Texture_Compression), and other compressed GPU texture or uncompressed pixel formats.
 
 XUASTC LDR combines the strengths of ASTC with modern image compression approaches, resulting in highly compressed intermediate files that are directly transcodable to ASTC, and in many or all cases, depending on the block size and features exploited, directly to BC7 with no intermediate pixel processing. 
@@ -117,11 +117,11 @@ Every other ASTC LDR feature not listed in this section is included in XUASTC LD
 
 # Internal References
 
-* [JPEG for ASTC](https://github.com/BinomialLLC/xuastc_preview/wiki/JPEG-for-ASTC)
-* [XUASTC LDR - Weight Grid DCT](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT)
-* [XUASTC LDR - Endpoint Conversion for DPCM Prediction](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction)
-* [XUASTC LDR - log_astc_block structure](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure)
-* [XUASTC LDR - Arithmetic Profile](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTD-LDR-%E2%80%90-Arithmetic-Profile)
+* [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC)
+* [XUASTC LDR - Weight Grid DCT](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT)
+* [XUASTC LDR - Endpoint Conversion for DPCM Prediction](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction)
+* [XUASTC LDR - log_astc_block structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure)
+* [XUASTC LDR - Arithmetic Profile](https://github.com/BinomialLLC/basis_universal/wiki/XUASTD-LDR-%E2%80%90-Arithmetic-Profile)
 * [UASTC LDR 4x4 Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification)
 * [UASTC HDR 4x4 Texture Specification - Standard ASTC ISE Range Table Reference](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification-v1.0#standard-astc-ise-range-table-reference)
 
@@ -144,7 +144,7 @@ Every other ASTC LDR feature not listed in this section is included in XUASTC LD
 
 **1. XUASTC LDR is a supercompressed representation of ASTC LDR blocks.**
 
-Instead of storing texels or physical ASTC texture block data, XUASTC LDR stores a highly compressed stream of [ASTC logical block](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) parameters: color endpoint mode indices, unique partition pattern indices, endpoint values, weight grids, and all other fields required to synthesize valid physical ASTC LDR blocks. Logical ASTC blocks can be quickly, and always losslessly, packed to standard physical ASTC blocks during transcoding, directly converted to other GPU texture formats such as BC7, or immediately decompressed to texels and encoded to other GPU texture formats in real-time using modern analytical GPU texture encoding techniques.
+Instead of storing texels or physical ASTC texture block data, XUASTC LDR stores a highly compressed stream of [ASTC logical block](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) parameters: color endpoint mode indices, unique partition pattern indices, endpoint values, weight grids, and all other fields required to synthesize valid physical ASTC LDR blocks. Logical ASTC blocks can be quickly, and always losslessly, packed to standard physical ASTC blocks during transcoding, directly converted to other GPU texture formats such as BC7, or immediately decompressed to texels and encoded to other GPU texture formats in real-time using modern analytical GPU texture encoding techniques.
 
 The decoder (or transcoder) does not perform endpoint fitting, rate-distortion search, or color reconstruction - it simply rebuilds the ASTC block structure directly. This enables fast transcoding, since the decoder’s job is to reassemble ASTC data rather than re-encode colors.
 
@@ -358,13 +358,13 @@ const uint8_t g_astc_block_sizes[NUM_ASTC_BLOCK_SIZES][2] = {
 7. 1 bit: UseDCT flag - 1 if weight grid DCT was used on any block in this level
 8. 8-bits (only present if UseDCT was 1): The weight grid DCT base quality level multiplied by 2. Valid field values are [1,200]
 
-The number of [logical ASTC blocks](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) to be decoded is computed as `floor((actual_width+block_width-1)/block_width)` and `floor((actual_height+block_height-1)/block_height)`.
+The number of [logical ASTC blocks](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) to be decoded is computed as `floor((actual_width+block_width-1)/block_width)` and `floor((actual_height+block_height-1)/block_height)`.
 
 ## Temporary Per-Block Transcoding State
 
 * Transcoders need to store, for each emitted logical/physical block on the current row and previous row, which XUASTC LDR mode configuration index (or "trial mode" index, or "tm_index" in the reference code) was used on that block. This is an integer index into a table of valid XUASTC LDR configurations, which is defined below in Appendix 2. If this index is -1, the block used a solid (void extent) encoding.
 
-* Similarly, transcoders need to store the ASTC [logical block configuration](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) for at least the previously decoded 5 rows of blocks (i.e. the current row and 4 rows above it), because they may be referenced by REUSE commands.
+* Similarly, transcoders need to store the ASTC [logical block configuration](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) for at least the previously decoded 5 rows of blocks (i.e. the current row and 4 rows above it), because they may be referenced by REUSE commands.
 
 * Transcoders also need 3 small hash tables, which are updated and referenced by various commands:
 
@@ -392,7 +392,7 @@ for (by = 0 .. num_blocks_y-1)
     decode block
 ```
 
-A transcoder outputs an [ASTC logical block](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) for each decoded block, which can be losslessly converted to a 128-bit ASTC physical block.
+A transcoder outputs an [ASTC logical block](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) for each decoded block, which can be losslessly converted to a 128-bit ASTC physical block.
 
 The decoder reads one byte from the previously uncompressed mode_bytes section and interprets the lower order bits as a command, with optional flag or other values stored in the higher bits of the mode byte.
 
@@ -772,7 +772,7 @@ If:
 mode_byte & XUASTC_LDR_MODE_BYTE_DPCM_ENDPOINTS_FLAG
 ```
 
-then endpoint **DPCM prediction** is used (reuse-delta index, [`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction), DPCM residual decode). See the section below, RAW Commands: Endpoint DPCM Decoding, for details on endpoint DPCM decoding.
+then endpoint **DPCM prediction** is used (reuse-delta index, [`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction), DPCM residual decode). See the section below, RAW Commands: Endpoint DPCM Decoding, for details on endpoint DPCM decoding.
 
 Otherwise, endpoints are decoded, from the raw bits section, using **direct BISE decoding**:
 
@@ -896,7 +896,7 @@ convert_endpoints_across_cems(
 )
 ```
 
-[`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction) performs:
+[`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction) performs:
 
 - Endpoint value dequantization  
 - CEM domain transformation (RGB ↔ Base+Offset, RGB+Scale, etc.)  
@@ -948,7 +948,7 @@ log_blk.endpoints[subset * total_endpoint_vals_for_block_actual_cem + value_inde
 1. Read `reuse_delta_index` → choose predictor block.  
 2. Validate predictor exists and is not SOLID.  
 3. Determine BC usage per subset (if applicable).  
-4. Convert predictor endpoints across CEM/ISE domains using [`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction).  
+4. Convert predictor endpoints across CEM/ISE domains using [`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction).  
 5. Decode DPCM residuals from the appropriate bitstream.  
 6. Reconstruct each endpoint via modular rank arithmetic.  
 7. Store all endpoints for the block.
@@ -1201,7 +1201,7 @@ for plane_iter in 0 .. total_planes-1:
 
 ### Weight Decoding (DCT)
 
-See the Wiki page [Weight Grid DCT](https://github.com/BinomialLLC/xuastc_preview/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT).
+See the Wiki page [Weight Grid DCT](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT).
 
 ---
 
