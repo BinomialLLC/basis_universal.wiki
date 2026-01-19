@@ -1,5 +1,12 @@
 ## Release Notes
 
+### 1/19/2026 - v2.0 released: full ASTC LDR support, XUASTC LDR, new fully analytical real-time BC7 and ETC1 encoders, WASM WASI executables/modules, early Python support
+- Added Python support for encoding/transcoding
+- WASM WASI executables are now supported, tested with [wasmtime](https://wasmtime.dev/) under Linux and Windows so far
+- Added full ASTC LDR support, supports all standard ASTC block sizes, with fast transcoding to all other LDR texture formats.
+- Added XUASTC LDR support (supercompressed ASTC with Weight Grid DCT), supports all standard ASTC block sizes, arithmetic and Zstd profiles, with optional real-time deblocking when transcoding to BC7
+- UASTC 6x6 HDR: Encoder currently only outputs files that are compatible with v2.0 of the library, however older format files are still completely supported for decoding/transcoding (we may change this to also support generating older format files if there's any interest)
+
 ### 10/17/2025 - upcoming release note
 - The next major update (scheduled in early 2026) will likely be making a slight quality improvement to the UASTC 6x6 HDR transcoder (specifically, a minor fix to how 2x2 weight grids, used when lambda is higher than 0, are upsampled to 4x4). We're going to rev the UASTC 6x6 HDR file format, but keep backwards compatibility with files compressed with older versions of the transcoder library.
 
