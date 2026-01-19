@@ -3,7 +3,7 @@
 ### 1/19/2026 - v2.0 released: full ASTC LDR support, XUASTC LDR, new fully analytical real-time BC7 and ETC1 encoders, WASM WASI executables/modules, early Python support
 - Main CMakeLists.txt file: options now begin with `BASISU_` prefixes, but the previous options should still work (with warnings)
 - Added Python support for encoding/transcoding
-- Encoder, WebGL encoder wrappers, and the basisu command line tool now fully supports unified and simplified `-quality` [1,100] and `-effort` [0,10] options. These unified/high level settings will be automatically converted to low-level codec-specific options. (The older codec-specific quality/effort related options still work as before.)
+- Encoder, WebGL encoder wrappers, WebGL KTX2 testbed, and the basisu command line tool now fully supports unified and simplified `-quality` [1,100] and `-effort` [0,10] options. These unified/high level settings will be automatically converted to low-level codec-specific options. (The older codec-specific quality/effort related options still work as before.)
 - Zstd library updated to latest version
 - WASM WASI executables are now supported, tested with [wasmtime](https://wasmtime.dev/) under Linux and Windows so far
 - Added full ASTC LDR support (`-ldr_4x4` or `-astc_ldr_4x4` etc. command line options), supports all standard ASTC block sizes, with fast transcoding to all other LDR texture formats.
