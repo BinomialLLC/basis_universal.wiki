@@ -10,7 +10,7 @@
 - UASTC 6x6 HDR: Encoder currently only outputs files that are compatible with v2.0 of the library, however older format files are still completely supported for decoding/transcoding (we may change this to also support generating older format files if there's any interest)
 - KTX2 WebGL testbed updated to support ASTC and XUASTC LDR at all block sizes
 - Other changes: basisu tool help text updated/cleanup, more CMakeLists.txt improves/fixes/cleanup, gcc/clang compiler warnings fixed
-- Added pure C API to encoder library, see `example_capi`. Also used for Python support (note the C API is completely independent of Python).
+- Added a pure C API to the encoder/transcoder libraries, see `example_capi`. The pure C API is also used for Python support (note the C API is completely independent of Python).
 - Zstd library updated to latest version
 
 ### 10/17/2025 - upcoming release note
