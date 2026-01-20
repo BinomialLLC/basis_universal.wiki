@@ -7,9 +7,7 @@ The arithmetic/range coding profile supports two modes:
 - Full arithmetic: XUASTC metadata, endpoint data, and weight data are arithmetic coded
 - Hybrid arithmetic/Zstd: Like full arithmetic except all weight data is coded with Zstd (just like the full Zstd profile) for faster transcoding
 
-[Said-style range coding](https://github.com/richgel999/FastAC) is used by the arithmetic profile because it's extremely flexible and efficiently supports hundreds of contexts. The full low-level entropy decoder referenced by this document is described here:
-
-[XUASTC LDR ‐ Range Coding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
+[Said-style range coding](https://github.com/richgel999/FastAC) is used by the arithmetic profile because it's extremely flexible and efficiently supports hundreds of contexts. The full low-level entropy decoder referenced by this document is described [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding).
 
 The range coder supports binary and multi-alphabet symbols with adaptive context modeling, unsigned integers using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding), and plain bits or unsigned integers of various bit lengths.
 
