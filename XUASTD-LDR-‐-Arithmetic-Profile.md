@@ -248,3 +248,114 @@ prev_block_states.resize(num_blocks_x, 2);
 ```
 
 ---
+
+# High-level Block Decoding
+
+The blocks are processed in raster order, from top to bottom, left to right:
+
+```pseudo
+// Inputs from System Header:
+block_width, block_height
+actual_width, actual_height
+has_alpha
+use_dct (global flag), dct_q
+
+num_blocks_x = (actual_width  + block_width  - 1) / block_width
+num_blocks_y = (actual_height + block_height - 1) / block_height
+
+// Rolling state:
+// log_blocks, prev_block_states
+
+cur_run_len = 0
+
+for (by = 0; by < num_blocks_y; by++)
+{
+  for (bx = 0; bx < num_blocks_x; bx++)
+  {
+    prev_block_state& new_state = prev_block_states(bx, by & 1)
+    new_state.clear()
+
+    left_state  = (bx > 0) ? &prev_block_states(bx-1, by & 1) : null
+    upper_state = (by > 0) ? &prev_block_states(bx, (by-1) & 1) : null
+    diag_state  = (bx > 0 && by > 0) ? &prev_block_states(bx-1, (by-1) & 1) : null
+    pred_state  = left_state ? left_state : upper_state
+
+    log_astc_block& log_blk = log_blocks(bx, by & 7)
+    log_blk.clear()
+
+    // ------------------------
+    // Active run replication
+    // ------------------------
+    if (cur_run_len > 0)
+    {
+      // previous block is left if available, else upper (run is always valid here)
+      prev_log = (bx > 0) ? log_blocks(bx-1, by & 7)
+                          : log_blocks(bx, (by-1) & 7)
+
+      log_blk = prev_log
+      emit_block(bx, by, log_blk)   // callback if used
+
+      // Copy predictor metadata so future contexts match the stream's modeling
+      prev_state = (bx > 0) ? left_state : upper_state
+      new_state.copy_from(*prev_state)
+
+      cur_run_len--
+      continue
+    }
+
+    // ------------------------
+    // Decode per-block mode
+    // ------------------------
+    mode_index = dec.decode_sym(mode_model)
+
+    switch (mode_index)
+    {
+      case cMODE_SOLID:
+        decode_solid_block(dec, bx, by, log_blk, new_state, left/upper context...)
+        emit_block(bx, by, log_blk)
+        break
+
+      case cMODE_RUN:
+        // illegal for (0,0)
+        if (bx == 0 && by == 0) fail()
+
+        cur_run_len = dec.decode_gamma(m_run_len_contexts)
+        if (cur_run_len == 0) fail()
+
+        if (cur_run_len > (num_blocks_x - bx)) fail()
+
+        // replicate previous block into current block
+        prev_log = (bx > 0) ? log_blocks(bx-1, by & 7)
+                            : log_blocks(bx, (by-1) & 7)
+
+        log_blk = prev_log
+        emit_block(bx, by, log_blk)
+
+        prev_state = (bx > 0) ? left_state : upper_state
+        new_state.copy_from(*prev_state)
+
+        cur_run_len--        // current block counts as first repeated block
+        break
+
+      case cMODE_REUSE_CFG_ENDPOINTS_LEFT:
+      case cMODE_REUSE_CFG_ENDPOINTS_UP:
+      case cMODE_REUSE_CFG_ENDPOINTS_DIAG:
+      case cMODE_RAW:
+        decode_non_solid_block(dec, bx, by, log_blk, new_state,
+                               left_state, upper_state, diag_state, pred_state,
+                               log_blocks ring buffer, global flags...)
+        emit_block(bx, by, log_blk)
+        break
+
+      default:
+        fail()
+    }
+  }
+
+  assert(cur_run_len == 0) // runs do not cross scanlines
+}
+
+// End-of-stream sync marker (see prior section)
+final = dec.get_bits(8)
+if (final != 0xAF) fail()
+```
