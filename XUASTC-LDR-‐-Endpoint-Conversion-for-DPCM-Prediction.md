@@ -4,7 +4,7 @@ This document describes an essential and intricate function used during [XUASTC 
 
 XUASTC LDR supports several ASTC LDR endpoint encodings (“CEM’s”), including direct RGB/RGBA, luma/luma-alpha, base+offset, and base+scale. RAW blocks may change the CEM of a block relative to their spatial neighbors, and endpoint DPCM prediction may reference BISE (Bounded Integer Sequence Encoding, or ISE) encoded endpoint values stored using a different CEM than the one required for the current block. For these reasons, endpoint values must sometimes be converted from one ASTC CEM domain to another.
 
-`convert_endpoints_across_cems()` is responsible for performing this conversion. It takes an BISE encoded endpoint value set expressed in a source CEM and source endpoint ISE range, and produces an equivalent endpoint value set expressed in a destination CEM and destination endpoint ISE range. The conversion is a purely integer, deterministic process; it must exactly reproduce the reference decoder’s behavior (or decoding will result in a corrupted output, perhaps subtly).
+`convert_endpoints_across_cems()` is responsible for performing this conversion. It takes an BISE encoded endpoint value set expressed in a source CEM and source endpoint ISE range, and produces an equivalent endpoint value set expressed in a destination CEM and destination endpoint ISE range. The conversion is a purely integer, deterministic process; **it must always exactly reproduce the reference decoder’s behavior (or decoding will result in a corrupted output, perhaps subtly)**.
 
 # External Dependencies (Normative ASTC Functions)
 
