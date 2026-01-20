@@ -245,25 +245,25 @@ memset(log_blocks.get_ptr(), 0, log_blocks.size_in_bytes());
 
 struct prev_block_state
 {
-  bool m_was_solid_color;
-  bool m_used_weight_dct;
-  bool m_first_endpoint_uses_bc;
-  bool m_reused_full_cfg;
-  bool m_used_part_hash;
+    bool m_was_solid_color;
+    bool m_used_weight_dct;
+    bool m_first_endpoint_uses_bc;
+    bool m_reused_full_cfg;
+    bool m_used_part_hash;
 
-  int m_tm_index; // -1 if invalid (solid color block)
-  uint32_t m_base_cem_index; // doesn't include base+ofs
-  uint32_t m_subset_index, m_ccs_index, m_grid_size, m_grid_aniso;
+    int m_tm_index; // -1 if invalid (solid color block)
+    uint32_t m_base_cem_index; // doesn't include base+ofs
+    uint32_t m_subset_index, m_ccs_index, m_grid_size, m_grid_aniso;
 
-  prev_block_state()
-  {
-    clear();
-  }
+    prev_block_state()
+    {
+        clear();
+    }
 
-  void clear()
-  {
-    memset(this, 0, sizeof(*this));
-  }
+    void clear()
+    {
+        memset(this, 0, sizeof(*this));
+    }
 };
 		
 basisu::vector2D<prev_block_state> prev_block_states;
