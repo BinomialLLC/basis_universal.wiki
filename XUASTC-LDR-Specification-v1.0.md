@@ -9,7 +9,7 @@ _Note: This is a preliminary and in-progress draft specification, and is subject
 - [Internal References](#internal-references)
 - [External References](#external-references)
 - [High Level Format Technical Description](#high-level-format-technical-description)
-- [XUASTC LDR Profiles](#xuastc-ldr-profilessyntaxes)
+- [XUASTC LDR Profiles](#xuastc-ldr-profiles-syntaxes)
 - [XUASTC LDR Byte Stream](#xuastc-ldr-byte-stream---full-zstd-profile)
 - [ZStd Profile Details](#zstd-profile-details)
   - [System Header](#system-header)
