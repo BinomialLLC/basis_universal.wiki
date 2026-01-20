@@ -30,3 +30,5 @@ Here are the [Release Notes](Release-Notes).
 - [Transcoder Debugging](Transcoder-Debugging)
 - Here's a [table](OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 - [How to benchmark or directly call the UASTC functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
+* [Transcoder Internals: Analytical Real-time Encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders)
+
