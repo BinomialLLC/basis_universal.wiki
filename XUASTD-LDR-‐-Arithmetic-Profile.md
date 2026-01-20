@@ -254,7 +254,17 @@ prev_block_states.resize(num_blocks_x, 2);
 The blocks are processed in raster order, from top to bottom, left to right:
 
 ```pseudo
-// Inputs from System Header:
+// various constants
+const ARITH_HEADER_MARKER_BITS = 5;
+const ARITH_HEADER_MARKER = 0x01;
+const FINAL_SYNC_MARKER_BITS = 8;
+const FINAL_SYNC_MARKER = 0xAF;
+const DCT_RUN_LEN_EOB_SYM_INDEX = 64;
+const DCT_MEAN_LEVELS0 = 9;
+const DCT_MEAN_LEVELS1 = 33;
+const DCT_MAX_ARITH_COEFF_MAG = 255;
+
+// Inputs from the previously decoded System Header:
 block_width, block_height
 actual_width, actual_height
 has_alpha
@@ -263,7 +273,7 @@ use_dct (global flag), dct_q
 num_blocks_x = (actual_width  + block_width  - 1) / block_width
 num_blocks_y = (actual_height + block_height - 1) / block_height
 
-// Rolling state:
+// Previously defined output logical blocks, and temporary state:
 // log_blocks, prev_block_states
 
 cur_run_len = 0
@@ -356,6 +366,6 @@ for (by = 0; by < num_blocks_y; by++)
 }
 
 // End-of-stream sync marker (see prior section)
-final = dec.get_bits(8)
-if (final != 0xAF) fail()
+final = dec.get_bits(FINAL_SYNC_MARKER_BITS)
+if (final != FINAL_SYNC_MARKER) fail()
 ```
