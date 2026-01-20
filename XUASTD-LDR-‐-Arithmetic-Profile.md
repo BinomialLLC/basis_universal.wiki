@@ -251,7 +251,7 @@ struct prev_block_state
     bool m_reused_full_cfg;
     bool m_used_part_hash;
 
-    int m_tm_index; // -1 if invalid (solid color block)
+    int m_tm_index; // or -1 if invalid (solid color block)
     uint32_t m_base_cem_index; // doesn't include base+ofs
     uint32_t m_subset_index, m_ccs_index, m_grid_size, m_grid_aniso;
 
@@ -261,7 +261,8 @@ struct prev_block_state
     }
 
     void clear()
-    {
+    { 
+        // The decoder explicitly sets m_tm_index = -1 for solid-color blocks.
         memset(this, 0, sizeof(*this));
     }
 };
