@@ -9,7 +9,7 @@ The arithmetic/range coding profile supports two modes:
 
 [Said-style range coding](https://github.com/richgel999/FastAC) is used by the arithmetic profile because it's extremely flexible and efficiently supports hundreds of contexts. The full low-level entropy decoder referenced by this document is described here:
 
-* [XUASTC LDR ‐ Range Coding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
+[XUASTC LDR ‐ Range Coding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
 
 The range coder supports binary and multi-alphabet symbols with adaptive context modeling, unsigned integers using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding), and plain bits or unsigned integers of various bit lengths.
 
