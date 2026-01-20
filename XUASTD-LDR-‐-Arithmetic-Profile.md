@@ -242,6 +242,29 @@ basisu::vector2D<astc_helpers::log_astc_block> log_blocks;
 log_blocks.resize(num_blocks_x, 8);
 
 memset(log_blocks.get_ptr(), 0, log_blocks.size_in_bytes());
+
+struct prev_block_state
+{
+  bool m_was_solid_color;
+  bool m_used_weight_dct;
+  bool m_first_endpoint_uses_bc;
+  bool m_reused_full_cfg;
+  bool m_used_part_hash;
+
+  int m_tm_index; // -1 if invalid (solid color block)
+  uint32_t m_base_cem_index; // doesn't include base+ofs
+  uint32_t m_subset_index, m_ccs_index, m_grid_size, m_grid_aniso;
+
+  prev_block_state()
+  {
+    clear();
+  }
+
+  void clear()
+  {
+    memset(this, 0, sizeof(*this));
+  }
+};
 		
 basisu::vector2D<prev_block_state> prev_block_states;
 prev_block_states.resize(num_blocks_x, 2);
@@ -369,3 +392,74 @@ for (by = 0; by < num_blocks_y; by++)
 final = dec.get_bits(FINAL_SYNC_MARKER_BITS)
 if (final != FINAL_SYNC_MARKER) fail()
 ```
+
+# Solid Block Decoding
+
+```pseudo
+function decode_solid_block()
+{
+  // Prefer left predictor, else upper, else none
+  pPrev_log_blk = null
+  if (bx != 0)
+    pPrev_log_blk = &log_blocks(bx - 1, by & 7)
+  else if (by != 0)
+    pPrev_log_blk = &log_blocks(bx, (by - 1) & 7)
+
+  prev_solid_color[4] = { 0, 0, 0, 0 }
+
+  if (pPrev_log_blk != null)
+  {
+    if (pPrev_log_blk->m_solid_color_flag_ldr)
+    {
+      prev_solid_color[0] = pPrev_log_blk->m_solid_color[0] >> 8
+      prev_solid_color[1] = pPrev_log_blk->m_solid_color[1] >> 8
+      prev_solid_color[2] = pPrev_log_blk->m_solid_color[2] >> 8
+      prev_solid_color[3] = pPrev_log_blk->m_solid_color[3] >> 8
+    }
+    else
+    {
+      // Decode previous block's first CEM, use the halfway point as the predictor.
+      prev_l, prev_h = decode_endpoints(
+        pPrev_log_blk->m_color_endpoint_modes[0],
+        pPrev_log_blk->m_endpoints,
+        pPrev_log_blk->m_endpoint_ise_range)
+
+      prev_solid_color[0] = (prev_l[0] + prev_h[0] + 1) >> 1
+      prev_solid_color[1] = (prev_l[1] + prev_h[1] + 1) >> 1
+      prev_solid_color[2] = (prev_l[2] + prev_h[2] + 1) >> 1
+      prev_solid_color[3] = (prev_l[3] + prev_h[3] + 1) >> 1
+    }
+  }
+
+  r = (prev_solid_color[0] + dec.decode_sym(solid_color_dpcm_model[0])) & 0xFF
+  g = (prev_solid_color[1] + dec.decode_sym(solid_color_dpcm_model[1])) & 0xFF
+  b = (prev_solid_color[2] + dec.decode_sym(solid_color_dpcm_model[2])) & 0xFF
+
+  a = 255
+  if (has_alpha)
+    a = (prev_solid_color[3] + dec.decode_sym(solid_color_dpcm_model[3])) & 0xFF
+
+  log_blk.m_solid_color_flag_ldr = true
+  log_blk.m_solid_color[0] = (uint16_t)(r | (r << 8))
+  log_blk.m_solid_color[1] = (uint16_t)(g | (g << 8))
+  log_blk.m_solid_color[2] = (uint16_t)(b | (b << 8))
+  log_blk.m_solid_color[3] = (uint16_t)(a | (a << 8))
+
+  // Bias the statistics towards using DCT (most common case).
+  if (use_dct)
+    new_state.m_used_weight_dct = true
+
+  new_state.m_first_endpoint_uses_bc = true
+  new_state.m_was_solid_color = true
+  new_state.m_tm_index = -1
+  new_state.m_base_cem_index = astc_helpers::CEM_LDR_RGB_DIRECT
+  new_state.m_subset_index = 0
+  new_state.m_ccs_index = 0
+  new_state.m_grid_size = 0
+  new_state.m_grid_aniso = 0
+  new_state.m_reused_full_cfg = false
+  new_state.m_used_part_hash = true   // bias to true
+}
+```
+
+
