@@ -110,7 +110,11 @@ This header is interpreted in the same way as the Zstd profile's [System Header]
 
 ---
 
-# Arithmetic Decoding Models
+# Mip-map Decoding
+
+---
+
+## Arithmetic Decoding Models
 
 The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
 
@@ -231,7 +235,7 @@ arith::arith_data_model part3_hash_index_model(PART_HASH_SIZE, true);
 
 ---
 
-# Temporary Buffers
+## Temporary Buffers Using During Decoding
 
 The following temporary state is used during decompression. `num_blocks_x`, and `num_blocks_y` are computed from the System Header fields.
 
@@ -273,7 +277,7 @@ prev_block_states.resize(num_blocks_x, 2);
 
 ---
 
-# High-level Block Decoding
+## High-level Block Decoding
 
 The blocks are processed in raster order, from top to bottom, left to right:
 
@@ -394,7 +398,9 @@ final = dec.get_bits(FINAL_SYNC_MARKER_BITS)
 if (final != FINAL_SYNC_MARKER) fail()
 ```
 
-# Solid Block Decoding
+---
+
+## Solid Block Decoding
 
 ```pseudo
 function decode_solid_block()
@@ -463,7 +469,9 @@ function decode_solid_block()
 }
 ```
 
-# Non-Solid Block Decoding
+---
+
+## Non-Solid Block Decoding
 
 ```pseudo
 function decode_non_solid_block()
@@ -648,7 +656,9 @@ function decode_non_solid_block()
 }
 ```
 
-# `decode_full_astc_config()` function
+---
+
+## `decode_full_astc_config()` function
 
 ```pseudo
 function decode_full_astc_config()
