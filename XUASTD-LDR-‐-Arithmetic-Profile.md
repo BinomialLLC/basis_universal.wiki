@@ -463,4 +463,188 @@ function decode_solid_block()
 }
 ```
 
+# Non-Solid Block Decoding
+
+```pseudo
+function decode_non_solid_block()
+{
+  tm_index = 0
+  actual_cem = 0
+
+  // -------------------------------------------------------
+  // 1. Handle full cfg+partition+endpoint reuse from neighbor
+  //    (the cMODE_REUSE_CFG_ENDPOINTS_* modes)
+  // -------------------------------------------------------
+  if (mode_index != cMODE_RAW)
+  {
+    // 0 = left, 1 = upper, 2 = left-upper
+    cfg_dx = 0
+    cfg_dy = 0
+    pCfg_state = null
+
+    switch (mode_index)
+    {
+      case cMODE_REUSE_CFG_ENDPOINTS_LEFT:
+        cfg_dx = -1
+        pCfg_state = pLeft_state
+        break
+      case cMODE_REUSE_CFG_ENDPOINTS_UP:
+        cfg_dx = 0
+        cfg_dy = -1
+        pCfg_state = pUpper_state
+        break
+      case cMODE_REUSE_CFG_ENDPOINTS_DIAG:
+        cfg_dx = -1
+        cfg_dy = -1
+        pCfg_state = pDiag_state
+        break
+      default:
+        fail()
+    }
+
+    if (((cfg_dx + bx) < 0) or ((cfg_dy + by) < 0) or (pCfg_state == null))
+      fail()
+
+    if (pCfg_state->m_tm_index < 0)
+      fail()
+
+    cfg_log_blk = log_blocks(bx + cfg_dx, (by + cfg_dy) & 7)
+
+    tm_index = pCfg_state->m_tm_index
+    actual_cem = cfg_log_blk.m_color_endpoint_modes[0]
+
+    // Copy full ASTC config fields from cfg_log_blk into log_blk
+    for i = 0 to cfg_log_blk.m_num_partitions - 1:
+      log_blk.m_color_endpoint_modes[i] = actual_cem
+
+    log_blk.m_dual_plane = cfg_log_blk.m_dual_plane
+    log_blk.m_color_component_selector = cfg_log_blk.m_color_component_selector
+    log_blk.m_num_partitions = cfg_log_blk.m_num_partitions
+    log_blk.m_partition_id = cfg_log_blk.m_partition_id
+    log_blk.m_endpoint_ise_range = cfg_log_blk.m_endpoint_ise_range
+    log_blk.m_weight_ise_range = cfg_log_blk.m_weight_ise_range
+    log_blk.m_grid_width = cfg_log_blk.m_grid_width
+    log_blk.m_grid_height = cfg_log_blk.m_grid_height
+
+    // Copy endpoint payload (all endpoint values)
+    total_endpoint_vals = get_num_cem_values(actual_cem) * log_blk.m_num_partitions
+    memcpy(log_blk.m_endpoints, cfg_log_blk.m_endpoints, total_endpoint_vals)
+
+    // Copy predictor metadata from reused neighbor
+    new_state.m_tm_index = pCfg_state->m_tm_index
+    new_state.m_base_cem_index = pCfg_state->m_base_cem_index
+    new_state.m_subset_index = pCfg_state->m_subset_index
+    new_state.m_ccs_index = pCfg_state->m_ccs_index
+    new_state.m_grid_size = pCfg_state->m_grid_size
+    new_state.m_grid_aniso = pCfg_state->m_grid_aniso
+    new_state.m_used_part_hash = pCfg_state->m_used_part_hash
+    new_state.m_reused_full_cfg = true
+
+    // Recompute blue contraction usage if the CEM supports it
+    actual_cem_supports_bc = cem_supports_bc(actual_cem)
+    if (actual_cem_supports_bc)
+    {
+      new_state.m_first_endpoint_uses_bc =
+        used_blue_contraction(actual_cem, log_blk.m_endpoints, log_blk.m_endpoint_ise_range)
+    }
+
+    // Endpoints are already present (copied), weights still need decoding.
+    decode_weights_for_block()   // (document next)
+    return
+  }
+
+  // -------------------------------------------------------
+  // 2. RAW mode: may reuse only config, or decode full config
+  // -------------------------------------------------------
+
+  // This matches the reused_full_cfg_model_index logic:
+  reused_full_cfg_model_index = 0
+  if (pLeft_state != null) reused_full_cfg_model_index = pLeft_state->m_reused_full_cfg
+  else reused_full_cfg_model_index = 1
+
+  if (pUpper_state != null)
+    reused_full_cfg_model_index |= (pUpper_state->m_reused_full_cfg ? 2 : 0)
+  else
+    reused_full_cfg_model_index |= 2
+
+  config_reuse_index = dec.decode_sym(config_reuse_model[reused_full_cfg_model_index])
+
+  if (config_reuse_index < cMaxConfigReuseNeighbors)
+  {
+    // config reuse from neighbor (0=left, 1=upper, 2=diag)
+    cfg_dx = 0
+    cfg_dy = 0
+    pCfg_state = null
+
+    switch (config_reuse_index)
+    {
+      case 0: cfg_dx = -1; pCfg_state = pLeft_state; break
+      case 1: cfg_dx = 0; cfg_dy = -1; pCfg_state = pUpper_state; break
+      case 2: cfg_dx = -1; cfg_dy = -1; pCfg_state = pDiag_state; break
+      default: fail()
+    }
+
+    if (((cfg_dx + bx) < 0) or ((cfg_dy + by) < 0) or (pCfg_state == null))
+      fail()
+
+    if (pCfg_state->m_tm_index < 0)
+      fail()
+
+    cfg_log_blk = log_blocks(bx + cfg_dx, (by + cfg_dy) & 7)
+
+    tm_index = pCfg_state->m_tm_index
+    log_blk.m_partition_id = cfg_log_blk.m_partition_id
+    actual_cem = cfg_log_blk.m_color_endpoint_modes[0]
+
+    new_state.m_tm_index = pCfg_state->m_tm_index
+    new_state.m_base_cem_index = pCfg_state->m_base_cem_index
+    new_state.m_subset_index = pCfg_state->m_subset_index
+    new_state.m_ccs_index = pCfg_state->m_ccs_index
+    new_state.m_grid_size = pCfg_state->m_grid_size
+    new_state.m_grid_aniso = pCfg_state->m_grid_aniso
+    new_state.m_used_part_hash = pCfg_state->m_used_part_hash
+    new_state.m_reused_full_cfg = true
+
+    // IMPORTANT: In this path, only tm_index + partition_id are reused here.
+    // The remaining ASTC config fields are filled in from tm_index below.
+  }
+  else
+  {
+    // Decode full ASTC config (trial mode selection + optional partition decode)
+    decode_full_astc_config()   // (document next)
+    // Must set: tm_index, actual_cem, log_blk.m_partition_id (if needed),
+    //           and update new_state.* fields as in the C++.
+  }
+
+  // -----------------------------------------
+  // 3. Fill log_blk config fields from tm_index
+  // -----------------------------------------
+  tm = encoder_trial_modes[tm_index]
+
+  // actual_cem already computed (may be base+ofs adjusted in full config path)
+  // Set per-partition CEMs:
+  for part_iter = 0 to tm.m_num_parts - 1:
+    log_blk.m_color_endpoint_modes[part_iter] = actual_cem
+
+  log_blk.m_num_partitions = tm.m_num_parts
+  log_blk.m_dual_plane = (tm.m_ccs_index >= 0)
+  if (log_blk.m_dual_plane)
+    log_blk.m_color_component_selector = tm.m_ccs_index
+
+  log_blk.m_weight_ise_range = tm.m_weight_ise_range
+  log_blk.m_endpoint_ise_range = tm.m_endpoint_ise_range
+  log_blk.m_grid_width = tm.m_grid_width
+  log_blk.m_grid_height = tm.m_grid_height
+
+  // -----------------------------
+  // 4. Decode endpoints (raw/DPCM)
+  // -----------------------------
+  decode_endpoints_for_block() // (document next; sets log_blk.m_endpoints and new_state.m_first_endpoint_uses_bc)
+
+  // -----------------------------
+  // 5. Decode weights
+  // -----------------------------
+  decode_weights_for_block()   // (document later; sets log_blk.m_weights and new_state.m_used_weight_dct)
+}
+```
 
