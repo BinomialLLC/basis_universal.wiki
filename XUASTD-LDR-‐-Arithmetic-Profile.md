@@ -13,7 +13,7 @@ The range coder supports binary and multi-alphabet symbols with adaptive context
 
 All data (including raw bits) in the full arithmetic profile is sent via the arithmetic coder in a single large sequential stream. In the hybrid profile the weight related data is sent in different Zstd compressed sections.
 
-# Mipmap Data Description
+# Mipmap Data Profile Selection
 
 The first byte indicates the profile (or syntax):
 
