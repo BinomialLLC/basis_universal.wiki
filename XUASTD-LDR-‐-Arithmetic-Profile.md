@@ -15,7 +15,7 @@ All data (including raw bits) in the full arithmetic profile is sent via the ari
 
 # Mipmap Data Profile Selection
 
-The first byte indicates the profile (or syntax):
+The first byte of the compressed mipmap data indicates the profile (or syntax) used to compress the level's texture data:
 
 ```
 enum xuastc_ldr_syntax
