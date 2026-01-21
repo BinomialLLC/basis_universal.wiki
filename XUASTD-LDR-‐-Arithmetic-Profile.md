@@ -648,3 +648,154 @@ function decode_non_solid_block()
 }
 ```
 
+# `decode_full_astc_config()` function
+
+```pseudo
+function decode_full_astc_config()
+{
+  // ------------------------------------------
+  // 1. Decode grouped “mode descriptors” (OTM)
+  //    This selects a candidate list of trial modes (TM’s),
+  //    then an optional submode index selects the final tm_index.
+  // ------------------------------------------
+
+  prev_cem_index = astc_helpers::CEM_LDR_RGB_DIRECT
+  prev_subset_index = 0
+  prev_ccs_index = 0
+  prev_grid_size = 0
+  prev_grid_aniso = 0
+
+  if (pPred_state != null)
+  {
+    prev_cem_index = pPred_state->m_base_cem_index
+    prev_subset_index = pPred_state->m_subset_index
+    prev_ccs_index = pPred_state->m_ccs_index
+    prev_grid_size = pPred_state->m_grid_size
+    prev_grid_aniso = pPred_state->m_grid_aniso
+  }
+
+  ldrcem_index = cem_to_ldrcem_index(prev_cem_index)
+
+  cem_index = dec.decode_sym(cem_index_model[ldrcem_index])
+  subset_index = dec.decode_sym(subset_index_model[prev_subset_index])
+  ccs_index = dec.decode_sym(ccs_index_model[prev_ccs_index])
+  grid_size_index = dec.decode_sym(grid_size_model[prev_grid_size])
+  grid_aniso_index = dec.decode_sym(grid_aniso_model[prev_grid_aniso])
+
+  modes = get_tm_candidates(
+            grouped_encoder_trial_modes,
+            cem_index, subset_index, ccs_index, grid_size_index, grid_aniso_index)
+
+  submode_index = 0
+  if (modes.size() > 1)
+  {
+    submode_model = submode_models[cem_index][subset_index][ccs_index][grid_size_index][grid_aniso_index]
+    if (submode_model.get_num_data_syms() == 0)
+      submode_model.init(modes.size_u32(), true)
+
+    submode_index = dec.decode_sym(submode_model)
+  }
+
+  if (submode_index >= modes.size())
+    fail()
+
+  tm_index = modes[submode_index]
+
+  // Update predictor state (this is the “base config” for future contexts)
+  new_state.m_tm_index = tm_index
+  new_state.m_base_cem_index = cem_index
+  new_state.m_subset_index = subset_index
+  new_state.m_ccs_index = ccs_index
+  new_state.m_grid_size = grid_size_index
+  new_state.m_grid_aniso = grid_aniso_index
+  new_state.m_reused_full_cfg = false
+
+  // ------------------------------------------
+  // 2. Validate tm_index and determine actual_cem
+  // ------------------------------------------
+
+  if (tm_index >= encoder_trial_modes.size())
+    fail()
+
+  tm = encoder_trial_modes[tm_index]
+
+  actual_cem = tm.m_cem
+
+  // Optional base+offset promotion for DIRECT CEMs
+  if ((tm.m_cem == astc_helpers::CEM_LDR_RGB_DIRECT) or (tm.m_cem == astc_helpers::CEM_LDR_RGBA_DIRECT))
+  {
+    is_base_ofs = dec.decode_bit(is_base_ofs_model)
+    if (is_base_ofs)
+    {
+      if (actual_cem == astc_helpers::CEM_LDR_RGB_DIRECT)
+        actual_cem = astc_helpers::CEM_LDR_RGB_BASE_PLUS_OFFSET
+      else if (actual_cem == astc_helpers::CEM_LDR_RGBA_DIRECT)
+        actual_cem = astc_helpers::CEM_LDR_RGBA_BASE_PLUS_OFFSET
+    }
+  }
+
+  // ------------------------------------------
+  // 3. Decode partition id (if needed)
+  // ------------------------------------------
+
+  if (tm.m_num_parts > 1)
+  {
+    total_unique_indices = get_total_unique_patterns(astc_block_size_index, tm.m_num_parts)
+
+    // Context index based on whether left/upper used part hash
+    use_part_model_index = 0
+    if (pLeft_state != null) use_part_model_index = pLeft_state->m_used_part_hash
+    else use_part_model_index = 1
+
+    if (pUpper_state != null)
+      use_part_model_index |= (pUpper_state->m_used_part_hash ? 2 : 0)
+    else
+      use_part_model_index |= 2
+
+    pPart_hash = (tm.m_num_parts == 2) ? part2_hash : part3_hash
+
+    use_part_hash_flag = dec.decode_bit(use_part_hash_model[use_part_model_index])
+
+    unique_pat_index = 0
+    if (!use_part_hash_flag)
+    {
+      unique_pat_index = dec.decode_truncated_binary(total_unique_indices)
+
+      // Store into hash table
+      pPart_hash[part_hash_index(unique_pat_index)] = unique_pat_index
+
+      new_state.m_used_part_hash = false
+    }
+    else
+    {
+      hash_index = dec.decode_sym((tm.m_num_parts == 2) ? part2_hash_index_model : part3_hash_index_model)
+      unique_pat_index = pPart_hash[hash_index]
+
+      if ((int)unique_pat_index < 0)
+        fail()
+
+      new_state.m_used_part_hash = true
+    }
+
+    if (unique_pat_index >= get_total_unique_patterns(astc_block_size_index, tm.m_num_parts))
+      fail()
+
+    log_blk.m_partition_id =
+      unique_pat_index_to_part_seed(astc_block_size_index, tm.m_num_parts, unique_pat_index)
+  }
+  else
+  {
+    // bias to true
+    new_state.m_used_part_hash = true
+  }
+
+  // NOTE: decode_full_astc_config() only establishes:
+  // - tm_index
+  // - actual_cem
+  // - log_blk.m_partition_id (if tm.m_num_parts > 1)
+  // - new_state fields shown above
+  //
+  // The caller fills the remaining log_blk ASTC config fields from tm_index,
+  // then decodes endpoints and weights.
+}
+```
