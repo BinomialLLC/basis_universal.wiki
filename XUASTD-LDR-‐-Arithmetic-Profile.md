@@ -7,7 +7,7 @@ The arithmetic/range coding profile supports two modes:
 - Full arithmetic: XUASTC metadata, endpoint data, and weight data are arithmetic coded.
 - Hybrid arithmetic/Zstd: All weight data is coded with Zstd (just like the full Zstd profile) for faster transcoding, all other data is encoded the same way as full arithmetic mode.
 
-[Said-style range coding](https://github.com/richgel999/FastAC) is used by the arithmetic profile because it's extremely flexible and efficiently supports hundreds of contexts. The full low-level entropy decoder referenced by this document is described [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding).
+[Said-style range coding](https://github.com/richgel999/FastAC) is used by the arithmetic/range profile due to its flexibility and ability to efficiently support hundreds of contexts. The full low-level entropy decoder referenced by this document is described [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding).
 
 The range coder supports binary and multi-alphabet symbols with adaptive context modeling, unsigned integers using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding), and plain bits or unsigned integers of various bit lengths.
 
@@ -26,7 +26,7 @@ enum xuastc_ldr_syntax
 };
 ```
 
-If the first byte is `cFullArith` (0), the full arithmetic profile is used, and if `cHybridArithZstd` (1) the hybrid arithmetic+Zstd profile is used. This document covers these two cases, and the other case (`cFullZstd`, which doesn't use Said-style arithmetic coding at all) is covered [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#system-header).
+If the first byte is `cFullArith` (0), the full arithmetic profile is used, and if `cHybridArithZstd` (1) the hybrid arithmetic+Zstd profile is used. This document covers these two cases, and the other case (`cFullZstd`, which doesn't use Said-style arithmetic coding at all) is covered in the main specification [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#system-header).
 
 # Profile Header - Full Arithmetic
 
@@ -44,7 +44,7 @@ Top-Level Layout:
 
 # Profile Header - Hybrid
 
-In the hybrid profile, the mipmap level's data is prefixed by a 45 byte little endian header, and is then followed by various sections of arithmetic coded, uncompressed, or Zstd compressed data:
+In the hybrid profile, the mipmap level's data is prefixed by a 45 byte little endian header, and is then followed by various sections of arithmetic coded, Zstd compressed or uncompressed data:
 
 Top-Level Layout:
 
