@@ -1,7 +1,7 @@
 # Introduction
 
 > [!NOTE]
-> This page is still being fleshed out. The default profile (Zstd) is the system's default so it was higher priority.
+> This page is still being fleshed out. The default profile (Zstd) is the system's default, so it was higher priority.
 
 The arithmetic/range coding profile supports two modes:
 - Full arithmetic: XUASTC metadata, endpoint data, and weight data are arithmetic coded
