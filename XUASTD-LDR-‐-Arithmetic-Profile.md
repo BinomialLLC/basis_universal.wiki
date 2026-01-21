@@ -112,15 +112,13 @@ This header is interpreted in the same way as the Zstd profile's [System Header]
 
 # Mip-map Decoding
 
----
+The `astc_helpers` namespace, which is directly based off the ASTC specification, is [defined here](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h).
+
+Also see the [Reuse XY Delta Table here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
 
 ## Arithmetic Decoding Models
 
 The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
-
-The `astc_helpers` namespace, which is directly based off the ASTC specification, is [defined here](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h).
-
-Also see the [Reuse XY Delta Table here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
 
 ```
 const uint32_t REUSE_XY_DELTA_BITS = 5;
