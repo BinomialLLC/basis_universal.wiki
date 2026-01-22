@@ -1,6 +1,7 @@
 ## Release Notes
 
-### 1/19/2026 - v2.0 released: full ASTC LDR support, XUASTC LDR, new fully analytical real-time BC7 and ETC1 block encoders, WASM WASI executables/modules, early Python support
+### 1/19/2026 - v2.0 released: full ASTC LDR support, XUASTC LDR, new fully analytical real-time BC7 and ETC1 block encoders, WASM WASI executables/modules, WASM64 support, early Python support
+- WASM64 is now optionally supported for web use, CMakeLists.txt file cleaned up for WebGL builds.
 - Main CMakeLists.txt file: options now begin with `BASISU_` prefixes, but the previous options should still work (with warnings)
 - Added Python support for encoding/transcoding
 - Encoder, WebGL encoder wrappers, WebGL KTX2 testbed, and the basisu command line tool now fully supports unified and simplified `-quality` [1,100] and `-effort` [0,10] options. These unified/high level settings will be automatically converted to low-level codec-specific options. (The older codec-specific quality/effort related options still work as before.)
