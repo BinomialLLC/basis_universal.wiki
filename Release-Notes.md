@@ -12,7 +12,7 @@
 - KTX2 WebGL testbed updated to support ASTC and XUASTC LDR at all block sizes, UI improvements, direct loading/viewing of already compressed KTX2 files
 - Added bc7f and etc1f: very high speed full-featured analytical BC7 and ETC1 encoders. These encoders are significantly faster than other SIMD encoders, including our own previous SIMD encoders such as bc7e.ispc. bc7f supports the entire BC7 texture format (RGB or RGBA, all modes/all features/all component swizzles).
 - Other changes: basisu tool help text updated/cleanup, more CMakeLists.txt improves/fixes/cleanup, gcc/clang compiler warnings fixed, APIs and enums updated to support ASTC LDR/XUASTC LDR, `basis_compress()` API updated to support unified effort/quality levels.
-- Added a pure C API to the encoder/transcoder libraries, see `example_capi`. The pure C API is also used for Python support (note the C API is completely independent of Python).
+- Added a pure C API to the encoder/transcoder libraries, see `example_capi`. The pure C API is used for WASM WASI modules and Python support (note the C API is completely independent of Python).
 - Zstd library updated to latest version
 
 ### 10/17/2025 - upcoming release note
