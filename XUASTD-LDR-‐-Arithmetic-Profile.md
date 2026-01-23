@@ -769,7 +769,7 @@ function decode_full_astc_config()
   grid_aniso_index = dec.decode_sym(grid_aniso_model[prev_grid_aniso])
 
   modes = get_tm_candidates(
-            g_grouped_encoder_trial_modes,
+            g_grouped_encoder_trial_modes[astc_block_size_index],
             cem_index, subset_index, ccs_index, grid_size_index, grid_aniso_index)
 
   submode_index = 0
