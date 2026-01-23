@@ -114,9 +114,11 @@ This header is interpreted in the same way as the Zstd profile's [System Header]
 
 The `astc_helpers` namespace, which is directly based off the ASTC specification, is [defined here](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h).
 
+See the `log_astc_block` structure [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure).
+
 Also see the [Reuse XY Delta Table here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
 
-## Arithmetic Decoding Models
+## Constants and Arithmetic Decoding Models
 
 The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
 
@@ -236,8 +238,6 @@ arith::arith_data_model part3_hash_index_model(PART_HASH_SIZE, true);
 ## Temporary Buffers Using During Decoding
 
 The following temporary state is used during decompression. `num_blocks_x`, and `num_blocks_y` are computed from the System Header fields.
-
-See the `log_astc_block` structure [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure).
 
 ```
 basisu::vector2D<astc_helpers::log_astc_block> log_blocks;
