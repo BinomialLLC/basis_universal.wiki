@@ -46,7 +46,7 @@ In classical image codecs such as JPEG, the representation is fixed up front: pi
 
 **XUASTC LDR inverts this process.**
 
-Instead of starting with a fixed representation and hoping the transform behaves well, the XUASTC LDR encoder first performs **aggressive, content-adaptive dimensionality reduction using the ASTC block model**. Each ASTC block configuration (endpoint formats, weight grid resolutions, interpolation structures, etc.) defines a different low-dimensional approximation of the original signal. This stage is effectively a **parametric model selection problem**, analogous to choosing a low-rank subspace or PCA-like basis that best explains the block.
+Instead of starting with a fixed representation and hoping the transform behaves well, the XUASTC LDR encoder first performs **aggressive, content-adaptive dimensionality reduction using the ASTC block model**. Each ASTC block configuration (Color Endpoint Mode, endpoint and weight BISE quantization levels, weight grid resolutions, number of planes, number of partitions and pattern, etc.) defines a different low-dimensional approximation of the original signal. This stage is effectively a **parametric model selection problem**, analogous to choosing a low-rank subspace or PCA-like basis that best explains the block.
 
 Crucially, **dimensionality reduction happens *before* transform coding**, not as a side effect of it.
 
