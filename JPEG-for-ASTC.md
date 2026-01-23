@@ -58,7 +58,7 @@ For each viable ASTC configuration, the encoder then:
 4. Reconstructs the block.
 5. Measures the error *after* transform coding and quantization.
 
-This process is repeated for dozens (and sometimes hundreds) of candidate ASTC configurations. All candidates are evaluated using **identical transform and quantization settings**, meaning they all produce the same class of distortion. The encoder then selects the configuration that minimizes post-transform error within this fixed distortion model.
+This joint optimization process is repeated for dozens (and sometimes hundreds) of candidate ASTC configurations. All candidates are evaluated using **identical transform and quantization settings**, meaning they all produce the same class of distortion. The encoder then selects the configuration that minimizes post-transform error within this fixed distortion model.
 
 This has several important consequences:
 
