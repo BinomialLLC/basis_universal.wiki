@@ -200,6 +200,8 @@ arith::arith_data_model dct_coeff_mag; // [1,255] (blocks with larger mags go DP
 arith::arith_data_model weight_mean_models[2];
 arith::arith_data_model raw_weight_models[astc_helpers::TOTAL_WEIGHT_ISE_RANGES];
 
+// TODO: use_fast_decoding is true only in the hybrid profile (cHybridArithZstd). In full arithmetic profile (cFullArith) it is false.
+
 if (!use_fast_decoding)
 {
 	// Models used for weight decompression in pure arithmetic mode.
