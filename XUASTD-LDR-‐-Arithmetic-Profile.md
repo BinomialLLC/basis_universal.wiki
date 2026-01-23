@@ -943,3 +943,119 @@ function decode_endpoints_for_block()
   }
 }
 ```
+
+---
+
+## decode_weights_for_block() function
+
+```pseudo
+function decode_weights_for_block()
+{
+  // Preconditions (established by caller):
+  // - tm_index is valid
+  // - tm = encoder_trial_modes[tm_index]
+  // - log_blk.m_grid_width, log_blk.m_grid_height
+  // - log_blk.m_weight_ise_range
+  // - log_blk.m_dual_plane (and selector if dual plane)
+  //
+  // Postconditions:
+  // - log_blk.m_weights[] is filled in (all planes)
+  // - new_state.m_used_weight_dct is updated (if global use_dct is enabled)
+
+  tm = encoder_trial_modes[tm_index]
+
+  total_planes = (tm.m_ccs_index >= 0) ? 2 : 1
+  total_weights = tm.m_grid_width * tm.m_grid_height
+
+  // -----------------------------
+  // Decide if this block uses DCT
+  // -----------------------------
+  use_dct_model_index = 0
+  if (use_dct)
+  {
+    if (pLeft_state != null) 
+      use_dct_model_index = pLeft_state->m_used_weight_dct
+    else 
+      use_dct_model_index = 1
+
+    if (pUpper_state != null)
+      use_dct_model_index |= (pUpper_state->m_used_weight_dct ? 2 : 0)
+    else
+      use_dct_model_index |= 2
+  }
+
+  block_used_dct = false
+  if (use_dct) // mipmap global flag read from system header
+    block_used_dct = dec.decode_bit(use_dct_model[use_dct_model_index])
+
+  // ------------------------------------------
+  // Pure arithmetic path (use_fast_decoding==false)
+  // ------------------------------------------
+
+  if (block_used_dct)
+  {
+    new_state.m_used_weight_dct = true
+
+    num_dc_levels = grid_weight_dct::get_num_weight_dc_levels(log_blk.m_weight_ise_range)
+    syms.m_num_dc_levels = num_dc_levels
+
+    for (plane_iter = 0; plane_iter < total_planes; plane_iter++)
+    {
+      syms.m_coeffs.resize(0)
+
+      // DC symbol (model choice depends on num_dc_levels)
+      syms.m_dc_sym = dec.decode_sym(weight_mean_models[(num_dc_levels == DCT_MEAN_LEVELS1) ? 1 : 0])
+
+      cur_zig_ofs = 1
+
+      while (cur_zig_ofs < total_weights)
+      {
+        run_len = dec.decode_sym(dct_run_len_model)
+        if (run_len == DCT_RUN_LEN_EOB_SYM_INDEX)
+          break
+
+        cur_zig_ofs += run_len
+
+        if (cur_zig_ofs >= total_weights)
+          fail()
+
+        sign = dec.get_bit()
+        coeff = dec.decode_sym(dct_coeff_mag) + 1
+
+        if (sign)
+          coeff = -coeff
+
+        syms.m_coeffs.push_back( coeff(run_len, coeff) )
+
+        cur_zig_ofs++
+      }
+
+      // weight grid IDCT
+      if (!grid_dct.decode_block_weights(dct_q, plane_iter, log_blk, &syms))
+        fail()
+    }
+  }
+  else
+  {
+    // Weight grid DPCM (no dependency on other blocks, or between planes)
+    num_weight_levels = astc_helpers::get_ise_levels(log_blk.m_weight_ise_range)
+    weight_rank_to_ise = astc_helpers::g_dequant_tables.get_weight_tab(log_blk.m_weight_ise_range).m_rank_to_ISE
+
+    for (plane_iter = 0; plane_iter < total_planes; plane_iter++)
+    {
+      prev_w = num_weight_levels / 2
+
+      for (weight_iter = 0; weight_iter < total_weights; weight_iter++)
+      {
+        r = dec.decode_sym(raw_weight_models[log_blk.m_weight_ise_range - astc_helpers::FIRST_VALID_WEIGHT_ISE_RANGE])
+
+        w = imod(prev_w + r, num_weight_levels)
+        prev_w = w
+
+        log_blk.m_weights[plane_iter + weight_iter * total_planes] = (uint8_t)weight_rank_to_ise[w]
+      }
+    }
+  }
+}
+```
+
