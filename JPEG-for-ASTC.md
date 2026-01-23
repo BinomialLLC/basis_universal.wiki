@@ -36,7 +36,7 @@ Because of these structural correspondences, XUASTC LDR is best understood as a 
 How XUASTC LDR Differs from Classical Image Codecs
 --------------------------------------------------
 
-The above outlines how XUASTC LDR and JPEG are similar. The next section concerns the key ways it differs.
+The above outlines how XUASTC LDR and JPEG are similar. The next section concerns the key differences.
 
 Even though XUASTC LDR reuses some familiar JPEG-style machinery (most notably transform coding and quantization), it is **not a JPEG-like image codec**, and it does not operate in the same optimization regime.
 
