@@ -123,6 +123,8 @@ Also see the [Reuse XY Delta Table here](https://github.com/BinomialLLC/basis_un
 The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
 
 ```
+// Shared constants/enums
+
 const uint32_t REUSE_XY_DELTA_BITS = 5;
 const uint32_t NUM_REUSE_XY_DELTAS = 1 << REUSE_XY_DELTA_BITS;
 
@@ -152,6 +154,8 @@ const uint32_t OTM_NUM_SUBSETS = 3; // 1-3
 const uint32_t OTM_NUM_CCS = 5; // -1 to 3
 const uint32_t OTM_NUM_GRID_SIZES = 2; // 0=small or 1=large (grid_w>=block_w-1 and grid_h>=block_h-1)
 const uint32_t OTM_NUM_GRID_ANISOS = 3; // 0=W=H, 1=W>H, 2=W<H
+
+// Declare models used during decompression
 
 arith::arith_data_model mode_model((uint32_t)xuastc_mode::cMODE_TOTAL);
 
@@ -220,13 +224,6 @@ for (uint32_t i = 0; i < 4; i++)
 	config_reuse_model[i].init(4);
 
 arith::arith_gamma_contexts m_run_len_contexts;
-uint32_t cur_run_len = 0;
-
-int part2_hash[PART_HASH_SIZE];
-std::fill(part2_hash, part2_hash + PART_HASH_SIZE, -1);
-
-int part3_hash[PART_HASH_SIZE];
-std::fill(part3_hash, part3_hash + PART_HASH_SIZE, -1);
 
 arith::arith_bit_model use_part_hash_model[4];
 arith::arith_data_model part2_hash_index_model(PART_HASH_SIZE, true);
@@ -271,6 +268,15 @@ struct prev_block_state
 		
 basisu::vector2D<prev_block_state> prev_block_states;
 prev_block_states.resize(num_blocks_x, 2);
+
+uint32_t cur_run_len = 0;
+
+// 2 and 3 subset partition hash tables
+int part2_hash[PART_HASH_SIZE];
+std::fill(part2_hash, part2_hash + PART_HASH_SIZE, -1);
+
+int part3_hash[PART_HASH_SIZE];
+std::fill(part3_hash, part3_hash + PART_HASH_SIZE, -1);
 ```
 
 ---
