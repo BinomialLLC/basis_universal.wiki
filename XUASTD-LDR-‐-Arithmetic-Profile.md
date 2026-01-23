@@ -563,7 +563,7 @@ function decode_non_solid_block()
     }
 
     // Endpoints are already present (copied), weights still need decoding.
-    decode_weights_for_block()   // (document next)
+    decode_weights_for_block()   // see below
     return
   }
 
@@ -625,7 +625,7 @@ function decode_non_solid_block()
   else
   {
     // Decode full ASTC config (trial mode selection + optional partition decode)
-    decode_full_astc_config()   // (document next)
+    decode_full_astc_config()   // see below
     // Must set: tm_index, actual_cem, log_blk.m_partition_id (if needed),
     //           and update new_state.* fields as in the C++.
   }
