@@ -132,11 +132,9 @@ TODO
 
 ---
 
-## Constants and Arithmetic Decoding Models
+## Constants/Enums
 
-The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
-
-```
+```pseudo
 // Shared constants/enums
 
 const uint32_t REUSE_XY_DELTA_BITS = 5;
@@ -168,7 +166,15 @@ const uint32_t OTM_NUM_SUBSETS = 3; // 1-3
 const uint32_t OTM_NUM_CCS = 5; // -1 to 3
 const uint32_t OTM_NUM_GRID_SIZES = 2; // 0=small or 1=large (grid_w>=block_w-1 and grid_h>=block_h-1)
 const uint32_t OTM_NUM_GRID_ANISOS = 3; // 0=W=H, 1=W>H, 2=W<H
+```
 
+---
+
+## Constants and Arithmetic Decoding Models
+
+The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
+
+```
 // Declare models used during decompression
 
 arith::arith_data_model mode_model((uint32_t)xuastc_mode::cMODE_TOTAL);
