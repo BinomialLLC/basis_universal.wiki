@@ -319,7 +319,9 @@ std::fill(part3_hash, part3_hash + PART_HASH_SIZE, -1);
 
 ## High-Level Block Decoding
 
-The blocks are processed in raster order, from top to bottom, left to right:
+This section describes the top-level process for reconstructing a mipmap level into a 2D array of logical ASTC blocks, which can be immediately stored as physical ASTC blocks, or transcoded to another GPU texture format such as BC7. After the System Header is decoded and the working buffers are initialized, blocks are processed in raster order (left to right, top to bottom) using small rolling histories of previously decoded blocks and predictor state (log_blocks and prev_block_states). 
+
+For each block, the decoder first checks for an active run and, if present, replicates the previous block and associated predictor state. Otherwise it decodes a per-block mode symbol from the arithmetic stream and dispatches to the appropriate decoding path: solid-color blocks, run commands, or non-solid blocks (raw or reuse-based). Each decoded block updates predictor state fields that influence subsequent context modeling, and decoding continues until all blocks are produced and the final stream sync marker is verified.
 
 ```pseudo
 // Inputs from the previously decoded System Header:
