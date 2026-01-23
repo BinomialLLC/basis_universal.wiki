@@ -653,12 +653,12 @@ function decode_non_solid_block()
   // -----------------------------
   // 4. Decode endpoints (raw/DPCM)
   // -----------------------------
-  decode_endpoints_for_block() // (document next; sets log_blk.m_endpoints and new_state.m_first_endpoint_uses_bc)
+  decode_endpoints_for_block() // (see below; sets log_blk.m_endpoints and new_state.m_first_endpoint_uses_bc)
 
   // -----------------------------
   // 5. Decode weights
   // -----------------------------
-  decode_weights_for_block()   // (document later; sets log_blk.m_weights and new_state.m_used_weight_dct)
+  decode_weights_for_block()   // (see below; sets log_blk.m_weights and new_state.m_used_weight_dct)
 }
 ```
 
