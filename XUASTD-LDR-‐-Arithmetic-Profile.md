@@ -118,6 +118,20 @@ See these external resources:
 * The [`log_astc_block` structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure), also directly based off the ASTC specification
 * The [Reuse XY Delta Table](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
 
+---
+
+## Global grouped_trial_modes class
+
+The `grouped_trial_modes` class (struct in the C++ code) is used during trial mode decoding. It is initialized once, for each block size, at library at init time.
+
+```pseudo
+grouped_trial_modes g_grouped_encoder_trial_modes[astc_helpers::cTOTAL_BLOCK_SIZES];
+```
+
+TODO
+
+---
+
 ## Constants and Arithmetic Decoding Models
 
 The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
@@ -667,6 +681,40 @@ function decode_non_solid_block()
 ## `decode_full_astc_config()` function
 
 ```pseudo
+
+function uint32_t cem_to_ldrcem_index(uint32_t cem)
+{
+	switch (cem)
+	{
+	case astc_helpers::CEM_LDR_LUM_DIRECT: return 0;
+	case astc_helpers::CEM_LDR_LUM_ALPHA_DIRECT: return 1;
+	case astc_helpers::CEM_LDR_RGB_BASE_SCALE: return 2;
+	case astc_helpers::CEM_LDR_RGB_DIRECT: return 3;
+	case astc_helpers::CEM_LDR_RGB_BASE_PLUS_OFFSET: return 4;
+	case astc_helpers::CEM_LDR_RGB_BASE_SCALE_PLUS_TWO_A: return 5;
+	case astc_helpers::CEM_LDR_RGBA_DIRECT: return 6;
+	case astc_helpers::CEM_LDR_RGBA_BASE_PLUS_OFFSET: return 7;
+	default:
+		assert(0);
+		break;
+	}
+
+	return 0;
+}
+
+function const uint_vec& get_tm_candidates(const grouped_trial_modes& grouped_enc_trial_modes,
+	uint32_t cem_index, uint32_t subset_index, uint32_t ccs_index, uint32_t grid_size, uint32_t grid_aniso)
+{
+	assert(cem_index < OTM_NUM_CEMS);
+	assert(subset_index < OTM_NUM_SUBSETS);
+	assert(ccs_index < OTM_NUM_CCS);
+	assert(grid_size < OTM_NUM_GRID_SIZES);
+	assert(grid_aniso < OTM_NUM_GRID_ANISOS);
+
+	const basisu::uint_vec& modes = grouped_enc_trial_modes.m_tm_groups[cem_index][subset_index][ccs_index][grid_size][grid_aniso];
+	return modes;
+}
+
 function decode_full_astc_config()
 {
   // ------------------------------------------
