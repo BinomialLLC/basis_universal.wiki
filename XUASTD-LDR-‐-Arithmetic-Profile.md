@@ -807,3 +807,139 @@ function decode_full_astc_config()
   // then decodes endpoints and weights.
 }
 ```
+
+---
+
+## `decode_endpoints_for_block()` function
+
+```pseudo
+function decode_endpoints_for_block()
+{
+  // Preconditions (established by caller):
+  // - tm_index is valid
+  // - tm = encoder_trial_modes[tm_index]
+  // - actual_cem has been determined (including optional base+ofs promotion)
+  // - log_blk.m_num_partitions, log_blk.m_endpoint_ise_range, and log_blk.m_color_endpoint_modes[]
+  //   have been set by the caller (or cfg+endpoint reuse path)
+  //
+  // Postconditions:
+  // - log_blk.m_endpoints[] is filled in
+  // - if cem_supports_bc(actual_cem), then new_state.m_first_endpoint_uses_bc is updated
+
+  tm = encoder_trial_modes[tm_index]
+
+  actual_cem_supports_bc = astc_helpers::cem_supports_bc(actual_cem)
+
+  total_endpoint_vals = astc_helpers::get_num_cem_values(actual_cem)
+
+  used_dpcm_endpoints_flag = dec.decode_bit(use_dpcm_endpoints_model)
+
+  if (!used_dpcm_endpoints_flag)
+  {
+    raw_model = raw_endpoint_models[log_blk.m_endpoint_ise_range - astc_helpers::FIRST_VALID_ENDPOINT_ISE_RANGE]
+
+    for (part_iter = 0; part_iter < tm.m_num_parts; part_iter++)
+    {
+      for (val_iter = 0; val_iter < total_endpoint_vals; val_iter++)
+      {
+        log_blk.m_endpoints[part_iter * total_endpoint_vals + val_iter] =
+          (uint8_t)dec.decode_sym(raw_model)
+      }
+    }
+  }
+  else
+  {
+    // Endpoint DPCM
+
+    num_endpoint_levels = astc_helpers::get_ise_levels(log_blk.m_endpoint_ise_range)
+    endpoint_rank_to_ise = astc_helpers::g_dequant_tables.get_endpoint_tab(log_blk.m_endpoint_ise_range).m_rank_to_ISE
+    endpoint_ise_to_rank = astc_helpers::g_dequant_tables.get_endpoint_tab(log_blk.m_endpoint_ise_range).m_ISE_to_rank
+
+    reuse_delta_index = dec.decode_sym(endpoint_reuse_delta_model)
+
+    reuse_bx = bx + basist::astc_6x6_hdr::g_reuse_xy_deltas[reuse_delta_index].m_x
+    reuse_by = by + basist::astc_6x6_hdr::g_reuse_xy_deltas[reuse_delta_index].m_y
+
+    if ((reuse_bx < 0) or (reuse_by < 0) or (reuse_bx >= num_blocks_x) or (reuse_by >= num_blocks_y))
+      fail()
+
+    pEndpoint_pred_log_blk = &log_blocks(reuse_bx, reuse_by & 7)
+
+    if (pEndpoint_pred_log_blk->m_solid_color_flag_ldr)
+      fail()
+
+    // Determine context index for endpoints_use_bc_models[]
+    bc_model_index = 0
+    if (pLeft_state != null) bc_model_index = pLeft_state->m_first_endpoint_uses_bc
+    else bc_model_index = 1
+
+    if (pUpper_state != null)
+      bc_model_index |= (pUpper_state->m_first_endpoint_uses_bc ? 2 : 0)
+    else
+      bc_model_index |= 2
+
+    endpoints_use_bc[astc_helpers::MAX_PARTITIONS] = { false }
+
+    if (actual_cem_supports_bc)
+    {
+      for (part_iter = 0; part_iter < log_blk.m_num_partitions; part_iter++)
+      {
+        endpoints_use_bc[part_iter] = dec.decode_bit(endpoints_use_bc_models[bc_model_index])
+      }
+    }
+
+    predicted_endpoints[astc_helpers::MAX_PARTITIONS][astc_helpers::MAX_CEM_ENDPOINT_VALS] = { 0 }
+
+    for (part_iter = 0; part_iter < log_blk.m_num_partitions; part_iter++)
+    {
+      always_repack_flag = false
+      blue_contraction_clamped_flag = false
+      base_ofs_clamped_flag = false
+
+      // Convert predictor endpoints across CEM domains (mini-CEM encoder).
+      conv_status = convert_endpoints_across_cems(
+        pEndpoint_pred_log_blk->m_color_endpoint_modes[0],
+        pEndpoint_pred_log_blk->m_endpoint_ise_range,
+        pEndpoint_pred_log_blk->m_endpoints,
+
+        log_blk.m_color_endpoint_modes[0],
+        log_blk.m_endpoint_ise_range,
+        predicted_endpoints[part_iter],
+
+        always_repack_flag,
+
+        endpoints_use_bc[part_iter],
+        false, // is_hdr
+
+        blue_contraction_clamped_flag,
+        base_ofs_clamped_flag)
+
+      if (!conv_status)
+        fail()
+    }
+
+    dpcm_model = dpcm_endpoint_models[log_blk.m_endpoint_ise_range - astc_helpers::FIRST_VALID_ENDPOINT_ISE_RANGE]
+
+    for (part_iter = 0; part_iter < tm.m_num_parts; part_iter++)
+    {
+      for (val_iter = 0; val_iter < total_endpoint_vals; val_iter++)
+      {
+        endpoint_idx = part_iter * total_endpoint_vals + val_iter
+
+        delta = (uint8_t)dec.decode_sym(dpcm_model)
+
+        e_val =
+          imod(delta + endpoint_ise_to_rank[predicted_endpoints[part_iter][val_iter]], num_endpoint_levels)
+
+        log_blk.m_endpoints[endpoint_idx] = endpoint_rank_to_ise[e_val]
+      }
+    }
+  }
+
+  if (actual_cem_supports_bc)
+  {
+    new_state.m_first_endpoint_uses_bc =
+      astc_helpers::used_blue_contraction(actual_cem, log_blk.m_endpoints, log_blk.m_endpoint_ise_range)
+  }
+}
+```
