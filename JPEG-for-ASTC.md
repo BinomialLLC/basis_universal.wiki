@@ -67,6 +67,6 @@ This has several important consequences:
 - Representation choice and transform coding are optimized **together**, not sequentially.
 - ASTC configurations that interact poorly with transform coding are naturally rejected.
 
-Because the transform operates on an already-reduced, structured signal (ASTC weights rather than raw pixels), classic JPEG failure modes such as ringing and mosquito noise are rare and typically low in visibility, because high-frequency error is introduced within the ASTC interpolation domain. Errors tend to be absorbed by the interpolation model rather than radiating around edges in pixel space.
+Because the transform operates on an already-reduced, structured signal (ASTC weights rather than raw pixels), classic JPEG failure modes such as ringing and mosquito noise are less common and lower in visibility, because high-frequency error is introduced within the ASTC interpolation domain. Errors tend to be absorbed by the interpolation model rather than radiating around edges in pixel space.
 
 In short, **XUASTC LDR is best understood as a model-selection and dimensionality-reduction system with transform coding as a secondary refinement step**, rather than as a traditional transform codec. While it reuses some of the same mathematical tools, it applies them in a fundamentally different order and for a different purpose.
