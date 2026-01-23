@@ -112,11 +112,11 @@ This header is interpreted in the same way as the Zstd profile's [System Header]
 
 # Mip-map Decoding
 
-The `astc_helpers` namespace, which is directly based off the ASTC specification, is [defined here](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h).
+See these external resources:
 
-See the `log_astc_block` structure [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure).
-
-Also see the [Reuse XY Delta Table here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
+* The [`astc_helpers` namespace](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h), directly based off the ASTC specification
+* The [`log_astc_block` structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure), also directly based off the ASTC specification
+* The [Reuse XY Delta Table](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
 
 ## Constants and Arithmetic Decoding Models
 
