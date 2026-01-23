@@ -711,7 +711,7 @@ function const uint_vec& get_tm_candidates(const grouped_trial_modes& grouped_en
 	assert(grid_size < OTM_NUM_GRID_SIZES);
 	assert(grid_aniso < OTM_NUM_GRID_ANISOS);
 
-	const basisu::uint_vec& modes = grouped_enc_trial_modes.m_tm_groups[cem_index][subset_index][ccs_index][grid_size][grid_aniso];
+	const uint_vec& modes = grouped_enc_trial_modes.m_tm_groups[cem_index][subset_index][ccs_index][grid_size][grid_aniso];
 	return modes;
 }
 
@@ -747,7 +747,7 @@ function decode_full_astc_config()
   grid_aniso_index = dec.decode_sym(grid_aniso_model[prev_grid_aniso])
 
   modes = get_tm_candidates(
-            grouped_encoder_trial_modes,
+            g_grouped_encoder_trial_modes,
             cem_index, subset_index, ccs_index, grid_size_index, grid_aniso_index)
 
   submode_index = 0
