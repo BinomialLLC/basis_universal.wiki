@@ -32,3 +32,41 @@ After dequantization, XUASTC performs an inverse DCT (mathematically a DCT-III).
 Conceptually, if a luminance ASTC 8x8 block’s endpoints are set to 0 and 255, and its 8x8 weight grid uses 5-bit values, the block becomes a tiny 5-bit grayscale image. Applying a DCT to that weight grid is literally equivalent to encoding a miniature 8x8 image (or a single JPEG MCU block) with JPEG. XUASTC generalizes this idea to all ASTC block sizes and grid dimensions: the interpolation weights form an implicit low-resolution image surface, and transform-coding those weights produces the same kind of efficiency gains JPEG achieves on pixels.
 
 Because of these structural correspondences, XUASTC LDR is best understood as a complete transform-predictive codec layered on top of ASTC’s internal image model. It does for ASTC blocks what JPEG does for pixel blocks—delivering a highly efficient “supercompressed ASTC” representation while preserving full compatibility with billions of hardware ASTC decoders.
+
+How XUASTC LDR Differs from Classical Image Codecs
+--------------------------------------------------
+
+The above outlines how XUASTC LDR and JPEG are similar. The next section concerns the key ways it differs.
+
+Even though XUASTC LDR reuses some familiar JPEG-style machinery (most notably transform coding and quantization), it is **not a JPEG-like image codec**, and it does not operate in the same optimization regime.
+
+The key difference is **where and how dimensionality reduction occurs**, and how encoding decisions are made.
+
+In classical image codecs such as JPEG, the representation is fixed up front: pixels are arranged on a uniform grid, optionally transformed into a different color space, and then passed through a transform (DCT, wavelet, etc.). Quantization is applied to the transform coefficients, and the codec accepts whatever error results from that process. The only degrees of freedom are coefficient magnitudes and bit allocation within a fixed basis.
+
+**XUASTC LDR inverts this process.**
+
+Instead of starting with a fixed representation and hoping the transform behaves well, the XUASTC LDR encoder first performs **aggressive, content-adaptive dimensionality reduction using the ASTC block model**. Each ASTC block configuration (endpoint formats, weight grid resolutions, interpolation structures, etc.) defines a different low-dimensional approximation of the original signal. This stage is effectively a **parametric model selection problem**, analogous to choosing a low-rank subspace or PCA-like basis that best explains the block.
+
+Crucially, **dimensionality reduction happens *before* transform coding**, not as a side effect of it.
+
+For each viable ASTC configuration, the encoder then:
+
+1. Forms the corresponding ASTC block representation.
+2. Applies the same transform (DCT) to the ASTC weight grid.
+3. Applies the same quantization matrices.
+4. Reconstructs the block.
+5. Measures the error *after* transform coding and quantization.
+
+This process is repeated for dozens (and sometimes hundreds) of candidate ASTC configurations. All candidates are evaluated using **identical transform and quantization settings**, meaning they all produce the same class of distortion. The encoder then selects the configuration that minimizes post-transform error within this fixed distortion model.
+
+This has several important consequences:
+
+- The encoder is **searching over representations**, not just coefficients.
+- Error shaping is consistent across all candidates, which makes simple metrics like MSE valid inside the encoder loop.
+- Representation choice and transform coding are optimized **together**, not sequentially.
+- ASTC configurations that interact poorly with transform coding are naturally rejected.
+
+Because the transform operates on an already-reduced, structured signal (ASTC weights rather than raw pixels), classic JPEG failure modes such as ringing and mosquito noise are rare and typically low in visibility. Errors tend to be absorbed by the interpolation model rather than radiating around edges in pixel space.
+
+In short, **XUASTC LDR is best understood as a model-selection and dimensionality-reduction system with transform coding as a secondary refinement step**, rather than as a traditional transform codec. While it reuses some of the same mathematical tools, it applies them in a fundamentally different order and for a different purpose.
