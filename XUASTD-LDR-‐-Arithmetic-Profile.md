@@ -136,15 +136,14 @@ TODO
 
 ```pseudo
 // Shared constants/enums
+const REUSE_XY_DELTA_BITS = 5;
+const NUM_REUSE_XY_DELTAS = 1 << REUSE_XY_DELTA_BITS;
 
-const uint32_t REUSE_XY_DELTA_BITS = 5;
-const uint32_t NUM_REUSE_XY_DELTAS = 1 << REUSE_XY_DELTA_BITS;
+const PART_HASH_BITS = 6u;
+const PART_HASH_SIZE = 1u << PART_HASH_BITS;
 
-uint32_t PART_HASH_BITS = 6u;
-uint32_t PART_HASH_SIZE = 1u << PART_HASH_BITS;
-
-uint32_t TM_HASH_BITS = 7u;
-uint32_t TM_HASH_SIZE = 1u << TM_HASH_BITS;
+const TM_HASH_BITS = 7u;
+const TM_HASH_SIZE = 1u << TM_HASH_BITS;
 
 enum xuastc_mode
 {
@@ -161,11 +160,20 @@ enum xuastc_mode
 	cMODE_TOTAL,
 };
 
-const uint32_t OTM_NUM_CEMS = 14; // 0-13 (13=highest valid LDR CEM)
-const uint32_t OTM_NUM_SUBSETS = 3; // 1-3
-const uint32_t OTM_NUM_CCS = 5; // -1 to 3
-const uint32_t OTM_NUM_GRID_SIZES = 2; // 0=small or 1=large (grid_w>=block_w-1 and grid_h>=block_h-1)
-const uint32_t OTM_NUM_GRID_ANISOS = 3; // 0=W=H, 1=W>H, 2=W<H
+const OTM_NUM_CEMS = 14; // 0-13 (13=highest valid LDR CEM)
+const OTM_NUM_SUBSETS = 3; // 1-3
+const OTM_NUM_CCS = 5; // -1 to 3
+const OTM_NUM_GRID_SIZES = 2; // 0=small or 1=large (grid_w>=block_w-1 and grid_h>=block_h-1)
+const OTM_NUM_GRID_ANISOS = 3; // 0=W=H, 1=W>H, 2=W<H
+
+const ARITH_HEADER_MARKER_BITS = 5;
+const ARITH_HEADER_MARKER = 0x01;
+const FINAL_SYNC_MARKER_BITS = 8;
+const FINAL_SYNC_MARKER = 0xAF;
+const DCT_RUN_LEN_EOB_SYM_INDEX = 64;
+const DCT_MEAN_LEVELS0 = 9;
+const DCT_MEAN_LEVELS1 = 33;
+const DCT_MAX_ARITH_COEFF_MAG = 255;
 ```
 
 ---
@@ -254,16 +262,19 @@ arith::arith_data_model part3_hash_index_model(PART_HASH_SIZE, true);
 
 ---
 
-## Temporary Buffers Using During Decoding
+## Temporary State Using During Decoding
 
 The following temporary state is used during decompression. `num_blocks_x`, and `num_blocks_y` are computed from the System Header fields.
 
 ```
+// The decoded ASTC logical blocks (only need 8 mipmap rows)
 basisu::vector2D<astc_helpers::log_astc_block> log_blocks;
 log_blocks.resize(num_blocks_x, 8);
 
+// Ensure all logical blocks are cleared
 memset(log_blocks.get_ptr(), 0, log_blocks.size_in_bytes());
 
+// Additional block state, used for prediction purposes
 struct prev_block_state
 {
     bool m_was_solid_color;
@@ -289,8 +300,11 @@ struct prev_block_state
 };
 		
 basisu::vector2D<prev_block_state> prev_block_states;
+
+// We need 2 rows of per-block prediction state
 prev_block_states.resize(num_blocks_x, 2);
 
+// Current run length
 uint32_t cur_run_len = 0;
 
 // 2 and 3 subset partition hash tables
@@ -303,21 +317,11 @@ std::fill(part3_hash, part3_hash + PART_HASH_SIZE, -1);
 
 ---
 
-## High-level Block Decoding
+## High-Level Block Decoding
 
 The blocks are processed in raster order, from top to bottom, left to right:
 
 ```pseudo
-// various constants
-const ARITH_HEADER_MARKER_BITS = 5;
-const ARITH_HEADER_MARKER = 0x01;
-const FINAL_SYNC_MARKER_BITS = 8;
-const FINAL_SYNC_MARKER = 0xAF;
-const DCT_RUN_LEN_EOB_SYM_INDEX = 64;
-const DCT_MEAN_LEVELS0 = 9;
-const DCT_MEAN_LEVELS1 = 33;
-const DCT_MAX_ARITH_COEFF_MAG = 255;
-
 // Inputs from the previously decoded System Header:
 block_width, block_height
 actual_width, actual_height
