@@ -1,7 +1,7 @@
 # Introduction
 
 > [!NOTE]
-> This page is still under construction. The default profile (Zstd) is the system's default, so it was higher priority. The arithmetic and hybrid profiles are substantially more complex.
+> This page is still under construction. XUASTC LDR's default profile is Zstd, so it was higher priority. The arithmetic and hybrid profiles are substantially more complex.
 
 The arithmetic/range coding profile supports two modes:
 - Full arithmetic: XUASTC metadata, endpoint data, and weight data are arithmetic coded.
