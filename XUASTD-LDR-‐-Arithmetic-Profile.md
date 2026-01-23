@@ -1030,6 +1030,10 @@ function decode_endpoints_for_block()
 
 ## decode_weights_for_block() function
 
+`decode_weights_for_block()` reconstructs the block’s weight grid after the block configuration and endpoints are known. It determines the number of weight planes (one for single-plane blocks, two for dual-plane blocks) and the total number of weights from the block’s grid dimensions, then—if the global `use_dct` flag is set—decodes a per-block `block_used_dct` decision using context derived from neighboring blocks. If DCT is selected, the decoder reads a DC symbol using the appropriate mean model (chosen by the number of DC levels for the current weight ISE range), then decodes a sequence of run-length/coefficients in zigzag order until an end-of-block symbol is reached; these symbols are passed to [`grid_dct.decode_block_weights()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT) to perform the IDCT reconstruction of the weight grid for each plane. 
+
+If DCT is not used, the decoder performs weight DPCM: it decodes per-weight residuals from the arithmetic model for the current weight ISE range, accumulates them modulo the number of weight levels, and maps the resulting ranks back to ISE values using the ASTC dequantization tables. The function stores the final weights into `log_blk.m_weights` and updates predictor state to reflect whether DCT was used, ensuring consistent context modeling for subsequent blocks.
+
 ```pseudo
 function decode_weights_for_block()
 {
