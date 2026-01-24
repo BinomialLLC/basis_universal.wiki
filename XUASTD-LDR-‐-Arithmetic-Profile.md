@@ -1,7 +1,7 @@
 # Introduction
 
 > [!NOTE]
-> This page is still under construction. XUASTC LDR's default profile is Zstd, so it was higher priority. The arithmetic and hybrid profiles are substantially more complex. Hybrid profile note: Only the framing is described here. The hybrid weight bitstreams and fast decoding path are incomplete below.
+> This page is still under construction. Hybrid profile note: Only the framing is described here. The hybrid weight bitstream is a combination of this specification for metadata and endpoints, and the Zstd specification for DCT coefficients (only).
 
 The arithmetic/range coding profile supports two modes:
 - Full arithmetic: XUASTC metadata, endpoint data, and weight data are arithmetic coded.
