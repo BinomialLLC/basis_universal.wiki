@@ -1,3 +1,13 @@
+# Table of Contents
+
+- [Introduction](#introduction)
+- [Lowest Level Constants and Limits](#lowest-level-constants-and-limits)
+- [Data Structures Models and Contexts](data-structures-models-and-contexts)
+- [Decoder State (arith_dec)](#decoder-state-arith_dec)
+- [Mid-Level: Basic Decoding Operations](#mid-level-basic-decoding-operations)
+- [Higher Level: Specialized Non-Adaptive Decoders](#highest-level-adaptive-and-gamma-decoders)
+- [Final Notes](#final-notes)
+
 # Introduction
 
 This document provides a specification for implementing the range coder used by XUASTC LDR, focusing exclusively on decompression (decoding) operations. The decoder is based on the range coding approach described by [Amir Said](https://scholar.google.com/citations?user=iRTzPLoAAAAJ&hl=en) in his Hewlett-Packard Laboratories April 21, 2004 technical report HPL-2004-76 ["Introduction to Arithmetic Coding - Theory and Practice"](https://arxiv.org/abs/2302.00819) (or [here](https://github.com/richgel999/FastAC/blob/master/HPL-2004-76_said_arithmetic_coding.pdf)), and his open-source [implementations on GitHub](https://github.com/richgel999/fastac). (Also see the [_Lossless Compression Handbook_, ed. Khalid Sayood](https://shop.elsevier.com/books/lossless-compression-handbook/sayood/978-0-12-620861-0), 2002.) However, this specification is derived directly from the independent implementation in the Basis Universal compression library, although the intention is to closely follow Said's original design with extensions and minor improvements. A compatible encoder can be easily created by following Said's technical report and open source code.
