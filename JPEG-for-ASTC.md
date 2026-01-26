@@ -1,4 +1,13 @@
 # JPEG for ASTC
+
+## Table of Contents
+
+- [Intro](#intro)
+- [Differences from Classical Image Codecs](#differences-from-classical-image-codecs)
+- [](#emergent-artifact-resistance)
+
+## Intro
+
 This page is "what XUASTC LDR is, from a JPEG perspective". Anyone who understands [JPEG](https://grokipedia.com/page/JPEG) will find XUASTC LDR conceptually familiar, because the underlying compression architecture is structurally very similar. XUASTC LDR can be seen as applying a JPEG-like codec to [ASTC’s](https://grokipedia.com/page/Adaptive_scalable_texture_compression) interpolation field, rather than to pixels. Alternatively, it's a "JPEG for the ASTC [latent space](https://grokipedia.com/page/Latent_space)".
 
 Although XUASTC LDR operates on ASTC block metadata rather than pixels, the architecture is structurally similar to JPEG in its use of prediction, transform coding, and quantization. The format applies the classic predictive-transform-quantize pipeline of JPEG, but adapts it to ASTC’s internal representation of an image: endpoints, weight grids, and interpolation rules. In practice, this makes XUASTC the functional equivalent of “JPEG for ASTC”: **a transform coder built for the most widely deployed hardware GPU texture format in the world**.
@@ -33,8 +42,8 @@ Conceptually, if a luminance ASTC 8x8 block’s endpoints are set to 0 and 255, 
 
 Because of these structural correspondences, XUASTC LDR is best understood as a complete transform-predictive codec layered on top of ASTC’s internal image model. It does for ASTC blocks what JPEG does for pixel blocks—delivering a highly efficient “supercompressed ASTC” representation while preserving full compatibility with billions of hardware ASTC decoders.
 
-How XUASTC LDR Differs from Classical Image Codecs
---------------------------------------------------
+Differences from Classical Image Codecs
+---------------------------------------
 
 The above outlines how XUASTC LDR and JPEG are similar. The next section concerns the key differences.
 
