@@ -2,7 +2,7 @@
 
 - [Introduction](#introduction)
 - [Lowest Level Constants and Limits](#lowest-level-constants-and-limits)
-- [Data Structures Models and Contexts](data-structures-models-and-contexts)
+- [Data Structures Models and Contexts](#data-structures-models-and-contexts)
 - [Decoder State (arith_dec)](#decoder-state-arith_dec)
 - [Mid-Level: Basic Decoding Operations](#mid-level-basic-decoding-operations)
 - [Higher Level: Specialized Non-Adaptive Decoders](#highest-level-adaptive-and-gamma-decoders)
