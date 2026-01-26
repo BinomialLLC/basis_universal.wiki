@@ -4,7 +4,7 @@
 
 - [Intro](#intro)
 - [Differences from Classical Image Codecs](#differences-from-classical-image-codecs)
-- [](#emergent-artifact-resistance)
+- [Emergent Artifact Resistance](#emergent-artifact-resistance)
 
 ## Intro
 
