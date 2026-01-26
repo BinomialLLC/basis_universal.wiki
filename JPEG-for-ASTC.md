@@ -70,3 +70,78 @@ This has several important consequences:
 Because the transform operates on an already-reduced, structured signal (ASTC weights rather than raw pixels), classic JPEG failure modes such as ringing and mosquito noise are less common and lower in visibility, because high-frequency error is introduced within the ASTC interpolation domain. Errors tend to be absorbed by the interpolation model rather than radiating around edges in pixel space.
 
 In short, **XUASTC LDR is best understood as a model-selection and dimensionality-reduction system with transform coding as a secondary refinement step**, rather than as a traditional transform codec. While it reuses some of the same mathematical tools, it applies them in a fundamentally different order and for a different purpose.
+
+Emergent Artifact Resistance
+----------------------------
+
+During development and testing of XUASTC LDR, we observed unexpectedly clean results at bitrates where JPEG typically exhibits significant ringing, blocking, and mosquito noise. After considerable analysis, we determined that ASTC's reconstruction model possesses **emergent artifact-suppression properties** that were not intentionally designed into either ASTC or XUASTC - but arise from the interaction of multiple independent engineering decisions made for unrelated reasons.
+
+This section documents these properties, which we believe are not widely understood even among the original ASTC specification authors. They were certainly surprising to us.
+
+### Why JPEG Rings
+
+Classical DCT artifacts arise from a fundamental mathematical limitation: representing a sharp discontinuity with a truncated set of periodic basis functions produces oscillation around the edge ([Gibbs phenomenon](https://grokipedia.com/page/Gibbs_phenomenon)). JPEG applies DCT directly to pixels, so when quantization discards high-frequency coefficients needed to represent an edge, the reconstruction overshoots and undershoots near that edge. This manifests as visible ringing or JPEG-style "mosquito artifacts".
+
+### Why XUASTC Is Ringing-Resilient
+
+XUASTC applies DCT to ASTC weight grids, not pixels. The path from DCT coefficients to final pixel values passes through multiple stages of ASTC's procedural block generation/reconstruction pipeline, each of which independently suppresses the conditions that produce ringing. These properties were engineered into ASTC for GPU efficiency reasons - not for DCT artifact suppression - but they combine to make XUASTC highly resilient to DCT-induced ringing.
+
+**1. Bilinear upsampling is a low-pass filter.**
+
+When DCT quantization introduces mild oscillation into the weight grid, the mandatory bilinear upsampling step acts as a smoothing operator before weights reach texel reconstruction. Any ringing would have to survive both inverse DCT and bilinear interpolation - two cascaded low-pass operations. In practice, it is heavily attenuated.
+
+When the encoder selects a full-resolution weight grid (e.g., 6×6 weights for a 6×6 block), no upsampling occurs and this smoothing effect is absent. In those configurations, ringing resilience depends on the other factors described below - particularly endpoint bounding, block resolution partition patterns, and the mode selection process.
+
+**2. Endpoint interpolation bounds the output range.**
+
+In JPEG, a reconstructed pixel can take any value in [0, 255], allowing arbitrary overshoot. In ASTC, each texel is computed as:
+```
+output = lerp(endpoint_low, endpoint_high, weight)
+```
+
+The output is constrained to the line segment between two endpoint colors. Even if weights oscillate between 0.0 and 1.0, pixel values cannot exceed the endpoint bounds. **Ringing requires overshoot; endpoint interpolation severely limits overshoot.**
+
+**3. Partition patterns absorb edge discontinuities.**
+
+JPEG treats all 64 pixels in an 8×8 block uniformly. If an edge crosses the block, the DCT must represent it with coefficients-which then ring when quantized.
+
+XUASTC supports up to 1,024 partition patterns for 2-subset blocks and another 1,024 for 3-subset blocks. Each partition assigns texels to different endpoint pairs. **Crucially, the encoder can select a partition pattern that aligns with image edges**, representing the discontinuity as a **boundary between partitions** rather than as variation in the weight grid.
+
+**This means sharp edges can be absorbed by the block's structural configuration, not encoded as high-frequency weight variation that could ring. The edge becomes a parameter choice, not a signal reconstruction problem.**
+
+**4. The 13,659-mode configuration space enables content-adaptive representation.**
+
+JPEG has one mode: 8×8 DCT on pixels. XUASTC has approximately 13,659 valid block configurations arising from the combinatorial product of:
+
+- 14 block sizes
+- Variable weight grid dimensions (including anisotropic grids)
+- Multiple weight and endpoint quantization levels (BISE ranges)
+- LDR Color Endpoint Modes (CEMs)
+- 1–3 partitions with 1,024 patterns each
+- Single or dual plane
+- Dual plane channel selection
+
+XUASTC LDR's encoder evaluates many of these configurations per block and selects the one that best survives transform coding. Configurations that interact poorly with DCT-those that would produce artifacts-are naturally rejected by the encoder's joint optimization process.
+
+This is not a single anti-ringing mechanism. It is a massive search over representations, where artifact-prone representations lose to artifact-free alternatives.
+
+### The Accidental Architecture
+
+None of the above properties were designed for DCT supercompression:
+
+| ASTC Design Decision | Original Purpose | Emergent Effect |
+|---------------------|------------------|-----------------|
+| Bilinear upsampling | Fast hardware texel lookup | Low-pass filter attenuates oscillation before pixels |
+| Endpoint interpolation | Fast fixed-point math in silicon | Bounded output range limits overshoot |
+| Partition patterns | Edge fidelity in 128-bit blocks | Edges absorbed structurally, not encoded as signal |
+| Thousands of modes | Quality/bitrate flexibility | Content-adaptive search rejects artifact-prone configs |
+
+ARM and AMD designed ASTC to be an efficient GPU texture format optimized for memory bandwidth and hardware sampling. **The specification was frozen and deployed to billions of devices before anyone considered using it as a transform coding target.**
+
+When we began applying JPEG-style techniques to ASTC weight grids, we expected to encounter familiar artifacts and planned to develop mitigation strategies. Instead, we found a reconstruction model that is **structurally resilient to the conditions that produce those artifacts**.
+
+### Implications
+
+ASTC's reconstruction model - designed for an entirely different purpose - happens to define an output space that is highly resilient to DCT artifacts.
+
+The practical result is that XUASTC LDR achieves competitive compression ratios with visually cleaner results than would be expected from a straightforward application of transform coding. The emergent properties of ASTC's procedural reconstruction provide artifact suppression that no amount of encoder tuning could achieve in a traditional pixel-domain codec.
