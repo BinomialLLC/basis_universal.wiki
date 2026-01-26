@@ -123,7 +123,7 @@ XUASTC supports up to 1,024 partition patterns for 2-subset blocks and another 1
 
 **4. The 13,659-mode configuration space enables content-adaptive representation.**
 
-JPEG has one mode: 8×8 DCT on pixels. XUASTC has approximately 13,659 valid block configurations arising from the combinatorial product of:
+JPEG has one mode: 8×8 DCT on pixels. XUASTC has 13,659 valid block configurations arising from the combinatorial product of:
 
 - 14 block sizes
 - Variable weight grid dimensions (including anisotropic grids)
