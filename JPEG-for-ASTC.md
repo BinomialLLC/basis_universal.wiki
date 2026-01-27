@@ -87,7 +87,7 @@ In short, **XUASTC LDR is best understood as a model-selection and dimensionalit
 Emergent Artifact Resistance
 ----------------------------
 
-During development and testing of XUASTC LDR, we observed unexpectedly clean results at bitrates where JPEG typically exhibits significant ringing, blocking, and mosquito noise. After considerable analysis, we determined that ASTC's reconstruction model possesses **emergent artifact-suppression properties** that were not intentionally designed into either ASTC or XUASTC - but arise from the interaction of multiple independent engineering decisions made for unrelated reasons.
+During development and testing of XUASTC LDR, we observed unexpectedly clean results at bitrates where JPEG typically exhibits significant ringing, blocking, and "mosquito" noise. After considerable analysis, we determined that ASTC's reconstruction model possesses **emergent artifact-suppression properties** that were not intentionally designed into either ASTC or XUASTC - but arise from the interaction of multiple independent engineering decisions made for unrelated reasons.
 
 This section documents these properties, which we believe are not widely understood even among the original ASTC specification authors. They were certainly surprising to us.
 
