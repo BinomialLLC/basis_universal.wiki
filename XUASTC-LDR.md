@@ -1,6 +1,6 @@
 # XUASTC LDR Intro: Moving JPEG Up a Level
 
-XUASTC LDR is a modern analysis-by-synthesis image codec layered entirely on top of existing GPU hardware, shipping today.
+XUASTC LDR is an analysis-by-synthesis image codec built entirely on existing modern GPU decoding capabilities.
 
 XUASTC LDR did not begin as an attempt to replicate JPEG. It emerged organically from solving a practical problem: how to compress ASTC blocks as efficiently as possible while preserving full hardware compatibility. But when the format is viewed as a whole, a deeper pattern becomes clear - one that mirrors the architecture of the most successful block-based image codec ever deployed.
 
