@@ -21,8 +21,6 @@ Please keep PRs **as narrowly scoped as possible**. Changes to core systems or c
 
 In cases where a proposal is compelling but the implementation raises concerns, we may choose to implement the change or fix internally rather than merging the PR as submitted, then batch the change into the next major release.
 
-Note: If your PR is **really** important, you can send a message to [Richard Geldreich on X](https://x.com/richgel999).
-
 ## Compiler Warnings
 
 **We primarily care about warnings produced by the compilers and compiler versions we actively test with, as well as newer versions**. The exact compiler versions used for testing are documented in our README.
