@@ -1,7 +1,5 @@
 Several low-level, portable (no SIMD required), O(1) (bc7f/etc1f/bc6hf) and thread-safe real-time analytical/predictive GPU texture block encoders are available in the single file .cpp library transcoder module [`transcoder/basisu_transcoder.cpp`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.cpp). These encoders are used internally by various transcoders, but are available for external use.
 
-bc7f is quite effective (and game changing) because it heavily exploits simple closed-form expressions to predict which BC7 mode family (4/5, 0/2, 1/3/7, or 6) is worth considering. It then estimates the block’s SSE/MSE for each candidate using lightweight block statistics derived from covariance analysis together with the mode’s weight and endpoint quantization characteristics. All of this can be done before encoding any BC7 modes. We expect these predictive, analytical techniques to be rapidly adopted. In purely analytical mode bc7f predicts, encodes to a single BC7 mode, and returns.
-
 The transcoder module MUST be initialized first (by calling `basist::basisu_transcoder_init()`) before using these block encoding functions. 
 
 Note: We may change these currently _internal_ API's at any time in the future, but the core functionality will remain.
@@ -22,11 +20,17 @@ Encodes a 4x4 block of FP16 positive half float values to 1-2 subset BC6H (unsig
 
 Encodes a 4x4 block of LDR/SDR RGBA pixel values to BC7 using the bc7f encoder. The entire BC7 format is supported. See the bc7f flags in this namespace for low-level control over the encoder. This encoder supports a fully analytical mode, or a higher PSNR but slower partially analytical mode (see the flags).
 
-bc7f is several times faster than our [b7ce.ispc encoder](https://github.com/richgel999/bc7enc_rdo) at level 1, with a slightly lower average PSNR. bc7f is essentially like bc7e.ispc level ~.8, but shockingly faster because it's analytical/predictive. It uses closed form expressions to very rapidly estimate endpoint and weight MSE for each BC7 mode, based off elementary block statistics (block covariance, per-channel variances, channel pair Pearson correlation coefficients, etc.), that must be computed anyway. It also heavily exploits divergence between blocks, something bc7e.ispc can't do due to SIMD.
+bc7f is several times faster than our [b7ce.ispc encoder](https://github.com/richgel999/bc7enc_rdo) at level 1, with a slightly lower average PSNR. bc7f is essentially like bc7e.ispc level ~.8, but shockingly faster because it's analytical/predictive. It uses closed form expressions to very rapidly estimate endpoint and weight MSE for each BC7 mode, based off elementary block statistics (block covariance, per-channel variances, channel pair Pearson correlation coefficients, etc.), that must be computed anyway or are dirt cheap to compute. It also heavily exploits divergence between blocks, something bc7e.ispc can't do due to SIMD.
 
 Note PSNR isn't the whole story: unlike bc7e.ispc level 1, bc7f heavily exploits the **entire BC7 format**: all modes, all dual plane channels, all mode 4/5 index options, and all partition patterns. bc7f works fine without SIMD, but there are optional SIMD optimizations available in the code which are currently disabled.
 
 Note a fast but low quality encoder that uses bc7f in mode 6 only mode, and transcodes the results to ASTC 4x4 LDR is available here: `void fast_pack_astc(void* pBlock, const color_rgba* pPixels)`. (Currently disabled in the code because we don't use it for anything, but it's there.)
+
+### bc7f: Prediction, Not Search
+
+bc7f is quite effective because it heavily exploits simple closed-form expressions to predict which BC7 mode family (4/5, 0/2, 1/3/7, or 6) is worth considering. It then estimates the block’s SSE/MSE for each candidate using lightweight block statistics derived from covariance analysis together with the mode’s weight and endpoint quantization characteristics. All of this can be done before encoding any BC7 modes. We expect these predictive, analytical techniques to be rapidly adopted. In purely analytical mode bc7f predicts, encodes to a single BC7 mode, and returns.
+
+The bc7f encoder relies on an analytical, statistics-driven error model rather than iterative search. BC7 block decoding is an affine interpolation between quantized endpoints using quantized weights, which allows first-order error propagation to be modeled directly. For a given block, the encoder computes basic statistics such as the mean and covariance of the input texels; the principal axis derived from the covariance is used both for endpoint fitting and to estimate the orthogonal least-squares (“line fit”) residual error as trace(covariance) − λ₁. Quantization noise from endpoints and weights is modeled independently using uniform quantization assumptions, with endpoint error contributing an additive term and weight/index error contributing a span-dependent term proportional to the squared endpoint distance. These closed-form estimates are sufficient to predict relative SSE across BC7 mode families, partitions, and dual-plane configurations without trial encodes. As a result, bc7f can select parameters and emit a single BC7 block in strictly bounded time, producing deterministic, high-quality results without brute-force search or refinement.
 
 ---
 
