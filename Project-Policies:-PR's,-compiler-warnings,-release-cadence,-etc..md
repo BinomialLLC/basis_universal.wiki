@@ -1,4 +1,4 @@
-We appreciate community interest in Basis Universal. To ensure the project's stability and our ability to manage development effectively, please review 
+We appreciate community interest in Basis Universal. To ensure the project's stability and our ability to manage development (and our testing bandwidth) effectively, please review 
 these guidelines before submitting PRs.
 
 ## Release Cadence and PR Merging
