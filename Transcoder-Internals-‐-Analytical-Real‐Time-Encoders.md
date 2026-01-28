@@ -61,9 +61,7 @@ Fast, but low quality PVRTC1 4bpp encoder for block_format::cPVRTC1_4_RGB and bl
 `void basist::encode_bc1_solid_block(void* pDst, uint32_t fr, uint32_t fg, uint32_t fb);`  
 `void basist::encode_bc4(void* pDst, const uint8_t* pPixels, uint32_t stride);`  
 
-Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Eventually, using techniques from bc7f, we can make these encoders noticeably faster on average. 
-
-Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders.
+Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders and are more capable.
 
 ---
 
