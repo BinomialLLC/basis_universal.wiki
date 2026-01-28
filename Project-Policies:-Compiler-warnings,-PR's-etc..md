@@ -6,7 +6,7 @@ To amortize testing costs and minimize merge overhead, we prefer to merge substa
 
 ## PR Submissions
 
-We are **very conservative when accepting PRs**. Non-trivial PR's trigger a building and testing cycle on our end, and this takes up our time and bandwidth. **We are under enough NDA's that we may not be able to accept a PR because it conflicts with the next major release that you cannot see yet in a private repo, and we can't tell you exactly why.** Even seemingly simple changes can introduce subtle regressions, particularly in core systems or codecs, that may not be apparent without deep familiarity with the codebase, GPU texture formats, signal processing, or data compression.
+We are **very conservative when accepting code PRs**. Documentation-only PRs are held to a lower bar. Build (cmake) related changes have a very high bar. Core codec related changes have the highest bar. Non-trivial PR's trigger a building and testing cycle on our end, and this takes up our time and bandwidth. **We are under enough NDA's that we may not be able to accept a PR because it conflicts with the next major release that you cannot see yet in a private repo, and we can't tell you exactly why.** Even seemingly simple changes can introduce subtle regressions, particularly in core systems or codecs, that may not be apparent without deep familiarity with the codebase, GPU texture formats, signal processing, or data compression.
 
 Please keep PRs **as narrowly scoped as possible**. Changes to core systems or codecs require especially strong justification. At a minimum, PRs should be thoroughly tested on:
 
