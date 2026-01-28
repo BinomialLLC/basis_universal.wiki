@@ -61,7 +61,9 @@ Fast, but low quality PVRTC1 4bpp encoder for block_format::cPVRTC1_4_RGB and bl
 `void basist::encode_bc1_solid_block(void* pDst, uint32_t fr, uint32_t fg, uint32_t fb);`  
 `void basist::encode_bc4(void* pDst, const uint8_t* pPixels, uint32_t stride);`  
 
-Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Eventually, using techniques from bc7f, we can make these encoders noticeably faster on average.
+Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Eventually, using techniques from bc7f, we can make these encoders noticeably faster on average. 
+
+Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders.
 
 ---
 
@@ -70,4 +72,4 @@ Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Eventu
 `static void basist::pack_eac(eac_block& blk, const uint8_t* pPixels, uint32_t stride)`  
 `static void basist::pack_eac_high_quality(eac_block& blk, const uint8_t* pPixels, uint32_t stride)`
 
-The alpha portion of ETC2 RGBA. You can use ETC1 for color, which is compatible with ETC2. Also useful for ETC2 EAC R11 and ETC2 EAC RG11, if you don't need more than 8-bit component precision. These older encoders are less modern, and currently only partially analytical, so they're slower than the others.
+The alpha portion of ETC2 RGBA. You can use ETC1 for color, which is compatible with ETC2. Also useful for ETC2 EAC R11 and ETC2 EAC RG11, if you don't need more than 8-bit component precision. These older encoders are less modern (too search-based, minimally analytical) and aren't very fast.
