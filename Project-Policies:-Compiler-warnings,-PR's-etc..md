@@ -1,3 +1,6 @@
+We appreciate community interest in Basis Universal. To ensure the project's stability and our ability to manage development effectively, please review 
+these guidelines before submitting PRs.
+
 ## Release Cadence and PR Merging
 
 We aim to release at least one major update to Basis Universal each year. Development for these releases typically occurs in a private fork of the repository, after which the changes are merged back into the public repository.
