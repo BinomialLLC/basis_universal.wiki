@@ -1,3 +1,5 @@
+*Note: this page was generated using a very early version of the HDR 6x6 codec and is now obsolete.*
+
 Reinhard tonemapped, Core i7 (Raptor Lake). Features: 48 ASTC HDR 6x6 modes, 1 or 2 subsets, weight grid upsampling, CEM 7/11, [ICtCp colorspace](https://en.wikipedia.org/wiki/ICtCp) error metrics, Lagrangian Rate-Distortion Optimization with perceptual weighting, endpoint DPCM, ASTC configuration reuse.
 
 Notes:
