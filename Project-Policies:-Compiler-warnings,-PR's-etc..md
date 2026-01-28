@@ -1,3 +1,9 @@
+## Release Cadence and PR Merging
+
+We aim to release at least one major update to Basis Universal each year. Development for these releases typically occurs in a private fork of the repository, after which the changes are merged back into the public repository.
+
+To amortize testing costs and minimize merge overhead, we prefer to merge substantial or impactful PRs as part of these major releases, rather than incrementally. This approach helps ensure stability while allowing us to validate changes as part of a larger, well-tested release cycle.
+
 ## PR Submissions
 
 We are **very conservative when accepting PRs**. Non-trivial PR's trigger a building and testing cycle on our end, and this takes up our time and bandwidth. **We are under enough NDA's that we may not be able to accept a PR because it conflicts with the next major release that you cannot see yet in a private repo, and we can't tell you exactly why.** Even seemingly simple changes can introduce subtle regressions, particularly in core systems or codecs, that may not be apparent without deep familiarity with the codebase, GPU texture formats, signal processing, or data compression.
