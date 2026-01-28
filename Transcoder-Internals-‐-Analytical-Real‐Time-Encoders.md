@@ -10,7 +10,7 @@ Note: We may change these currently _internal_ API's at any time in the future, 
 
 `void basist::astc_6x6_hdr::fast_encode_bc6h(const basist::half_float* pPixels, basist::bc6h_block* pBlock, const fast_bc6h_params &params);`
 
-Encodes a 4x4 block of FP16 positive half float values to 1-2 subset BC6H (unsigned, high precision variant only) using the bc6hf encoder. Supports all BC6H modes. Accepts arbitrary input blocks and is used as a fallback for transcoding HDR content to BC6H.
+Encodes a 4x4 block of FP16 positive half float values to 1-2 subset BC6H (unsigned variant) using the bc6hf encoder. Supports all BC6H modes. Accepts arbitrary input blocks and is used as a fallback for transcoding HDR content to BC6H.
 
 ---
 
