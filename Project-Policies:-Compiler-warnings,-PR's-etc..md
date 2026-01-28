@@ -14,6 +14,6 @@ In cases where a proposal is compelling but the implementation raises concerns, 
 
 ## Compiler Warnings
 
-We primarily care about warnings produced by **the compilers and compiler versions we actively test with, as well as newer versions**. The exact compiler versions used for testing are documented in our README.
+**We primarily care about warnings produced by the compilers and compiler versions we actively test with, as well as newer versions**. The exact compiler versions used for testing are documented in our README.
 
 Warnings from older compiler versions may be spurious or already addressed upstream. Spending excessive time investigating these warnings would significantly slow progress on adding new features and codecs.
