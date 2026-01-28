@@ -1,4 +1,4 @@
-Several low-level, portable (no SIMD required), O(1) (bc7f/etc1f/bc6hf) and thread-safe real-time analytical/predictive GPU texture block encoders are available in the single file .cpp library transcoder module [`transcoder/basisu_transcoder.cpp`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.cpp). These encoders are used internally by various transcoders, but are available for external use.
+Several low-level, portable (no SIMD required), strictly bounded O(1) (bc7f/etc1f/bc6hf) and thread-safe real-time analytical/predictive GPU texture block encoders are available in the single file .cpp library transcoder module [`transcoder/basisu_transcoder.cpp`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.cpp). These encoders are used internally by various transcoders, but are available for external use.
 
 The transcoder module MUST be initialized first (by calling `basist::basisu_transcoder_init()`) before using these block encoding functions. 
 
