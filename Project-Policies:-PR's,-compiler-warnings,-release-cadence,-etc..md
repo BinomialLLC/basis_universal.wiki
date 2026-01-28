@@ -19,7 +19,7 @@ Please keep PRs **as narrowly scoped as possible**. Changes to core systems or c
 - Emscripten (WebGL builds)
 - WASM WASI builds
 
-In cases where a proposal is compelling but the implementation raises concerns, we may choose to implement the change internally rather than merging the PR as submitted.
+In cases where a proposal is compelling but the implementation raises concerns, we may choose to implement the change or fix internally rather than merging the PR as submitted, then batch the change into the next major release.
 
 ## Compiler Warnings
 
