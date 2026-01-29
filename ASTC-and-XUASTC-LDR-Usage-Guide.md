@@ -1,0 +1,89 @@
+*[under construction]*
+
+System Summary
+--------------
+
+The same compressor is used to support both ASTC LDR and XUASTC LDR, so there is overlap between the options, capabilities, and transcoding flags in each mode. In ASTC mode our compressor internally compresses to the XUASTC format and then outputs plain ASTC blocks.
+
+Both ASTC and XUASTC textures can be transcoded to any other supported LDR texture format (i.e. BC1-7, ETC1, PVRTC1, etc.) or plain raster images (RGBA32 etc.). Adaptive deblocking is supported, and enabled by default, on the larger block sizes (beyond 8x6) when transcoding to other LDR formats or images. Adaptive deblocking can be either fully disabled, or enabled on all block sizes, using transcoder flags. For extra performance, solid color and one subset XUASTC blocks are by default transcoded directly to BC7 blocks at 4x4, 6x6, and 8x6 XUASTC block sizes, which can also be disabled using transcoder flags. Additionally, transcoder flags can enable slightly higher quality but slower non-analytical transcoding to BC7.
+
+The `basisu` command line tool options almost always directly correspond to individual C or C++ library API parameters, so the same options are available when directly calling the compression API's.
+
+ASTC Features Supported
+-----------------------
+
+At 12x12 block resolution 13,659 total ASTC modes are supported. Our fully analytical ASTC compressor supports all 14 ASTC block sizes between 4x4-12x12, and nearly the entire ASTC format. The system supports all standard ASTC weight grid dimensions including non-square configurations, all standard endpoint/weight BISE quantization levels, eight total L/LA/RGB/RGBA LDR CEMs (Color Endpoint Modes), Base+Offset CEM variants for RGB/RGBA, RGB/RGBA Base+Scale CEMs, optional Blue Contraction endpoint encodings, single or dual planes, and all unique partition patterns for 2-3 subsets at each block size.
+
+XUASTC format details are documented in the [XUASTC LDR Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0).
+
+Block Sizes/Categories
+----------------------
+
+In ASTC/XUASTC mode all 14 standard ASTC block sizes are fully supported throughout the entire pipeline, i.e. any block size can be transcoded to any other supported LDR texture format (BC1-BC7, ETC1, etc.) or raster image pixel format (RGBA32, etc.):
+
+- **Small** block sizes: 4x4, 5x4, 5x5, 6x5  
+   ASTC VRAM usage: 8 bpp-4.27 bpp
+
+- **Medium** block sizes: 6x6, 8x5, 8x6  
+   ASTC VRAM usage: 3.56 bpp-2.67 bpp
+
+- **Large** block sizes: 10x5, 10x6, 8x8, 10x8, 10x10, 12x10, 12x12  
+   ASTC VRAM usage: 2.56 bpp-0.89 bpp  
+   Default transcoder behavior is to adaptively deblock these large block sizes when transcoding to *other* LDR texture/pixel formats like BC7 etc. (This behavior can be overridden using a transcoder flag.) In the future we hope to ship an example deblocking pixel shader for ASTC.
+
+Available Supercompression Features
+-----------------------------------
+
+The system supports two primary forms of lossless or lossy supercompression, or compression beyond the standard lossy ASTC block format itself:
+
+- **XUASTC mode:** XUASTC has several built-in entropy coding profiles (internally individually selected by each mipmap level): full Zstd, full arithmetic, or a hybrid mixture of the two profiles. 
+
+Arithmetic profile is slower vs. Zstd, but it uses hundreds of adaptive contexts for additional compression gains: roughly 3%-18% vs. Zstd at the same quality. On the flip side, the Zstd mode has higher per-mipmap level header overhead. Currently, for mipmap levels with less than 64 total blocks, the arithmetic profile is always selected.
+
+The primary controllable rate-distortion tradeoff available in XUASTC mode is Weight Grid DCT, although windowed RDO is also available for relatively minor gains independent of DCT. Weight Grid DCT and lossy supercompression are orthogonal features, i.e. each can be enabled or disabled relative to the other. Alternatively both can be disabled, leaving just entropy coding on top of ASTC (i.e. leaving just purely lossless supercompression applied to the ASTC block configuration and endpoint/weight data).
+
+In XUASTC mode if the unified `-quality X` option is used, windowed RDO mode is always forced enabled if the quality factor is less than 100. At level 100 windowed RDO mode will be disabled. If low-level (non-unified) codec options are used windowed RDO mode defaults to disabled.
+
+The XUASTC transcoder, at specific ASTC block sizes 4x4, 6x6 and 8x6, supports faster direct to BC7 transcoding on solid color and single subset blocks: Direct transcoding here means the ASTC's block parameters (or "latent") can be directly and rapidly converted to BC7's block parameters without texel-wise recompression. In cases where direct transcoding can't be done or isn't supported, it falls back to the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders). Other real-time encoders are used for ETC1 (using etc1f, also fully analytical), BC1-5, PVRTC1 etc.
+
+- **RDO ASTC mode:** The KTX2 file format (but NOT the .basis file format) standard supports additional optional lossless Zstd supercompression applied on top of the raw ASTC block texture data.
+
+The primary rate-distortion tradeoff available in this mode is optional windowed RDO or "lossy supercompression", which is controlled via the PSNR window size settings: `-ls_min_psnr X` etc. In windowed RDO mode the compressor will reuse nearby ASTC configurations if doing so wouldn't drop the block's PSNR too much (where "too much" is controllable by the user). 
+
+In ASTC mode, by default windowed RDO is disabled.
+
+This codec ignores the unified DCT quality setting (`-quality X`).
+
+In ASTC mode the transcoder always use pixel-wise recompression using the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders), i.e. direct BC7 transcoding is not currently supported.
+
+Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding, not ASTC RDO+LZ which was a lower priority (but is fully supported with some lower level codec options such as `-ls_min_psnr X` etc.).
+
+Rate vs. Distortion Control
+---------------------------
+
+The rate vs. distortion tradeoff can be controlled via two primary features:
+
+- *Weight Grid DCT* - XUASTC only: **Perceptually structured distortion** using ASTC Weight Grid DCT (Discrete Cosine Transform) combined with JPEG's standard luminance quantization table (sampled to the ASTC weight grid resolution) applied to each ASTC weight plane, for large reductions in bitrate.  `-quality X` controls the amount of perceptual quantization allowed, where X ranges from 1 (lowest quality) to 100 (DCT disabled). Typical useable settings are 12-99. 
+
+At larger block sizes, higher `-effort X` settings are recommended to allow the encoder to explore more of the XUASTC latent space (for higher quality).
+
+- *Bounded/Windowed RDO (i.e. "lossy supercompression")* - both XUASTC and ASTC: Permits a small, controlled drop in block PSNR by reusing nearby ASTC configurations for relatively minor bitrate reductions.
+
+If the initial PSNR of the block is below a controllable threshold (`-ls_min_psnr X` etc.), no additional drop in PSNR is allowed. 
+
+The amount of PSNR reduction permitted for different block categories (edge vs. non-edge) can be controlled by the user or developer using the `-ls_thresh_psnr X` etc. options.
+
+XUASTC specific note: when using the unified effort/quality settings (`-effort` and `-quality`), windowed RDO/lossy supercompression cannot currently be enabled or disabled by the user or developer (whether or not lossy RDO is used is controlled automatically when the quality factor is below 100), however the maximum PSNR reduction allowed can still be tuned by the user or developer using the windowed RDO options `-ls_min_psnr X`, `-ls_thresh_psnr X` etc.
+
+Other features can also impact the rate vs. distortion tradeoff in a relatively minor and indirect way:
+
+- `-xs`, `-xp`: Disables 2/3 subset usage and dual plane usage during encoding. The primary intention of these options is to speed up direct XUASTC->BC7 transcoding (which only supports solid blocks or 1-subset ASTC configurations), but they also impact the overall rate-distortion behavior of each codec.
+
+- `-effort X`: Lower effort levels correspond to less of the XUASTC latent space to be utilized, which results in less overall bits used to encode each block. Conversely, higher effort levels allow more of the latent space to be explored, resulting in more overall bits per block.
+
+All ASTC/XUASTC Related basisu Command Line Options
+---------------------------------------------------
+
+- `-ldr_4x4-12x12` or `-astc_ldr_4x4-12x12`: Enable ASTC LDR 4x4-12x12 mode
+- `-ldr_4x4i-12x12` or `-xuastc_ldr_4x4-12x12`: Enable XUASTC LDR 4x4-12x12 mode
+
