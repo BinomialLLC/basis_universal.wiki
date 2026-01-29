@@ -6,6 +6,7 @@ Table of Contents
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Features](#available-supercompression-features)
+- [Rate vs. Distortion Control](rate-vs-distortion-control)
 - [All ASTC/XUASTC Related Command Line Options](all-astcxuastc-related-basisu-command-line-options)
 
 System Summary
@@ -77,7 +78,7 @@ The rate vs. distortion tradeoff can be controlled via two primary features:
 
 ### Weight Grid DCT
 
-XUASTC only: **Perceptually structured distortion** using ASTC Weight Grid DCT (Discrete Cosine Transform) combined with JPEG's standard luminance quantization table (sampled to the ASTC weight grid resolution) applied to each ASTC weight plane, for large reductions in bitrate.  `-quality X` controls the amount of perceptual quantization allowed, where X ranges from 1 (lowest quality) to 100 (DCT disabled). Typical useable settings are 12-99. 
+XUASTC only: **Perceptually structured distortion** using ASTC Weight Grid DCT (Discrete Cosine Transform) combined with JPEG's standard luminance quantization table applied independently to each ASTC weight plane for large reductions in bitrate. `-quality X` controls the amount of perceptual quantization allowed, where X ranges from 1 (lowest quality) to 100 (DCT disabled). Typical useable settings are 12-99. 
 
 At larger block sizes, higher `-effort X` settings are recommended to allow the encoder to explore more of the XUASTC latent space (for higher quality).
 
@@ -85,7 +86,7 @@ At larger block sizes, higher `-effort X` settings are recommended to allow the 
 
 *Note: this is sometimes called "lossy supercompression" in the library.*
 
-Both XUASTC and ASTC: Permits a small, controlled drop in block PSNR by reusing nearby ASTC configurations for relatively minor bitrate reductions.
+Both XUASTC and ASTC: Permits a small, controlled drop in block PSNR by reusing nearby ASTC configurations for relatively minor bitrate reductions. This type of RDO introduces perceptually unstructured distortion. Note only ASTC configuration and endpoints are reused from nearby blocks, not weight grids, so the current implementation is not particularly aggressive. Aggressive threshold settings risk introducing very noticeable block artifacts.
 
 If the initial PSNR of the block is below a controllable threshold (`-ls_min_psnr X` etc.), no additional drop in PSNR is allowed. 
 
@@ -104,17 +105,23 @@ All ASTC/XUASTC Related Command Line Options
 
 ### Codec Mode and Block Size Setting
 
-- `-ldr_4x4-12x12` or `-astc_ldr_4x4-12x12`: Enables ASTC LDR 4x4-12x12 mode.
+- `-ldr_4x4-12x12` or `-astc_ldr_4x4-12x12`
 
-- `-ldr_4x4i-12x12` or `-xuastc_ldr_4x4-12x12`: Enables XUASTC LDR 4x4-12x12 mode.
+Enables ASTC LDR 4x4 - 12x12 mode.
 
-- `-quality X` - XUASTC only: The primary unified "quality" option. Enable lossy weight grid DCT and sets DCT quality level [1,100]. Higher=better quality, but higher bitrate. Good values to try first are 30-90. Default is no weight grid DCT. 100=no DCT.
+- `-ldr_4x4i-12x12` or `-xuastc_ldr_4x4-12x12`
 
-- `-effort X`: The primary unified "effort" option.
+Enables XUASTC LDR 4x4 - 12x12 mode.
 
-Sets the encoder effort level, which ranges from [0,10]. Higher values=slower but potentially higher overall quality. Default=3, 0=Fastest, 10=Insane.
+- `-quality X`: The primary unified "quality" option (XUASTC only)
 
-The higher this setting, the more of the ASTC/XUASTC LDR latent space that will be explored by the encoder. Higher settings are recommended on the larger block sizes for better quality. 
+Enable lossy weight grid DCT and sets DCT quality level [1,100]. Higher=better quality, but higher bitrate. Good values to try first are 30-90. Default is no weight grid DCT. 100=no DCT.
+
+- `-effort X`: The primary unified "effort" option, which controls the encoding time vs. max achievable quality tradeoff.
+
+Sets the encoder's effort level, which ranges from [0,10]. Higher values=slower but higher overall quality. Default=3, 0=Fastest, 10=Insane.
+
+The higher this setting, the more of the ASTC/XUASTC LDR latent space that will be explored by the encoder. Higher settings are recommended on the larger block sizes for better quality.
 
 Higher effort settings result in noticeably higher quality when weight grid DCT is enabled. Effort 0 sacrifices a significant amount of quality.
 
