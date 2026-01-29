@@ -7,7 +7,7 @@ Table of Contents
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Features](#available-supercompression-features)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
-- [All ASTC/XUASTC Related Command Line Options](all-astcxuastc-related-basisu-command-line-options)
+- [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-basisu-command-line-options)
 
 System Summary
 --------------
