@@ -7,7 +7,7 @@ Table of Contents
 System Summary
 --------------
 
-The same compressor is used to support both ASTC LDR and XUASTC LDR, so there is overlap between the options, capabilities, and transcoding flags in each mode. In ASTC mode our compressor internally compresses to the XUASTC format and then outputs plain ASTC blocks.
+Internally the same compressor is used to support both ASTC LDR and XUASTC LDR, so there is overlap between the options, capabilities, and transcoding flags in each mode. In ASTC mode our compressor internally compresses to the XUASTC format and then outputs plain ASTC blocks.
 
 Both ASTC and XUASTC textures can be transcoded to any other supported LDR texture format (i.e. BC1-7, ETC1, PVRTC1, etc.) or plain raster images (RGBA32 etc.). Adaptive deblocking is supported, and enabled by default, on the larger block sizes (beyond 8x6) when transcoding to other LDR formats or images. Adaptive deblocking can be either fully disabled, or enabled on all block sizes, using transcoder flags. For extra performance, solid color and one subset XUASTC blocks are by default transcoded directly to BC7 blocks at 4x4, 6x6, and 8x6 XUASTC block sizes, which can also be disabled using transcoder flags. Additionally, transcoder flags can enable slightly higher quality but slower non-analytical transcoding to BC7.
 
