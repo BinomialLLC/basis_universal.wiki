@@ -6,6 +6,7 @@ Table of Contents
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Features](#available-supercompression-features)
+- [All ASTC/XUASTC Related Command Line Options](all-astcxuastc-related-basisu-command-line-options)
 
 System Summary
 --------------
@@ -98,8 +99,8 @@ Other features can also impact the rate vs. distortion tradeoff in a relatively 
 
 - `-effort X`: Lower effort levels correspond to less of the XUASTC latent space to be utilized, which results in less overall bits used to encode each block. Conversely, higher effort levels allow more of the latent space to be explored, resulting in more overall bits per block.
 
-All ASTC/XUASTC Related basisu Command Line Options
----------------------------------------------------
+All ASTC/XUASTC Related Command Line Options
+--------------------------------------------
 
 ### Codec Mode and Block Size Setting
 
