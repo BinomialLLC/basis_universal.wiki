@@ -181,7 +181,7 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
 C++ Encoder Parameters
 ----------------------
 
-The following `struct basis_compressor_params` members (in encoder/basisu_comp.h) directly control ASTC/XUASTC specific options:
+The following `struct basis_compressor_params` members (in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h)) directly control ASTC/XUASTC specific options:
 
 ### Format and Block Size - Unified Options
 
@@ -199,9 +199,10 @@ Enable windowed RDO mode by setting `m_xuastc_ldr_use_lossy_supercompression` to
 
 ### Profile Control
 
-- `m_xuastc_ldr_syntax` sets the profile: `basist::astc_ldr_t::xuastc_ldr_syntax::cFullZstd`, etc. See transcoder/basisu_transcoder_internal.h.
+- `m_xuastc_ldr_syntax` sets the profile: `basist::astc_ldr_t::xuastc_ldr_syntax::cFullZstd`, etc. See [transcoder/basisu_transcoder_internal.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder_internal.h).
 
 ### Latent Space Control
+
 - `m_xuastc_ldr_force_disable_subsets` disables 2/3 subset usage.
 - `m_xuastc_ldr_force_disable_rgb_dual_plane` disables dual plane usage.
 
@@ -213,6 +214,4 @@ Enable windowed RDO mode by setting `m_xuastc_ldr_use_lossy_supercompression` to
 
 - `m_xuastc_ldr_use_lossy_supercompression`: Enables or disables windowed RDO. Currently ignored in XUASTC mode if unified quality settings are used.
 - `m_ls_min_psnr` and `m_ls_min_alpha_psnr`: Blocks below these PSNR's won't be modified by windowed RDO
-
-
 
