@@ -126,10 +126,9 @@ XUASTC supports up to 1,024 partition patterns for 2-subset blocks and another 1
 
 JPEG has one mode: 8×8 DCT on pixels. XUASTC has 13,659 valid block configurations arising from the combinatorial product of:
 
-- 14 block sizes
 - Variable weight grid dimensions (including anisotropic grids)
 - Multiple weight and endpoint quantization levels (BISE ranges)
-- LDR Color Endpoint Modes (CEMs)
+- LDR Color Endpoint Modes (CEMs - 8 supported in XUASTC)
 - 1–3 partitions with 1,024 patterns each
 - Single or dual plane
 - Dual plane channel selection
