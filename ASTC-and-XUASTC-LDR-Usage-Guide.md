@@ -32,7 +32,7 @@ The system supports all standard ASTC weight grid dimensions including non-squar
 
 XUASTC format details are documented in the [XUASTC LDR Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0).
 
-**Notably, Weight Grid DCT is compatible with any XUASTC block configuration: all block sizes, single or dual planes, 2-3 subsets, all partition patterns, all BISE endpoint/weight quantization levels.**
+**Notably, Weight Grid DCT is compatible with any XUASTC block configuration: all block sizes, single or dual planes, 1-3 subsets, all partition patterns, all BISE endpoint/weight quantization levels.**
 
 Block Sizes/Categories
 ----------------------
