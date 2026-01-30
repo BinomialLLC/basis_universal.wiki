@@ -262,7 +262,9 @@ The default profile is Zstd, except for mipmaps with less than 64 blocks, which 
 ### Windowed RDO Control
 
 - `m_xuastc_ldr_use_lossy_supercompression`: Enables or disables windowed RDO. Currently ignored in XUASTC mode if unified quality settings are used.
-- `m_ls_min_psnr` and `m_ls_min_alpha_psnr`: Blocks below these PSNRs won't be modified by windowed RDO
+- `m_ls_min_psnr` and `m_ls_min_alpha_psnr`: Blocks below these PSNRs won't be modified by windowed RDO ("alpha" variants are for blocks using alpha)
+- `m_ls_thresh_psnr`, `m_ls_thresh_alpha_psnr`: The amount a non-edge block's PSNR is allowed to decrease
+- `m_ls_thresh_edge_psnr`, `m_ls_thresh_edge_alpha_psnr`: The amount an edge block's PSNR is allowed to decrease
 
 ---
 
