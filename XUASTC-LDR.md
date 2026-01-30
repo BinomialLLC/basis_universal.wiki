@@ -14,6 +14,7 @@ This perspective is not merely philosophical; it explains why XUASTC works as we
 
 In hindsight, this alignment seems obvious. But the insight only becomes visible after viewing ASTC not as a compression format to be mimicked, but as an implicit image domain ripe for transform coding. XUASTC LDR is the product of that realization.
 
+* [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide#all-astcxuastc-related-command-line-options)
 * [JPEG for ASTC (or what XUASTC LDR is, from a JPEG perspective)](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC)
 * [XUASTC LDR - Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0)
 * [XUASTC LDR - Arithmetic Profile](https://github.com/BinomialLLC/basis_universal/wiki/XUASTD-LDR-%E2%80%90-Arithmetic-Profile)
@@ -21,4 +22,4 @@ In hindsight, this alignment seems obvious. But the insight only becomes visible
 * [XUASTC LDR - Weight Grid DCT](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT)
 * [XUASTC LDR - Arithmetic/Range Coding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
 * [XUASTC LDR - Logical ASTC Block Structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure)
-* [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide#all-astcxuastc-related-command-line-options)
+
