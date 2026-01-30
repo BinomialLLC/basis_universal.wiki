@@ -161,6 +161,8 @@ Enables XUASTC LDR 4x4 - 12x12 mode.
 
 Enable lossy weight grid DCT and sets DCT quality level [1,100]. Higher=better quality, but higher bitrate. Good values to try first are 30-90. Default is no weight grid DCT. 100=no DCT.
 
+### Effort and Profile Settings
+
 - `-effort X`: The primary unified "effort" option, which controls the encoding time vs. max achievable quality tradeoff.
 
 Sets the encoder's effort level, which ranges from [0,10]. Higher values=slower but higher overall quality. Default=3, 0=Fastest, 10=Insane.
