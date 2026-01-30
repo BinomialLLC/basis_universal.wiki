@@ -79,7 +79,7 @@ This combination of pervasive universal hardware support, extreme scalability, e
 * ASTC LDR features included:
   * Weight grid upsampling: all valid ASTC weight grid dimensions for each block size/configuration
   * Nearly all LDR CEM's: L/LA/RGB/RGBA, Base+Offset and RGB+Scale, with or without Blue Contraction encoding.
-  * 8 ASTC LDR CEM's: 0,4,6,8,9,10,12,13
+  * Eight ASTC LDR CEM's: 0,4,6,8,9,10,12,13
   * Single plane: 1-3 subsets, all unique ASTC partition patterns
   * Dual plane: 1 subset, all CCS channel values
   * All valid ASTC BISE endpoint/weight levels for each configuration
