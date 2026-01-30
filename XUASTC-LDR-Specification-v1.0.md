@@ -121,7 +121,7 @@ Every other ASTC LDR feature not listed in this section is included in XUASTC LD
 * [XUASTC LDR - Weight Grid DCT](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT)
 * [XUASTC LDR - Endpoint Conversion for DPCM Prediction](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction)
 * [XUASTC LDR - log_astc_block structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure)
-* [XUASTC LDR - Arithmetic Profile](https://github.com/BinomialLLC/basis_universal/wiki/XUASTD-LDR-%E2%80%90-Arithmetic-Profile)
+* [XUASTC LDR - Arithmetic Profile](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Arithmetic-Profile)
 * [UASTC LDR 4x4 Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification)
 * [UASTC HDR 4x4 Texture Specification - Standard ASTC ISE Range Table Reference](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification-v1.0#standard-astc-ise-range-table-reference)
 
@@ -199,7 +199,7 @@ enum xuastc_ldr_syntax
 
 A single .KTX2 or .basis file can use a mixture of different profiles (or "syntaxes" in the reference code) for each mipmap level. For example, the largest mipmap levels can use the Zstd profile, while the smallest levels can use the full arithmetic profile (which has much lower header overhead).
 
-If the syntax byte is `cHybridArithZstd` (1) or `cFullArith` (0), the mipmap level uses the arithmetic profile which is [separately documented here](XUASTD-LDR-%E2%80%90-Arithmetic-Profile). The `cFullZStd` (2) profile is documented next.
+If the syntax byte is `cHybridArithZstd` (1) or `cFullArith` (0), the mipmap level uses the arithmetic profile which is [separately documented here](XUASTC-LDR-%E2%80%90-Arithmetic-Profile). The `cFullZStd` (2) profile is documented next.
 
 ---
 
