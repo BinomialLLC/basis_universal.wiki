@@ -237,12 +237,18 @@ Enable windowed RDO mode by setting `m_xuastc_ldr_use_lossy_supercompression` to
 Transcoder Decode Flags
 -----------------------
 
-The following transcoder decoder flags (`enum basisu_decode_flags`, defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h) control the ASTC/XUASTC transcoder's behavior. These bit flags are passed into the `decode_flags` parameter (see `ktx2_transcoder::transcode_image_level() or `basisu_transcoder::transcode_image_level()` or `basisu::transcoder::transcode_slice()`):
+The ASTC LDR transcoder (which fully supports the entire ASTC format, not just the XUASTC subset) and the XUASTC LDR transcoders can have their default behaviors overridden by passing in "decode flags". The following transcoder decoder flags (`enum basisu_decode_flags`, defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h)) control the ASTC/XUASTC transcoder's behavior:
 
 - `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats`: Transcode the alpha channel to the output instead of RGB.
-- `cDecodeFlagsHighQuality`: Prefer higher quality real-time block encoders. For BC7F, this disables fully analytical mode. Also disables direct BC7 transcoding (same as `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding`).
+- `cDecodeFlagsHighQuality`: Prefer higher quality real-time block encoders. For BC7F, this disables fully analytical mode. Also disables direct BC7 transcoding (which is individually disabled via the `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding` flag).
 - `cDecodeFlagsNoDeblockFiltering`: Disable all adaptive deblocking (faster, less temporary memory)
 - `cDecodeFlagsStrongerDeblockFiltering`: Use stronger deblocking filter coefficients
 - `cDecodeFlagsForceDeblockFiltering`: Always use deblock filter, even on small/medium block sizes (by default only large block sizes are deblocked).
 - `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding`: Disable direct XUASTC->BC7 block transcoding (slightly higher quality, but slower)
+
+These bit flags are passed into the `decode_flags` parameter of the C++ transcoding API's: see `ktx2_transcoder::transcode_image_level()`, or `basisu_transcoder::transcode_image_level()`, or `basisu::transcoder::transcode_slice()`. 
+
+These same decode flags are also available to Javascript users: see `transcode_uastc_image2()` or `transcode_uastc_image()` in [webgl/transcoder/basis_wrappers.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/transcoder/basis_wrappers.cpp).
+
+They are also available via the pure C API: See the `bt_ktx2_transcode_image_level()` function in [encoder/basisu_wasm_transcoder_api.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h), parameter `decode_flags`.
 
