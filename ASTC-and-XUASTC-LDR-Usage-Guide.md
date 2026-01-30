@@ -9,6 +9,7 @@ Table of Contents
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ API Parameters](#c-encoder-parameters)
 - [Transcoder Decode Flags](#transcoder-decode-flags)
+- [Advanced Low-Level Compressor and Transcoder Usage](#advanced-low-level-compressor-and-transcoder-usage)
 
 ---
 
@@ -250,3 +251,15 @@ These same decode flags are also available to Javascript users: see `transcode_u
 
 They are also available via the pure C API: See the `bt_ktx2_transcode_image_level()` function in [encoder/basisu_wasm_transcoder_api.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h), parameter `decode_flags`.
 
+---
+
+Advanced Low-Level Compressor and Transcoder Usage
+--------------------------------------------------
+
+These are undocumented and "unofficial" API's, but they are available to advanced users who want (or need) to bypass all .ktx2/.basis logic entirely and do their own thing:
+
+The low-level ASTC/XUASTC compressor's definitions are located in [encoder/basisu_astc_ldr_encode.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_astc_ldr_encode.h). `struct basisu::astc_ldr::astc_ldr_encode_config` handles compressor configuration, `basisu::astc_ldr::compress_image()` compresses to XUASTC/ASTC. Most of the parameters are the same ones passed into the high-level compressor API or command line tool.
+
+The compressor function returns the compressed data in a dynamic byte array, along with a 2D array of logical ASTC blocks, which can be easily packed to physical (standard 128-bit) ASTC blocks using helpers in [transcoder/astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h).
+
+Low-level ASTC/XUASTC transcoding is entirely file format independent. See class `basist::basisu_lowlevel_xuastc_ldr_transcoder` in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h). 
