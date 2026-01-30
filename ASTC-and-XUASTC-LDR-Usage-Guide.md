@@ -22,6 +22,10 @@ Both ASTC and XUASTC textures can be transcoded to any other supported LDR textu
 
 The `basisu` command line tool options almost always directly correspond to individual C or C++ library API parameters, so the same options are available when directly calling the compression API's.
 
+Both transcoders have been extensively fuzzed.
+
+**Importantly, the ASTC transcoder is NOT limited to the XUASTC subset, i.e. it can handle ANY valid, standard ASTC blocks.**
+
 ASTC Features Supported
 -----------------------
 
@@ -226,4 +230,18 @@ Enable windowed RDO mode by setting `m_xuastc_ldr_use_lossy_supercompression` to
 
 - `m_xuastc_ldr_use_lossy_supercompression`: Enables or disables windowed RDO. Currently ignored in XUASTC mode if unified quality settings are used.
 - `m_ls_min_psnr` and `m_ls_min_alpha_psnr`: Blocks below these PSNR's won't be modified by windowed RDO
+
+---
+
+Transcoder Decode Flags
+-----------------------
+
+The following transcoder decoder flags (`enum basisu_decode_flags`, defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h) control the ASTC/XUASTC transcoder's behavior. These bit flags are passed into the `decode_flags` parameter (see `ktx2_transcoder::transcode_image_level() or `basisu_transcoder::transcode_image_level()` or `basisu::transcoder::transcode_slice()`):
+
+- `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats`: Transcode the alpha channel to the output instead of RGB.
+- `cDecodeFlagsHighQuality`: Prefer higher quality real-time block encoders. For BC7F, this disables fully analytical mode. Also disables direct BC7 transcoding (same as `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding`).
+- `cDecodeFlagsNoDeblockFiltering`: Disable all adaptive deblocking (faster, less temporary memory)
+- `cDecodeFlagsStrongerDeblockFiltering`: Use stronger deblocking filter coefficients
+- `cDecodeFlagsForceDeblockFiltering`: Always use deblock filter, even on small/medium block sizes (by default only large block sizes are deblocked).
+- `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding`: Disable direct XUASTC->BC7 block transcoding (slightly higher quality, but slower)
 
