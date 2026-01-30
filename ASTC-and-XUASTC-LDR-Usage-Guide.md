@@ -107,7 +107,7 @@ The arithmetic profile is slower vs. Zstd, but it uses hundreds of adaptive cont
 
 The primary controllable rate-distortion tradeoff available in XUASTC mode is Weight Grid DCT, although windowed RDO is also available for relatively minor gains independent of DCT. Weight Grid DCT and windowed RDO are orthogonal features, i.e. each can be enabled or disabled relative to the other. Alternatively both can be disabled, leaving just entropy coding on top of ASTC (i.e. leaving just purely lossless supercompression applied to the ASTC block configuration and endpoint/weight data).
 
-In XUASTC mode if the unified `-quality X` option is used, windowed RDO mode is always forced enabled if the quality factor is less than 100. At level 100 windowed RDO mode will be disabled. If low-level (non-unified) codec options are used (by using the library APIs directly) windowed RDO mode defaults to disabled.
+In XUASTC mode if the unified `-quality X` option is used, windowed RDO mode is automatically enabled at quality levels below 100, unless the `-xyd` command line parameter is specified which disables it. 
 
 The XUASTC transcoder, at specific ASTC block sizes 4x4, 6x6 and 8x6, supports faster direct to BC7 transcoding on solid color and single subset blocks: Direct transcoding here means the ASTC's block parameters (or "latent") can be directly and rapidly converted to BC7's block parameters without texel-wise recompression. In cases where direct transcoding can't be done or isn't supported, it falls back to the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders). Other real-time encoders are used for ETC1 (using etc1f, also fully analytical), BC1-5, PVRTC1 etc.
 
@@ -117,7 +117,7 @@ The KTX2 file format standard (but not the .basis file format) supports addition
 
 The primary rate-distortion tradeoff available in this mode is optional windowed RDO or "lossy supercompression", which is controlled via the PSNR window size settings: `-ls_min_psnr X` etc. In windowed RDO mode the compressor will reuse nearby ASTC configurations if doing so wouldn't drop the block's PSNR too much (where "too much" is controllable by the user). 
 
-In ASTC mode, by default windowed RDO is disabled.
+In ASTC mode, by default windowed RDO is disabled unless the `-xy` command line parameter is used to enable it.
 
 This codec ignores the unified DCT quality setting (`-quality X`).
 
@@ -146,7 +146,7 @@ If the initial PSNR of the block is below a controllable threshold (`-ls_min_psn
 
 The amount of PSNR reduction permitted for different block categories (edge vs. non-edge) can be controlled by the user or developer using the `-ls_thresh_psnr X` etc. options.
 
-XUASTC specific note: when using the unified effort/quality settings (`-effort` and `-quality`), windowed RDO/lossy supercompression cannot currently be enabled or disabled by the user or developer (whether or not lossy RDO is used is controlled automatically when the quality factor is below 100), however the maximum PSNR reduction allowed can still be tuned by the user or developer using the windowed RDO options `-ls_min_psnr X`, `-ls_thresh_psnr X` etc.
+XUASTC specific note: when using the `-quality` parameter, windowed RDO mode is automatically enabled (along with Weight Grid DCT) unless the `-xyd` command line parameter is used.
 
 Other features can also impact the rate vs. distortion tradeoff in a relatively minor and indirect way:
 
@@ -216,11 +216,9 @@ The XUASTC->BC7 transcoder supports a faster direct path to BC7 for 4x4, 6x6 and
 
 - `-xy`: Enables lossy supercompression using windowed/bounded RDO for extra compression
 
-Default is disabled in both ASTC/XUASTC mode, except for XUASTC when the unified `-quality X` option is used, in which case windowed RDO is automatically forced enabled or disabled depending on the quality factor.
+Default is disabled in both ASTC/XUASTC mode, except for XUASTC when the unified `-quality X` option is used, in which case windowed RDO is automatically enabled unless the `-xyd` option is specified.
 
-- `-xyd`: Disables lossy supercompression (default, but automatically enabled if -quality less than 100 is specified )
-
-Currently, in XUASTC mode, if the unified `-quality X` option is used this option is ignored (windowed RDO mode is enabled/disabled automatically).
+- `-xyd`: Disables lossy supercompression (default, but automatically enabled if -quality less than 100 is specified in XUASTC mode)
 
 ### Windowed RDO Settings
 
@@ -248,7 +246,7 @@ The following `struct basis_compressor_params` members in [encoder/basisu_comp.h
 
 ### Format and Block Size - Unified Options
 
-Call `set_format_mode_and_quality_effort()` with `basist::basis_tex_format::cASTC_LDR_4x4` etc. or `basist::basis_tex_format::cXUASTC_LDR_4x4` etc. to enable ASTC LDR or XUASTC LDR mode. The `quality` and `effort` parameters control the encoder's unified quality and effort parameters. In XUASTC mode the weight grid DCT and windowed RDO mode will be automatically enabled if the quality level is less than 100.
+Call `set_format_mode_and_quality_effort()` with `basist::basis_tex_format::cASTC_LDR_4x4` etc. or `basist::basis_tex_format::cXUASTC_LDR_4x4` etc. to enable ASTC LDR or XUASTC LDR mode. The `quality` and `effort` parameters control the encoder's unified quality and effort parameters. In XUASTC mode the weight grid DCT and windowed RDO mode will be automatically enabled if the quality level is less than 100, or disabled.
 
 This is the recommended API to control the mode, quality and effort levels.
 
@@ -277,7 +275,7 @@ The default profile is Zstd, except for mipmaps with less than 64 blocks, which 
 
 ### Windowed RDO Control
 
-- `m_xuastc_ldr_use_lossy_supercompression`: Enables or disables windowed RDO. Currently ignored in XUASTC mode if unified quality settings are used.
+- `m_xuastc_ldr_use_lossy_supercompression`: Enables or disables windowed RDO. (Beware that `set_format_mode_and_quality_effort()` may override this setting automatically.)
 - `m_ls_min_psnr` and `m_ls_min_alpha_psnr`: Blocks below these PSNRs won't be modified by windowed RDO ("alpha" variants are for blocks using alpha)
 - `m_ls_thresh_psnr`, `m_ls_thresh_alpha_psnr`: The amount a non-edge block's PSNR is allowed to decrease
 - `m_ls_thresh_edge_psnr`, `m_ls_thresh_edge_alpha_psnr`: The amount an edge block's PSNR is allowed to decrease
