@@ -133,7 +133,7 @@ JPEG has one mode: 8×8 DCT on pixels. XUASTC has 13,659 valid block configurati
 - Single or dual plane
 - Dual plane channel selection
 
-XUASTC LDR's encoder evaluates many of these configurations per block and selects the one that best survives transform coding. Configurations that interact poorly with DCT-those that would produce artifacts-are naturally rejected by the encoder's joint optimization process.
+XUASTC LDR's analytical encoder ranks and evaluates many of these configurations per block and selects the one that best survives transform coding. Configurations that interact poorly with DCT-those that would produce artifacts-are naturally rejected by the encoder's joint optimization process.
 
 This is not a single anti-ringing mechanism. It is a massive search over representations, where artifact-prone representations lose to artifact-free alternatives.
 
