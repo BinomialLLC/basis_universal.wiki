@@ -104,6 +104,8 @@ Other features can also impact the rate vs. distortion tradeoff in a relatively 
 
 - `-effort X`: Lower effort levels correspond to less of the XUASTC latent space to be utilized, which results in less overall bits used to encode each block. Conversely, higher effort levels allow more of the latent space to be explored, resulting in more overall bits per block.
 
+---
+
 All ASTC/XUASTC Related Command Line Options
 --------------------------------------------
 
@@ -179,7 +181,7 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
  
 ### Experimental Settings
 
-- `-xuastc_blurring`: Add pre-blurred block candidates to the XUASTC latent space during compression. Very slow compression but higher quality. Not well tested and currently experimental.
+- `-xuastc_blurring`: Add pre-blurred block candidates to the XUASTC latent space during compression. Very slow compression but higher quality. Not well tested and currently very experimental.
 
 ---
 
