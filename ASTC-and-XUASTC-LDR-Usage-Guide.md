@@ -5,7 +5,7 @@ Table of Contents
 - [System Summary](#system-summary)
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
-- [Available Supercompression Features](#available-supercompression-features)
+- [Available Supercompression Modes](#available-supercompression-modes)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ Encoder API Parameters](#c-encoder-parameters)
@@ -82,8 +82,8 @@ In ASTC/XUASTC mode all 14 standard ASTC block sizes are fully supported through
 
 The default ASTC/XUASTC transcoder behavior is to adaptively deblock the large block sizes when transcoding to *other* LDR texture/pixel formats like BC7 etc. (This behavior can be overridden using a transcoder flag.) In the future we hope to ship an example deblocking pixel shader for ASTC.
 
-Available Supercompression Features
------------------------------------
+Available Supercompression Modes
+--------------------------------
 
 The system supports two primary forms of lossless or lossy supercompression, or compression beyond the standard lossy ASTC block format itself:
 
