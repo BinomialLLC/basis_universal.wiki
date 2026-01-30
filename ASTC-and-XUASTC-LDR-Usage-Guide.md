@@ -173,6 +173,8 @@ Enables XUASTC LDR 4x4 - 12x12 mode. The block size must be one of the 14 standa
 
 Enable lossy weight grid DCT and sets DCT quality level [1,100]. Higher=better quality, but higher bitrate. Good values to try first are 30-90. Default is no weight grid DCT. 100=no DCT.
 
+In XUASTC mode, windowed RDO will be automatically enabled if the quality factor is less than 100. Windowed RDO can be disabled using `-xyd`.
+
 ### Effort and Profile Settings
 
 - `-effort X`: The primary unified "effort" option, which controls the encoding time vs. max achievable quality tradeoff.
