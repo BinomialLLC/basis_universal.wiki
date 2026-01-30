@@ -21,3 +21,4 @@ In hindsight, this alignment seems obvious. But the insight only becomes visible
 * [XUASTC LDR - Weight Grid DCT](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT)
 * [XUASTC LDR - Arithmetic/Range Coding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
 * [XUASTC LDR - Logical ASTC Block Structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure)
+* [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide#all-astcxuastc-related-command-line-options)
