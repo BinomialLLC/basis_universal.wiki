@@ -6,7 +6,7 @@ XUASTC LDR supports several ASTC LDR endpoint encodings (“CEM’s”), includi
 
 `convert_endpoints_across_cems()` is responsible for performing this conversion. It takes an BISE encoded endpoint value set expressed in a source CEM and source endpoint ISE range, and produces an equivalent endpoint value set expressed in a destination CEM and destination endpoint ISE range. The conversion is a purely integer, deterministic process; **it must always exactly reproduce the reference decoder’s behavior (or decoding will result in a corrupted output, perhaps subtly)**. 
 
-Crucially, this function MUST be fully deterministic across all platforms, compiler optimization or code generation settings, etc. In practice this means fully integer math must be used.
+**Crucially, this function MUST be fully deterministic across all platforms, compiler optimization or code generation settings, etc. In practice this means fully integer math must be used.**
 
 # External Dependencies (Normative ASTC Functions)
 
