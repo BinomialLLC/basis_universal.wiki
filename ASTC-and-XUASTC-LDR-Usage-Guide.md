@@ -1,6 +1,7 @@
 Table of Contents
 -----------------
 
+- [Quick Start](#quick-start)
 - [System Summary](#system-summary)
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
