@@ -42,6 +42,8 @@ Quick Start
 
 `basisu input.ktx2`
 
+Add `-stats` and `-debug` to see output statistics and debug/development information.
+
 System Summary
 --------------
 
