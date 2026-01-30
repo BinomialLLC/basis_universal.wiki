@@ -28,6 +28,8 @@ See the project's [README](https://github.com/BinomialLLC/basis_universal/) for 
 `basisu -xuastc_ldr_6x6 -quality 90 -effort 3 input.png`  
 `basisu -xuastc_ldr_8x6 -quality 75 -effort 5 input.png`
 
+You can use any of the 14 ASTC block sizes (see below).
+
 - To save more memory and bandwidth:
 
 `basisu -xuastc_arith -xuastc_ldr_8x8 -quality 60 -effort 7 input.png`
