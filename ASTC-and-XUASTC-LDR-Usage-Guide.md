@@ -34,7 +34,7 @@ Quick Start
 
 `basisu -linear -xuastc_ldr_4x4 -effort 6 -quality 90 input.png`
 
-- For fastest transcoding - use plain ASTC with windowed RDO (which is optional):
+- For fastest transcoding, or full compatibility with standard ASTC, use plain ASTC with windowed RDO (which is optional):
 
 `basisu -astc_ldr_4x4 -effort 5 -xy -ls_thresh_psnr 5 -ls_thresh_edge_psnr 2.5 input.png`
 
