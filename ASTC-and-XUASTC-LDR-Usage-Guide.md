@@ -93,7 +93,7 @@ XUASTC has several built-in entropy coding profiles (internally individually sel
 
 The arithmetic profile is slower vs. Zstd, but it uses hundreds of adaptive contexts for additional compression gains: roughly 3%-18% vs. the Zstd profile at the same PSNR. On the flip side, the Zstd mode has higher per-mipmap level header overhead. Currently, for mipmap levels with less than 64 total blocks, the arithmetic profile is always selected.
 
-The primary controllable rate-distortion tradeoff available in XUASTC mode is Weight Grid DCT, although windowed RDO is also available for relatively minor gains independent of DCT. Weight Grid DCT and lossy supercompression are orthogonal features, i.e. each can be enabled or disabled relative to the other. Alternatively both can be disabled, leaving just entropy coding on top of ASTC (i.e. leaving just purely lossless supercompression applied to the ASTC block configuration and endpoint/weight data).
+The primary controllable rate-distortion tradeoff available in XUASTC mode is Weight Grid DCT, although windowed RDO is also available for relatively minor gains independent of DCT. Weight Grid DCT and windowed RDO are orthogonal features, i.e. each can be enabled or disabled relative to the other. Alternatively both can be disabled, leaving just entropy coding on top of ASTC (i.e. leaving just purely lossless supercompression applied to the ASTC block configuration and endpoint/weight data).
 
 In XUASTC mode if the unified `-quality X` option is used, windowed RDO mode is always forced enabled if the quality factor is less than 100. At level 100 windowed RDO mode will be disabled. If low-level (non-unified) codec options are used windowed RDO mode defaults to disabled.
 
