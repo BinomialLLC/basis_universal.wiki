@@ -231,7 +231,7 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
  
 ### Experimental Settings
 
-- `-xuastc_blurring`: Also consider several pre-Gaussian blurred latent candidates of each input block during compression. Very slow, but higher quality. Not well tested and currently very experimental.
+- `-xuastc_blurring`: Also consider several pre-Gaussian blurred latent candidates of each input block during compression. Very slow, but higher quality. Not well tested and currently experimental. (By not *that* experimental: Our ASTC/UASTC HDR 6x6 encoder uses this technique by default on the very hardest blocks.)
 
 ### Basic Codec Testing
 
