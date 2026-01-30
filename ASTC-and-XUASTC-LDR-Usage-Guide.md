@@ -23,7 +23,7 @@ Quick Start
 `basisu -xuastc_ldr_6x6 -quality 90 -effort 3 input.png`  
 `basisu -xuastc_ldr_8x6 -quality 75 -effort 5 input.png`
 
-- For bandwidth-critical scenarios:  
+- To save more bandwidth:
 `basisu -xuastc_arith -xuastc_ldr_8x8 -quality 60 -effort 7 input.png`
 
 - For tangent space RGB normal maps:  
