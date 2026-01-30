@@ -51,7 +51,7 @@ Internally the same compressor is used to support both ASTC LDR and XUASTC LDR, 
 
 Both ASTC and XUASTC textures (in any block size) can be transcoded to any other supported LDR texture format (i.e. BC1-7, ETC1, PVRTC1, etc.) or plain raster images (RGBA32 etc.). Adaptive deblocking is supported, and enabled by default, on the larger block sizes (beyond 8x6) when transcoding to other LDR formats or images. Adaptive deblocking can be either fully disabled, or enabled on all block sizes, using transcoder flags. For extra performance, solid color and one subset XUASTC blocks are by default transcoded directly to BC7 blocks at 4x4, 6x6, and 8x6 XUASTC block sizes, which can also be disabled using transcoder flags. Additionally, transcoder flags can enable slightly higher quality but slower non-analytical transcoding to BC7.
 
-Note `basisu` command line tool options typically directly correspond to individual C/C++ library compressor setting member variables, or Javascript/Python API parameters.
+Typically, `basisu` command line tool options directly correspond to individual C/C++ library compressor setting member variables, or JavaScript/Python API parameters.
 
 Both transcoders have been extensively fuzzed. **Importantly, the ASTC transcoder is NOT limited to the XUASTC subset, i.e. it can handle ANY valid, standard ASTC blocks, including ones emitted by other ASTC compressors.**
 
@@ -280,7 +280,7 @@ The ASTC LDR transcoder (which fully supports the entire ASTC format, not just t
 
 These bit flags are passed into the `decode_flags` parameter of the C++ transcoding APIs: see `ktx2_transcoder::transcode_image_level()`, or `basisu_transcoder::transcode_image_level()`, or `basisu::transcoder::transcode_slice()`. 
 
-These same decode flags are also available to Javascript users: see `transcode_uastc_image2()` or `transcode_uastc_image()` in [webgl/transcoder/basis_wrappers.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/transcoder/basis_wrappers.cpp).
+These same decode flags are also available to JavaScript users: see `transcode_uastc_image2()` or `transcode_uastc_image()` in [webgl/transcoder/basis_wrappers.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/transcoder/basis_wrappers.cpp).
 
 They are also available via the pure C API: See the `bt_ktx2_transcode_image_level()` function in [encoder/basisu_wasm_transcoder_api.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h), parameter `decode_flags`.
 
@@ -289,7 +289,7 @@ They are also available via the pure C API: See the `bt_ktx2_transcode_image_lev
 Advanced Low-Level Compressor and Transcoder Usage
 --------------------------------------------------
 
-These are undocumented and "unofficial" API's, but they are available to advanced users who want (or need) to bypass all .ktx2/.basis logic entirely and do their own thing:
+These are undocumented and "unofficial" APIs, but they are available to advanced users who want (or need) to bypass all .ktx2/.basis logic entirely and do their own thing:
 
 The low-level ASTC/XUASTC compressor's definitions are located in [encoder/basisu_astc_ldr_encode.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_astc_ldr_encode.h). `struct basisu::astc_ldr::astc_ldr_encode_config` handles compressor configuration, `basisu::astc_ldr::compress_image()` compresses to XUASTC/ASTC. Most of the parameters are the same ones passed into the high-level compressor API or command line tool.
 
