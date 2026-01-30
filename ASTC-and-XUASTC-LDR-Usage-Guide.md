@@ -221,7 +221,7 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
  
 ### Experimental Settings
 
-- `-xuastc_blurring`: Add pre-blurred block candidates to the XUASTC latent space during compression. Very slow compression but higher quality. Not well tested and currently very experimental.
+- `-xuastc_blurring`: Also consider several pre-Gaussian blurred candidates of each input block during compression. Very slow, but higher quality. Not well tested and currently very experimental.
 
 ### Basic Codec Testing
 
