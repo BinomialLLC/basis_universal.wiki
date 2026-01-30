@@ -46,6 +46,8 @@ Quick Start
 
 `basisu input.ktx2`
 
+Tools like [ARM's astcenc](https://github.com/ARM-software/astc-encoder), [RenderDoc](https://renderdoc.org/), [AMD Compressonator](https://gpuopen.com/compressonator/), [DirectX Texture Tools](https://github.com/microsoft/DirectXTex) etc. can be used to convert or view the resulting .astc/.dds/.ktx files. Under Windows 11 .DDS files can be previewed in Windows Explorer, and OSX Finder also supports viewing .astc files. Unpacking also outputs .PNG files using the basisu library's built-in reference decoders.
+
 Add `-stats` and `-debug` to see output statistics and debug/development information.
 
 System Summary
