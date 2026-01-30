@@ -40,11 +40,11 @@ You can use any of the [14 ASTC block sizes](https://github.com/BinomialLLC/basi
 
 - For lossless supercompression of XUASTC using arithmetic coding, i.e. no weight grid DCT or windowed RDO, just pure lossless ASTC latent compression using context-based arithmetic coding:
 
-`basisu -xuastc_arith -xuastc_ldr_4x4 -effort 6 input.png`
+`basisu -xuastc_arith -xuastc_ldr_4x4 input.png`
 
 - For fastest transcoding, or full compatibility with standard ASTC, use plain ASTC with windowed RDO (which is optional):
 
-`basisu -astc_ldr_4x4 -effort 5 -xy -ls_thresh_psnr 5 -ls_thresh_edge_psnr 2.5 input.png`
+`basisu -astc_ldr_4x4 -xy -ls_thresh_psnr 5 -ls_thresh_edge_psnr 2.5 input.png`
 
 - To unpack .KTX2 to individual .ASTC, .PNG, .DDS, .KTX, etc. files:
 
