@@ -181,7 +181,7 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
 C++ Encoder Parameters
 ----------------------
 
-The following `struct basis_compressor_params` members (in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h)) directly control ASTC/XUASTC specific options:
+The following `struct basis_compressor_params` members in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h) directly control ASTC/XUASTC specific options:
 
 ### Format and Block Size - Unified Options
 
