@@ -7,7 +7,7 @@ Table of Contents
 - [Available Supercompression Features](#available-supercompression-features)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
-- [C++ API Parameters](#c-encoder-parameters)
+- [C++ Encoder API Parameters](#c-encoder-parameters)
 - [Transcoder Decode Flags](#transcoder-decode-flags)
 - [Advanced Low-Level Compressor and Transcoder Usage](#advanced-low-level-compressor-and-transcoder-usage)
 
