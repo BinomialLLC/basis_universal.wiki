@@ -17,6 +17,8 @@ Table of Contents
 Quick Start
 -----------
 
+See the project's [README](https://github.com/BinomialLLC/basis_universal/) for information on how to either compile the `basisu` command line tool, or you can use our precompiled platform independent .WASM executables (checked into the repository in the `bin` directory) with a WASM runtime such as [Wasmtime](https://wasmtime.dev/). Alternatively most codec options and basic .KTX2 viewing are supported in our [WebGL KTX2 encoder testbed](https://subquantumtech.com/xu/ktx2_encode_test/).
+
 - For near-lossless quality -- add `-effort 9` for even higher quality, but slower:
 
 `basisu -xuastc_ldr_4x4 input.png`
