@@ -13,6 +13,25 @@ Table of Contents
 
 ---
 
+Quick Start
+-----------
+
+For near-lossless quality (add `-effort 9` for even higher quality, but slower):
+`basisu -xuastc_ldr_4x4 input.png`
+
+For high-quality photographic content:
+`basisu -xuastc_ldr_6x6 -quality 90 -effort 3 input.png`
+`basisu -xuastc_ldr_8x6 -quality 75 -effort 5 input.png`
+
+For bandwidth-critical scenarios:
+`basisu -xuastc_arith -xuastc_ldr_8x8 -quality 60 -effort 7 input.png`
+
+For tangent space RGB normal maps:
+`basisu -linear -xuastc_ldr_4x4 -effort 6 -quality 90 input.png`
+
+To unpack .KTX2 to individual .ASTC, .PNG, .DDS, .KTX, etc. files:
+`basisu input.ktx2`
+
 System Summary
 --------------
 
