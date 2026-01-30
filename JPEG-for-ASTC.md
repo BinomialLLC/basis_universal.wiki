@@ -118,7 +118,7 @@ The output is constrained to the line segment between two endpoint colors. Even 
 
 JPEG treats all 64 pixels in an 8×8 block uniformly. If an edge crosses the block, the DCT must represent it with coefficients-which then ring when quantized.
 
-XUASTC supports up to 1,024 partition patterns for 2-subset blocks and another 1,024 for 3-subset blocks. Each partition assigns texels to different endpoint pairs. **Crucially, the encoder can select a partition pattern that aligns with image edges**, representing the discontinuity as a **boundary between partitions** rather than as variation in the weight grid.
+XUASTC supports up to 1,024 partition patterns for 2-subset blocks and another 1,024 for 3-subset blocks. (It's a bit less than 1,024 unique patterns in practice, because of duplicates.) Each partition assigns texels to different endpoint pairs. **Crucially, the encoder can select a partition pattern that aligns with image edges**, representing the discontinuity as a **boundary between partitions** rather than as variation in the weight grid.
 
 **This means sharp edges can be absorbed by the block's structural configuration, not encoded as high-frequency weight variation that could ring. The edge becomes a parameter choice, not a signal reconstruction problem.**
 
