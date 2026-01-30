@@ -8,6 +8,7 @@ Table of Contents
 - [Available Supercompression Features](#available-supercompression-features)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
+- [C++ API Parameters](#c-encoder-parameters)
 
 System Summary
 --------------
@@ -176,4 +177,42 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
 ### Experimental Settings
 
 - `-xuastc_blurring`: Add pre-blurred block candidates to the XUASTC latent space during compression. Very slow compression but higher quality. Not well tested and currently experimental.
+
+C++ Encoder Parameters
+----------------------
+
+The following `struct basis_compressor_params` members (in encoder/basisu_comp.h) directly control ASTC/XUASTC specific options:
+
+### Format and Block Size - Unified Options
+
+Call `set_format_mode_and_quality_effort()` with `basist::basis_tex_format::cASTC_LDR_4x4` etc. or `basist::basis_tex_format::cXUASTC_LDR_4x4` etc. to enable ASTC LDR or XUASTC LDR mode. The `quality` and `effort` parameters control the encoder's unified quality and effort parameters. In XUASTC mode the weight grid DCT and windowed RDO mode will be automatically enabled if the quality level is less than 100.
+
+This is the recommended API to control the mode, quality and effort levels.
+
+### Format and Block Size - Lower Level Control
+
+Call `set_format_mode()` to set the mode only, and then manually set the `m_quality_level` and `m_xuastc_ldr_effort_level` members. Alternatively, call `set_format_mode_and_effort()` to set the mode and effort level in a single call, then manually set `m_quality_level`.
+
+Enable Weight Grid DCT by setting `m_xuastc_ldr_use_dct` to true. The quality level must be less than 100 to fully enable weight grid DCT.
+
+Enable windowed RDO mode by setting `m_xuastc_ldr_use_lossy_supercompression` to true.
+
+### Profile Control
+
+- `m_xuastc_ldr_syntax` sets the profile: `basist::astc_ldr_t::xuastc_ldr_syntax::cFullZstd`, etc. See transcoder/basisu_transcoder_internal.h.
+
+### Latent Space Control
+- `m_xuastc_ldr_force_disable_subsets` disables 2/3 subset usage.
+- `m_xuastc_ldr_force_disable_rgb_dual_plane` disables dual plane usage.
+
+### RGBA Channel Weights
+
+- `m_xuastc_ldr_channel_weights[4]` controls the encoder's RGBA channel weights.
+
+### Windowed RDO Control
+
+- `m_xuastc_ldr_use_lossy_supercompression`: Enables or disables windowed RDO. Currently ignored in XUASTC mode if unified quality settings are used.
+- `m_ls_min_psnr` and `m_ls_min_alpha_psnr`: Blocks below these PSNR's won't be modified by windowed RDO
+
+
 
