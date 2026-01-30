@@ -20,12 +20,12 @@ Here are the [Release Notes](Release-Notes).
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
 - [UASTC HDR 6x6 Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC)
+- [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide)
 
 ## References, How To's
 
 - [Legal/IP/License Information](Legal-IP-License-Information)
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
-- [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide)
 - [UASTC Implementation Details](UASTC-implementation-details)
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
 - [Transcoder Debugging](Transcoder-Debugging)
