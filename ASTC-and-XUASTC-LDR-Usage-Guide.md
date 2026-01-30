@@ -2,7 +2,7 @@ Table of Contents
 -----------------
 
 - [Quick Start](#quick-start)
-- [System Summary](#system-summary)
+- [Intro](#intro)
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Modes](#available-supercompression-modes)
