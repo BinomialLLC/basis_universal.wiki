@@ -2,6 +2,7 @@
 
 Table of Contents
 -----------------
+
 - [System Summary](#system-summary)
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
@@ -9,6 +10,8 @@ Table of Contents
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ API Parameters](#c-encoder-parameters)
+
+---
 
 System Summary
 --------------
@@ -177,6 +180,8 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
 ### Experimental Settings
 
 - `-xuastc_blurring`: Add pre-blurred block candidates to the XUASTC latent space during compression. Very slow compression but higher quality. Not well tested and currently experimental.
+
+---
 
 C++ Encoder Parameters
 ----------------------
