@@ -33,7 +33,7 @@ Quick Start
 
 `basisu -astc_ldr_4x4 -effort 5 -xy -ls_thresh_psnr 5 -ls_thresh_edge_psnr 2.5 input.png`
 
-To unpack .KTX2 to individual .ASTC, .PNG, .DDS, .KTX, etc. files:  
+- To unpack .KTX2 to individual .ASTC, .PNG, .DDS, .KTX, etc. files:  
 `basisu input.ktx2`
 
 System Summary
