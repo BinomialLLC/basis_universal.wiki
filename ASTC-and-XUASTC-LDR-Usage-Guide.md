@@ -314,3 +314,5 @@ The low-level ASTC/XUASTC compressor's definitions are located in [encoder/basis
 The compressor function returns the compressed data in a dynamic byte array, along with a 2D array of logical ASTC blocks, which can be easily packed to physical (standard 128-bit) ASTC blocks using helpers in [transcoder/astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h). See function `astc_helpers::pack_astc_block()`.
 
 **Low-level ASTC/XUASTC transcoding is entirely file format independent.** See `basist::basisu_lowlevel_xuastc_ldr_transcoder` in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
+
+For even lower level XUASTC only decompression to logical ASTC blocks using callbacks, see the `xuastc_ldr_decompress_image()` function.
