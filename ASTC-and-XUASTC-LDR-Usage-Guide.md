@@ -63,6 +63,8 @@ Internally the same compressor and transcoders are used to support both ASTC LDR
 
 **Both ASTC and XUASTC images and textures (*in any block size*) can be transcoded to any other supported LDR texture format (i.e. BC1-7, ETC1, PVRTC1, etc.) or plain raster images (RGBA32 etc.).** Adaptive deblocking is supported, and enabled by default, on the larger block sizes (beyond 8x6) when transcoding to other LDR formats or images. Adaptive deblocking can be either fully disabled, or enabled on all block sizes, using transcoder flags. For extra performance, solid color and one subset XUASTC blocks are by default transcoded directly to BC7 blocks at 4x4, 6x6, and 8x6 block sizes, which can also be disabled using transcoder flags. Additionally, transcoder flags can enable slightly higher quality but slower non-analytical transcoding to BC7.
 
+When adaptive deblocking is used on textures using the large XUASTC block sizes, each mipmap level is decompressed into memory temporarily, deblocked, and then packed to the output format using real-time encoders such as bc7f, etc1f, etc. (It's possible to stream the deblocking pass into a pipeline to minimize the memory consumption, at greater complexity.) If this temporary memory consumption isn't acceptable, you can disable deblocking completely (see the [transcoder flags](#transcoder-decode-flags)).
+
 Typically, `basisu` command line tool options directly correspond to individual C/C++ library compressor setting member variables, or JavaScript/Python API parameters.
 
 Both transcoders have been extensively fuzzed. **Importantly, the ASTC transcoder is NOT limited to the XUASTC subset, i.e. it can handle ANY valid, standard ASTC blocks, including ones emitted by other ASTC compressors.**
