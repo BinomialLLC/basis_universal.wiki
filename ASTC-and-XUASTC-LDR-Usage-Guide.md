@@ -10,6 +10,7 @@ Table of Contents
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ API Parameters](#c-encoder-parameters)
+- [Transcoder Decode Flags](#transcoder-decode-flags)
 
 ---
 
