@@ -216,7 +216,9 @@ Enable windowed RDO mode by setting `m_xuastc_ldr_use_lossy_supercompression` to
 
 ### Profile Control
 
-- `m_xuastc_ldr_syntax` sets the profile: `basist::astc_ldr_t::xuastc_ldr_syntax::cFullZstd`, etc. See [transcoder/basisu_transcoder_internal.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder_internal.h).
+- `m_xuastc_ldr_syntax` sets the profile: `basist::astc_ldr_t::xuastc_ldr_syntax::cFullZstd`, etc. See [transcoder/basisu_transcoder_internal.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder_internal.h). 
+
+The default profile is Zstd, except for mipmaps with less than 64 blocks, which always use the arithmetic profile.
 
 ### Latent Space Control
 
