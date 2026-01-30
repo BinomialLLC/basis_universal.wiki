@@ -315,4 +315,6 @@ The compressor function returns the compressed data in a dynamic byte array, alo
 
 **Low-level ASTC/XUASTC transcoding is entirely file format independent.** See `basist::basisu_lowlevel_xuastc_ldr_transcoder` in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
-For even lower level XUASTC only decompression to logical ASTC blocks using callbacks, see the `xuastc_ldr_decompress_image()` function.
+For even lower level XUASTC-only decompression to logical ASTC blocks using a simple callback API, see the `xuastc_ldr_decompress_image()` function.
+
+Note we may change these functions at any time, but odds are they'll remain fairly stable even as new codecs are added to the system.
