@@ -253,7 +253,7 @@ Some sections, after decoding, have multiple packed values stored within in each
 
 # Zstd Profile Details
 
-The Zstd profile starts with the 85 byte little endian header `xuastc_ldr_full_zstd_header`. The first byte (m_flags) is also the syntax byte, documented above. The rest of the values in this header indicate the sizes in bytes of each each section of data, most of which are Zstd compressed. There are up to 20 sections of section data stored directly after this header:
+The Zstd profile starts with the 85 byte little endian header `xuastc_ldr_full_zstd_header`. The first byte (`m_flags`) is also the syntax byte, documented above. The rest of the values in this header indicate the sizes in bytes of each each section of data, most of which are Zstd compressed. There are up to 20 sections of section data stored directly after this header:
 
 ```
 #pragma pack(push, 1)
