@@ -252,12 +252,12 @@ The default profile is Zstd, except for mipmaps with less than 64 blocks, which 
 
 ### Latent Space Control
 
-- `m_xuastc_ldr_force_disable_subsets` disables 2/3 subset usage.
-- `m_xuastc_ldr_force_disable_rgb_dual_plane` disables dual plane usage.
+- `m_xuastc_ldr_force_disable_subsets`: disables 2/3 subset usage.
+- `m_xuastc_ldr_force_disable_rgb_dual_plane`: disables dual plane usage.
 
 ### RGBA Channel Weights
 
-- `m_xuastc_ldr_channel_weights[4]` controls the encoder's RGBA channel weights.
+- `m_xuastc_ldr_channel_weights[4]`: controls the encoder's RGBA channel weights.
 
 ### Windowed RDO Control
 
