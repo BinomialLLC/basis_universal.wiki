@@ -1,4 +1,4 @@
-This document describes an essential and intricate function used during [XUASTC LDR](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction) transcoding, `convert_endpoints_across_cems()`, and the helper functions it calls, and includes a pseudo-code implementation of each.
+This document describes an essential and intricate function used during [XUASTC LDR](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction) transcoding, `convert_endpoints_across_cems()`, and the helper functions it calls, and includes a pseudo-code implementation of each. (This is actually a small but essential piece of Binomial's analytical ASTC encoder.)
 
 # Overview of Endpoint Conversion
 
