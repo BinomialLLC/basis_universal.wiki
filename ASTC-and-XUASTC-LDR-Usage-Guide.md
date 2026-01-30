@@ -260,6 +260,6 @@ These are undocumented and "unofficial" API's, but they are available to advance
 
 The low-level ASTC/XUASTC compressor's definitions are located in [encoder/basisu_astc_ldr_encode.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_astc_ldr_encode.h). `struct basisu::astc_ldr::astc_ldr_encode_config` handles compressor configuration, `basisu::astc_ldr::compress_image()` compresses to XUASTC/ASTC. Most of the parameters are the same ones passed into the high-level compressor API or command line tool.
 
-The compressor function returns the compressed data in a dynamic byte array, along with a 2D array of logical ASTC blocks, which can be easily packed to physical (standard 128-bit) ASTC blocks using helpers in [transcoder/astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h).
+The compressor function returns the compressed data in a dynamic byte array, along with a 2D array of logical ASTC blocks, which can be easily packed to physical (standard 128-bit) ASTC blocks using helpers in [transcoder/astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h). See function `astc_helpers::pack_astc_block()`.
 
 Low-level ASTC/XUASTC transcoding is entirely file format independent. See class `basist::basisu_lowlevel_xuastc_ldr_transcoder` in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h). 
