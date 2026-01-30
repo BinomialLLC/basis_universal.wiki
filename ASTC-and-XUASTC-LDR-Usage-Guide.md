@@ -149,13 +149,13 @@ All ASTC/XUASTC Related Command Line Options
 
 ### Codec Mode and Block Size Setting
 
-- `-ldr_4x4-12x12` or `-astc_ldr_4x4-12x12`
+- `-ldr_4x4 - 12x12` or `-astc_ldr_4x4 - 12x12`
 
-Enables ASTC LDR 4x4 - 12x12 mode.
+Enables ASTC LDR 4x4 - 12x12 mode. The block size must be one of the 14 standard ASTC block sizes.
 
-- `-ldr_4x4i-12x12` or `-xuastc_ldr_4x4-12x12`
+- `-ldr_4x4i - 12x12` or `-xuastc_ldr_4x4 - 12x12`
 
-Enables XUASTC LDR 4x4 - 12x12 mode.
+Enables XUASTC LDR 4x4 - 12x12 mode. The block size must be one of the 14 standard ASTC block sizes.
 
 - `-quality X`: The primary unified "quality" option (XUASTC only)
 
@@ -222,6 +222,10 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
 ### Experimental Settings
 
 - `-xuastc_blurring`: Add pre-blurred block candidates to the XUASTC latent space during compression. Very slow compression but higher quality. Not well tested and currently very experimental.
+
+### Basic Codec Testing
+
+- `-test_xuastc`: Performs a basic test of the encoder and transcoder. Run in the repo's `bin` subdirectory. Uses test .PNG files from the `test_files` subdirectory.
 
 ---
 
