@@ -152,7 +152,7 @@ if use_dct:
 if block_used_dct:
 
     # Determine how many DC-level symbols exist for this block's weight ISE range
-    num_dc_levels = grid_weight_dct.get_num_weight_dc_levels(log_blk.weight_ise_range)
+    num_dc_levels = get_num_weight_dc_levels(log_blk.weight_ise_range)
     syms.num_dc_levels = num_dc_levels
 
     # Each ASTC block may have 1 or 2 interpolation planes
