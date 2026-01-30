@@ -225,7 +225,7 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
 
 ### Basic Codec Testing
 
-- `-test_xuastc`: Performs a basic test of the encoder and transcoder. Run in the repo's `bin` subdirectory. Uses test .PNG files from the `test_files` subdirectory.
+- `-test_xuastc_ldr`: Performs a basic test of the encoder and transcoder. Run in the repo's `bin` subdirectory. Uses test .PNG files from the `test_files` subdirectory.
 
 ---
 
