@@ -53,7 +53,7 @@ Add `-stats` and `-debug` to see output statistics and debug/development informa
 Intro
 -----
 
-Low-level details on the XUASTC LDR format are [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR). ASTC is already [very well documented](https://developer.nvidia.com/astc-texture-compression-for-game-assets) all across the web.
+Low-level details on the XUASTC LDR format are [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR). ASTC is [very well documented](https://developer.nvidia.com/astc-texture-compression-for-game-assets) all across the web.
 
 Internally the same compressor and transcoders are used to support both ASTC LDR and XUASTC LDR, so there is overlap between the options, capabilities, and transcoding flags in each mode. In ASTC mode our compressor internally compresses to the XUASTC format and then outputs plain ASTC blocks.
 
