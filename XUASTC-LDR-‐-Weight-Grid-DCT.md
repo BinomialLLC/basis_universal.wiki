@@ -130,6 +130,14 @@ This logic occurs inside the main block-decoding loop of the Full Zstd profile,
 after reading `mode_byte` and verifying the global `use_dct` flag.
 
 ```pseudo
+uint32_t get_num_weight_dc_levels(uint32_t weight_ise_range)
+{
+    float scaled_weight_coding_scale = SCALED_WEIGHT_BASE_CODING_SCALE;
+    if (weight_ise_range <= astc_helpers::BISE_8_LEVELS)
+        scaled_weight_coding_scale = 1.0f / 8.0f;
+
+    return (uint32_t)(64.0f * scaled_weight_coding_scale) + 1;
+}
 
 const DCT_RUN_LEN_EOB_SYM_INDEX = 64;
 const DCT_MEAN_LEVELS0 = 9, DCT_MEAN_LEVELS1 = 33;
