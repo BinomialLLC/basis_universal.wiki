@@ -21,11 +21,9 @@ Internally the same compressor is used to support both ASTC LDR and XUASTC LDR, 
 
 Both ASTC and XUASTC textures can be transcoded to any other supported LDR texture format (i.e. BC1-7, ETC1, PVRTC1, etc.) or plain raster images (RGBA32 etc.). Adaptive deblocking is supported, and enabled by default, on the larger block sizes (beyond 8x6) when transcoding to other LDR formats or images. Adaptive deblocking can be either fully disabled, or enabled on all block sizes, using transcoder flags. For extra performance, solid color and one subset XUASTC blocks are by default transcoded directly to BC7 blocks at 4x4, 6x6, and 8x6 XUASTC block sizes, which can also be disabled using transcoder flags. Additionally, transcoder flags can enable slightly higher quality but slower non-analytical transcoding to BC7.
 
-The `basisu` command line tool options almost always directly correspond to individual C or C++ library API parameters, so the same options are available when directly calling the compression API's.
+Note `basisu` command line tool options typically directly correspond to individual C/C++ library compressor setting member variables or Javascript or Python API parameters.
 
-Both transcoders have been extensively fuzzed.
-
-**Importantly, the ASTC transcoder is NOT limited to the XUASTC subset, i.e. it can handle ANY valid, standard ASTC blocks.**
+Both transcoders have been extensively fuzzed. **Importantly, the ASTC transcoder is NOT limited to the XUASTC subset, i.e. it can handle ANY valid, standard ASTC blocks, including ones emitted by other ASTC compressors.**
 
 ASTC Features Supported
 -----------------------
@@ -63,7 +61,7 @@ The system supports two primary forms of lossless or lossy supercompression, or 
 
 XUASTC has several built-in entropy coding profiles (internally individually selected for each mipmap level): full Zstd, full arithmetic, or a hybrid mixture of the two profiles. 
 
-Arithmetic profile is slower vs. Zstd, but it uses hundreds of adaptive contexts for additional compression gains: roughly 3%-18% vs. Zstd at the same quality. On the flip side, the Zstd mode has higher per-mipmap level header overhead. Currently, for mipmap levels with less than 64 total blocks, the arithmetic profile is always selected.
+The arithmetic profile is slower vs. Zstd, but it uses hundreds of adaptive contexts for additional compression gains: roughly 3%-18% vs. the Zstd profile at the same PSNR. On the flip side, the Zstd mode has higher per-mipmap level header overhead. Currently, for mipmap levels with less than 64 total blocks, the arithmetic profile is always selected.
 
 The primary controllable rate-distortion tradeoff available in XUASTC mode is Weight Grid DCT, although windowed RDO is also available for relatively minor gains independent of DCT. Weight Grid DCT and lossy supercompression are orthogonal features, i.e. each can be enabled or disabled relative to the other. Alternatively both can be disabled, leaving just entropy coding on top of ASTC (i.e. leaving just purely lossless supercompression applied to the ASTC block configuration and endpoint/weight data).
 
@@ -73,7 +71,7 @@ The XUASTC transcoder, at specific ASTC block sizes 4x4, 6x6 and 8x6, supports f
 
 ### RDO ASTC Mode
 
-The KTX2 file format (but NOT the .basis file format) standard supports additional optional lossless Zstd supercompression applied on top of the raw ASTC block texture data.
+The KTX2 file format standard (but not the .basis file format) supports additional, but optional, lossless Zstd supercompression applied on top of the raw ASTC block texture data.
 
 The primary rate-distortion tradeoff available in this mode is optional windowed RDO or "lossy supercompression", which is controlled via the PSNR window size settings: `-ls_min_psnr X` etc. In windowed RDO mode the compressor will reuse nearby ASTC configurations if doing so wouldn't drop the block's PSNR too much (where "too much" is controllable by the user). 
 
@@ -81,7 +79,7 @@ In ASTC mode, by default windowed RDO is disabled.
 
 This codec ignores the unified DCT quality setting (`-quality X`).
 
-In ASTC mode the transcoder always use pixel-wise recompression using the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders), i.e. direct BC7 transcoding is not currently supported.
+In ASTC mode the transcoder always uses pixel-wise recompression using the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders), i.e. direct BC7 transcoding is not currently supported.
 
 Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding, not ASTC RDO+LZ which was a lower priority (but is fully supported with some lower level codec options such as `-ls_min_psnr X` etc.).
 
@@ -183,7 +181,7 @@ Currently, in XUASTC mode, if the unified `-quality X` option is used this optio
 ### Windowed RDO Settings
 
 - `-ls_min_psnr X`: If an RGB block's PSNR is below this value, no changes can be made. Default is 35 dB.
-- `-ls_min_alpha_psnr X: If an RGBA block's PSNR is below this value, no changes can be made. Default is 38 dB.
+- `-ls_min_alpha_psnr X`: If an RGBA block's PSNR is below this value, no changes can be made. Default is 38 dB.
 - `-ls_thresh_psnr X`: Allow the non-edge RGB block's PSNR to fall at most by X dB. Default is 1.5 dB.
 - `-ls_thresh_alpha_psnr X`: Allow the non-edge RGBA block's PSNR to fall at most by X dB. Default is .75 dB.
 - `-ls_thresh_edge_psnr X`: Allow the edge RGB block's PSNR to fall at most by X dB. Default is 1.0 dB.
@@ -232,7 +230,7 @@ The default profile is Zstd, except for mipmaps with less than 64 blocks, which 
 ### Windowed RDO Control
 
 - `m_xuastc_ldr_use_lossy_supercompression`: Enables or disables windowed RDO. Currently ignored in XUASTC mode if unified quality settings are used.
-- `m_ls_min_psnr` and `m_ls_min_alpha_psnr`: Blocks below these PSNR's won't be modified by windowed RDO
+- `m_ls_min_psnr` and `m_ls_min_alpha_psnr`: Blocks below these PSNRs won't be modified by windowed RDO
 
 ---
 
@@ -248,7 +246,7 @@ The ASTC LDR transcoder (which fully supports the entire ASTC format, not just t
 - `cDecodeFlagsForceDeblockFiltering`: Always use deblock filter, even on small/medium block sizes (by default only large block sizes are deblocked).
 - `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding`: Disable direct XUASTC->BC7 block transcoding (slightly higher quality, but slower)
 
-These bit flags are passed into the `decode_flags` parameter of the C++ transcoding API's: see `ktx2_transcoder::transcode_image_level()`, or `basisu_transcoder::transcode_image_level()`, or `basisu::transcoder::transcode_slice()`. 
+These bit flags are passed into the `decode_flags` parameter of the C++ transcoding APIs: see `ktx2_transcoder::transcode_image_level()`, or `basisu_transcoder::transcode_image_level()`, or `basisu::transcoder::transcode_slice()`. 
 
 These same decode flags are also available to Javascript users: see `transcode_uastc_image2()` or `transcode_uastc_image()` in [webgl/transcoder/basis_wrappers.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/transcoder/basis_wrappers.cpp).
 
