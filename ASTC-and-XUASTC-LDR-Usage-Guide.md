@@ -1,5 +1,3 @@
-*[under construction]*
-
 Table of Contents
 -----------------
 
