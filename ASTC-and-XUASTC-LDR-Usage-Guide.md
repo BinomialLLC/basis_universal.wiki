@@ -121,7 +121,7 @@ The XUASTC transcoder, at specific block sizes 4x4, 6x6 and 8x6, supports faster
 
 The KTX2 file format standard (but not the .basis file format) supports additional, but optional, lossless Zstd supercompression applied on top of the raw ASTC block texture data. Our encoder is capable of trading off quality for increased LZ compression efficiency in a perceptually unstructured way.
 
-The primary rate-distortion tradeoff available in this mode is optional windowed RDO or "lossy supercompression", which is controlled via the PSNR window size settings: `-ls_min_psnr X` etc. In windowed RDO mode the compressor will reuse nearby ASTC configurations if doing so wouldn't drop the block's PSNR too much (where "too much" is controllable by the user). 
+The primary rate-distortion tradeoff available in this mode is optional windowed RDO or "lossy supercompression" (enabled via `-xy`), which is controlled via the PSNR window size settings: `-ls_min_psnr X` etc. In windowed RDO mode the compressor will reuse nearby ASTC configurations if doing so wouldn't drop the block's PSNR too much (where "too much" is controllable by the user). 
 
 In ASTC mode, by default windowed RDO is disabled unless the `-xy` command line parameter is used to enable it.
 
