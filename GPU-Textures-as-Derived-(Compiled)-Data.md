@@ -49,7 +49,7 @@ The shift toward treating textures as derived data is driven by changing conditi
 - Network bandwidth, download size, and patch size increasingly dominate user experience and cost.
 - Local compute capacity and storage bandwidth have grown substantially.
 - One-time transcoding work can be amortized through caching.
-- Recent advances in transform-domain GPU texture compression, resulting in very low bitrates: 0.3-3.5 bpp, typically 0.75-2.5 bpp.
+- Recent advances in transform-domain GPU texture compression enable very low bitrates: approximately 0.3–3.5 bpp, with typical results in the 0.75–2.5 bpp range. (Compared to ~4 bpp with older RDO "byte twiddling" approaches.)
 
 This makes it practical to ship smaller, more flexible intermediate texture representations and synthesize GPU-specific formats locally, using the same principles already applied to shader compilation.
 
