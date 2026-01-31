@@ -311,7 +311,7 @@ The ASTC LDR transcoder (which fully supports the entire ASTC format, not just t
 
 - `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats`: Transcode the alpha channel to the output instead of RGB.
 - `cDecodeFlagsHighQuality`: Prefer higher quality real-time block encoders. For BC7F, this disables fully analytical mode. Also disables direct BC7 transcoding (which is individually disabled via the `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding` flag).
-- `cDecodeFlagsNoDeblockFiltering`: Disable all adaptive deblocking (faster, less temporary memory)
+- `cDecodeFlagsNoDeblockFiltering`: Disable all adaptive deblocking (faster, less temporary memory on large block sizes when transcoding to other formats/raw pixels)
 - `cDecodeFlagsStrongerDeblockFiltering`: Use stronger deblocking filter coefficients
 - `cDecodeFlagsForceDeblockFiltering`: Always use deblock filter, even on small/medium block sizes (by default only large block sizes are deblocked).
 - `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding`: Disable direct XUASTC->BC7 block transcoding (slightly higher quality, but slower)
