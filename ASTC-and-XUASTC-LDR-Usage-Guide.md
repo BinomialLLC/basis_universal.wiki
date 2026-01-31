@@ -201,7 +201,7 @@ Currently, if a mipmap level has less than 64 blocks it always uses the arithmet
 
 ### Linear vs. sRGB ASTC Sampling
 
-The XUASTC/ASTC encoder's internal distortion estimates and error metrics themselves are purely plain SSE/MSE (i.e. independent of linear vs. sRGB), but these options impact how the encoder's analysis by synthesis stages decompress candidate ASTC blocks to texels before computing error:
+The XUASTC/ASTC encoder's internal distortion estimates and error metrics themselves are purely plain SSE/MSE (i.e. independent of linear vs. sRGB), but these options impact how the encoder's analysis-by-synthesis (AbS) stages decompress candidate ASTC blocks to texels before computing error:
 
 - `-ts`: Use LDR sRGB ASTC decoding profile - the default. This parameter should match how the developer will decode or sample the ASTC texture data on the GPU. Inverse of `-tl`. Same as `-srgb`.
 
