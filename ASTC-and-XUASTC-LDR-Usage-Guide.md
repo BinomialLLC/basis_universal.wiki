@@ -38,7 +38,7 @@ You can use any of the [14 ASTC block sizes](https://github.com/BinomialLLC/basi
 
 `basisu -linear -xuastc_ldr_4x4 -effort 6 -quality 90 input.png`
 
-- For lossless supercompression of XUASTC using arithmetic coding, i.e. no weight grid DCT or windowed RDO, just pure lossless ASTC latent compression using context-based arithmetic coding:
+- For lossless supercompression of XUASTC using arithmetic coding, i.e. no Weight Grid DCT or windowed RDO, just pure lossless ASTC latent compression using context-based arithmetic coding:
 
 `basisu -xuastc_arith -xuastc_ldr_4x4 input.png`
 
@@ -78,7 +78,7 @@ ASTC Features Supported
 
 At 12x12 block resolution 13,659 total ASTC block configurations are supported in both codec modes (i.e. the [XUASTC latent space](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0)). Our fully analytical ASTC compressor supports all 14 ASTC block sizes between 4x4-12x12, and nearly the entire ASTC format. 
 
-The system supports all standard ASTC weight grid dimensions including non-square configurations, all standard endpoint/weight BISE quantization levels, eight total L/LA/RGB/RGBA LDR CEMs (Color Endpoint Modes), Base+Offset CEM variants for RGB/RGBA, RGB/RGBA Base+Scale CEMs, optional Blue Contraction endpoint encodings, single or dual planes, and all unique partition patterns for 2-3 subsets at each block size.
+The system supports all standard ASTC Weight Grid dimensions including non-square configurations, all standard endpoint/weight BISE quantization levels, eight total L/LA/RGB/RGBA LDR CEMs (Color Endpoint Modes), Base+Offset CEM variants for RGB/RGBA, RGB/RGBA Base+Scale CEMs, optional Blue Contraction endpoint encodings, single or dual planes, and all unique partition patterns for 2-3 subsets at each block size.
 
 **Notably, Weight Grid DCT is compatible with any XUASTC block configuration: all block sizes, single or dual planes, 1-3 subsets, all partition patterns, all BISE endpoint/weight quantization levels.**
 
@@ -177,7 +177,7 @@ Enables XUASTC LDR 4x4 - 12x12 mode. The block size must be one of the 14 standa
 
 - `-quality X`: The primary unified "quality" option (XUASTC only)
 
-Enable lossy weight grid DCT and sets DCT quality level [1,100]. Higher=better quality, but higher bitrate. Good values to try first are 30-90. Default is no weight grid DCT. 100=no DCT.
+Enable lossy Weight Grid DCT and sets DCT quality level [1,100]. Higher=better quality, but higher bitrate. Good values to try first are 30-90. Default is no Weight Grid DCT. 100=no DCT.
 
 In XUASTC mode, windowed RDO will be automatically enabled if the quality factor is less than 100. Windowed RDO can be disabled using `-xyd`.
 
@@ -189,7 +189,7 @@ Sets the encoder's effort level, which ranges from [0,10]. Higher values=slower 
 
 The higher this setting, the more of the ASTC/XUASTC LDR latent space that will be explored by the encoder. Higher settings are recommended on the larger block sizes for better quality.
 
-Higher effort settings result in noticeably higher quality when weight grid DCT is enabled. Effort 0 sacrifices a significant amount of quality.
+Higher effort settings result in noticeably higher quality when Weight Grid DCT is enabled. Effort 0 sacrifices a significant amount of quality.
 
 - `-xuastc_arith`, `-xuastc_hybrid`, `-xuastc_zstd`: Selects the entropy coding profile, which controls the transcoding speed vs. overall compression ratio tradeoff.
 
@@ -254,7 +254,7 @@ The following `struct basis_compressor_params` members in [encoder/basisu_comp.h
 
 ### Format and Block Size - Unified Options
 
-Call `set_format_mode_and_quality_effort()` with `basist::basis_tex_format::cASTC_LDR_4x4` etc. or `basist::basis_tex_format::cXUASTC_LDR_4x4` etc. to enable ASTC LDR or XUASTC LDR mode. The `quality` and `effort` parameters control the encoder's unified quality and effort parameters. In XUASTC mode the weight grid DCT and windowed RDO mode will be automatically enabled if the quality level is less than 100, or disabled.
+Call `set_format_mode_and_quality_effort()` with `basist::basis_tex_format::cASTC_LDR_4x4` etc. or `basist::basis_tex_format::cXUASTC_LDR_4x4` etc. to enable ASTC LDR or XUASTC LDR mode. The `quality` and `effort` parameters control the encoder's unified quality and effort parameters. In XUASTC mode the Weight Grid DCT and windowed RDO mode will be automatically enabled if the quality level is less than 100, or disabled.
 
 This is the recommended API to control the mode, quality and effort levels.
 
@@ -262,7 +262,7 @@ This is the recommended API to control the mode, quality and effort levels.
 
 Call `set_format_mode()` to set the mode only, and then manually set the `m_quality_level` and `m_xuastc_ldr_effort_level` members. Alternatively, call `set_format_mode_and_effort()` to set the mode and effort level in a single call, then manually set `m_quality_level`.
 
-Enable Weight Grid DCT by setting `m_xuastc_ldr_use_dct` to true. The quality level must be less than 100 to fully enable weight grid DCT.
+Enable Weight Grid DCT by setting `m_xuastc_ldr_use_dct` to true. The quality level must be less than 100 to fully enable Weight Grid DCT.
 
 Enable windowed RDO mode by setting `m_xuastc_ldr_use_lossy_supercompression` to true.
 
