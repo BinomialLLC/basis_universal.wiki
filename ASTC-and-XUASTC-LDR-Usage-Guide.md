@@ -144,6 +144,8 @@ XUASTC only: **Perceptually structured distortion** using ASTC Weight Grid DCT (
 
 At larger block sizes, higher `-effort X` settings are recommended to allow the encoder to explore more of the XUASTC latent space (for higher quality).
 
+The block size and the Weight Grid DCT quality setting, are the primary "quality" knobs available in XUASTC LDR.
+
 ### Bounded/Windowed RDO
 
 *Note: this is sometimes called "lossy supercompression" in the library.*
