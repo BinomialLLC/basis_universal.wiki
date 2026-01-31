@@ -137,7 +137,7 @@ WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
 
 - In **ASTC mode**, **Windowed RDO is enabled by default** in the testbed. *This is the opposite of the basisu command-line tool and C++ API defaults.* You can disable it by unchecking “Bounded/windowed RDO lossy supercompression.”
 
-- In **XUASTC mode**, when the “Use unified quality/effort options” is checked, Windowed RDO is enabled whenever and the quality factor is < 100, otherwise it's always disabled (i.e. the "Bounded/windowed RDO lossy supercompression" checkbox is **ignored**).
+- In **XUASTC mode**, when the “Use unified quality/effort options” is checked, Windowed RDO is enabled whenever and the quality factor is < 100, otherwise it's always disabled with the quality factor is 100 (i.e. the "Bounded/windowed RDO lossy supercompression" checkbox is **ignored**).
 
 **To manually control Windowed RDO in XUASTC mode, uncheck the unified option and toggle Windowed RDO explicitly.** We plan to simplify and better align these defaults in a future update.
 
