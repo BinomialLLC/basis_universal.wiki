@@ -49,7 +49,7 @@ The shift toward treating textures as derived data is driven by changing conditi
 - Network bandwidth, download size, and patch size increasingly dominate user experience and cost.
 - Local compute capacity and storage bandwidth have grown substantially.
 - One-time transcoding work can be amortized through caching.
-- DCT transform-domain GPU texture latent compression is now available at very low bitrates: 0.3-3.5 bpp, typically 0.75-2.5 bpp.
+- Recent advances in transform-domain GPU texture compression, resulting in very low bitrates: 0.3-3.5 bpp, typically 0.75-2.5 bpp.
 
 This makes it practical to ship smaller, more flexible intermediate texture representations and synthesize GPU-specific formats locally, using the same principles already applied to shader compilation.
 
