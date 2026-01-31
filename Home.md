@@ -2,6 +2,9 @@ Most importantly, here's the list of [Sponsors and Supporters](Sponsors-and-Supp
 
 Here are the [Release Notes](Release-Notes).
 
+## Position Papers
+- [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution and transcoding
+
 ## Non-Copyrighted (Public Domain) Open Specifications
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](.basis-File-Format-and-ETC1S-Texture-Video-Specification)
