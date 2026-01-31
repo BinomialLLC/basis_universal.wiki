@@ -99,7 +99,9 @@ The default ASTC/XUASTC transcoder behavior is to adaptively deblock the large b
 Available Supercompression Modes
 --------------------------------
 
-The system supports two primary forms of lossless or lossy supercompression, or compression beyond the standard lossy ASTC block format itself:
+The system supports two primary forms of lossy supercompression: **perceptually structured distortion (Weight Grid DCT)**, and **perceptually unstructured distortion (windowed/bounded RDO)**.
+
+The system also supports completely lossless supercompression of XUASTC data when neither Weight Grid DCT or windowed RDO are enabled.
 
 ### XUASTC Mode
 
