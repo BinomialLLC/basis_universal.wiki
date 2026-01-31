@@ -40,14 +40,6 @@ Packs a block of 4x4 LDR/SDR RGBA pixel values to ETC1 using etc1f. etc1f is sig
 
 ---
 
-## PVRTC1 4bpp RGB/RGBA
-
-`void basist::encode_pvrtc1(block_format fmt, void* pDst_blocks, const basisu::vector2D<color32>& temp_image, uint32_t dst_num_blocks_x, uint32_t dst_num_blocks_y, bool from_alpha);`
-
-Fast, but low quality PVRTC1 4bpp encoder for block_format::cPVRTC1_4_RGB and block_format::cPVRTC1_4_RGBA formats. Quality is good enough for basic uses, especially as a fallback.
-
----
-
 ## BC1-5
 
 `void basist::encode_bc1(void* pDst, const uint8_t* pPixels, uint32_t flags);`  
@@ -64,4 +56,12 @@ Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Note t
 `static void basist::pack_eac(eac_block& blk, const uint8_t* pPixels, uint32_t stride)`  
 `static void basist::pack_eac_high_quality(eac_block& blk, const uint8_t* pPixels, uint32_t stride)`
 
-The alpha portion of ETC2 RGBA. You can use ETC1 for color, which is compatible with ETC2. Also useful for ETC2 EAC R11 and ETC2 EAC RG11, if you don't need more than 8-bit component precision. These older encoders are less modern (too search-based, minimally analytical) and aren't very fast.
+The alpha portion of ETC2 RGBA. You can use ETC1 for color, which is compatible with ETC2. Also useful for ETC2 EAC R11 and ETC2 EAC RG11, if you don't need more than 8-bit component precision. These older encoders are less modern (too search-based, minimally analytical vs. etc1f/bc7f), and aren't very fast.
+
+---
+
+## PVRTC1 4bpp RGB/RGBA
+
+`void basist::encode_pvrtc1(block_format fmt, void* pDst_blocks, const basisu::vector2D<color32>& temp_image, uint32_t dst_num_blocks_x, uint32_t dst_num_blocks_y, bool from_alpha);`
+
+Fast, but low quality PVRTC1 4bpp encoder for block_format::cPVRTC1_4_RGB and block_format::cPVRTC1_4_RGBA formats. Quality is good enough for basic uses, especially as a fallback. Input must be square, power of 2 image dimensions.
