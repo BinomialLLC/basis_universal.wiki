@@ -36,7 +36,7 @@ Also see the blog post [bc7f: Prediction, Not Search](https://richg42.blogspot.c
 `void pack_etc1(uint8_t* pBlock, const color_rgba* pPixels, pack_etc1_state& state);`  
 `void pack_etc1_grayscale(uint8_t* pBlock, const uint8_t* pPixels, pack_etc1_state& state);`  
 
-Packs a block of 4x4 LDR/SDR RGBA pixel values to ETC1 using etc1f. etc1f is significantly faster and more portable than [etcpak](https://github.com/wolfpld/etcpak), with substantially higher visual quality, especially on smooth (low variance) blocks. etc1f is also significantly faster than our previous ETC1 encoders, such as [rg_etc1](https://github.com/richgel999/rg-etc1/tree/master).
+Packs a block of 4x4 LDR/SDR RGBA pixel values to ETC1 using etc1f. etc1f is significantly faster and more portable than [etcpak](https://github.com/wolfpld/etcpak), with substantially higher visual quality, especially on smooth (low variance) blocks. etc1f is also significantly faster than our previous ETC1 encoders, such as [rg_etc1](https://github.com/richgel999/rg-etc1/tree/master). etc1f utilizes the entire ETC1 format including subblocks.
 
 ---
 
