@@ -6,8 +6,8 @@ Table of Contents
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Modes](#available-supercompression-modes)
-- [WebGL KTX2 Encoding/Transcoding Testbed Specific Notes](#webgl-ktx2-encodingtranscoding-testbed-specific-notes)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
+- [WebGL KTX2 Encoding/Transcoding Testbed Specific Notes](#webgl-ktx2-encodingtranscoding-testbed-specific-notes)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ Encoder API Parameters](#c-encoder-parameters)
 - [Transcoder Decode Flags](#transcoder-decode-flags)
@@ -132,15 +132,6 @@ In ASTC mode the transcoder always uses pixel-wise recompression using the [bc7f
 
 Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding profiles, not ASTC RDO+LZ which was a much lower priority. (Standard ASTC LDR mode strongly piggybacks our XUASTC LDR encoder.)
 
-WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
-------------------------------------------------------
-
-- In **ASTC mode**, **Windowed RDO is enabled by default** in the testbed. *This is the opposite of the basisu command-line tool and C++ API defaults.* You can disable it by unchecking “Bounded/windowed RDO lossy supercompression.”
-
-- In **XUASTC mode**, when the “Use unified quality/effort options” is checked, Windowed RDO is enabled whenever and the quality factor is < 100, otherwise it's always disabled with the quality factor is 100 (i.e. the "Bounded/windowed RDO lossy supercompression" checkbox is **ignored**).
-
-**To manually control Windowed RDO in XUASTC mode, uncheck the unified option and toggle Windowed RDO explicitly.** We plan to simplify and better align these defaults in a future update.
-
 Rate vs. Distortion Control
 ---------------------------
 
@@ -171,6 +162,17 @@ Other features can also impact the rate vs. distortion tradeoff in a relatively 
 - `-xs`, `-xp`: Disables 2/3 subset usage and dual plane usage during encoding. The primary intention of these options is to speed up direct XUASTC->BC7 transcoding (which only supports solid blocks or 1-subset ASTC configurations), but they also impact the overall rate-distortion behavior of each codec.
 
 - `-effort X`: Lower effort levels correspond to less of the XUASTC latent space to be utilized, which results in less overall bits used to encode each block. Conversely, higher effort levels allow more of the latent space to be explored, resulting in more overall bits per block.
+
+---
+
+WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
+------------------------------------------------------
+
+- In **ASTC mode**, **Windowed RDO is enabled by default** in the testbed. *This is the opposite of the basisu command-line tool and C++ API defaults.* You can disable it by unchecking “Bounded/windowed RDO lossy supercompression.”
+
+- In **XUASTC mode**, when the “Use unified quality/effort options” is checked, Windowed RDO is enabled whenever and the quality factor is < 100, otherwise it's always disabled with the quality factor is 100 (i.e. the "Bounded/windowed RDO lossy supercompression" checkbox is **ignored**).
+
+**To manually control Windowed RDO in XUASTC mode, uncheck the unified option and toggle Windowed RDO explicitly.** We plan to simplify and better align these defaults in a future update.
 
 ---
 
