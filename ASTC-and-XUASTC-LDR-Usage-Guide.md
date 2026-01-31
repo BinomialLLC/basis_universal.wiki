@@ -131,7 +131,7 @@ In ASTC mode the transcoder always uses pixel-wise recompression using the [bc7f
 
 In the [WebGL KTX2 testbed](https://subquantumtech.com/xu/ktx2_encode_test/), lossy supercompression always defaults to enabled in ASTC mode (the opposite of the `basisu` command line tool and our API's), but you can manually disable it unchecking the "Bounded/windowed RDO lossy supercompression" checkbox.
 
-Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding, not ASTC RDO+LZ which was a lower priority (but is fully supported with some lower level codec options such as `-ls_min_psnr X` etc.).
+Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding profiles, not ASTC RDO+LZ which was a much lower priority. (Standard ASTC LDR mode strongly piggybacks our XUASTC LDR encoder.)
 
 Rate vs. Distortion Control
 ---------------------------
