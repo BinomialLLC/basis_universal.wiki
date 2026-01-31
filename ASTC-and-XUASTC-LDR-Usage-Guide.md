@@ -226,7 +226,7 @@ The XUASTC->BC7 transcoder supports a faster direct path to BC7 for 4x4, 6x6 and
 
 Default is disabled in both ASTC/XUASTC mode, except for XUASTC when the unified `-quality X` option is used, in which case windowed RDO is automatically enabled unless the `-xyd` option is specified.
 
-- `-xyd`: Disables lossy supercompression (default, but automatically enabled if -quality less than 100 is specified in XUASTC mode)
+- `-xyd`: Disables lossy supercompression (the default is disabled, unless Weight Grid DCT is enabled)
 
 ### Windowed RDO Settings
 
