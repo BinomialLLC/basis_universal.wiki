@@ -56,4 +56,4 @@ This makes it practical to ship smaller, more flexible intermediate texture repr
 
 ---
 
-*This approach does not replace GPU texture formats. It changes when and where they are produced, allowing distribution and storage decisions to be made at a higher level while preserving the same GPU execution formats at runtime. Essentially, there's no point in having the fastest GPU texture decoder if your downloads are several times larger than the competition using modern approaches.*
+*This approach does not replace GPU texture formats. It changes when and where they are produced, allowing distribution and storage decisions to be made at a higher level while preserving the same GPU execution formats at runtime. Essentially, there's no point in having the fastest GPU texture decompressor if your downloads are several times larger than the competition using modern approaches.*
