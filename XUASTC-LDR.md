@@ -2,7 +2,7 @@
 
 XUASTC LDR is a DCT transform-based analysis-by-synthesis (AbS) image codec built entirely on existing GPU hardware texture decoding capabilities, operating by compressing images or textures into a compact, [ASTC](https://grokipedia.com/page/Adaptive_scalable_texture_compression)-aligned (unlearned) structured latent representation defined by the ASTC reconstruction model, which is entropy-coded and later transcoded to GPU texture formats. **XUASTC LDR ports and relocates the transform-codec abstraction that JPEG uses "upward" in the stack into ASTC, the most deployed GPU texture format in the world.**
 
-Put differently, XUASTC LDR is a transform-based supercompressed texture codec that operates directly in the ASTC decoder’s configuration (or latent) space, which supports direct transcoding to BC7, or fast recompression to nearly all other LDR texture formats, with optional adaptive deblocking.
+Put differently, XUASTC LDR is a transform-based supercompressed texture codec that operates directly in the ASTC decoder’s configuration space, which supports direct transcoding to BC7, or fast recompression to nearly all other LDR texture formats, with optional adaptive deblocking.
 
 XUASTC LDR did not begin as an attempt to replicate JPEG. It emerged organically from solving a practical problem: how to compress ASTC blocks as efficiently as possible while preserving full hardware compatibility. But when the format is viewed as a whole, a deeper pattern becomes clear - one that mirrors the architecture of the most successful block-based image codec ever deployed.
 
