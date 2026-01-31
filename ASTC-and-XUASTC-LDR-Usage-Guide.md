@@ -6,6 +6,7 @@ Table of Contents
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Modes](#available-supercompression-modes)
+- [WebGL KTX2 Encoding/Transcoding Testbed Specific Notes](webgl-ktx2-encodingtranscoding-testbed-specific-notes)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ Encoder API Parameters](#c-encoder-parameters)
