@@ -1,5 +1,3 @@
-# GPU Textures as Derived (Compiled) Data
-
 ## Overview
 
 Modern GPU texture formats such as ASTC and BC7 are execution formats designed for fast, fixed-function decoding on the GPU. They are not optimized for storage or distribution. Historically, textures have been shipped directly in these GPU-ready formats because encoding and transcoding costs were assumed to be too expensive or disruptive.
