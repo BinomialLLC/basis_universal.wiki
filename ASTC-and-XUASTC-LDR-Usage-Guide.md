@@ -129,9 +129,9 @@ This codec ignores the unified DCT quality setting (`-quality X`).
 
 In ASTC mode the transcoder always uses pixel-wise recompression using the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders), i.e. direct BC7 transcoding is not currently supported.
 
-In the [WebGL KTX2 testbed](https://subquantumtech.com/xu/ktx2_encode_test/), lossy supercompression always defaults to enabled in ASTC mode (the opposite of the `basisu` command line tool and our API's), but you can manually disable it unchecking the "Bounded/windowed RDO lossy supercompression" checkbox.
-
 Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding profiles, not ASTC RDO+LZ which was a much lower priority. (Standard ASTC LDR mode strongly piggybacks our XUASTC LDR encoder.)
+
+[WebGL KTX2 Encoding/Transcoding Testbed](https://subquantumtech.com/xu/ktx2_encode_test/) specific notes: Windowed RDO always defaults to enabled in ASTC mode (the opposite of the `basisu` command line tool and our API's), but you can manually disable it by unchecking the "Bounded/windowed RDO lossy supercompression" checkbox. In XUASTC mode, Windowed RDO is always enabled if the "Use unified quality/effort options (overrides below low-level options)" checkbox is checked and the quality factor is < 100. (You can manually control it in XUASTC mode by unchecking the unified checkbox and disabling Windowed RDO.) We'll be tuning and simplifying this behavior more in the next updated, it's a side effect of how the testbed Javascript code uses our API's.
 
 Rate vs. Distortion Control
 ---------------------------
