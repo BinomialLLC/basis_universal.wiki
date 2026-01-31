@@ -3,7 +3,7 @@ Most importantly, here's the list of [Sponsors and Supporters](Sponsors-and-Supp
 Here are the [Release Notes](Release-Notes).
 
 ## Position Papers
-- [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution applying shader compilation principles
+- [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution based on shader compilation principles
 
 ## Non-Copyrighted (Public Domain) Open Specifications
 
