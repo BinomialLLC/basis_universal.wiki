@@ -199,7 +199,7 @@ Once you move to transform-based latent coding, you inherit a large toolbox of c
 
 Each of these can produce incremental gains, and importantly, the gains tend to *stack* rather than saturate quickly.
 
-#### Why this looks obvious in hindsight
+#### Why moving from “bytes” to “signals” looks obvious in hindsight
 This is the same story as image/video codecs: once you stop compressing bytes and start compressing a signal representation, the roadmap becomes clear.
 
 The key shift is recognizing GPU block formats as a deployed *generator* (hardware decoder) driven by a structured *latent* (endpoints, partitions, weights). With that framing, the natural place to apply transform coding is *inside the latent space* rather than after-the-fact on serialized bits.
