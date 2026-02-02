@@ -7,7 +7,7 @@
 - [Differences from Classical Image Codecs](#differences-from-classical-image-codecs)
 - [Emergent Artifact Resistance](#emergent-artifact-resistance)
 - [Relationship to Modern Image Codec Theory](#relationship-to-modern-image-codec-theory)
-- [Comparisons to Older GPU Texture Techniques](comparisons-to-older-gpu-texture-techniques)
+- [Comparisons to Older GPU Texture Techniques](#comparisons-to-older-gpu-texture-techniques)
 
 ## Intro
 
