@@ -7,6 +7,7 @@
 - [Differences from Classical Image Codecs](#differences-from-classical-image-codecs)
 - [Emergent Artifact Resistance](#emergent-artifact-resistance)
 - [Relationship to Modern Image Codec Theory](#relationship-to-modern-image-codec-theory)
+- [Comparisons to Older GPU Texture Techniques](comparisons-to-older-gpu-texture-techniques)
 
 ## Intro
 
@@ -163,3 +164,43 @@ The practical result is that XUASTC LDR achieves competitive compression ratios 
 From an image codec theory perspective, XUASTC can be understood as a latent-space, analysis-by-synthesis (AbS) transform codec whose synthesis operator is fixed, standardized, and already deployed in hardware. Classic JPEG machinery (block DCT, quantization matrices, coefficient prediction, entropy coding) is applied not to pixels, but to ASTC’s latent interpolation fields (weight grids and endpoint parameters). The encoder repeatedly synthesizes candidate reconstructions through the full decode path - including transform loss, quantization, and ASTC decode, and selects representations based on measured output error. This places XUASTC squarely within the same architectural family as modern analysis-by-synthesis and learned latent codecs, differing primarily in that the latent space and synthesis operator are hand-designed, deterministic, and fixed rather than learned and evolving.
 
 Crucially, while final hardware synthesis is block-local, XUASTC is not limited to block-local modeling. Cross-block prediction is performed in latent space during supercompression, and optional but well-defined deblocking or reconstruction filters can be applied during transcoding or shading, with the encoder optimizing against the post-filtered result. As a result, most codec intelligence - including global redundancy exploitation, rate–distortion optimization, and error shaping - resides entirely on the encoder and transcoder side, not in the hardware decoder. The practical implication is that XUASTC demonstrates a modern codec design point in which a fixed, widely deployed synthesis operator (ASTC, BC7, etc.) is treated as a latent image model, and competitive compression performance is achieved through encoder-side analysis-by-synthesis, transform coding, prediction, and entropy modeling alone.
+
+---
+
+### Comparisons to Older GPU Texture Techniques
+
+A common historical approach to "GPU texture supercompression" has been to treat the GPU block format as an opaque byte stream and then apply byte-oriented preprocessing and general-purpose compressors (e.g. LZ77-family) on the resulting data. This is one of the methods we innovated over a decade ago in our [*crunch*](https://github.com/BinomialLLC/crunch) library (RDO mode vs. .CRN). While these techniques can be useful, they tend to plateau quickly because they largely ignore the semantics of what the block format is actually encoding.
+
+#### Why byte-prep + LZ approaches plateau
+Byte-stream approaches are constrained by what the *serialized bits* look like. After extracting the easy wins:
+
+- repeated byte sequences
+- obvious local patterns
+- a bit of structuring to improve match-finding
+- preprocessing block structures into separate byte streams
+
+the remaining stream is often close to high-entropy at the byte level. This is not accidental: GPU block formats are engineered to efficiently pack perceptually meaningful parameters into compact, highly quantized representations. That packing tends to destroy the long repeated substrings that LZ-style compressors exploit best.
+
+The result is that improvements taper and become content-fragile: once the "low-hanging fruit" is gone, additional engineering yields diminishing returns.
+
+This is not to say these tricks are useless; they are just fundamentally *second-order* once the stream is already near-random to LZ.
+
+#### Why transform-in-the-latent keeps scaling
+In contrast, XUASTC LDR models the *latent parameters* of ASTC and applies transform coding to the *implicit image* represented by the ASTC weight grid. This changes the problem from "make bytes compressible" to "compress a signal representation".
+
+Once you move to transform-based latent coding, you inherit a large toolbox of compounding improvements that do **not** depend on byte-level repetition:
+
+- better prediction graphs (cross-block, configuration-conditioned)
+- better entropy models (contexts, mixtures, block classes)
+- better quantization/RDO (trellis-style decisions, coefficient pruning)
+- better artifact control (deblocking-aware RD objectives, perceptual weighting)
+- better search discipline (bounded-time decision-making + selective refinement)
+- better content specialization (normals, masks, lightmaps) while staying in one framework
+
+Each of these can produce incremental gains, and importantly, the gains tend to *stack* rather than saturate quickly.
+
+#### Why this looks obvious in hindsight
+This is the same story as image/video codecs: once you stop compressing bytes and start compressing a signal representation, the roadmap becomes clear.
+
+The key shift is recognizing GPU block formats as a deployed *generator* (hardware decoder) driven by a structured *latent* (endpoints, partitions, weights). With that framing, the natural place to apply transform coding is *inside the latent space* rather than after-the-fact on serialized bits.
+
