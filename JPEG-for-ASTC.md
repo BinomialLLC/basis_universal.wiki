@@ -219,3 +219,48 @@ This is the same story as image/video codecs: once you stop compressing bytes an
 
 The key shift is recognizing GPU block formats as a deployed *generator* (hardware decoder) driven by a structured *latent* (endpoints, partitions, weights). With that framing, the natural place to apply transform coding is *inside the latent space* rather than after-the-fact on serialized bits.
 
+---
+
+### Historical Parallels
+
+What is happening with ASTC supercompression closely mirrors earlier transitions in other compression domains. In each case, the field crossed a boundary from *direct data approximation* into *latent signal modeling*, after which long-term codec evolution became possible.
+
+| Domain | Before | After |
+|------|--------|-------|
+| **Image compression** | Pixels | Frequency coefficients → quantized latent space |
+| **Video compression** | Frames | Motion-compensated prediction → residual signals |
+| **Audio compression** | Waveforms | Psychoacoustic models → transform coefficients |
+| **GPU texture compression (now)** | Pixels | ASTC latent parameters → transform-coded blocks |
+
+The pattern is the same in every case:
+- A fixed decoder defines a synthesis model.
+- The encoder becomes an analysis-by-synthesis system.
+- Compression intelligence migrates upstream into increasingly sophisticated encoders.
+
+ASTC has now crossed this same conceptual boundary — later than other domains, but in essentially the same way.
+
+---
+
+### What This Unlocks Going Forward
+
+Once a domain becomes *signal compression*, several long-term dynamics become inevitable:
+
+- **Encoders grow more complex**  
+  Complexity compounds constructively as better predictors, transforms, and perceptual models are layered on.
+
+- **Decoders remain fixed**  
+  The hardware ASTC decoder becomes a stable synthesis operator, enabling continuous encoder innovation without ecosystem disruption.
+
+- **Rate–distortion improves incrementally but relentlessly**  
+  Gains arrive through many small advances rather than format replacement, exactly as seen in mature image and video codecs.
+
+- **Machine learning becomes additive, not disruptive**  
+  ML techniques naturally integrate as improved predictors, transforms, or perceptual models rather than replacing the codec architecture.
+
+- **Expertise compounds instead of resetting**  
+  Knowledge builds over time instead of being discarded with each new format generation.
+
+In other words, a **codec ecosystem** forms.
+
+This represents a structural transition for GPU texture compression:  
+from ad-hoc engineering under rigid constraints to a modern, theory-backed signal compression discipline with a clear and extensible path forward.
