@@ -33,7 +33,7 @@ XUASTC predicts ASTC block configuration and endpoint values across nearby block
 
 Weight grids in ASTC function like tiny grayscale images controlling interpolation across a block. XUASTC applies a 2D DCT to these grids, uses zigzag ordering, performs run-length coding of AC coefficients, and uses a JPEG luma quantization matrix resampled to the grid size. This closely mirrors JPEG’s AC coefficient coding pipeline.
 
-Note in addition to DCT coding, an XUASTC encoder can choose to code weight grids predictively (DPCM) on a per-block basis. This provides a robust alternative to DCT on blocks where transform coding is disabled, inefficient or prone to artifacts. The DPCM path is currently always lossless, but it can be lossy as well.
+Note in addition to DCT coding, an XUASTC encoder can choose to code weight grids predictively on a per-block basis using weight grid DPCM. This provides a robust alternative to DCT on blocks where transform coding is disabled, inefficient or prone to artifacts. The weight grid DPCM path is currently always lossless, with respect to the reconstructed weights, in the current encoder implementation. A lossy variant is also possible by restricting/quantizing DPCM residual choices during rate–distortion optimization.
 
 4. **Adaptive Quantization tailored to block content.**
 
