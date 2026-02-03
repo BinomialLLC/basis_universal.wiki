@@ -5,7 +5,7 @@
 - [Intro](#intro)
 - [Similarities to JPEG](#similarities-to-jpeg)
 - [Differences from Classical Image Codecs](#differences-from-classical-image-codecs)
-- [Emergent Artifact Resistance](#emergent-artifact-resistance)
+- [Emergent Artifact Avoidance](#emergent-artifact-avoidance)
 - [Relationship to Modern Image Codec Theory](#relationship-to-modern-image-codec-theory)
 - [Comparisons to Older GPU Texture Techniques](#comparisons-to-older-gpu-texture-techniques)
 
@@ -98,8 +98,8 @@ Because the transform operates on an already-reduced, structured signal (ASTC we
 
 In short, **XUASTC LDR is best understood as a model-selection and dimensionality-reduction system with transform coding as a secondary refinement step**, rather than as a traditional transform codec. While it reuses some of the same mathematical tools, it applies them in a fundamentally different order and for a different purpose.
 
-Emergent Artifact Resistance
-----------------------------
+Emergent Artifact Avoidance
+---------------------------
 
 During development and testing of XUASTC LDR, we observed unexpectedly clean results at bitrates where JPEG typically exhibits significant ringing, blocking, and "mosquito" noise. After considerable analysis, we determined that ASTC's reconstruction model possesses **emergent artifact-suppression properties** that were not intentionally designed into either ASTC or XUASTC - but arise from the interaction of multiple independent engineering decisions made for unrelated reasons.
 
