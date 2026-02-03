@@ -186,7 +186,7 @@ Crucially, while final hardware synthesis is block-local, XUASTC is not limited 
 
 ### Comparisons to Older GPU Texture Techniques
 
-A common historical approach to "GPU texture supercompression" has been to treat the GPU block format as an opaque byte stream and then apply byte-oriented preprocessing and general-purpose compressors (e.g. LZ77-family) on the resulting data. This is one of the methods we innovated over a decade ago in our [*crunch*](https://github.com/BinomialLLC/crunch) library (RDO mode vs. .CRN). While these techniques can be useful, they tend to plateau quickly because they largely ignore the semantics of what the block format is actually encoding.
+A common historical approach to "GPU texture supercompression" has been to treat the GPU block format as an opaque byte stream and then apply byte-oriented preprocessing and general-purpose compressors (e.g. LZ77-family) on the resulting data. This is one of the methods we innovated over a decade ago in our [*crunch*](https://github.com/BinomialLLC/crunch) library (RDO mode vs. .CRN), and later in a universal (block format independent) way in [*bc7enc_rdo*](https://github.com/richgel999/bc7enc_rdo). While these techniques can be useful, they tend to plateau quickly because they largely ignore the semantics of what the block format is actually encoding.
 
 #### Why byte-prep + LZ approaches plateau
 Byte-stream approaches are constrained by what the *serialized bits* look like. After extracting the easy wins:
