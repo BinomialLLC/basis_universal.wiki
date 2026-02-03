@@ -136,7 +136,7 @@ JPEG has one mode: 8×8 DCT on pixels. XUASTC has 13,659 valid block configurati
 - Single or dual plane
 - Dual plane channel selection
 
-**5. Weight grid DPCM vs. DCT can be select per block, if no configuration using DCT is suitable.**
+**5. If no configuration using DCT is suitable, the encoder can instead choose to use weight grid DPCM.**
 
 XUASTC LDR's analytical encoder ranks and evaluates many of these configurations per block and selects the one that best survives transform coding. Configurations that interact poorly with DCT-those that would produce artifacts-are naturally rejected by the encoder's joint optimization process.
 
