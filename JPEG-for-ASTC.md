@@ -15,8 +15,6 @@
 
 This page is "what XUASTC LDR is, from a JPEG perspective". Anyone who understands [JPEG](https://grokipedia.com/page/JPEG) will find XUASTC LDR conceptually familiar, because the underlying compression architecture is structurally very similar. XUASTC LDR can be seen as applying a JPEG-like codec to [ASTC’s](https://grokipedia.com/page/Adaptive_scalable_texture_compression) interpolation field, rather than to pixels. Alternatively, it can be viewed as a JPEG for the ASTC [latent space](https://grokipedia.com/page/Latent_space): a highly structured, parametric representation consisting of endpoints, partitions, and interpolation fields, with the GPU’s ASTC decoder acting as a fixed, hardware-implemented generative decoder.
 
-*Alternatively, this document is about what GPU texture compression fundamentally is.*
-
 ## Similarities to JPEG
 
 Although XUASTC LDR operates on ASTC block metadata rather than pixels, the architecture is structurally similar to JPEG in its use of prediction, transform coding, and quantization. The format applies the classic predictive-transform-quantize pipeline of JPEG, but adapts it to ASTC’s internal representation of an image: endpoints, weight grids, and interpolation rules. In practice, this makes XUASTC the functional equivalent of “JPEG for ASTC”: **a transform coder built for the most widely deployed hardware GPU texture format in the world**.
