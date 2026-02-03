@@ -8,6 +8,8 @@
 - [Emergent Artifact Avoidance](#emergent-artifact-avoidance)
 - [Relationship to Modern Image Codec Theory](#relationship-to-modern-image-codec-theory)
 - [Comparisons to Older GPU Texture Techniques](#comparisons-to-older-gpu-texture-techniques)
+- [Historical Parallels](#historical-parallels)
+- [What This Unlocks Going Forward](#what-this-unlocks-going-forward)
 
 ## Intro
 
