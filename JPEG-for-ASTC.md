@@ -49,6 +49,17 @@ Conceptually, if a luminance ASTC 8x8 block’s endpoints are set to 0 and 255, 
 
 Because of these structural correspondences, XUASTC LDR is best understood as a complete transform-predictive codec layered on top of ASTC’s internal image model. It does for ASTC blocks what JPEG does for pixel blocks—delivering a highly efficient “supercompressed ASTC” representation while preserving full compatibility with billions of hardware ASTC decoders.
 
+Structural comparison:
+
+| JPEG            | XUASTC                         |
+|-----------------|--------------------------------|
+| Pixel blocks    | ASTC latent blocks             |
+| RGB → YCbCr     | Endpoint PCA-like axis         |
+| DC prediction   | Endpoint + config DPCM         |
+| 8×8 DCT         | Weight-grid DCT + DPCM Fallback|
+| Quant matrix    | Resampled + adaptive matrix    |
+| IDCT → pixels   | IDCT → weights → ASTC decode   |
+
 Differences from Classical Image Codecs
 ---------------------------------------
 
