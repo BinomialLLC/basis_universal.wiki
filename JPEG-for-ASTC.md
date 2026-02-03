@@ -225,14 +225,14 @@ The key shift is recognizing GPU block formats as a deployed *generator* (hardwa
 
 ### Historical Parallels
 
-What is happening with ASTC supercompression closely mirrors earlier transitions in other compression domains. In each case, the field crossed a boundary from *direct data approximation* into *latent signal modeling*, after which long-term codec evolution became possible.
+What is happening with ASTC supercompression closely mirrors earlier transitions in other compression domains. In each case, the field crossed a boundary from *direct data approximation* into *latent signal modeling*, after which long-term codec evolution became possible:
 
 | Domain | Before | After |
 |------|--------|-------|
 | **Image compression** | Pixels | Frequency coefficients → quantized latent space |
 | **Video compression** | Frames | Motion-compensated prediction → residual signals |
-| **Audio compression** | Waveforms | Psychoacoustic models → transform coefficients |
-| **GPU texture compression (now)** | Pixels | ASTC latent parameters → transform-coded blocks |
+| **Audio compression** | Waveform Samples | Psychoacoustic models → transform coefficients |
+| **GPU texture compression (now)** | Pixels or Opaque Block Data | ASTC latent parameters → transform-coded blocks |
 
 The pattern is the same in every case:
 - A fixed decoder defines a synthesis model.
