@@ -257,7 +257,7 @@ Once a domain becomes *signal compression*, several long-term dynamics become in
   Gains arrive through many small advances rather than format replacement, exactly as seen in mature image and video codecs.
 
 - **Machine learning becomes additive, not disruptive**  
-  ML techniques naturally integrate as improved predictors, transforms, or perceptual models rather than replacing the codec architecture.
+  ML techniques naturally integrate as improved predictors, transforms, or perceptual models rather than replacing the entire codec architecture.
 
 - **Expertise compounds instead of resetting**  
   Knowledge builds over time instead of being discarded with each new format generation.
