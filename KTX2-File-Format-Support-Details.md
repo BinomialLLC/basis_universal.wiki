@@ -1,0 +1,128 @@
+*Note as of 2/4/2006: How the HDR and XUASTC LDR formats utilize KTX2 is currently in flux, as Khronos decides how these formats should utilize KTX2. The below info is up to date as of the Basis Universal v2.0 release.*
+
+The Basis Universal transcoder only supports .KTX2 files in certain formats, i.e. it's not a generate purpose .KTX2 reader. However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks written by our encoder, or external encoders). 
+
+In the KTX2 header, the `vk_format` field must be KTX2_UNDEFINED (0), or one of these values:
+
+```
+// vk_format's basisu v2.0 supports:
+
+// ASTC HDR 4x4 (also see the DFD as our usage is constrained for fast transcoding to BC6H) - this is used for UASTC HDR 4x4
+uint32_t KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK = 1000066000;
+
+// ASTC HDR 6x6
+uint32_t KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK = 1000066004;
+
+// ASTC LDR 4x4-12x12 (UNORM and sRGB variants)
+uint32_t KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK = 157, KTX2_FORMAT_ASTC_4x4_SRGB_BLOCK = 158;
+uint32_t KTX2_FORMAT_ASTC_5x4_UNORM_BLOCK = 159, KTX2_FORMAT_ASTC_5x4_SRGB_BLOCK = 160;
+uint32_t KTX2_FORMAT_ASTC_5x5_UNORM_BLOCK = 161, KTX2_FORMAT_ASTC_5x5_SRGB_BLOCK = 162;
+uint32_t KTX2_FORMAT_ASTC_6x5_UNORM_BLOCK = 163, KTX2_FORMAT_ASTC_6x5_SRGB_BLOCK = 164;
+uint32_t KTX2_FORMAT_ASTC_6x6_UNORM_BLOCK = 165, KTX2_FORMAT_ASTC_6x6_SRGB_BLOCK = 166;
+uint32_t KTX2_FORMAT_ASTC_8x5_UNORM_BLOCK = 167, KTX2_FORMAT_ASTC_8x5_SRGB_BLOCK = 168;
+uint32_t KTX2_FORMAT_ASTC_8x6_UNORM_BLOCK = 169, KTX2_FORMAT_ASTC_8x6_SRGB_BLOCK = 170;
+uint32_t KTX2_FORMAT_ASTC_10x5_UNORM_BLOCK = 173, KTX2_FORMAT_ASTC_10x5_SRGB_BLOCK = 174;
+uint32_t KTX2_FORMAT_ASTC_10x6_UNORM_BLOCK = 175, KTX2_FORMAT_ASTC_10x6_SRGB_BLOCK = 176;
+uint32_t KTX2_FORMAT_ASTC_8x8_UNORM_BLOCK = 171, KTX2_FORMAT_ASTC_8x8_SRGB_BLOCK = 172;  // note the ASTC block size order is off in the vkFormat definitions
+uint32_t KTX2_FORMAT_ASTC_10x8_UNORM_BLOCK = 177, KTX2_FORMAT_ASTC_10x8_SRGB_BLOCK = 178;
+uint32_t KTX2_FORMAT_ASTC_10x10_UNORM_BLOCK = 179, KTX2_FORMAT_ASTC_10x10_SRGB_BLOCK = 180;
+uint32_t KTX2_FORMAT_ASTC_12x10_UNORM_BLOCK = 181, KTX2_FORMAT_ASTC_12x10_SRGB_BLOCK = 182;
+uint32_t KTX2_FORMAT_ASTC_12x12_UNORM_BLOCK = 183, KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK = 184;
+```
+
+---
+
+The supercompression field must be:
+
+```
+uint32_t KTX2_SS_NONE = 0; // data is raw
+uint32_t KTX2_SS_BASISLZ = 1; // file must have global supercompressed data (sgd_byte_offset/sgd_byte_length must be valid)
+uint32_t KTX2_SS_ZSTANDARD = 2; // data is Zstd compressed
+```
+
+---
+
+# Formats
+
+## ETC1S
+
+The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
+
+`
+uint32_t KTX2_KDF_DF_MODEL_ETC1S = 163; // 0xA3
+`
+
+The supercompression type must be `KTX2_SS_BASISLZ`.
+
+The supercompression global data contains compressed codebooks.
+
+## UASTC LDR 4x4
+
+The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
+
+`
+uint32_t KTX2_KDF_DF_MODEL_UASTC_LDR_4X4 = 166; // 0xA6
+`
+
+UASTC LDR 4x4 data may be supercompressed with Zstd.
+
+## UASTC HDR 4x4
+
+The `vk_format` field must be `KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK`, and the DFD color model must be:
+
+`
+uint32_t KTX2_KDF_DF_MODEL_UASTC_HDR_4X4 = 167; // 0xA7
+`
+
+UASTC HDR 4x4 data may be supercompressed with Zstd.
+
+## ASTC HDR 6x6
+
+The vk_format field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK`, and the DFD color model must be:
+
+`
+uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
+`
+
+ASTC HDR 6x6 data may be supercompressed with Zstd.
+
+## UASTC HDR 6x6i (intermediate)
+
+The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
+
+`
+uint32_t KTX2_KDF_DF_MODEL_UASTC_HDR_6X6_INTERMEDIATE = 168; // 0xA8
+`
+
+The supercompression type must be `KTX2_SS_BASISLZ`.
+
+The supercompressed global data contains a seek table: an array of `ktx2_slice_offset_len_desc` struct's, one per KTX2 "image" (max(header.layer_count, 1) * header.face_count * header.m_level_count):
+
+```
+struct ktx2_slice_offset_len_desc
+{
+    uint32_t m_slice_byte_offset;
+    uint32_t m_slice_byte_length;
+};
+```
+
+## ASTC LDR 4x4-12x12
+ASTC LDR data may be supercompressed with Zstd.
+
+The `vk_format` field in the header must be between [KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK, KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK]. The DFD's model color field must be `KTX2_KDF_DF_MODEL_ASTC` (162). The block size in the DFD must match the vk_format field. 
+
+The UNORM `vk_format`'s will be emitted if the encoder is in linear mode, otherwise sRGB. For our ASTC, the only difference this makes is how we decode ASTC LDR blocks (the ASTC decode slightly differs between linear vs. sRGB).
+
+ASTC LDR 4x4-12x12 data may be supercompressed with Zstd.
+
+## XUASTC LDR 4x4-12x12
+
+The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
+
+`
+uint32_t KTX2_KDF_DF_MODEL_XUASTC_LDR_INTERMEDIATE = 169; // 0xA9, TODO - coordinate with Khronos on this
+`
+
+The supercompression type must be `KTX2_SS_BASISLZ`.
+
+The supercompression global data contains seek tables (see UASTC HDR 6x6i above).
