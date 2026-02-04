@@ -60,7 +60,7 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 uint32_t KTX2_KDF_DF_MODEL_ETC1S = 163; // 0xA3
 `
 
-ETC1S textures may have alpha channels.
+ETC1S textures may have an alpha channel.
 
 The supercompression type must be `KTX2_SS_BASISLZ`.
 
@@ -74,7 +74,7 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 uint32_t KTX2_KDF_DF_MODEL_UASTC_LDR_4X4 = 166; // 0xA6
 `
 
-UASTC LDR 4x4 textures may have alpha channels.
+UASTC LDR 4x4 textures may have an alpha channel.
 
 UASTC LDR 4x4 data may be supercompressed with Zstd.
 
@@ -145,7 +145,7 @@ The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, other
 
 The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode these formats.
 
-ASTC LDR 4x4-12x12 may have alpha channels.
+ASTC LDR 4x4-12x12 may have an alpha channel.
 
 ASTC LDR 4x4-12x12 data may be supercompressed with Zstd.
 
@@ -161,7 +161,7 @@ The supercompression type must be `KTX2_SS_BASISLZ`.
 
 The supercompression global data contains seek tables (see UASTC HDR 6x6i above).
 
-XUASTC LDR 4x4-12x12 may have alpha channels.
+XUASTC LDR 4x4-12x12 may have an alpha channel.
 
 ---
 
