@@ -140,3 +140,18 @@ uint32_t KTX2_KDF_DF_MODEL_XUASTC_LDR_INTERMEDIATE = 169; // 0xA9
 The supercompression type must be `KTX2_SS_BASISLZ`.
 
 The supercompression global data contains seek tables (see UASTC HDR 6x6i above).
+
+---
+
+# DFD - Alpha Channel Determination 
+
+For ETC1S: The texture is assumed to have alpha if the DFD's length is 60 bytes or 2 samples, otherwise it's assumed to be RGB only.
+
+For UASTC LDR 4x4, ASTC LDR 4x4-12x12, or XUASTC LDR 4x4-12x12, the DFD's "sample0" field is interpreted to determine if the texture has alpha:
+
+```
+uint32_t KTX2_DF_CHANNEL_UASTC_RGBA = 3U;
+uint32_t KTX2_DF_CHANNEL_UASTC_RRRG = 5U;
+```
+
+If sample0 is either of these values, it's assume the texture has alpha.
