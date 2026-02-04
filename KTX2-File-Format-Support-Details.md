@@ -52,7 +52,7 @@ uint32_t KTX2_SS_ZSTANDARD = 2; // data is Zstd compressed
 
 # Basis Universal Formats
 
-## ETC1S
+## 1. ETC1S
 
 The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 
@@ -66,7 +66,7 @@ The supercompression type must be `KTX2_SS_BASISLZ`.
 
 The supercompression global data contains compressed codebooks.
 
-## UASTC LDR 4x4
+## 2. UASTC LDR 4x4
 
 The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 
@@ -78,7 +78,7 @@ UASTC LDR 4x4 textures may have alpha channels.
 
 UASTC LDR 4x4 data may be supercompressed with Zstd.
 
-## UASTC HDR 4x4
+## 3. UASTC HDR 4x4
 
 The `vk_format` field must be `KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK`, and the DFD color model must be:
 
@@ -92,7 +92,7 @@ UASTC HDR 4x4 textures do not support alpha channels.
 
 UASTC HDR 4x4 data may be supercompressed with Zstd.
 
-## ASTC HDR 6x6
+## 4. ASTC HDR 6x6
 
 The `vk_format` field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK`, and the DFD color model must be:
 
@@ -106,7 +106,7 @@ UASTC HDR 6x6 textures do not support alpha channels. If the ASTC HDR 6x6 block 
 
 ASTC HDR 6x6 data may be supercompressed with Zstd. 
 
-## UASTC HDR 6x6i (intermediate)
+## 5. UASTC HDR 6x6i (intermediate)
 
 The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 
@@ -128,7 +128,7 @@ struct ktx2_slice_offset_len_desc
 
 UAST HDR 6x6i doesn't support alpha channels.
 
-## ASTC LDR 4x4-12x12
+## 6. ASTC LDR 4x4-12x12
 ASTC LDR data may be supercompressed with Zstd.
 
 The `vk_format` field in the header must be between [`KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK`, `KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK`]. 
@@ -149,7 +149,7 @@ ASTC LDR 4x4-12x12 may have alpha channels.
 
 ASTC LDR 4x4-12x12 data may be supercompressed with Zstd.
 
-## XUASTC LDR 4x4-12x12
+## 7. XUASTC LDR 4x4-12x12
 
 The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 
