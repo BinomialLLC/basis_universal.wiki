@@ -132,7 +132,7 @@ The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode
 The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 
 `
-uint32_t KTX2_KDF_DF_MODEL_XUASTC_LDR_INTERMEDIATE = 169; // 0xA9, TODO - coordinate with Khronos on this
+uint32_t KTX2_KDF_DF_MODEL_XUASTC_LDR_INTERMEDIATE = 169; // 0xA9
 `
 
 The supercompression type must be `KTX2_SS_BASISLZ`.
