@@ -102,7 +102,7 @@ uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 
 The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format.
 
-UASTC HDR 6x6 textures do not support alpha channels. If the ASTC HDR 6x6 block data has alpha, it will be still decoded but the alpha data will be ignored.
+UASTC HDR 6x6 textures do not support alpha channels. If the ASTC HDR 6x6 block data has alpha, it will still be decoded but the alpha data will be ignored.
 
 ASTC HDR 6x6 data may be supercompressed with Zstd. 
 
