@@ -8,7 +8,7 @@
 
 *Note as of 2/4/2006: How the HDR and XUASTC LDR formats exactly utilize KTX2 is currently in flux, as Khronos is still busy updating their software to support these formats. The below info is up to date as of the Basis Universal v2.0 release. The v2.1 release will most likely be addressing this.*
 
-The Basis Universal transcoder only supports .KTX2 files in certain formats, i.e. it's not a generate purpose .KTX2 reader. We're currently focused on reading the .KTX2 files we generate. However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks created by our encoder or external encoders). 
+The Basis Universal transcoder only supports .KTX2 files in certain formats, i.e. it's not a generate purpose .KTX2 reader. However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks created by our encoder or external encoders). 
 
 In the KTX2 header, the `vk_format` field must be KTX2_UNDEFINED (0), or one of these values:
 
