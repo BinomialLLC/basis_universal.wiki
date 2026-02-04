@@ -113,7 +113,9 @@ struct ktx2_slice_offset_len_desc
 ## ASTC LDR 4x4-12x12
 ASTC LDR data may be supercompressed with Zstd.
 
-The `vk_format` field in the header must be between [KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK, KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK]. The DFD's model color field must be:
+The `vk_format` field in the header must be between [`KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK`, `KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK`]. 
+
+The DFD's model color field must be:
 
 ```
 uint32_t KTX2_KDF_DF_MODEL_ASTC = 162. 
