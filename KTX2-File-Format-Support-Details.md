@@ -42,7 +42,7 @@ uint32_t KTX2_SS_ZSTANDARD = 2; // data is Zstd compressed
 
 ---
 
-# Formats
+# Basis Universal Formats
 
 ## ETC1S
 
