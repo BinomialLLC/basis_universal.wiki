@@ -74,17 +74,21 @@ The `vk_format` field must be `KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK`, and the DFD c
 uint32_t KTX2_KDF_DF_MODEL_UASTC_HDR_4X4 = 167; // 0xA7
 `
 
+UASTC HDR 4x4 data is 100% standard ASTC HDR 4x4 data, but constrained for fast transcoding to BC6H.
+
 UASTC HDR 4x4 data may be supercompressed with Zstd.
 
 ## ASTC HDR 6x6
 
-The vk_format field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK`, and the DFD color model must be:
+The `vk_format` field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK`, and the DFD color model must be:
 
 `
 uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 `
 
-ASTC HDR 6x6 data may be supercompressed with Zstd. The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format.
+The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format.
+
+ASTC HDR 6x6 data may be supercompressed with Zstd. 
 
 ## UASTC HDR 6x6i (intermediate)
 
@@ -109,9 +113,15 @@ struct ktx2_slice_offset_len_desc
 ## ASTC LDR 4x4-12x12
 ASTC LDR data may be supercompressed with Zstd.
 
-The `vk_format` field in the header must be between [KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK, KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK]. The DFD's model color field must be `KTX2_KDF_DF_MODEL_ASTC` (162). The block size in the DFD must match the vk_format field. 
+The `vk_format` field in the header must be between [KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK, KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK]. The DFD's model color field must be:
 
-The UNORM `vk_format`'s will be emitted if the encoder is in linear mode, otherwise sRGB. For our ASTC, the only difference this makes is how we decode ASTC LDR blocks (the ASTC decode slightly differs between linear vs. sRGB).
+```
+uint32_t KTX2_KDF_DF_MODEL_ASTC = 162. 
+```
+
+The block size fields in the DFD must be set correctly and match the `vk_format` field. 
+
+The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. For our ASTC encoder, the only difference this currently makes is how we decode ASTC LDR blocks (the ASTC decode path slightly differs between linear vs. sRGB) in our AbS (Analysis by Synthesis) code paths.
 
 ASTC LDR 4x4-12x12 data may be supercompressed with Zstd.
 
