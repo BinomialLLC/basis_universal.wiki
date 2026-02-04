@@ -28,7 +28,7 @@ Here are the [Release Notes](Release-Notes).
 ## References, How To's
 
 - [Legal/IP/License Information](Legal-IP-License-Information)
-- [KTX2 File Format Support Technical Details](#KTX2-File-Format-Support-Details)
+- [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details)
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
 - [UASTC Implementation Details](UASTC-implementation-details)
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
