@@ -1,4 +1,4 @@
-*Note as of 2/4/2006: How the HDR and XUASTC LDR formats utilize KTX2 is currently in flux, as Khronos decides how these formats should utilize KTX2. The below info is up to date as of the Basis Universal v2.0 release.*
+*Note as of 2/4/2006: How the HDR and XUASTC LDR formats exactly utilize KTX2 is currently in flux, as Khronos is still busy updating their software to support. The below info is up to date as of the Basis Universal v2.0 release.*
 
 The Basis Universal transcoder only supports .KTX2 files in certain formats, i.e. it's not a generate purpose .KTX2 reader. However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks written by our encoder, or external encoders). 
 
@@ -84,7 +84,7 @@ The vk_format field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK`, and the DFD col
 uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 `
 
-ASTC HDR 6x6 data may be supercompressed with Zstd.
+ASTC HDR 6x6 data may be supercompressed with Zstd. The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format.
 
 ## UASTC HDR 6x6i (intermediate)
 
@@ -114,6 +114,8 @@ The `vk_format` field in the header must be between [KTX2_FORMAT_ASTC_4x4_UNORM_
 The UNORM `vk_format`'s will be emitted if the encoder is in linear mode, otherwise sRGB. For our ASTC, the only difference this makes is how we decode ASTC LDR blocks (the ASTC decode slightly differs between linear vs. sRGB).
 
 ASTC LDR 4x4-12x12 data may be supercompressed with Zstd.
+
+The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode these formats.
 
 ## XUASTC LDR 4x4-12x12
 
