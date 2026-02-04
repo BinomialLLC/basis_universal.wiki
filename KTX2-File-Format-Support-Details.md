@@ -1,6 +1,8 @@
 # Table of Contents
 
 - [Intro](#intro)
+- [Basis Universal Formats](#basis-universal-formats)
+- [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
 
 # Intro
 
