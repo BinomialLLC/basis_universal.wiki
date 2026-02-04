@@ -136,7 +136,7 @@ The `vk_format` field in the header must be between [`KTX2_FORMAT_ASTC_4x4_UNORM
 The DFD's model color field must be:
 
 ```
-uint32_t KTX2_KDF_DF_MODEL_ASTC = 162. // 0xA2
+uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 ```
 
 The block size fields in the DFD must be set correctly and match the `vk_format` field. 
