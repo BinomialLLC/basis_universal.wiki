@@ -60,6 +60,8 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 uint32_t KTX2_KDF_DF_MODEL_ETC1S = 163; // 0xA3
 `
 
+ETC1S textures may have alpha channels.
+
 The supercompression type must be `KTX2_SS_BASISLZ`.
 
 The supercompression global data contains compressed codebooks.
@@ -71,6 +73,8 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 `
 uint32_t KTX2_KDF_DF_MODEL_UASTC_LDR_4X4 = 166; // 0xA6
 `
+
+UASTC LDR 4x4 textures may have alpha channels.
 
 UASTC LDR 4x4 data may be supercompressed with Zstd.
 
@@ -84,6 +88,8 @@ uint32_t KTX2_KDF_DF_MODEL_UASTC_HDR_4X4 = 167; // 0xA7
 
 UASTC HDR 4x4 data is 100% standard ASTC HDR 4x4 data, but constrained for fast transcoding to BC6H.
 
+UASTC HDR 4x4 textures do not support alpha channels.
+
 UASTC HDR 4x4 data may be supercompressed with Zstd.
 
 ## ASTC HDR 6x6
@@ -95,6 +101,8 @@ uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 `
 
 The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format.
+
+UASTC HDR 6x6 textures do not support alpha channels. If the ASTC HDR 6x6 block data has alpha, it will be still decoded but the alpha data will be ignored.
 
 ASTC HDR 6x6 data may be supercompressed with Zstd. 
 
@@ -118,6 +126,8 @@ struct ktx2_slice_offset_len_desc
 };
 ```
 
+UAST HDR 6x6i doesn't support alpha channels.
+
 ## ASTC LDR 4x4-12x12
 ASTC LDR data may be supercompressed with Zstd.
 
@@ -133,9 +143,11 @@ The block size fields in the DFD must be set correctly and match the `vk_format`
 
 The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. For our ASTC encoder, the only difference this currently makes is how we decode ASTC LDR blocks (the ASTC decode path slightly differs between linear vs. sRGB) in our AbS (Analysis by Synthesis) code paths.
 
-ASTC LDR 4x4-12x12 data may be supercompressed with Zstd.
-
 The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode these formats.
+
+ASTC LDR 4x4-12x12 may have alpha channels.
+
+ASTC LDR 4x4-12x12 data may be supercompressed with Zstd.
 
 ## XUASTC LDR 4x4-12x12
 
@@ -148,6 +160,8 @@ uint32_t KTX2_KDF_DF_MODEL_XUASTC_LDR_INTERMEDIATE = 169; // 0xA9
 The supercompression type must be `KTX2_SS_BASISLZ`.
 
 The supercompression global data contains seek tables (see UASTC HDR 6x6i above).
+
+XUASTC LDR 4x4-12x12 may have alpha channels.
 
 ---
 
