@@ -56,7 +56,8 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 **High-quality, low-distortion latent for textures**
 - High bitrate: roughly 4.5-8 bpp over network, 4 bpp or 8 bpp in memory
 - Latent grammar consists of 19 modes
-- Minimal transforms, latent is a direct subset of ASTC LDR constrained for direct transcoding to BC7 with no pixel-wise recompression
+- Minimal transforms, latent is a subset of ASTC LDR constrained for direct transcoding to BC7 with no pixel-wise recompression
+- Latent has hint bits to accelerate transcoding to other common formats (BC1, ETC1)
 - Fast, mostly analytical transcodes  
 - Suitable for high-quality universal delivery  
 
