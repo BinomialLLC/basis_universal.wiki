@@ -2,7 +2,7 @@ Most importantly, here's the list of [Sponsors and Supporters](Sponsors-and-Supp
 
 Here are the [Release Notes](Release-Notes).
 
-Unless otherwise explicitly indicated, all documents here are Copyright (C) 2025-2026 Binomial LLC. All rights reserved.
+Unless otherwise explicitly indicated, all documents here are Copyright © 2025–2026 Binomial LLC. All rights reserved.
 
 ## Position Papers
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC)
