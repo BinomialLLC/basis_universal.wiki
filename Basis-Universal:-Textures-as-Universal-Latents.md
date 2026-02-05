@@ -112,12 +112,13 @@ For this reason, **“transcode”** is the correct term — GPU formats are pro
 Historically, intermediate formats were:
 
 - large
-- pixel-like
+- operate or decompress to pixels
 - slow to re-encode
 
 Basis Universal latents are:
 
 - compact
+- lower dimensional
 - structured
 - block-native
 
