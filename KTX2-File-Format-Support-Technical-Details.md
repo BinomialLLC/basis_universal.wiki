@@ -7,7 +7,7 @@
 
 # Intro
 
-*Note as of 2/4/2006: How the HDR and XUASTC LDR formats exactly utilize KTX2 is currently in flux, as Khronos is still busy updating their software to support these formats. The below info is up to date as of the Basis Universal v2.0 release. The v2.1 release will most likely be addressing this.*
+*Note as of 2/4/2026: How the HDR and XUASTC LDR formats exactly utilize KTX2 is currently in flux, as Khronos is still busy updating their software to support these formats. The below info is up to date as of the Basis Universal v2.0 release. The v2.1 release will most likely be addressing this.*
 
 **The Basis Universal transcoder only supports reading compressed texture data from .KTX2 container files only in these specific formats. Our transcoder is not a general purpose .KTX2 reader.** However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks created by our encoder or external encoders). 
 
@@ -129,7 +129,7 @@ struct ktx2_slice_offset_len_desc
 };
 ```
 
-UAST HDR 6x6i doesn't support alpha channels.
+UASTC HDR 6x6i doesn't support alpha channels.
 
 ## 6. ASTC LDR 4x4-12x12
 ASTC LDR data may be supercompressed with Zstd.
@@ -144,7 +144,7 @@ uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 
 The block size fields in the DFD must be set correctly and match the `vk_format` field. 
 
-The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. This field slightly modifies how ASTC LDR blocks will decoded by the transcoder (see the ASTC LDR specification).
+The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. This field slightly modifies how ASTC LDR blocks will be decoded by the transcoder (see the ASTC LDR specification).
 
 The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode these formats.
 
@@ -187,4 +187,4 @@ Our other formats don't support alpha channels.
 
 The `ldrHDRUpconversionNitMultiplier` key indicates the HDR texture was automatically upconverted to HDR from an SDR/LDR asset (i.e. by converting it to linear light by undoing the sRGB transfer function and then multiplying the normalized linear [0.0, 1.0] intensity value by typically 80-100 nits). The value will be a decimal number. This value will typically be 100 nits.
 
-An additional key value field, indicating the HDR scale value to be applied to the decoded half float texels, is planned to be added.
+An additional key value field, indicating the HDR scale value to be applied to the decoded half-float texels, is planned to be added.
