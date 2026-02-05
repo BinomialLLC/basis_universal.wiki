@@ -205,7 +205,7 @@ public:
 }
 ```
 
-To initialize this table: for each block size, iterate through all trial modes (defined in the XUASTC LDR specification), and add each one using `grouped_trial_modes::add()`. During iteration reject any trial modes with weight grids larger than each block size.
+To initialize this table: for each block size, iterate through all trial modes (defined in the [XUASTC LDR specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-2-encoded-xuastc-ldr-configuration-table)), and add each one using `grouped_trial_modes::add()`. During iteration reject any trial modes with weight grids larger than each block size.
 
 The `get_tm_candidates()` function below, which is used by the decoder to determine trial mode indices, accesses this array.
 
