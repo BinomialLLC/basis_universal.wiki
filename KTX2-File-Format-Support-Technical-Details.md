@@ -1,5 +1,6 @@
 # Table of Contents
 
+- [Useful External References](#useful-external-references)
 - [Intro](#intro)
 - [Basis Universal Formats](#basis-universal-formats)
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
