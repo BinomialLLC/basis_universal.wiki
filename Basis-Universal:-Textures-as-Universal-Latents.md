@@ -55,7 +55,7 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 - Suitable for high-quality universal delivery  
 
 ### XUASTC LDR   
-**Hyper-adaptive transform-domain latent**
+**Hyper-adaptive and scalable transform-domain latent**
 - Explicit prediction, the first supercompressed format with Weight Grid DCT, and multiple entropy coding profiles  
 - Latent grammar consists of 13,659 ASTC LDR configurations
 - Bitrate range: roughly 0.3-5.7 bpp over network, 0.89-8.00 bpp in memory (on ASTC devices, otherwise 4 bpp or 8bpp)
