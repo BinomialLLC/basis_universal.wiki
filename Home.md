@@ -21,6 +21,7 @@ Unless otherwise explicitly indicated, all documents here are Copyright Â© 2025â
 
 ## Introductory Pages
 
+- [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide)
 - [How to Use and Configure the Transcoder](How-to-Use-and-Configure-the-Transcoder)
 - [How to Deploy ETC1S Texture Content Using Basis Universal](How-to-Deploy-ETC1S-Texture-Content-Using-Basis-Universal)
 - [GPU Texture Format Support](GPU-Texture-Format-Support)
@@ -28,7 +29,6 @@ Unless otherwise explicitly indicated, all documents here are Copyright Â© 2025â
 - [ETC1S Compression Effort Levels](ETC1S-Compression-Effort-Levels)
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
 - [UASTC HDR 6x6 Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
-- [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide)
 
 ## References, How To's
 
