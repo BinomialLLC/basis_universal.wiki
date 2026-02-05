@@ -1,3 +1,6 @@
+# XUASTC LDR - log_astc_block Structure
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+
 # Introduction
 
 This document provides a minimal specification for the [`log_astc_block` structure](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h) and associated ASTC specific constants, which represents the logical (decoded) form of a physical 128-bit [ASTC (Adaptive Scalable Texture Compression)](https://wikis.khronos.org/opengl/ASTC_Texture_Compression) block. The `log_astc_block` is heavily used in XUASTC LDR decoding within the Basis Universal library, losslessly abstracting an ASTC block's configuration, endpoints, weights, and partitions for efficient transcoding and decompression.
