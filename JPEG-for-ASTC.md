@@ -1,4 +1,3 @@
-# JPEG for ASTC
 Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
 
 ## Table of Contents
