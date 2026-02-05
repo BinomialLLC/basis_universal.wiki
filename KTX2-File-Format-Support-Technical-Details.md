@@ -24,7 +24,7 @@ In the KTX2 header, the `vk_format` field must be KTX2_UNDEFINED (0), or one of 
 ```
 // vk_format's basisu v2.0 supports:
 
-// ASTC HDR 4x4 (also see the DFD as our usage is constrained for fast transcoding to BC6H) - this is used for UASTC HDR 4x4
+// ASTC HDR 4x4 (also see the DFD, or Data Format Descriptor, as our usage is constrained for fast transcoding to BC6H) - this is used for UASTC HDR 4x4
 uint32_t KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK = 1000066000;
 
 // ASTC HDR 6x6
