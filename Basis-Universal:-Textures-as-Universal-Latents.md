@@ -45,7 +45,7 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 
 ### ETC1S  
 **Very low-rate latent**
-- Highly constrained grammar: ETC1 (no subblock usage, otherwise identical, ETC1S)
+- Highly constrained grammar based on ETC1 (no subblock usage, otherwise identical to ETC1, which we named "ETC1S")
 - Low bitrate: roughly 0.75-2 bpp over network
 - Optimized for tiny payloads, very fast and simple transcoding to vendor formats even in plain WASM
 - Trades expressiveness for entropy friendliness  
