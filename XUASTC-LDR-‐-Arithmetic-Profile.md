@@ -1,3 +1,6 @@
+# XUASTC LDR - Arithmetic Profile
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+
 # Introduction
 
 > [!NOTE]
