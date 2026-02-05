@@ -1,5 +1,8 @@
 _Note: This is a preliminary specification and subject to change. No fundamental changes are planned for though, just fixes._
 
+# UASTC HDR 4x4 Texture Specification
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+
 UASTC HDR 4x4 is an 8-bits/texel 24 mode constrained subset of the [Khronos lossy ASTC GPU texture specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC). What makes UASTC HDR unique is that it's designed to be rapidly transcodable (i.e. without requiring any expensive per-texel reencoding or recompression steps) to Microsoft's [BC6H HDR GPU texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format). (Specifically, the standard [UF16 version of BC6H](https://microsoft.github.io/DirectX-Specs/d3d/archive/D3D11_3_FunctionalSpec.htm), which has more mantissa precision than SF16, and is a better match for ASTC HDR capabilities.) This enables positive [half-float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) (FP16, part of [IEEE 754-2008](https://ieeexplore.ieee.org/document/4610935)) HDR texture and image content encoded to this subset of ASTC HDR to be efficiently deployed and utilized by virtually any modern GPU. The input to the reference encoder is 48-bits/texel (FP16 RGB), resulting in 6:1 compression.
 
 **UASTC HDR is 100% standard ASTC HDR texture data. No transcoding or special processing is required to deploy UASTC HDR content to GPU's or API's which support ASTC HDR.** UASTC HDR texture data completely follows the ASTC specification, making it compatible with existing GPU's, rendering API's and CPU/compute shader decoders.
@@ -32,13 +35,6 @@ Avg.        56.34 dB            56.24 dB
 ```            
             
 Note GPURealTimeBC6H compares well to [Intel's ispc ASTC HDR encoder](https://github.com/GameTechDev/ISPCTextureCompressor) and [DirectXTex's encoder](https://github.com/microsoft/DirectXTex).
-
-Public Domain Declaration
--------------------------
-
-The **UASTC HDR specification is explicitly not copyrighted by any entity**. It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby waives all claim of copyright (economic and moral) in this work and immediately places it in the Public Domain; it may be used, deployed, implemented or distributed in any manner whatsoever without further attribution or notice to the creator.
-
-In jurisdictions where this declaration does not apply, the [The CC0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/) applies.
 
 Note it is possible to encode high quality UASTC HDR without using [Principle Component Analysis](https://en.wikipedia.org/wiki/Principal_component_analysis).
 
