@@ -1,4 +1,4 @@
-We gratefully acknowledge the [Sponsors and Supporters](https://github.com/BinomialLLC/basis_universal/wiki/Home/Sponsors-and-Supporters) of this software. Without their help, this project would not exist.
+We gratefully acknowledge the [Sponsors and Supporters](https://github.com/BinomialLLC/basis_universal/wiki/Sponsors-and-Supporters) of this software. Without their help, this project would not exist.
 
 Here are the [Release Notes](Release-Notes).
 
