@@ -1,7 +1,7 @@
 # Introduction
 
 > [!NOTE]
-> This page is still under construction. Hybrid profile note: Only the framing is described here. The hybrid weight bitstream is a combination of this specification for metadata and endpoints, and the Zstd specification for DCT coefficients (only).
+> This page is still under construction. Hybrid profile note: Only the framing is described here, not weight decoding. The hybrid weight bitstream is a combination of this specification for metadata and endpoints, and the Zstd specification for DCT coefficients (only).
 
 The arithmetic/range coding profile supports two modes:
 - **Full arithmetic**: Block metadata, endpoint data, and weight data are arithmetic coded.
