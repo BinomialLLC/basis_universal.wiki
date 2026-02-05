@@ -4,10 +4,10 @@
 > This page is still under construction. Hybrid profile note: Only the framing is described here. The hybrid weight bitstream is a combination of this specification for metadata and endpoints, and the Zstd specification for DCT coefficients (only).
 
 The arithmetic/range coding profile supports two modes:
-- Full arithmetic: XUASTC metadata, endpoint data, and weight data are arithmetic coded.
-- Hybrid arithmetic/Zstd: All weight data is coded with Zstd (just like the full Zstd profile) for faster transcoding, all other data is encoded the same way as full arithmetic mode.
+- **Full arithmetic**: Block metadata, endpoint data, and weight data are arithmetic coded.
+- **Hybrid arithmetic/Zstd**: All weight data is coded with Zstd (just like the full Zstd profile) for faster transcoding, all other data is encoded the same way as full arithmetic mode.
 
-[Said-style range coding](https://github.com/richgel999/FastAC) is used by the arithmetic/range profile due to its flexibility and ability to efficiently support hundreds of contexts. The full low-level entropy decoder referenced by this document is described [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding).
+[Said-style arithmetic/range coding](https://github.com/richgel999/FastAC) is used by the arithmetic/range profile due to its flexibility, excellent documentation, optional optimizations, the availability of a full independent implementation, and its ability to efficiently support hundreds of contexts. The full low-level entropy decoder referenced by this document is described [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding).
 
 The range coder supports binary and multi-alphabet symbols with adaptive context modeling, unsigned integers using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding), and plain bits or unsigned integers of various bit lengths.
 
