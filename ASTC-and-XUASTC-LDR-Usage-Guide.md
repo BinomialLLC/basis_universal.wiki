@@ -102,7 +102,7 @@ The default ASTC/XUASTC transcoder behavior is to adaptively deblock the large b
 Available Supercompression Modes
 --------------------------------
 
-The system supports two primary forms of lossy supercompression: **perceptually structured distortion (Weight Grid DCT, which is essentially a port of JPEG's key machinery into ASTC, with the union of the two methods being [surprisingly ringing artifact resilient](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC/#emergent-artifact-resistance))**, and **perceptually unstructured distortion (windowed/bounded RDO via nearby ASTC config/endpoint reuse)**. Windowed RDO results in relatively minor compression gains, while Weight Grid DCT (XUASTC only) can result in enormous compression gains.
+The system supports two primary forms of lossy supercompression: **perceptually shaped or structured distortion (Weight Grid DCT, which is essentially a port of JPEG's key machinery into ASTC, with the union of the two methods being [surprisingly ringing artifact resilient](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC/#emergent-artifact-resistance))**, and **perceptually unstructured distortion (windowed/bounded RDO via nearby ASTC config/endpoint reuse)**. Windowed RDO results in relatively minor compression gains, while Weight Grid DCT (XUASTC only) can result in enormous compression gains.
 
 The system also supports completely lossless supercompression of ASTC/XUASTC data when neither Weight Grid DCT or windowed RDO are enabled.
 
