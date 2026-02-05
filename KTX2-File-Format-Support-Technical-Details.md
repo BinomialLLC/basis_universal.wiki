@@ -3,6 +3,7 @@
 - [Intro](#intro)
 - [Basis Universal Formats](#basis-universal-formats)
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
+- [Special HDR Key Value Fields](#special-hdr-key-value-fields)
 
 # Intro
 
@@ -181,3 +182,8 @@ uint32_t KTX2_DF_CHANNEL_UASTC_RRRG = 5U;
 If `sample0` is either of these values, it's assume the texture has alpha.
  
 Our other formats don't support alpha channels.
+
+# Special HDR Key Value Fields
+
+The `ldrHDRUpconversionNitMultiplier` key indicates the HDR texture was automatically upconverted to HDR from an SDR/LDR asset (i.e. by converting it to linear light by undoing the transfer function, and then multiplying the normalized linear intensity by typically 80-100 nits). This value will be typically 100.
+
