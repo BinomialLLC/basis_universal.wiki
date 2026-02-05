@@ -13,6 +13,8 @@ The range coder supports binary and multi-alphabet symbols with adaptive context
 
 All data (including raw bits) in the full arithmetic profile is sent via the arithmetic coder in a single large sequential stream (fully within the "arithmetic" section). In the hybrid profile the weight related data is sent in numerous additional Zstd compressed or uncompressed sections, very similar to the full Zstd profile.
 
+For readers familiar with video codecs, this profile is conceptually similar to CABAC-style decoding operating purely in intra mode.
+
 # Mipmap Data Profile Selection
 
 The first byte of the compressed mipmap data indicates the profile (or syntax) used to compress the level's texture data:
