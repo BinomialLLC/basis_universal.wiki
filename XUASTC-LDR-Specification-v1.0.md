@@ -5,7 +5,6 @@ Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
 
 # Table of Contents
 - [Intro: XUASTC LDR, or "JPEG for ASTC"](#intro-xuastc-ldr-or-jpeg-for-astc)
-- [Public Domain Declaration](#public-domain-declaration)
 - [Why ASTC?](#why-astc)
 - [High-Level Features](#xuastc-ldr-high-level-features)
 - [Unused ASTC LDR Features](#xuastc-ldr-unused-astc-ldr-features)
