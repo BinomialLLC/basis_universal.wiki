@@ -1155,6 +1155,13 @@ local function decode_weights_for_block()
   // ============================================================
   if (use_fast_decoding)
   {
+    // Hybrid profile note:
+    // The mean*, run, coeff, sign, and weight*_bits/bytes sections are each decoded
+    // as independent, monotonically advancing bit/byte streams with a single global
+    // read cursor per section. These cursors are NOT reset per block or per plane.
+    // Symbols are consumed strictly in raster block order, then by plane, then by
+    // weight (or zigzag position for DCT), exactly matching the nested decoding loops. 
+
     if (block_used_dct)
     {
       new_state.m_used_weight_dct = true
