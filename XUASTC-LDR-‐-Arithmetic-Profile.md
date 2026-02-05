@@ -392,7 +392,7 @@ std::fill(part3_hash, part3_hash + PART_HASH_SIZE, -1);
 
 ## High-Level Block Decoding
 
-This section describes the top-level process for reconstructing a mipmap level into a 2D array of logical ASTC blocks, which can be immediately stored as physical ASTC blocks, or transcoded to another GPU texture format such as BC7. After the System Header is decoded and the working buffers are initialized, blocks are processed in raster order (left to right, top to bottom) using small rolling histories of previously decoded blocks and predictor state (log_blocks and prev_block_states). 
+This section describes the top-level process for reconstructing a mipmap level into a 2D array of logical ASTC blocks, which can be immediately stored as physical ASTC blocks, or transcoded to another GPU texture format such as BC7. After the System Header is decoded, the working buffers are initialized, and the temporary state is initialized, blocks are processed in raster order (left to right, top to bottom) using small rolling histories of previously decoded blocks and predictor state (`log_blocks` and `prev_block_states`).
 
 For each block, the decoder first checks for an active run and, if present, replicates the previous block and associated predictor state. Otherwise it decodes a per-block mode symbol from the arithmetic stream and dispatches to the appropriate decoding path: solid-color blocks, run commands, or non-solid blocks (raw or reuse-based). Each decoded block updates predictor state fields that influence subsequent context modeling, and decoding continues until all blocks are produced and the final stream sync marker is verified.
 
@@ -403,8 +403,8 @@ actual_width, actual_height
 has_alpha
 use_dct (global flag), dct_q
 
-num_blocks_x = (actual_width  + block_width  - 1) / block_width
-num_blocks_y = (actual_height + block_height - 1) / block_height
+num_blocks_x = (actual_width  + block_width  - 1) / block_width // integer division 
+num_blocks_y = (actual_height + block_height - 1) / block_height // integer division
 
 // Previously defined output logical blocks, and temporary state:
 // log_blocks, prev_block_states
@@ -507,10 +507,11 @@ if (final != FINAL_SYNC_MARKER) fail()
 
 ## Solid Block Decoding
 
-Solid Block Decoding handles the case where an ASTC block represents a single constant color. In this mode, the decoder predicts an 8-bit RGBA color from the immediately preceding block (preferring the left neighbor, otherwise the upper neighbor). If the previous block was also solid, its solid color is used directly as the predictor; otherwise, the midpoint of the previous block’s first color endpoint pair is used. The arithmetic decoder then reconstructs the block’s color by decoding per-channel DPCM deltas relative to this predictor, with values wrapping modulo 256. If the texture has no alpha channel, the alpha value is forced to 255. The resulting 8-bit components are expanded to 16-bit form and stored in the logical block, and the predictor state is updated to reflect that a solid-color block was decoded, biasing future context modeling accordingly.
+Solid Block Decoding handles the case where an ASTC block represents a single constant color. In this mode, the decoder predicts an 8-bit RGBA color from the immediately preceding block (preferring the left neighbor if available, otherwise the upper neighbor). If the previous block was also solid, its solid color is used directly as the predictor; otherwise, the midpoint of the previous block’s first color endpoint pair is used. The arithmetic decoder then reconstructs the block’s color by decoding per-channel DPCM deltas relative to this predictor, with values wrapping modulo 256. If the texture has no alpha channel, the alpha value is forced to 255. The resulting 8-bit components are expanded to 16-bit form and stored in the logical block, and the predictor state is updated to reflect that a solid-color block was decoded, biasing future context modeling accordingly.
 
 ```pseudo
-function decode_solid_block()
+// Note "local" functions inherit local variables from the block decompression loop above
+local function decode_solid_block()
 {
   // Prefer left predictor, else upper, else none
   pPrev_log_blk = null
@@ -532,8 +533,8 @@ function decode_solid_block()
     }
     else
     {
-      // Decode previous block's first CEM, use the halfway point as the predictor.
-      prev_l, prev_h = decode_endpoints(
+      // Decode previous block's first CEM to 8-bit RGBA colors following the ASTC standard, use the halfway point as the predictor.
+      prev_l, prev_h = astc_helpers::decode_endpoints(
         pPrev_log_blk->m_color_endpoint_modes[0],
         pPrev_log_blk->m_endpoints,
         pPrev_log_blk->m_endpoint_ise_range)
@@ -545,6 +546,7 @@ function decode_solid_block()
     }
   }
 
+  // Decode DPCM symbols, apply with wrapping
   r = (prev_solid_color[0] + dec.decode_sym(solid_color_dpcm_model[0])) & 0xFF
   g = (prev_solid_color[1] + dec.decode_sym(solid_color_dpcm_model[1])) & 0xFF
   b = (prev_solid_color[2] + dec.decode_sym(solid_color_dpcm_model[2])) & 0xFF
@@ -585,7 +587,7 @@ Non-Solid block decoding handles all ASTC blocks that are not encoded as a singl
 Once the block’s configuration is established, color endpoints are reconstructed either directly or via DPCM prediction from a nearby block using reuse deltas, with optional blue-contraction decisions decoded per partition. Finally, the block’s weight grid is decoded, using either DCT-based reconstruction or weight DPCM depending on per-block decisions and global settings. Throughout this process, the decoder updates predictor state to reflect the decoded configuration, endpoint usage, and weight coding choices, ensuring that subsequent blocks are decoded with matching context models.
 
 ```pseudo
-function decode_non_solid_block()
+local function decode_non_solid_block()
 {
   tm_index = 0
   actual_cem = 0
@@ -646,7 +648,7 @@ function decode_non_solid_block()
     log_blk.m_grid_height = cfg_log_blk.m_grid_height
 
     // Copy endpoint payload (all endpoint values)
-    total_endpoint_vals = get_num_cem_values(actual_cem) * log_blk.m_num_partitions
+    total_endpoint_vals = astc_helpers::get_num_cem_values(actual_cem) * log_blk.m_num_partitions
     memcpy(log_blk.m_endpoints, cfg_log_blk.m_endpoints, total_endpoint_vals)
 
     // Copy predictor metadata from reused neighbor
@@ -660,11 +662,11 @@ function decode_non_solid_block()
     new_state.m_reused_full_cfg = true
 
     // Recompute blue contraction usage if the CEM supports it
-    actual_cem_supports_bc = cem_supports_bc(actual_cem)
+    actual_cem_supports_bc = astc_helpers::cem_supports_bc(actual_cem)
     if (actual_cem_supports_bc)
     {
       new_state.m_first_endpoint_uses_bc =
-        used_blue_contraction(actual_cem, log_blk.m_endpoints, log_blk.m_endpoint_ise_range)
+        astc_helpers::used_blue_contraction(actual_cem, log_blk.m_endpoints, log_blk.m_endpoint_ise_range)
     }
 
     // Endpoints are already present (copied), weights still need decoding.
@@ -773,7 +775,7 @@ function decode_non_solid_block()
 
 `decode_full_astc_config()` decodes a complete ASTC block configuration from the arithmetic stream when the current block cannot reuse a prior configuration. It uses context-adaptive models derived from the predicted neighbor state (left preferred, otherwise upper) to decode grouped trial-mode descriptors (CEM class, subset count, dual-plane component selector, and grid shape categories), selects a specific trial mode from the resulting candidate set (optionally decoding a submode index), and records the chosen mode metadata into the per-block predictor state. 
 
-If the selected mode is a DIRECT endpoint mode, the function may promote it to the corresponding BASE+OFFSET mode by decoding the is_base_ofs bit. For multi-partition modes, it then decodes the partition pattern identifier, choosing between direct truncated-binary decoding or reuse via a small hash table based on a contexted `use_part_hash` flag, and writes the resulting partition seed into `log_blk.m_partition_id`. The function establishes `tm_index`, `actual_cem`, and (when needed) the partition id; the caller uses these results to populate the remaining logical block configuration fields before decoding endpoints and weights.
+If the selected mode is a DIRECT endpoint mode, the function may promote it to the corresponding BASE+OFFSET mode by decoding the `is_base_ofs` bit. For multi-partition modes, it then decodes the partition pattern identifier, choosing between direct truncated-binary decoding or reuse via a small hash table based on a contexted `use_part_hash` flag, and writes the resulting partition seed into `log_blk.m_partition_id`. The function establishes `tm_index`, `actual_cem`, and (when needed) the partition id; the caller uses these results to populate the remaining logical block configuration fields before decoding endpoints and weights.
 
 ```pseudo
 
@@ -810,7 +812,7 @@ function const uint_vec& get_tm_candidates(const grouped_trial_modes& grouped_en
 	return modes;
 }
 
-function decode_full_astc_config()
+local function decode_full_astc_config()
 {
   // ------------------------------------------
   // 1. Decode grouped “mode descriptors” (OTM)
@@ -841,6 +843,7 @@ function decode_full_astc_config()
   grid_size_index = dec.decode_sym(grid_size_model[prev_grid_size])
   grid_aniso_index = dec.decode_sym(grid_aniso_model[prev_grid_aniso])
 
+  // Given a bucket ID, get the array of trial modes associated with it
   modes = get_tm_candidates(
             g_grouped_encoder_trial_modes[astc_block_size_index],
             cem_index, subset_index, ccs_index, grid_size_index, grid_aniso_index)
@@ -855,6 +858,7 @@ function decode_full_astc_config()
     submode_index = dec.decode_sym(submode_model)
   }
 
+  // Ensure the index isn't too high for this bucket
   if (submode_index >= modes.size())
     fail()
 
@@ -968,7 +972,7 @@ This function reconstructs the color endpoint values for the current logical AST
 The predictor’s endpoints are then converted across CEM domains using [`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction), and per-endpoint deltas are decoded and applied in the rank domain with modular wrapping before converting back to ISE values via the dequantization tables. Finally, when supported, the function updates the predictor state to record whether the decoded endpoints use blue contraction, which is used to condition subsequent context modeling.
 
 ```pseudo
-function decode_endpoints_for_block()
+local function decode_endpoints_for_block()
 {
   // Preconditions (established by caller):
   // - tm_index is valid
@@ -979,7 +983,7 @@ function decode_endpoints_for_block()
   //
   // Postconditions:
   // - log_blk.m_endpoints[] is filled in
-  // - if cem_supports_bc(actual_cem), then new_state.m_first_endpoint_uses_bc is updated
+  // - if astc_helpers::cem_supports_bc(actual_cem), then new_state.m_first_endpoint_uses_bc is updated
 
   tm = encoder_trial_modes[tm_index]
 
@@ -991,6 +995,7 @@ function decode_endpoints_for_block()
 
   if (!used_dpcm_endpoints_flag)
   {
+    // Raw endpoint (no DPCM)
     raw_model = raw_endpoint_models[log_blk.m_endpoint_ise_range - astc_helpers::FIRST_VALID_ENDPOINT_ISE_RANGE]
 
     for (part_iter = 0; part_iter < tm.m_num_parts; part_iter++)
@@ -1056,16 +1061,12 @@ function decode_endpoints_for_block()
         pEndpoint_pred_log_blk->m_color_endpoint_modes[0],
         pEndpoint_pred_log_blk->m_endpoint_ise_range,
         pEndpoint_pred_log_blk->m_endpoints,
-
         log_blk.m_color_endpoint_modes[0],
         log_blk.m_endpoint_ise_range,
         predicted_endpoints[part_iter],
-
         always_repack_flag,
-
         endpoints_use_bc[part_iter],
         false, // is_hdr
-
         blue_contraction_clamped_flag,
         base_ofs_clamped_flag)
 
@@ -1073,6 +1074,7 @@ function decode_endpoints_for_block()
         fail()
     }
 
+    // Apply decoded DPCM values to CEM/BISE encoded endpoint values
     dpcm_model = dpcm_endpoint_models[log_blk.m_endpoint_ise_range - astc_helpers::FIRST_VALID_ENDPOINT_ISE_RANGE]
 
     for (part_iter = 0; part_iter < tm.m_num_parts; part_iter++)
@@ -1108,7 +1110,7 @@ function decode_endpoints_for_block()
 If DCT is not used, the decoder performs weight DPCM: it decodes per-weight residuals from the arithmetic model for the current weight ISE range, accumulates them modulo the number of weight levels, and maps the resulting ranks back to ISE values using the ASTC dequantization tables. The function stores the final weights into `log_blk.m_weights` and updates predictor state to reflect whether DCT was used, ensuring consistent context modeling for subsequent blocks.
 
 ```pseudo
-function decode_weights_for_block()
+local function decode_weights_for_block()
 {
   // Preconditions (established by caller):
   // - tm_index is valid
