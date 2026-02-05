@@ -1,4 +1,4 @@
-_Note: This is a preliminary and in-progress draft specification, and is subject to change._
+_Note: This is a preliminary and in-progress specification, and is subject to change._
 
 # Table of Contents
 - [Intro: XUASTC LDR, or "JPEG for ASTC"](#intro-xuastc-ldr-or-jpeg-for-astc)
