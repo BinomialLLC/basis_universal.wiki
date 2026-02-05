@@ -11,7 +11,7 @@ The arithmetic/range coding profile supports two modes:
 
 The range coder supports binary and multi-alphabet symbols with adaptive context modeling, unsigned integers using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding), and plain bits or unsigned integers of various bit lengths.
 
-All data (including raw bits) in the full arithmetic profile is sent via the arithmetic coder in a single large sequential stream. In the hybrid profile the weight related data is sent in different Zstd compressed sections.
+All data (including raw bits) in the full arithmetic profile is sent via the arithmetic coder in a single large sequential stream (fully within the "arithmetic" section). In the hybrid profile the weight related data is sent in numerous Zstd compressed sections, much like the full Zstd profile.
 
 # Mipmap Data Profile Selection
 
