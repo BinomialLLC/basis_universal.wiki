@@ -32,7 +32,7 @@ Unless otherwise explicitly indicated, all documents here are Copyright Â© 2025â
 - [Transcoder Debugging](Transcoder-Debugging)
 - A [table](OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 
-## File Format References
+## File Format Related References, Notes
 - [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details)
 - [.basis File Format Overview](.basis-file-format-overview)
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
