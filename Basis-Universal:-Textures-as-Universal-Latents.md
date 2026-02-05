@@ -1,4 +1,5 @@
 # Basis Universal: Textures as Universal Latents
+Copyright (C) 2026 Binomial LLC, All rights reserved.
 
 ## Overview
 
