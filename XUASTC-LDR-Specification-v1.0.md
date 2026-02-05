@@ -1,5 +1,8 @@
 _Note: This is a preliminary and in-progress specification, and is subject to change._
 
+# XUASTC LDR Specification
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+
 # Table of Contents
 - [Intro: XUASTC LDR, or "JPEG for ASTC"](#intro-xuastc-ldr-or-jpeg-for-astc)
 - [Public Domain Declaration](#public-domain-declaration)
@@ -43,15 +46,6 @@ XUASTC LDR uses the same fundamental ingredients as a modern transform or predic
 - Optional adaptive deblocking while transcoding to other formats, or shader-based deblocking when sampling from transcoded ASTC textures
 
 In this design, XUASTC LDR provides the **distribution-time codec**, while its transcoded ASTC LDR output serves as the **hardware playback codec**, enabling _fast, reliable, and driver- and API-independent transcoding_ with minimal memory, energy, and compute cost across billions of deployed ASTC capable devices.
-
----
-
-# Public Domain Declaration
-
-**This XUASTC LDR specification is explicitly not copyrighted by any entity.**  
-It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby irrevocably waives all claim of copyright (economic and moral) in this work and immediately places it in the public domain; it may be used, deployed, implemented or distributed in any manner whatsoever without further attribution or notice to the creator.
-
-In jurisdictions where a full public-domain dedication is not legally recognized, this specification is made available under the terms of the [CC0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/), which provides an equivalent waiver wherever possible.
 
 ---
 
