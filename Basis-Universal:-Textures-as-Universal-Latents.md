@@ -11,7 +11,7 @@ Rather than treating GPU texture formats (ASTC, BCn, ETC, PVRTC, etc.) as canoni
 - format-agnostic
 - and **rapidly projected** into vendor GPU texture formats at load time
 
-In this model, GPU textures are **derived (compiled) data**, not primary assets.
+In this model, GPU textures are [derived (compiled) data](https://github.com/BinomialLLC/basis_universal/wiki/GPU-Textures-as-Derived-(Compiled)-Data), not primary assets.
 
 ---
 
