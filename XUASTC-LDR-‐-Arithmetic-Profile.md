@@ -120,6 +120,7 @@ The number of [logical ASTC blocks](https://github.com/BinomialLLC/basis_univers
 
 The following sections reference these other references or resources:
 
+* [XUASTC LDR Arithmetic/Range Decoding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
 * The [`astc_helpers` namespace](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h), directly based off the ASTC specification
 * The [`log_astc_block` structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure), also directly based off the ASTC specification
 * The [Reuse XY Delta Table](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
