@@ -1,3 +1,6 @@
+# XUASTC LDR - Endpoint Conversion for DPCM Prediction
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+
 This document describes an essential and intricate function used during [XUASTC LDR](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction) transcoding, `convert_endpoints_across_cems()`, and the helper functions it calls, and includes a pseudo-code implementation of each. 
 
 This key function allows the encoder to efficiently DPCM predict ASTC CEM encoded block endpoints across CEM domains with different BISE endpoint levels.
