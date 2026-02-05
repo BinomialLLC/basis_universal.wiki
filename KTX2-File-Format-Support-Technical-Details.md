@@ -5,6 +5,14 @@
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
 - [Special HDR Key Value Fields](#special-hdr-key-value-fields)
 
+# Useful External References
+
+- [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf)
+- [Khronos KTX2 File Format Specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html)
+- [Vulkan Buffer and Image Formats](https://docs.vulkan.org/spec/latest/chapters/formats.html)
+- [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC)
+- [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
+
 # Intro
 
 *Note as of 2/4/2026: How the HDR and XUASTC LDR formats exactly utilize KTX2 container files is currently in flux, as Khronos is still busy updating their software to support these formats. The below info is up to date as of the Basis Universal v2.0 release. The v2.1 release will most likely be modifying how HDR and XUASTC LDR formats are stored in KTX2.*
