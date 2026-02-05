@@ -38,9 +38,9 @@ Unless otherwise explicitly indicated, all documents here are Copyright Â© 2025â
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
 
 ## Internals
-- [How to benchmark or directly call the UASTC functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
 - [Transcoder Internals: Analytical Real-time Encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders) - These internal real-time GPU texture block encoders are available for use by developers for advanced use cases
+- [How to benchmark or directly call the UASTC functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 
 ## Legal
 - [Legal/IP/License Information](Legal-IP-License-Information)
