@@ -304,7 +304,7 @@ arith::arith_data_model dct_coeff_mag; // [1,255] (blocks with larger mags go DP
 arith::arith_data_model weight_mean_models[2];
 arith::arith_data_model raw_weight_models[astc_helpers::TOTAL_WEIGHT_ISE_RANGES];
 
-// TODO: use_fast_decoding is true only in the hybrid profile (cHybridArithZstd). In full arithmetic profile (cFullArith) it is false.
+// use_fast_decoding is true only in the hybrid profile (cHybridArithZstd). In full arithmetic profile (cFullArith) it is false.
 
 if (!use_fast_decoding)
 {
@@ -1121,6 +1121,7 @@ local function decode_weights_for_block()
   // - log_blk.m_grid_width, log_blk.m_grid_height
   // - log_blk.m_weight_ise_range
   // - log_blk.m_dual_plane (and selector if dual plane)
+  // - use_fast_decoding is true only in the hybrid profile (cHybridArithZstd). In full arithmetic profile (cFullArith) it is false.
   //
   // Postconditions:
   // - log_blk.m_weights[] is filled in (all planes)
@@ -1151,7 +1152,7 @@ local function decode_weights_for_block()
   block_used_dct = false
   if (use_dct) // mipmap global flag read from system header
     block_used_dct = dec.decode_bit(use_dct_model[use_dct_model_index])
-
+  
   // ============================================================
   // Hybrid profile (use_fast_decoding == true)
   // ============================================================
