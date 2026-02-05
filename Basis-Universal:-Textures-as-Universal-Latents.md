@@ -44,12 +44,12 @@ Unlike traditional intermediates, Basis Universal latents are:
 Each Basis Universal format defines a latent optimized for a specific region of the design space (bitrate, quality, HDR/LDR, block size).
 
 ### ETC1S  
-**Very low-rate latent**
+**Very low-rate, simple latent**
 - Highly constrained grammar based on ETC1 (no subblock usage, otherwise identical to ETC1, which we named "ETC1S")
 - Low bitrate: roughly 0.75-2 bpp over network
 - Optimized for tiny payloads, very fast and simple transcoding to vendor formats even in plain WASM
 - Trades expressiveness for entropy friendliness  
-- BC7 transcoder adds real-time chroma filtering
+- Supports temporal supercompression, BC7 transcoder adds real-time chroma filtering
 - Ideal for large-scale distribution of geospatial texture data
 
 ### UASTC LDR  
