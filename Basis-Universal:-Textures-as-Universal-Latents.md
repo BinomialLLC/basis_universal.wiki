@@ -17,7 +17,13 @@ In this model, GPU textures are **derived (compiled) data**, not primary assets.
 
 ## What Is a Latent?
 
-A *latent* is a coordinate system for texture information that:
+A **latent variable** is a compact, unobserved representation from which observed data can be derived — a concept originating in statistical factor analysis over a century ago. Basis Universal applies this idea directly: GPU texture blocks are treated as observed data, while the universal formats define structured latents from which those blocks are synthesized.
+
+```
+  latent  →  GPU texture blocks  →  decoded texels
+```
+
+A **latent** is a coordinate system for texture information that:
 
 - is not pixel data
 - is not a specific GPU block format
@@ -94,6 +100,10 @@ Basis Universal latents operate as:
 
 ```
   latent → direct block synthesis
+
+  or
+
+  latent → transcoded latent → direct block synthesis
 ```
 
 This means:
