@@ -5,7 +5,7 @@ Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
 
 The arithmetic/range coding profile supports two modes:
 - **Full arithmetic**: Block metadata, endpoint data, and weight data are arithmetic coded (Zstd is not used at all).
-- **Hybrid arithmetic/Zstd**: All weight data is coded with Zstd (just like the full Zstd profile) for faster transcoding, all other data is encoded the same way as full arithmetic mode.
+- **Hybrid arithmetic/Zstd**: All weight data is coded with Zstd (just like the full Zstd profile) for faster transcoding. All other data is encoded the same way as full arithmetic mode.
 
 [Said-style arithmetic/range coding](https://github.com/richgel999/FastAC) is used by the arithmetic/range profile due to its flexibility, excellent documentation, optional optimizations, the availability of a fully independent implementation (FastAC), and its ability to efficiently support hundreds of contexts. The full low-level entropy decoder is described in detail [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding).
 
