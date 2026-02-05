@@ -11,12 +11,6 @@ This format supports a robust subset of ASTC features: 75 unique ASTC block conf
 
 This format is quite usable on a wide range of LDR/SDR and HDR photographic content with a strong ([SSIM](https://en.wikipedia.org/wiki/Structural_similarity_index_measure)-based) encoder using various aggressive block artifact reduction techniques.
 
-# Public Domain Declaration
-
-The UASTC HDR 6x6 intermediate specification is explicitly not copyrighted by any entity, and to our knowledge is patent free. It may be used for any purpose whatsoever, including commercial purposes. The author of this work hereby waives all claim of copyright (economic and moral) in this work and immediately places it in the public domain; it may be used, deployed, implemented or distributed in any manner whatsoever without further attribution or notice to the creator.
-
-In jurisdictions where this declaration does not apply, the [The CC0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/) applies.
-
 # High-Level Format Description
 
 This is a relatively simple compressed intermediate format which can be rapidly transcoded into RGB-only [standard ASTC HDR 6x6 blocks](https://www.khronos.org/opengl/wiki/ASTC_Texture_Compression). No entropy coding is utilized. This intermediate format uses a small number of variable bit length command codes which can output one or more blocks, and which can reuse parts of previously encoded blocks. A deep understanding of the [Khronos ASTC format specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) and [Integer Sequence Encoding](https://chromium.googlesource.com/external/github.com/ARM-software/astc-encoder/+/HEAD/Docs/FormatOverview.md) is highly recommended to understand this format.
