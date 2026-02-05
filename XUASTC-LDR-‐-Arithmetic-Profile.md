@@ -344,7 +344,7 @@ The following temporary state is used during decompression. `num_blocks_x`, and 
 
 ```
 // The decoded ASTC logical blocks (only need 8 mipmap rows)
-basisu::vector2D<astc_helpers::log_astc_block> log_blocks;
+vector2D<astc_helpers::log_astc_block> log_blocks;
 log_blocks.resize(num_blocks_x, 8);
 
 // Ensure all logical blocks are cleared
@@ -375,7 +375,7 @@ struct prev_block_state
     }
 };
 		
-basisu::vector2D<prev_block_state> prev_block_states;
+vector2D<prev_block_state> prev_block_states;
 
 // We need 2 rows of per-block prediction state
 prev_block_states.resize(num_blocks_x, 2);
