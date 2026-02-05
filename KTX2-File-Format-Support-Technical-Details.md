@@ -17,7 +17,9 @@
 
 *Note as of 2/4/2026: How the HDR and XUASTC LDR formats exactly utilize KTX2 container files is currently in flux, as Khronos is still busy updating their software to support these formats. The below info is up to date as of the Basis Universal v2.0 release. The v2.1 release will most likely be modifying how HDR and XUASTC LDR formats are stored in KTX2.*
 
-**The Basis Universal transcoder only supports reading compressed texture data from .KTX2 container files only in these specific formats. Our transcoder is not a general purpose .KTX2 reader.** However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks created by our encoder or external encoders). 
+**The Basis Universal transcoder only supports reading compressed texture data from .KTX2 container files only in these specific formats. Our transcoder is not a general purpose .KTX2 reader.** However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks created by our encoder or external encoders).
+
+This document assumes familiarity with the KTX2 container format, Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats.
 
 In the KTX2 header, the `vk_format` field must be KTX2_UNDEFINED (0), or one of these values:
 
