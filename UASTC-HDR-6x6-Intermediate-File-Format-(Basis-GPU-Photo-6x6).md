@@ -1,5 +1,8 @@
 _Note: This is a preliminary and in-progress draft specification, and is subject to change._
 
+# UASTC HDR 6x6 Intermediate Specification
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+
 # Intro
 
 This document describes the low-level file structure of our custom supercompressed Universal [ASTC](https://www.khronos.org/opengl/wiki/ASTC_Texture_Compression) HDR 6x6 texture "intermediate" format files, first supported by Basis Universal v1.60 (Jan. 2025 release, project internal name "Basis GPU Photo 6x6"). With a strong encoder, the system's compressed bitrate typically ranges between .75 - 3.0 bits/pixel. The actual compressed bitrate depends heavily on the image's content and the amount of [Rate-distortion optimization](https://en.wikipedia.org/wiki/Rate%E2%80%93distortion_optimization) applied. The decoded bitrate is always 3.56 bits/pixel (i.e. standard ASTC HDR 6x6). 
