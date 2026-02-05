@@ -13,6 +13,7 @@ Here are the [Release Notes](Release-Notes).
 - [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification-v1.0)
 - [UASTC HDR 6x6 Intermediate Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6))
 - [XUASTC LDR Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR)
+- [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details)
 
 ## Introductory Pages
 
@@ -28,7 +29,6 @@ Here are the [Release Notes](Release-Notes).
 ## References, How To's
 
 - [Legal/IP/License Information](Legal-IP-License-Information)
-- [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details)
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
 - [UASTC Implementation Details](UASTC-implementation-details)
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
