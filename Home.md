@@ -4,6 +4,11 @@ Here are the [Release Notes](Release-Notes).
 
 Unless otherwise explicitly indicated, all documents here are Copyright © 2025–2026 Binomial LLC. All rights reserved.
 
+## Conceptual Architecture
+- [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
+- [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution based on shader compilation principles
+- [Basis Universal: Textures as Universal Latents](https://github.com/BinomialLLC/basis_universal/wiki/Basis-Universal:-Textures-as-Universal-Latents)
+
 ## Non-Copyrighted (Public Domain) Open Specifications
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](.basis-File-Format-and-ETC1S-Texture-Video-Specification)
@@ -36,8 +41,3 @@ Unless otherwise explicitly indicated, all documents here are Copyright © 2025�
 - Here's a [table](OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 - [How to benchmark or directly call the UASTC functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 - [Transcoder Internals: Analytical Real-time Encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders) - These internal real-time GPU texture block encoders are available for use by developers for advanced use cases
-
-## Conceptual Architecture
-- [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
-- [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution based on shader compilation principles
-- [Basis Universal: Textures as Universal Latents](https://github.com/BinomialLLC/basis_universal/wiki/Basis-Universal:-Textures-as-Universal-Latents)
