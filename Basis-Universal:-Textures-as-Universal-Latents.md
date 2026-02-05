@@ -67,7 +67,6 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 - Bitrate range: roughly 0.3-5.7 bpp over network, 0.89-8.00 bpp in memory (on ASTC devices, otherwise 4 bpp or 8bpp)
 - Tunable bitrate / quality tradeoffs, adaptive deblocking at larger block sizes  
 - Supports all ASTC block sizes, fast direct latent to latent transcoding to BC7 for common 4x4, 6x6, and 8x6 block sizes  
-- Optimized for very higher compression efficiency  
 - Highly analytical AbS (analysis by synthesis) encoder uses DCT to measure weight grid downsampling error, with closed form calculations to estimate weight/endpoint quantization errors
 
 ### UASTC HDR 4×4  
