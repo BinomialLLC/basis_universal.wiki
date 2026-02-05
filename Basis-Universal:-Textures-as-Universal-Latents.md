@@ -62,14 +62,15 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 - Tunable bitrate / quality tradeoffs, adaptive deblocking at larger block sizes  
 - Supports all ASTC block sizes, fast direct latent to latent transcoding to BC7 for common 4x4, 6x6, and 8x6 block sizes  
 - Optimized for very higher compression efficiency  
-- Highly analytical encoder uses DCT to measure weight grid downsampling error, with closed form calculations to estimate weight/endpoint quantization errors
+- Highly analytical AbS (analysis by synthesis) encoder uses DCT to measure weight grid downsampling error, with closed form calculations to estimate weight/endpoint quantization errors
 
 ### UASTC HDR 4×4  
 **Strict HDR latent**
+- 100% standard ASTC HDR 4x4 block data on disk/over network
 - Carefully chosen, constrained ASTC HDR latent grammar (24 modes), fast to encode
 - Very high quality HDR at fixed bitrate: 8 bpp over network/in memory (less if Zstd compression applied in container)
 - Directly compatible with ASTC HDR, with direct latent to latent transcode to BC6H  
-- AbS (analysis by synthesis) encoder results in predictable quality
+- HDR AbS encoder results in predictable quality
 
 ### UASTC HDR 6×6 Intermediate  
 **Photographic HDR latent**
@@ -77,7 +78,7 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 - Perceptual Lagrangian encoder uses a modern HDR colorspace (delta E ITP) and SSIM, targets roughly .75-3 bpp over network, 3.56 bpp (ASTC) or 8.0 bpp (BC6H) in memory
 - Expands into standard ASTC HDR 6×6 blocks, transcodes to full BC6H in real-time using an analytical encoder  
 - Optimized for photographic HDR content at scale, also tested thoroughly with upconverted LDR/SDR content  
-- AbS (analysis by synthesis) encoder results in predictable quality  
+- HDR AbS encoder results in predictable quality  
 
 ---
 
