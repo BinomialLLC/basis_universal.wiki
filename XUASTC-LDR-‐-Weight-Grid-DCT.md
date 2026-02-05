@@ -1,3 +1,6 @@
+# XUASTC LDR - Weight Grid DCT
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+
 # Table of Contents
 
 - [Intro](#intro)
