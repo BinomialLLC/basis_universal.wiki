@@ -11,8 +11,7 @@
 - [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf)
 - [Khronos KTX2 File Format Specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html)
 - [Vulkan Buffer and Image Formats](https://docs.vulkan.org/spec/latest/chapters/formats.html)
-- [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC)
-- [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
+- [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) or [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
 
 # Intro
 
