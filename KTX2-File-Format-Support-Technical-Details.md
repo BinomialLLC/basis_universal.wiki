@@ -48,6 +48,8 @@ uint32_t KTX2_SS_BASISLZ = 1; // file must have global supercompressed data (sgd
 uint32_t KTX2_SS_ZSTANDARD = 2; // data is Zstd compressed
 ```
 
+The transcoder supports 2D or cubemap textures, with or without mipmaps. Array textures are supported. 3D textures are not supported (i.e. the header's `pixel_depth` must be 0). Cubemaps must have square dimensions.
+
 ---
 
 # Basis Universal Formats
