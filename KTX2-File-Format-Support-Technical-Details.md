@@ -187,3 +187,4 @@ Our other formats don't support alpha channels.
 
 The `ldrHDRUpconversionNitMultiplier` key indicates the HDR texture was automatically upconverted to HDR from an SDR/LDR asset (i.e. by converting it to linear light by undoing the sRGB transfer function and then multiplying the normalized linear [0.0, 1.0] intensity value by typically 80-100 nits). The value will be a decimal number. This value will typically be 100 nits.
 
+An additional key value field, indicating the HDR scale value to be applied to the decoded half float texels, is planned to be added.
