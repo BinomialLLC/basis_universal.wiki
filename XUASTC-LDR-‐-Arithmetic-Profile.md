@@ -11,7 +11,7 @@ The arithmetic/range coding profile supports two modes:
 
 The range coder supports binary and multi-alphabet symbols with adaptive context modeling, unsigned integers using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding), and plain bits or unsigned integers of various bit lengths.
 
-All data (including raw bits) in the full arithmetic profile is sent via the arithmetic coder in a single large sequential stream (fully within the "arithmetic" section). In the hybrid profile the weight related data is sent in numerous Zstd compressed sections, much like the full Zstd profile.
+All data (including raw bits) in the full arithmetic profile is sent via the arithmetic coder in a single large sequential stream (fully within the "arithmetic" section). In the hybrid profile the weight related data is sent in numerous additional Zstd compressed or uncompressed sections, very similar to the full Zstd profile.
 
 # Mipmap Data Profile Selection
 
@@ -93,7 +93,7 @@ struct xuastc_ldr_arith_header
 
 # System Header (Both Profiles)
 
-The following small System Header is always present at the beginning of the arithmetic coded section. It's coded using raw bits (using [`arith_dec::get_bits()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#decode-multiple-bits-get_bits-num_bits-from-1-to-max_put_bits_len20) (i.e. through the arithmetic/range coder, not directly):
+The following small System Header is always present at the beginning of the arithmetic coded section. It's coded using raw bits (using [`arith_dec::get_bits()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#decode-multiple-bits-get_bits-num_bits-from-1-to-max_put_bits_len20) (i.e. *through the arithmetic/range coder*, not directly as individual bits):
 
 | Field                 | Bits         |
 | --------------------- | ------------ |
@@ -108,11 +108,13 @@ The following small System Header is always present at the beginning of the arit
 
 This header is interpreted in the same way as the Zstd profile's [System Header](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#system-header). The Stream Version must be 1.
 
+`DCT Q` is only present if `Use DCT` is 1. Once divided by 2.0, the resulting Q value must be [1.0,100.0].
+
 ---
 
 # Mip-map Decoding
 
-See these external resources:
+The following sections reference these other references or resources:
 
 * The [`astc_helpers` namespace](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h), directly based off the ASTC specification
 * The [`log_astc_block` structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure), also directly based off the ASTC specification
@@ -122,13 +124,88 @@ See these external resources:
 
 ## Global grouped_trial_modes class
 
-The `grouped_trial_modes` class (struct in the C++ code) is used during trial mode decoding. It is initialized once, for each block size, at library at init time.
+The `grouped_trial_modes` class (or struct in the C++ transcoder source code) is used during XUASTC LDR configuration (or "trial mode") decoding. It is initialized once, for each block size, at library init time. This class organizes the XUASTC LDR configuration space into a set of buckets in a multi-dimensional array, where each bucket contains an array of trial mode indices. This array is used during decoding trial mode indices.
 
 ```pseudo
+// Trial Mode (XUASTC configuration) description structure
+struct trial_mode
+{
+    // Grid dimension
+    uint32_t m_grid_width;
+    uint32_t m_grid_height;
+    // ASTC CEM index
+    uint32_t m_cem;
+    // dual plane CCS index, or -1
+    int m_ccs_index;
+    // endpoint and weight ISE range
+    uint32_t m_endpoint_ise_range;
+    uint32_t m_weight_ise_range;
+    // number of partitions: [1,3]
+    uint32_t m_num_parts;
+};
+
 grouped_trial_modes g_grouped_encoder_trial_modes[astc_helpers::cTOTAL_BLOCK_SIZES];
+
+const OTM_NUM_CEMS = 14; // 0-13 (13=highest valid LDR CEM)
+const OTM_NUM_SUBSETS = 3; // 1-3
+const OTM_NUM_CCS = 5; // -1 to 3
+const OTM_NUM_GRID_SIZES = 2; // 0=small or 1=large (grid_w>=block_w-1 and grid_h>=block_h-1)
+const OTM_NUM_GRID_ANISOS = 3; // 0=W=H, 1=W>H, 2=W<H
+
+// Calculate weight grid anisotropy index from grid and block dimensions using integer math
+uint32_t calc_grid_aniso_val(uint32_t gw, uint32_t gh, uint32_t bw, uint32_t bh)
+{
+    assert((gw > 0) && (gh > 0));
+    assert((bw > 0) && (bh > 0));
+    assert((gw <= 12) && (gh <= 12) && (bw <= 12) && (bh <= 12));
+    assert((gw <= bw) && (gh <= bh));
+                
+    // Compare gw/bw vs. gh/bh using integer math:
+    // gw*bh >= gh*bw  -> X-dominant (1), else Y-dominant (2)
+    const uint32_t lhs = gw * bh;
+    const uint32_t rhs = gh * bw;
+
+    // Equal (isotropic), X=Y
+    if (lhs == rhs)
+        return 0;
+
+    // Anisotropic - 1=X, 2=Y
+    return (lhs >= rhs) ? 1 : 2;
+}
+
+class grouped_trial_modes
+{
+public:
+    std::vector<uint32_t> m_tm_groups[OTM_NUM_CEMS][OTM_NUM_SUBSETS][OTM_NUM_CCS][OTM_NUM_GRID_SIZES][OTM_NUM_GRID_ANISOS]; // indices of encoder trial modes in each bucket
+
+    // Add a new XUASTC trial mode description to the correct bucket
+    void add(uint32_t block_width, uint32_t block_height,
+        const trial_mode& tm, uint32_t tm_index)
+    {
+        const uint32_t cem_index = tm.m_cem;
+        assert(cem_index < OTM_NUM_CEMS);
+
+        const uint32_t subset_index = tm.m_num_parts - 1;
+        assert(subset_index < OTM_NUM_SUBSETS);
+
+        const uint32_t ccs_index = tm.m_ccs_index + 1;
+        assert(ccs_index < OTM_NUM_CCS);
+
+        const uint32_t grid_size = (tm.m_grid_width >= (block_width - 1)) && (tm.m_grid_height >= (block_height - 1));
+        const uint32_t grid_aniso = calc_grid_aniso_val(tm.m_grid_width, tm.m_grid_height, block_width, block_height);
+
+        // Get the bucket reference
+        auto &v = m_tm_groups[cem_index][subset_index][ccs_index][grid_size][grid_aniso];
+
+        // Add the trial mode index to the bucket
+        v.push_back(tm_index);
+    }
+}
 ```
 
-TODO
+To initialize this table: for each block size, iterate through all trial modes (defined in the XUASTC LDR specification), and add each one using `grouped_trial_modes::add()`. During iteration reject any trial modes with weight grids larger than each block size.
+
+The `get_tm_candidates()` function below, which is used by the decoder to determine trial mode indices, accesses this array.
 
 ---
 
@@ -159,12 +236,6 @@ enum xuastc_mode
 
 	cMODE_TOTAL,
 };
-
-const OTM_NUM_CEMS = 14; // 0-13 (13=highest valid LDR CEM)
-const OTM_NUM_SUBSETS = 3; // 1-3
-const OTM_NUM_CCS = 5; // -1 to 3
-const OTM_NUM_GRID_SIZES = 2; // 0=small or 1=large (grid_w>=block_w-1 and grid_h>=block_h-1)
-const OTM_NUM_GRID_ANISOS = 3; // 0=W=H, 1=W>H, 2=W<H
 
 const ARITH_HEADER_MARKER_BITS = 5;
 const ARITH_HEADER_MARKER = 0x01;
