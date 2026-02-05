@@ -110,7 +110,7 @@ This header is interpreted in the same way as the Zstd profile's [System Header]
 
 `DCT Q` is only present if `Use DCT` is 1. Once divided by 2.0, the resulting Q value must be [1.0,100.0].
 
-The number of [logical ASTC blocks](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) to be decoded below is computed as floor((actual_width+block_width-1)/block_width) and floor((actual_height+block_height-1)/block_height).
+The number of [logical ASTC blocks](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) to be decoded below is computed as `floor((actual_width+block_width-1)/block_width)` and `floor((actual_height+block_height-1)/block_height)`.
 
 ---
 
