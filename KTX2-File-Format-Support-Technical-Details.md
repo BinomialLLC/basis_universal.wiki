@@ -144,7 +144,7 @@ uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 
 The block size fields in the DFD must be set correctly and match the `vk_format` field. 
 
-The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. For our ASTC encoder, the only difference this currently makes is how we decode ASTC LDR blocks (the ASTC decode path slightly differs between linear vs. sRGB) in our AbS (Analysis by Synthesis) code paths.
+The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. This field slightly modifies how ASTC LDR blocks will decoded by the transcoder (see the ASTC LDR specification).
 
 The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode these formats.
 
