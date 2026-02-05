@@ -114,7 +114,7 @@ The number of [logical ASTC blocks](https://github.com/BinomialLLC/basis_univers
 
 ---
 
-# Mip-map Decoding
+# Mip-Map Decoding
 
 The following sections reference these other references or resources:
 
