@@ -170,16 +170,16 @@ XUASTC LDR 4x4-12x12 may have an alpha channel.
 
 # DFD - Alpha Channel Determination 
 
-For ETC1S: The texture is assumed to have alpha if the DFD's length is 60 bytes or 2 samples, otherwise it's assumed to be RGB only.
+For ETC1S: The texture is assumed to have alpha if the DFD's length is 60 bytes (2 samples), otherwise it's assumed to be RGB only.
 
-For UASTC LDR 4x4, ASTC LDR 4x4-12x12, or XUASTC LDR 4x4-12x12, the DFD's `sample0` field is interpreted to determine if the texture has alpha:
+For UASTC LDR 4x4, ASTC LDR 4x4-12x12, or XUASTC LDR 4x4-12x12, the DFD's `channelType` field (at uint32_t offset 7 relative to the DFD `totalSize` field, bit offset 24, 4-bits length) is interpreted to determine if the texture has alpha:
 
 ```
 uint32_t KTX2_DF_CHANNEL_UASTC_RGBA = 3U;
 uint32_t KTX2_DF_CHANNEL_UASTC_RRRG = 5U;
 ```
 
-If `sample0` is either of these values, it's assume the texture has alpha.
+If `channelType` is either of these values, it's assumed the texture has an alpha channel. See the [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf), "Section 5.6.14 KHR_DF_MODEL_UASTC" for the table of UASTC channel names.
  
 Our other formats don't support alpha channels.
 
