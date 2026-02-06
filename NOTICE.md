@@ -1,6 +1,6 @@
 Copyright © 2016–2026 Binomial LLC. 
 All rights reserved except as granted under the [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 
-The documents in the Basis Universal wiki, and Binomial LLC's source code, fall under the Apache 2.0 license, unless otherwise explicitly indicated. 
+The documents in the Basis Universal wiki, and the Basis Universal library, example, and tool source code, fall under the Apache 2.0 license, unless otherwise explicitly indicated. 
 
 This software and specification are provided "as is", without warranty of any kind (see Apache 2.0 §§7–8).
