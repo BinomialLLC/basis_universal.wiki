@@ -2,7 +2,7 @@ The Basis Universal encoder/transcoder libraries contain easy to use functions t
 
 ## Full support:
 - BC7 - Fully specification, in transcoder .cpp module, see `transcoder/basisu_transcoder_internal.h`, low-level function `basist::bc7u::unpack_bc7()`.
-- ASTC - Full specification, any block size, LDR/HDR, logical and physical block packing and unpacking, two low-level decoders: See `transcoder/basisu_astc_helpers.h` or `encoder/3rdparty/android_astc_decomp.h`.
+- ASTC - Full specification, any block size, LDR/HDR, logical and physical block packing and unpacking, two low-level decoders (for correctness checking): See `transcoder/basisu_astc_helpers.h` or `encoder/3rdparty/android_astc_decomp.h`.
 - BC1-5
 - ETC1
 - ETC2 EAC R11/RG11
