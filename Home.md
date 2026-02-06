@@ -10,7 +10,7 @@ Unless otherwise explicitly indicated, all documents here are Copyright © 2016�
 - [Basis Universal: Textures as Universal Latents](https://github.com/BinomialLLC/basis_universal/wiki/Basis-Universal:-Textures-as-Universal-Latents)
 
 ## Legal
-- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - All documents in the Basis Universal wiki are Copyright © 2016–2026 Binomial LLC, Apache 2.0 license, unless otherwise indicated.
+- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE)
 - [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE)
 - [Legal/IP/License Information](Legal-IP-License-Information)
 
