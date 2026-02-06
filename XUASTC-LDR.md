@@ -1,6 +1,5 @@
 # XUASTC LDR v1.1
-Copyright (C) 2025-2026 Binomial LLC, All rights reserved.  
-License: [Apache 2.0](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved except as granted under the [Apache 2.0 LICENSE](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 
 # Intro: Moving JPEG Up a Level
 
