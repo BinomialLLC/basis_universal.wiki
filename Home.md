@@ -44,4 +44,5 @@ Unless otherwise explicitly indicated, all documents here are Copyright © 2016�
 
 ## Legal
 - [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - All documents in the Basis Universal wiki are Copyright © 2016–2026 Binomial LLC, Apache 2.0 license, unless otherwise indicated.
+- [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE)
 - [Legal/IP/License Information](Legal-IP-License-Information)
