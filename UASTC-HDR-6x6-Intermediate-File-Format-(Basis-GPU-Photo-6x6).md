@@ -535,7 +535,8 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
                             continue;
                                                 
                        // The original release always samples the 1st or 2nd sample here, which very slightly hurts R-D performance (but still results in correct encoding/decoding). The next release (in early 2026) will be changing this to the corrected remarked out variant. In practice, the difference is extremely minor. The header's prefix will be upped to 0xABCE on this release to signify this change. For now, this is the code to use.
-                        total_weight += dequant_weight[transcode_weights[in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo];
+                        total_weight += dequant_weight[transcode_weights[in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo]; // This is the code to use for files emitted by Basis Universal v2.0 (header prefix 0xABCD).
+                        // This is the code to use for files emitted by Basis Universal v2.0 (header prefix 0xABCE).
                         //total_weight += dequant_weight[transcode_weights[(sample.m_src_x + xo) + (sample.m_src_y + yo) * grid_x]] * sample.m_weights[yo][xo];
                     } // x
                 } // y
