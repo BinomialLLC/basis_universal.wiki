@@ -10,7 +10,7 @@ This document describes the low-level file structure of our custom supercompress
 
 This format supports a robust subset of ASTC features: 75 unique ASTC block configurations, solid color (void extent) blocks, single or dual planes, 1-3 subsets, all unique 2- or 3-subset ASTC partition patterns, CEM (Color Endpoint Mode) 7 or 11, and weight grid upsampling. It has been developed and heavily tested with both LDR/SDR image and texture content (stored in linear light RGB, typically scaled to 80-100 [nits](https://en.wikipedia.org/wiki/Candela_per_square_metre)), or positive linear light RGB HDR content. 
 
-This format is quite usable on a wide range of LDR/SDR and HDR photographic content with a strong ([SSIM](https://en.wikipedia.org/wiki/Structural_similarity_index_measure)-based) encoder using various aggressive block artifact reduction techniques.
+This format is quite usable on a wide range of LDR/SDR and HDR photographic content with a strong ([SSIM](https://en.wikipedia.org/wiki/Structural_similarity_index_measure)-based) encoder using various aggressive block artifact reduction techniques, and modern HDR colorspace error metrics such as [DeltaE ITP](https://www.portrait.com/resource-center/about-deltae-e/).
 
 # High-Level Format Description
 
