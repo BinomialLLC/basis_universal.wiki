@@ -1,5 +1,6 @@
 # ASTC and XUASTC LDR Usage Guide
-Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.  
+License: [Apache 2.0](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 
 Table of Contents
 -----------------
