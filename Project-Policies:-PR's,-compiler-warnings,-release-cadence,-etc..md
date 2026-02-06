@@ -7,7 +7,7 @@ We aim to release at least one major update to Basis Universal each year. Develo
 
 To amortize testing costs and minimize merge overhead, we prefer to merge substantial or impactful PRs as part of these major releases, rather than incrementally. This approach helps ensure stability while allowing us to validate changes as part of a larger, well-tested release cycle.
 
-If we find a serious bug or security issue, we will rapidly check the changes into the main repo and document the change in the Release Notes.
+If we find a serious bug or security issue, we will rapidly check the changes into the main repo and document the change in the [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes).
 
 ## PR Submissions
 
