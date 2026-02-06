@@ -21,7 +21,7 @@ Please keep PRs **as narrowly scoped as possible**. Changes to core systems or c
 
 - Linux (GCC and Clang)
 - macOS
-- Windows
+- Windows (latest MSVC x64)
 - Emscripten (WebGL builds)
 - WASM WASI builds
 
