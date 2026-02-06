@@ -2,7 +2,7 @@ We gratefully acknowledge the [Sponsors and Supporters](https://github.com/Binom
 
 Here are the [Release Notes](Release-Notes).
 
-Unless otherwise explicitly indicated, all documents here are Copyright © 2016–2026 Binomial LLC. The [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE) applies.
+Unless otherwise explicitly indicated, all documents here are Copyright © 2016–2026 Binomial LLC. Licensed under the [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 
 ## Conceptual Architecture
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
