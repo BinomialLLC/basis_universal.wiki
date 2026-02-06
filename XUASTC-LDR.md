@@ -1,6 +1,8 @@
-# XUASTC LDR Intro: Moving JPEG Up a Level
+# XUASTC LDR v1.1
 Copyright (C) 2025-2026 Binomial LLC, All rights reserved.  
 License: [Apache 2.0](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
+
+# Intro: Moving JPEG Up a Level
 
 XUASTC LDR is a DCT transform-based analysis-by-synthesis (AbS) texture and image codec built entirely on existing GPU hardware texture decoding capabilities, operating by compressing images or textures into a compact, [ASTC](https://grokipedia.com/page/Adaptive_scalable_texture_compression)-aligned (unlearned) structured latent representation defined by the ASTC reconstruction model, which is entropy-coded and later transcoded to GPU texture formats. 
 
