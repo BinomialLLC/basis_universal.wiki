@@ -2,7 +2,7 @@ We gratefully acknowledge the [Sponsors and Supporters](https://github.com/Binom
 
 Here are the [Release Notes](Release-Notes).
 
-Unless otherwise explicitly indicated, all documents here are Copyright © 2025–2026 Binomial LLC. All rights reserved. The [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE) applies.
+Unless otherwise explicitly indicated, all documents here are Copyright © 2016–2026 Binomial LLC. All rights reserved. The [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE) applies.
 
 ## Conceptual Architecture
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
@@ -43,4 +43,5 @@ Unless otherwise explicitly indicated, all documents here are Copyright © 2025�
 - [How to benchmark or directly call the UASTC functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 
 ## Legal
+- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - All documents in the Basis Universal wiki are Copyright © 2016–2026 Binomial LLC, Apache 2.0 license, unless otherwise indicated.
 - [Legal/IP/License Information](Legal-IP-License-Information)
