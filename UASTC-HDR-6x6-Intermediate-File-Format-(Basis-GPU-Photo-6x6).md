@@ -31,7 +31,7 @@ Variable length bit codes are packed into the output stream starting at the LSB 
 
 The header, which is always at the very beginning of the compressed data stream, contains 3 fields: an ID, width, and height. Each field is 16 bits.
 
-The first code in the header is a 16-bit compression type ID field. It must always be 0xABCD (for the v1.6 release), or in our next v2.0 release in early 2026, 0xABCE (which signifies a small change in how 2x2 weight grids are upsampled to 4x4; see function `copy_weight_grid()` below for the exact differences). Therefore, the first byte in the stream will always be 0xCD or 0xCE, and the subsequent byte in the stream will be 0xAB. In Basis Universal v2.0, the prefix is now 0xABCE.
+The first code in the header is a 16-bit compression type ID field. It must always be 0xABCD (for the v1.6 release), or in our v2.0 release (Jan. 2026), 0xABCE (which signifies a small change in how 2x2 weight grids are upsampled to 4x4; see function `copy_weight_grid()` below for the exact differences). Therefore, the first byte in the stream will always be 0xCD or 0xCE, and the subsequent byte in the stream will be 0xAB. In Basis Universal v2.0, the prefix is now 0xABCE.
 
 The next two codes are also 16 bits each, or totaling 32 bits. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels in either dimension are typically padded by replicating rows or columns.
 
@@ -534,10 +534,11 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
                         if (!sample.m_weights[yo][xo])
                             continue;
                                                 
-                       // The original release always samples the 1st or 2nd sample here, which very slightly hurts R-D performance (but still results in correct encoding/decoding). The v2.0 release (Jan. 2026) changed this to the intended behavior. 
+                       // The original release always samples the 1st or 2nd sample here, which very slightly hurts R-D performance (but still results in correct encoding/decoding). The v2.0 release (Jan. 2026) changed this to the intended behavior.
                         //total_weight += dequant_weight[transcode_weights[in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo]; // This is the code to use for files emitted by Basis Universal v1.6 (header prefix 0xABCD).
                         
                         // This is the code to use for files emitted by Basis Universal v2.0 (header prefix 0xABCE).
+                        // To support both versions, check the prefix and modify the behavior here.
                         total_weight += dequant_weight[transcode_weights[(sample.m_src_x + xo) + (sample.m_src_y + yo) * grid_x]] * sample.m_weights[yo][xo];
                     } // x
                 } // y
