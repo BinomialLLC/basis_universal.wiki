@@ -19,7 +19,7 @@ Here are the [Release Notes](Release-Notes).
 - [Basis File Format and ETC1S Texture/Texture Video Specification](.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 - [UASTC LDR 4x4 Texture Specification](UASTC-LDR-4x4-Texture-Specification)
 
-## Copyrighted Open Specifications
+## Copyrighted (Apache 2.0) Open Specifications
 - [XUASTC LDR Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR)
 - [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification-v1.1)
 - [UASTC HDR 6x6 Intermediate Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6))
