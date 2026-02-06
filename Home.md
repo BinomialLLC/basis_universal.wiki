@@ -1,8 +1,8 @@
 We gratefully acknowledge the [Sponsors and Supporters](https://github.com/BinomialLLC/basis_universal/wiki/Sponsors-and-Supporters) of this software. Without their help, this project would not exist.
 
-Here are the [Release Notes](Release-Notes).
-
 Unless otherwise explicitly indicated, all documents here are Copyright © 2016–2026 Binomial LLC. All rights reserved except as granted under the [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
+
+Here are the [Release Notes](Release-Notes).
 
 ## Conceptual Architecture
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
