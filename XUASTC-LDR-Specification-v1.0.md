@@ -1,8 +1,7 @@
 _Note: This is a preliminary and in-progress specification, and is subject to change._
 
 # XUASTC LDR Specification
-Copyright (C) 2025-2026 Binomial LLC, All rights reserved.  
-License: [Apache 2.0](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
+Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted under the [Apache 2.0 LICENSE](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 
 # Table of Contents
 - [Intro: XUASTC LDR, or "JPEG for ASTC"](#intro-xuastc-ldr-or-jpeg-for-astc)
