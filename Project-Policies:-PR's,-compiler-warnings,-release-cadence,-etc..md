@@ -11,7 +11,7 @@ If we find a serious bug or security issue, we will rapidly check the changes in
 
 ## PR Submissions
 
-We are **conservative when accepting code PRs**. If we tried to accept every PR submitted from the internet, we would spend most if not all of our available time merging, testing and fixing these PR's, instead of developing new codecs or features. Many PR's we've seen introduce painful regressions.
+We are **conservative when accepting code PRs**. If we tried to accept every PR submitted from the internet, we would spend most if not all of our available time merging, testing and fixing these PR's, instead of developing new codecs or features. Many PR's we've seen introduce painful or subtle regressions.
 
 Documentation-only PRs are held to a lower bar. Build (CMake) related changes have a very high bar. Core codec related changes have the highest bar. **Scoped C-API and Python related additions, changes, or examples have a lower bar because that part of the system is still very new and we are not Python experts.** 
 
