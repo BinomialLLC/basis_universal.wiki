@@ -12,7 +12,7 @@ Unless otherwise explicitly indicated, all documents here are Copyright Â© 2016â
 ## Legal
 - [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE)
 - [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE)
-- [Legal/IP/License Information](Legal-IP-License-Information)
+- GPU Texture Format [Legal/IP/License Information](Legal-IP-License-Information)
 
 ## Non-Copyrighted (Public Domain) Open Specifications
 
