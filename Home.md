@@ -4,15 +4,15 @@ Here are the [Release Notes](Release-Notes).
 
 Unless otherwise explicitly indicated, all documents here are Copyright © 2016–2026 Binomial LLC. All rights reserved. The [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE) applies.
 
-## Legal
-- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - All documents in the Basis Universal wiki are Copyright © 2016–2026 Binomial LLC, Apache 2.0 license, unless otherwise indicated.
-- [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE)
-- [Legal/IP/License Information](Legal-IP-License-Information)
-
 ## Conceptual Architecture
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
 - [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution based on shader compilation principles
 - [Basis Universal: Textures as Universal Latents](https://github.com/BinomialLLC/basis_universal/wiki/Basis-Universal:-Textures-as-Universal-Latents)
+
+## Legal
+- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - All documents in the Basis Universal wiki are Copyright © 2016–2026 Binomial LLC, Apache 2.0 license, unless otherwise indicated.
+- [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE)
+- [Legal/IP/License Information](Legal-IP-License-Information)
 
 ## Non-Copyrighted (Public Domain) Open Specifications
 
