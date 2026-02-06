@@ -1,7 +1,8 @@
 _Note: This is a preliminary specification and subject to change. No fundamental changes are planned for though, just fixes._
 
 # UASTC HDR 4x4 Texture Specification
-Copyright (C) 2025-2026 Binomial LLC, All rights reserved.
+Copyright (C) 2025-2026 Binomial LLC, All rights reserved.  
+License: [Apache 2.0](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 
 UASTC HDR 4x4 is an 8-bits/texel 24 mode constrained subset of the [Khronos lossy ASTC GPU texture specification](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC). What makes UASTC HDR unique is that it's designed to be rapidly transcodable (i.e. without requiring any expensive per-texel reencoding or recompression steps) to Microsoft's [BC6H HDR GPU texture format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc6h-format). (Specifically, the standard [UF16 version of BC6H](https://microsoft.github.io/DirectX-Specs/d3d/archive/D3D11_3_FunctionalSpec.htm), which has more mantissa precision than SF16, and is a better match for ASTC HDR capabilities.) This enables positive [half-float](https://en.wikipedia.org/wiki/Half-precision_floating-point_format) (FP16, part of [IEEE 754-2008](https://ieeexplore.ieee.org/document/4610935)) HDR texture and image content encoded to this subset of ASTC HDR to be efficiently deployed and utilized by virtually any modern GPU. The input to the reference encoder is 48-bits/texel (FP16 RGB), resulting in 6:1 compression.
 
