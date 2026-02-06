@@ -35,7 +35,7 @@ The first code in the header is a 16-bit compression type ID field. It must alwa
 
 The next two codes are also 16 bits each, or totaling 32 bits. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels in either dimension are typically padded by replicating rows or columns. Bitstreams without valid width/height fields must be rejected.
 
-The number of unpacked ASTC HDR 6x6 blocks in the file will be floor((width + 5) / 6) * floor((height + 5) / 6).
+The number of unpacked ASTC HDR 6x6 blocks in the file will be `floor((width + 5) / 6) * floor((height + 5) / 6)`.
 
 # High-Level Block Commands
 
