@@ -14,7 +14,7 @@ Here are the [Release Notes](Release-Notes).
 - [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE) - Our NOTICE file, provided in accordance with the Apache License, Version 2.0 (§4(d))
 - Other [Legal/IP/License Information](Legal-IP-License-Information) - GPU Texture Formats, Zstd, etc.
 
-## Non-Copyrighted (Public Domain) Open Specifications
+## Non-Copyrighted (Public Domain/CC0) Open Specifications
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 - [UASTC LDR 4x4 Texture Specification](UASTC-LDR-4x4-Texture-Specification)
