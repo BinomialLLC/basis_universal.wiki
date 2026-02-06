@@ -1,4 +1,7 @@
 # XUASTC LDR - Range Coding
+
+_Note: This is a preliminary and in-progress specification, and is subject to change._
+
 Copyright (C) 2025-2026 Binomial LLC, All rights reserved.  
 License: [Apache 2.0](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 
