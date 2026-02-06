@@ -1,10 +1,7 @@
 The Basis Universal encoder codebase (in the `encoder` directory) contains easy to use functions to unpack the following standard compressed GPU texture formats:
 
 - BC7 - Fully supported
-- ASTC - LDR only (HDR support is in the code, but remarked out until we need it.)
-
-Our high-level helpers only support 4x4 texel ASTC block size, but you can access the low-level ASTC code directly (in `basisu_astc_decomp.h`) to unpack other ASTC block sizes.
-
+- ASTC - Full specification, LDR/HDR, two decoders: See `transcoders/basisu_astc_helpers.h` or `encoder/3rdparty/android_astc_decomp.h`.
 - BC1-5 - Fully supported
 - ETC1 - Fully supported
 - ETC2 RGB/RGBA8 - Only supports ETC1 for color data (no planar, T/H modes). EAC alpha data is fully supported
