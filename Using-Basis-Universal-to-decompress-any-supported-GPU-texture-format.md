@@ -1,15 +1,18 @@
 The Basis Universal encoder/transcoder libraries contain easy to use functions to unpack the following standard compressed GPU texture formats:
 
+## Full support:
 - BC7 - Fully supported, in transcoder .cpp module, see `transcoder/basisu_transcoder_internal.h`, low-level function `basist::bc7u::unpack_bc7()`.
 - ASTC - Full specification, any block size, LDR/HDR, logical and physical block packing and unpacking, two low-level decoders: See `transcoder/basisu_astc_helpers.h` or `encoder/3rdparty/android_astc_decomp.h`.
-- BC1-5 - Fully supported
-- ETC1 - Fully supported
+- BC1-5
+- ETC1
+- ETC2 EAC R11/RG11
+- PVRTC1 4bpp RGB/RGBA - Decompression has been verified against PVRTexTool's output for correctness.
+- ATC RGB/RGBA
+
+## Limited support (just what we encode to):
 - ETC2 RGB/RGBA8 - Only supports ETC1 for color data (no planar, T/H modes). EAC alpha data is fully supported
-- ETC2 EAC R11/RG11 - Fully supported
-- PVRTC1 4bpp RGB/RGBA - Fully supported. Decompression has been verified against PVRTexTool's output for correctness.
-- PVRTC2 - Limited support. Just the non-interpolated mode our transcoders use.
-- ATC RGB/RGBA - Fully supported
-- FXT1 - Limited support (just the mode we use)
+- PVRTC2 - Limited support: Just the non-interpolated mode our transcoders use.
+- FXT1 - Limited support: just the specific BC1-like mode we use
 
 Before you can unpack textures, be sure to call `basisu_encoder_init()` once at startup.
 
