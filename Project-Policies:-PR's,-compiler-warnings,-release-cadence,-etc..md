@@ -7,6 +7,8 @@ We aim to release at least one major update to Basis Universal each year. Develo
 
 To amortize testing costs and minimize merge overhead, we prefer to merge substantial or impactful PRs as part of these major releases, rather than incrementally. This approach helps ensure stability while allowing us to validate changes as part of a larger, well-tested release cycle.
 
+If we find a serious bug or security issue, we will rapidly check the changes into the main repo and document the change in the Release Notes.
+
 ## PR Submissions
 
 We are **conservative when accepting code PRs**. Documentation-only PRs are held to a lower bar. Build (CMake) related changes have a very high bar. Core codec related changes have the highest bar. **Scoped C-API and Python related additions, changes, or examples have a lower bar because that part of the system is still very new and we are not Python experts.** 
