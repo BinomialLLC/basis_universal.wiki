@@ -13,9 +13,12 @@ The Basis Universal encoder codebase (in the `encoder` directory) contains easy 
 
 Before you can unpack textures, be sure to call `basisu_encoder_init()` once at startup.
 
-To unpack individual 4x4 (or 8x4 for FXT1) texel blocks to raw RGBA pixels, use this function:
+To unpack individual 4x4 (or 8x4 for FXT1) texel blocks to raw RGBA pixels, use one of these functions:
 
-`bool basisu::unpack_block(texture_format fmt, const void *pBlock, color_rgba *pPixels);`
+```
+bool unpack_block(texture_format fmt, const void *pBlock, color_rgba *pPixels, bool astc_srgb);
+bool unpack_block_hdr(texture_format fmt, const void* pBlock, vec4F* pPixels);
+```
 
-This doesn't work on PVRTC1 textures, because the decoder needs access to the surrounding blocks. Alternately, you can create a `basisu::gpu_image` object, then call `gpu_image::unpack()`. This works on any supported format, including PVRTC1. 
+This doesn't work on PVRTC1 textures, because the decoder needs access to the surrounding blocks. Alternately, you can create a `basisu::gpu_image` object, then call `gpu_image::unpack()` or `gpu_image::unpack_hdr()`. This works on any supported format, including PVRTC1. 
 
