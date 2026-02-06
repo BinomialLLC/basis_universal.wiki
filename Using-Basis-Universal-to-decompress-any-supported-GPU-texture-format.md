@@ -13,7 +13,7 @@ The Basis Universal encoder/transcoder libraries contain easy to use functions t
 
 Before you can unpack textures, be sure to call `basisu_encoder_init()` once at startup.
 
-To unpack individual 4x4 (or 8x4 for FXT1) texel blocks to raw RGBA pixels, use one of these functions:
+To unpack individual 4x4 (or 8x4 for FXT1) texel blocks to raw RGBA pixels, use one of these functions declared in `encoder/basisu_gpu_texture.h`:
 
 ```
 bool unpack_block(texture_format fmt, const void *pBlock, color_rgba *pPixels, bool astc_srgb);
