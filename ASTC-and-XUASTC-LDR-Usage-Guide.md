@@ -77,7 +77,7 @@ Typically, `basisu` command line tool options directly correspond to individual 
 
 Both transcoders have been extensively fuzzed. **Importantly, the ASTC transcoder is NOT limited to the XUASTC subset, i.e. it can handle ANY valid, standard ASTC blocks, including ones emitted by other ASTC compressors.**
 
-Like the other codecs supported by Basis Universal, the ASTC/XUASTC transcoders only support transcoding to PVRTC1 textures with square power of 2 texture dimensions. (This constraint could be easily relaxed, but PVRTC1 is a very old format at this point and most devices that support it today also support more flexible texture formats like ASTC LDR, ETC1, or BC1.) There are no such limitations for any of the other supported target formats.
+Like the other codecs supported by Basis Universal, the ASTC/XUASTC transcoders only support transcoding to PVRTC1 textures with power of 2 texture dimensions. (This constraint could be easily relaxed, but PVRTC1 is a very old format at this point and most devices that support it today also support more flexible texture formats like ASTC LDR, ETC1, or BC1.) There are no such limitations for any of the other supported target formats.
 
 ASTC Features Supported
 -----------------------
@@ -368,7 +368,7 @@ Always packs RGB or RGBA to output (automatically determined per output block).
 Default is fully analytical encoding. `cDecodeFlagsHighQuality` flag supported for slightly higher quality (partially analytical).  
 
 - `transcoder_texture_format::cTFPVRTC1_4_RGB`, `transcoder_texture_format::cTFPVRTC1_4_RGBA`   
-*Important: The texture MUST be square and a power of 2.*    
+*Important: The texture dimensions MUST be a power of 2.*    
 Low quality fallback: prefer any other GPU texture format if available.  
 Supports transcoding RGB or alpha to PVRTC1 using the `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats` flag.    
 
