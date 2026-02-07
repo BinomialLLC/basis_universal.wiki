@@ -346,7 +346,7 @@ Note we may change these functions at any time, but odds are they'll remain fair
 More Tips and Low-Level System Notes
 ------------------------------------
 
-This section documents low-level encoder behavior, tradeoffs, and intentional design decisions for advanced users.
+This section documents low-level encoder behavior, tradeoffs, and intentional design decisions.
 
 ## About the various primary system "knobs":
 
