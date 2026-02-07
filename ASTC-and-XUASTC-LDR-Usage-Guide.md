@@ -139,8 +139,6 @@ Note the current primary development focus is XUASTC LDR and Weight Grid DCT fol
 Rate vs. Distortion Control
 ---------------------------
 
-### 5. Rate–Distortion Controls: Clean Separation
-
 | Knob            | Affects           | Distortion Type |
 |-----------------|-------------------|-----------------|
 | Block size      | VRAM ceiling      | Structural      |
