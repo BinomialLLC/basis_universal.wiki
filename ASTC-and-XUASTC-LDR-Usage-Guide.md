@@ -144,7 +144,7 @@ The codec's basic knobs, what they impact, and the distortion type:
 | Knob            | Affects           | Distortion Type |
 |-----------------|-------------------|-----------------|
 | Block size      | VRAM ceiling      | Structural      |
-| DCT quality     | Spectral energy   | Structured, Spectral |
+| DCT quality     | Spectral energy   | Structured, Perceptual |
 | Windowed RDO    | Bit reuse         | Unstructured, Blocky |
 | Entropy profile | File size         | None            |
 | Effort          | Search depth      | None (indirect) |
