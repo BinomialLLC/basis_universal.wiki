@@ -202,6 +202,7 @@ Other notes:
 - Weight grids are not reused across blocks or predicted against, allowing Weight Grid DCT to be implemented using floating point or integer math. The current implementation uses floating point math.
 - The larger the block size, the faster transcoding goes: fewer symbols, less XUASTC metadata, less weight grids, less endpoints etc.
 - Transcoding performance can radically differ on modern mobile CPUs vs. modern x64 desktop CPUs.
+- Block edges and other high frequency details can be represented by partition patterns at the texel level, and/or by full-res or upsampled weight grids. The AbS encoder will try to pick the XUASTC+DCT configuration that minimizes overall error, ringing, etc. The higher the `-effort` level, the more effective this process is.
 
 ---
 
