@@ -64,7 +64,7 @@ Intro
 
 Low-level details on the XUASTC LDR format are [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR). ASTC is [very well documented](https://developer.nvidia.com/astc-texture-compression-for-game-assets) all across the web.
 
-Internally the same compressor and transcoders are used to support both ASTC LDR and XUASTC LDR, so there is overlap between the options, capabilities, and transcoding flags in each mode. In ASTC mode our compressor internally compresses to the XUASTC latent space and then outputs plain ASTC blocks.
+Internally the same compressor and transcoders are used to support both ASTC LDR and XUASTC LDR, so there is overlap between the options, capabilities, and transcoding flags in each mode. In ASTC mode our compressor internally compresses to the XUASTC latent space and then outputs plain ASTC blocks. XUASTC treats the ASTC decoder as a standardized, hardware generative decoder.
 
 **Both ASTC and XUASTC images and textures (*in any block size*) can be transcoded to any other supported LDR texture format (i.e. BC1-7, ETC1, PVRTC1, etc.) or plain raster images (RGBA32 etc.).** When adaptive deblocking is not being used, the ASTC/XUASTC transcoding pipeline only decodes to temporarily allocated memory the minimum amount of texture block rows it needs to pack to the output texture.
 
