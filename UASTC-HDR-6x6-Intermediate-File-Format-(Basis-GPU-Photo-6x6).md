@@ -533,13 +533,18 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
                     {
                         if (!sample.m_weights[yo][xo])
                             continue;
-                                                
-                        // The original v1.6 release always samples the 1st or 2nd sample here, which very slightly hurts R-D performance (but still results in correct encoding/decoding). The v2.0 release (Jan. 2026) changed this to the intended behavior.
-                        //total_weight += dequant_weight[transcode_weights[in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo]; // This is the code to use for files emitted by Basis Universal v1.6 (header prefix 0xABCD).
                         
-                        // This is the code to use for files emitted by Basis Universal v2.0 (header prefix 0xABCE).
-                        // To support both versions, check the prefix and modify the behavior here.
-                        total_weight += dequant_weight[transcode_weights[(sample.m_src_x + xo) + (sample.m_src_y + yo) * grid_x]] * sample.m_weights[yo][xo];
+                        if (header_prefix == 0xABCD)
+                        {                                                
+                          // The original v1.6 release always samples the 1st or 2nd sample here, which very slightly hurts R-D performance (but still results in correct encoding/decoding). The v2.0 release (Jan. 2026) changed this to the intended behavior.
+                          total_weight += dequant_weight[transcode_weights[in_bounds((x + xo) + (y + yo) * grid_x, 0, grid_x * grid_y)]] * sample.m_weights[yo][xo]; // This is the code to use for files emitted by Basis Universal v1.6 (header prefix 0xABCD).
+                        }
+                        else // assumes 0xABCE
+                        {
+                          // This is the code to use for files emitted by Basis Universal v2.0 (header prefix 0xABCE).
+                          // To support both versions, check the prefix and modify the behavior here.
+                          total_weight += dequant_weight[transcode_weights[(sample.m_src_x + xo) + (sample.m_src_y + yo) * grid_x]] * sample.m_weights[yo][xo];
+                        }
                     } // x
                 } // y
 
