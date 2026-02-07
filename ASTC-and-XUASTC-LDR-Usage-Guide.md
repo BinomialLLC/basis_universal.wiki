@@ -174,7 +174,7 @@ Encoder Error Metrics, Low-Level System Notes, More Tips
 
 About the various primary system "knobs":
 - The block size is the overall "VRAM size/detail preservation vs. fuzziness/blockiness/bitrate range/transcoding speed" knob.
-- The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors decompress faster due to less AC coefficients.
+- The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors transcode faster due to less non-zero AC coefficients, which also results in faster IDCT's.
 - The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding speed" knob. Output quality is independent of profile (it only impacts entropy coding efficiency).
 - The `-effort` level impacts compression speed by trading off max achievable quality, ringing prevention, and overall sharpness.
 
