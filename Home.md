@@ -5,7 +5,7 @@ Unless otherwise explicitly indicated, all documents here are Copyright © 2016�
 Here are the [Release Notes](Release-Notes).
 
 ## Legal
-- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - The LICENSE covering our source code, specs and wiki documents (unless otherwise indicated)
+- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - The LICENSE covering our source code, specs and wiki documents (unless otherwise indicated). The source code LICENSE file is also Apache 2.0 and is in the main repo [here](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 - [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE) - Our NOTICE file, provided in accordance with the Apache License, Version 2.0 (§4(d))
 - Other [Legal/IP/License Information](Legal-IP-License-Information) - GPU Texture Formats, Zstd, etc.
 
