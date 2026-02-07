@@ -176,11 +176,11 @@ About the various primary system "knobs":
 - The block size is the overall "VRAM size vs. detail preservation/fuzziness/blockiness/bitrate range/transcoding speed" knob.
 - The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors transcode faster due to less non-zero AC coefficients, which also results in faster IDCT's.
 - The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding speed" knob. Output quality is independent of profile (it only impacts entropy coding efficiency).
-- The `-effort` level impacts compression speed by trading off max achievable quality, ringing prevention, and overall sharpness.
+- The `-effort` level impacts compression speed by trading off maximum achievable quality, ringing prevention, and overall sharpness.
 
 Other notes:
 - The larger the block, the more effective DCT can be. 4x4 block size is least effective.
-- At the individual block level, XUASTC/ASTC excels on smooth gradients (due to upsampled weight grids). Conversely, on blocks with highly complex chroma variation it's weakest (multiple subsets place higher bitrate pressure on the rest of the block's metadata).
+- At the individual block level, XUASTC/ASTC excels on smooth gradients (due to upsampled weight grids and dual plane support). Conversely, on blocks with highly complex, high frequency chroma variation it is weakest, because multiple subsets place higher bitrate pressure on the rest of the block's metadata.
 - The XUASTC LDR encoder itself is purely MSE/SSE or RGBA PSNR-based and is colorspace independent (i.e. is independent of sRGB or other transfer functions). The `-linear` option only change which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
 - The encoder is highly adaptive and is designed for both photographic content with or without alpha channels, and multiple classes of typical texture content, including 2-3 channel normal maps.
 - The current encoder design is purposely conservative:
