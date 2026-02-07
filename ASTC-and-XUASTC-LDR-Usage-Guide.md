@@ -22,9 +22,9 @@ Table of Contents
 Quick Start
 -----------
 
-See the project's [README](https://github.com/BinomialLLC/basis_universal/) for information on how to either compile the `basisu` command line tool, or use our precompiled platform independent .WASM executables (checked into the repository in the `bin` directory) with a WASM runtime such as [Wasmtime](https://wasmtime.dev/). Alternatively most codec options and basic .KTX2 viewing are supported in our [WebGL KTX2 encoding/transcoding testbed](https://subquantumtech.com/xu/ktx2_encode_test/), which works on desktop and mobile browsers.
+See the project's [README](https://github.com/BinomialLLC/basis_universal/) for information on how to either compile the `basisu` command line tool, or use our precompiled platform independent .wasm executables (checked into the repository in the `bin` directory) with a WASM runtime such as [Wasmtime](https://wasmtime.dev/). Alternatively most codec options and basic .KTX2 viewing are supported in our [WebGL KTX2 encoding/transcoding testbed](https://subquantumtech.com/xu/ktx2_encode_test/), which works on desktop and mobile browsers.
 
-- For near-lossless quality -- add `-effort 9` for even higher quality, but slower:
+- For near-lossless quality -- add a higher `-effort`, up to `-effort 9`, for even higher quality, but slower:
 
 `basisu -xuastc_ldr_4x4 input.png`
 
@@ -176,14 +176,14 @@ This section documents low-level encoder behavior, tradeoffs, and intentional de
 
 About the various primary system "knobs":
 - The block size is the overall "VRAM size vs. detail preservation/fuzziness/blockiness/bitrate range/transcoding speed" knob.
-- The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors transcode faster due to less non-zero AC coefficients, which also results in faster IDCT's.
+- The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors transcode faster due to less non-zero AC coefficients, which also results in faster IDCTs.
 - The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding speed" knob. Output quality is independent of profile (it only impacts entropy coding efficiency).
 - The `-effort` level impacts compression speed by trading off maximum achievable quality, ringing prevention, and overall sharpness.
 
 Other notes:
 - The larger the block, the more effective DCT can be. 4x4 block size is least effective.
 - At the individual block level, XUASTC/ASTC excels on smooth gradients (due to upsampled weight grids and dual plane support). Conversely, on blocks with highly complex, high frequency chroma variation it is weakest, because multiple subsets place higher bitrate pressure on the rest of the block's metadata.
-- The XUASTC LDR encoder itself is purely MSE/SSE or RGBA PSNR-based and is colorspace independent (i.e. is independent of sRGB or other transfer functions). The `-linear` option only change which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
+- The XUASTC LDR encoder itself is purely MSE/SSE or RGBA PSNR-based and is colorspace independent, and apart from ASTC block decoding is independent of sRGB or other transfer functions. The `-linear` option only changes which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
 - The encoder is highly adaptive and is designed for both photographic content with or without alpha channels, and multiple classes of typical texture content, including 2-3 channel normal maps.
 - The current encoder design is purposely conservative:
   - L and L/A CEMs will only be chosen on pure luminance blocks (i.e. R=G=B).
@@ -202,11 +202,11 @@ Other notes:
 - When DCT is disabled and windowed RDO is disabled, the supercompression (profile encoder) stage is always purely lossless relative to the input XUASTC LDR data.
 - Weight grid reuse commands were considered but rejected to avoid slowing down encoding time, and to permit floating point IDCTs. Weight grid reuse would also have added undesirable unstructured/broadband/blocky distortion to the system, which is exactly the type of distortion we're trying to avoid in XUASTC LDR.
 - Weight grids are not reused across blocks or predicted against, allowing Weight Grid DCT to be implemented using floating point or integer math. The current implementation uses floating point math.
-- The larger the block size, the faster transcoding goes: fewer symbols, less XUASTC metadata, less weight grids, less endpoints etc.
+- The larger the block size, the faster transcoding goes: fewer symbols, less XUASTC metadata, fewer weight grids, fewer endpoints etc.
 - Transcoding performance can radically differ on modern mobile CPUs vs. modern x64 desktop CPUs.
 - Block edges and other high frequency details can be represented by partition patterns at the texel level, and/or by full-res or upsampled weight grids. The AbS encoder will try to pick the XUASTC+DCT configuration that minimizes overall error, ringing, etc. The higher the `-effort` level, the more effective this process is.
-- We've spent quite a bit of time ensuring the encoder is deterministic when threading is enabled. The encoder uses a lot of floating point math, which be optimized differently by various compilers/compiler settings. If output determinism is *really* important to your use case, use the WASM WASI single threaded build in `bin/basisu_st.wasm` with [Wasmtime](https://wasmtime.dev/).
-- Fuzzing: The encoder is fuzzed with artificially generated test inputs. All three entropy profiles of the transcoder, and the physical block ASTC decoder, have also been fuzzed.
+- We've spent quite a bit of time ensuring the encoder is deterministic when threading is enabled. The encoder uses a lot of floating point math, which may be optimized differently by various compilers/compiler settings. If output determinism is *really* important to your use case, use the WASM WASI single threaded build in `bin/basisu_st.wasm` with [Wasmtime](https://wasmtime.dev/).
+- The encoder is fuzzed with artificially generated test inputs. All three entropy profiles of the transcoder, and the physical block ASTC decoder, have also been fuzzed.
 - The current floating point IDCT could be greatly improved for various dimensions, even without SIMD, using more advanced techniques.
 
 ---
