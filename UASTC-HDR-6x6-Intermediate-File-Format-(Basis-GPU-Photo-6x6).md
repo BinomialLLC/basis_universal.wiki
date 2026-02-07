@@ -1,7 +1,7 @@
 _Note: This is a preliminary and in-progress specification, and is subject to change._
 
 # UASTC HDR 6x6 Intermediate Specification v1.1
-Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted under the [Apache 2.0 LICENSE](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
+Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted under the [Apache 2.0 LICENSE](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE). Also see our [NOTICE file](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE).
 
 # Intro
 
