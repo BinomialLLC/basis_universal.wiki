@@ -211,6 +211,7 @@ Other notes:
 - We've spent quite a bit of time ensuring the encoder is deterministic when threading is enabled. The encoder uses a lot of floating point math, which may be optimized differently by various compilers/compiler settings. If output determinism is *really* important to your use case, use the WASM WASI single threaded build in `bin/basisu_st.wasm` with [Wasmtime](https://wasmtime.dev/).
 - The encoder is fuzzed with artificially generated test inputs. All three entropy profiles of the transcoder, and the physical block ASTC decoder, have also been fuzzed.
 - The current floating point IDCT could be greatly improved for various dimensions, even without SIMD, using more advanced techniques.
+- RDO ASTC could be greatly improved by adding more aggressive searching/reuse, but it's not been the priority. An RDO ASTC codec that uses preprocessing techniques (already popular in the BC1-BC7 world), by splitting the ASTC bitstream into multiple independent sections, is also possible.
 
 ---
 
