@@ -31,9 +31,9 @@ Variable length bit codes are packed into the output stream starting at the LSB 
 
 The header, which is always at the very beginning of the compressed data stream, contains 3 fields: an ID, width, and height. Each field is 16 bits. 
 
-The first code in the header is a 16-bit compression type ID field. It must always be 0xABCD (for the v1.6 release), or in our v2.0 release (Jan. 2026), 0xABCE (which signifies a small change in how 2x2 weight grids are upsampled to 4x4; see function `copy_weight_grid()` below for the exact differences). Therefore, the first byte in the stream will always be 0xCD or 0xCE, and the subsequent byte in the stream will be 0xAB. In Basis Universal v2.0, the prefix is now 0xABCE. Bitstreams without a prefix ID must be rejected.
+The first code in the header is a 16-bit compression type ID field. It must be 0xABCD (for the v1.6 release), or 0xABCE in our v2.0 release (Jan. 2026). 0xABCE signifies a small change in how 2x2 weight grids are upsampled to 4x4; see function `copy_weight_grid()` below for the exact differences. Therefore, the first byte in the stream will always be 0xCD or 0xCE, and the subsequent byte in the stream will be 0xAB. In Basis Universal v2.0, the prefix is now 0xABCE. **Bitstreams without a prefix ID must be rejected.**
 
-The next two codes are also 16 bits each, or totaling 32 bits. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels in either dimension are typically padded by replicating rows or columns. Bitstreams without valid width/height fields must be rejected.
+The next two codes are also 16 bits each, or totaling 32 bits. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels in either dimension are typically padded by replicating rows or columns. **Bitstreams without valid width/height fields must be rejected.**
 
 The number of unpacked ASTC HDR 6x6 blocks in the file will be `floor((width + 5) / 6) * floor((height + 5) / 6)`.
 
