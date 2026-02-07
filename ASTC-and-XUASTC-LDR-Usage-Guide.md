@@ -78,30 +78,6 @@ Both transcoders have been extensively fuzzed. **Importantly, the ASTC transcode
 
 Like the other codecs supported by Basis Universal, the ASTC/XUASTC transcoders only support transcoding to PVRTC1 textures with square power of 2 texture dimensions. (This constraint could be easily relaxed, but PVRTC1 is a very old format at this point and most devices that support it today also support more flexible texture formats like ASTC LDR, ETC1, or BC1.) There are no such limitations for any of the other supported target formats.
 
-Encoder Error Metrics, System Notes, Tips
------------------------------------------
-
-- The XUASTC LDR encoder itself is purely MSE/SSE or RGBA PSNR-based and is colorspace independent (i.e. is independent of sRGB or other transfer functions). The `-linear` option only change which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
-- The current encoder design is purposely conservative:
-  - L and L/A CEM's will only be chosen on pure luminance blocks (i.e. R=G=B).
-  - Lagrangian RDO is not used anywhere in this encoder to avoid the challenge of normalizing R with perceptual D (which is virtually impossible to do reliably across all different texture content types). Instead, the encoder jointly optimizes for lowest distortion factoring in DCT with AbS at the current `-effort` level, then optional windowed RDO is allowed to slightly increase block distortion (by choosing a slightly worse candidate) if endpoints don't violate the PSNR window thresholds.
-- Most `-effort` levels configure the encoder to use 3 "superpasses": Superpass 0 encodes the entire texture at basic settings, superpass 1 tries nearby candidate solutions, and superpass 2 refines the worse blocks using higher settings.
-- The encoder is optimized to be useable in pure WASM without any SIMD at low effort levels. The encoder can be very memory hungry (because it can store candidate solutions for every block), and really needs WASM64. WASM threading is *highly* recommended.
-- The encoder currently always validates the returned solutions before the profile's backend encoder creates the bitstream.
-- Physical ASTC blocks are decoded and validated using three separate ASTC block decoders at compression time: Our generic decoder, our XUASTC-only decoder, and an open source 3rd party decoder from the Android testing framework. 
-- Textures with very complex alpha channels look better with smaller block sizes, even if the RGB content isn't very demanding.
-- The DCT is applied only to each plane's weight grids, either within the encoder (to estimate SSE errors introduced by smaller weight grids relative to the block size), or during transcoding to unpack weights. 
-- Per-block CEM encoded endpoints are losslessly encoded, unless optional windowed/bounded RDO is enabled.
-- Weight Grid DPCM is always lossless in the v2.0 encoder.
-- Weight grids are not reused across blocks or predicted against, allowing the Weight Grid DCT to be implemented using floating point or integer math. The current implementation uses floating point math.
-- The larger the block size, the faster transcoding goes: fewer symbols, less XUASTC metadata, less weight grids, less endpoints etc.
-
-About the various primary system "knobs":
-- The block size is the overall "VRAM size/detail preservation vs. fuzziness/blockiness/min bitrate/overall transcoding speed" knob.
-- The larger the block, the more effective DCT can be. 4x4 block size is least effective.
-- The DCT quality factor is the "spectral knob", and is fairly block size independent.
-- The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding size" knob.
-
 ASTC Features Supported
 -----------------------
 
@@ -190,6 +166,42 @@ Other features can also impact the rate vs. distortion tradeoff in a relatively 
 - `-xs`, `-xp`: Disables 2/3 subset usage and dual plane usage during encoding. The primary intention of these options is to speed up direct XUASTC->BC7 transcoding (which only supports solid blocks or 1-subset ASTC configurations), but they also impact the overall rate-distortion behavior of each codec.
 
 - `-effort X`: Lower effort levels correspond to less of the XUASTC latent space to be utilized, which results in less overall bits used to encode each block. Conversely, higher effort levels allow more of the latent space to be explored, resulting in more overall bits per block.
+
+---
+
+Encoder Error Metrics, Low-Level System Notes, More Tips
+--------------------------------------------------------
+
+About the various primary system "knobs":
+- The block size is the overall "VRAM size/detail preservation vs. fuzziness/blockiness/bitrate range/transcoding speed" knob.
+- The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors decompress faster due to less AC coefficients.
+- The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding speed" knob. Output quality is independent of profile (it only impacts entropy coding efficiency).
+- The `-effort` level impacts compression speed by trading off max achievable quality, ringing prevention, overall sharpness.
+
+Other notes:
+- The larger the block, the more effective DCT can be. 4x4 block size is least effective.
+- At the individual block level, XUASTC/ASTC excels on smooth gradients (due to upsampled weight grids). Conversely, on blocks with highly complex chroma variation it's weakest (multiple subsets place higher bitrate pressure on the rest of the block's metadata).
+- The XUASTC LDR encoder itself is purely MSE/SSE or RGBA PSNR-based and is colorspace independent (i.e. is independent of sRGB or other transfer functions). The `-linear` option only change which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
+- The encoder is highly adaptive and is designed for both photographic content with or without alpha channels, and multiple classes of typical texture content, including 2-3 channel normal maps.
+- The current encoder design is purposely conservative:
+  - L and L/A CEMs will only be chosen on pure luminance blocks (i.e. R=G=B).
+  - Lagrangian RDO is not used anywhere in this encoder to avoid the challenge of normalizing R with perceptual D (which is virtually impossible to do reliably across all different texture content types). Instead, the encoder jointly optimizes for lowest XUASTC latent distortion factoring in DCT+quantization with AbS at the current `-effort` level, then optional windowed RDO is allowed to slightly increase block distortion (by choosing a slightly worse candidate) if the resulting lower PSNR doesn't violate the tunable PSNR window thresholds for that block class.
+- Most `-effort` levels configure the encoder to use three "superpasses": Superpass 0 encodes the entire texture at basic settings, superpass 1 tries nearby candidate solutions, and superpass 2 refines the worse 4-7.5% blocks using higher settings.
+- The encoder is optimized to be useable in pure WASM without any SIMD, which impacts much of its design.
+- The encoder can be VERY memory hungry, because it needs to store multiple candidate solutions for every block. It really needs WASM64 to be practical in the browser. WASM threading is also *highly* recommended.
+- The encoder is paranoid:
+  - It currently always validates the candidate XUASTC solutions before the profile's backend compressor creates the final bitstream.
+  - Physical ASTC blocks are decoded and validated using three separate ASTC block decoders at compression time: Our generic decoder, our XUASTC LDR-only decoder, and an open source 3rd party decoder from the Android testing framework. Mismatches (which should never happen unless there's a regression) immediately cause the compressor to fail with an error.
+- The majority of compression time is spent ASTC encoding, not XUASTC bitstream compression which is quite fast.
+- Textures with very complex alpha channels look better with smaller block sizes, even if the RGB content isn't very demanding.
+- The DCT is applied only to each plane's weight grids, either within the encoder (to estimate SSE errors introduced by smaller weight grids relative to the block size), or during transcoding to unpack weights. Never to raw pixels.
+- Per-block CEM encoded endpoints are losslessly encoded, unless optional windowed/bounded RDO is enabled.
+- Weight Grid DPCM is always lossless in the current encoder.
+- When DCT is disabled and windowed RDO is disabled, the supercompression (profile encoder) stage is always purely lossless relative to the input XUASTC LDR data.
+- Weight grid reuse commands were considered but rejected to avoid slowing down encoding time, and to permit floating point IDCTs. Weight grid reuse would also have added undesirable unstructured/broadband/blocky distortion to the system, which is exactly the type of distortion we're trying to avoid in XUASTC LDR.
+- Weight grids are not reused across blocks or predicted against, allowing Weight Grid DCT to be implemented using floating point or integer math. The current implementation uses floating point math.
+- The larger the block size, the faster transcoding goes: fewer symbols, less XUASTC metadata, less weight grids, less endpoints etc.
+- Transcoding performance can radically differ on modern mobile CPUs vs. modern x64 desktop CPUs.
 
 ---
 
