@@ -139,6 +139,8 @@ Note the current primary development focus is XUASTC LDR and Weight Grid DCT fol
 Rate vs. Distortion Control
 ---------------------------
 
+The codec's basic knobs, what they impact, and the distortion type:
+
 | Knob            | Affects           | Distortion Type |
 |-----------------|-------------------|-----------------|
 | Block size      | VRAM ceiling      | Structural      |
