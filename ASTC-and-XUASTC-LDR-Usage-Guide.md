@@ -142,8 +142,8 @@ Rate vs. Distortion Control
 | Knob            | Affects           | Distortion Type |
 |-----------------|-------------------|-----------------|
 | Block size      | VRAM ceiling      | Structural      |
-| DCT quality     | Spectral energy   | Structured/Spectral |
-| Windowed RDO    | Bit reuse         | Unstructured/Broadband/Blocky |
+| DCT quality     | Spectral energy   | Structured, Spectral |
+| Windowed RDO    | Bit reuse         | Unstructured, Blocky |
 | Entropy profile | File size         | None            |
 | Effort          | Search depth      | None (indirect) |
 
