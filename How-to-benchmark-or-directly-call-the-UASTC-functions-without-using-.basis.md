@@ -1,4 +1,4 @@
-UASTC is a subset of LDR ASTC 4x4, 4x4 block size, always 8bpp, and very high quality. If your engine/product/benchmark supports BC7 or LDR ASTC 4x4, trying out our UASTC encoder/transcoder (without using .basis or .KTX2 at all) is pretty simple:
+UASTC LDR 4x4 is a subset of LDR ASTC 4x4, 4x4 block size, always 8bpp, and very high quality. If your engine/product/benchmark supports BC7 or LDR ASTC 4x4, trying out our UASTC encoder/transcoder (without using .basis or .KTX2 at all) is pretty simple:
 
 Compile/link in the Basis Universal encoder and transcoder .cpp files (or put them into libs), as well as `zstd/zstd.c` (or set `BASISD_SUPPORT_KTX2_ZSTD` to 0). Call `basisu_encoder_init()` at startup.
 
