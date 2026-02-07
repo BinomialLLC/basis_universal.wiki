@@ -393,7 +393,7 @@ This section documents low-level encoder behavior, tradeoffs, and intentional de
 
 ### Determinism & Threading
 
-- We've spent quite a bit of time ensuring the encoder is deterministic when threading is enabled. The encoder uses a lot of floating point math, which may be optimized differently by various compilers/compiler settings. If full compiler, compiler optimization, platform, and compression determinism is *really* important to your use case, use the WASM WASI single threaded build in `bin/basisu_st.wasm` with [Wasmtime](https://wasmtime.dev/).
+- We've invested development time ensuring the encoder is deterministic when threading is enabled (which is tricky, as to prevent constant slow reallocations we can reuse temporary encoder structures across threads). The encoder uses a lot of floating point math, which may be optimized differently by various compilers/compiler settings. If full compiler, compiler optimization, platform, and compression determinism is *really* important to your use case, use the WASM WASI single threaded build in `bin/basisu_st.wasm` with [Wasmtime](https://wasmtime.dev/).
 
 ### Future Improvements
 
