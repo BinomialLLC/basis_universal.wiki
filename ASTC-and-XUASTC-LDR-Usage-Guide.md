@@ -204,7 +204,7 @@ Other notes:
 - Transcoding performance can radically differ on modern mobile CPUs vs. modern x64 desktop CPUs.
 - Block edges and other high frequency details can be represented by partition patterns at the texel level, and/or by full-res or upsampled weight grids. The AbS encoder will try to pick the XUASTC+DCT configuration that minimizes overall error, ringing, etc. The higher the `-effort` level, the more effective this process is.
 - We've spent quite a bit of time ensuring the encoder is deterministic when threading is enabled. The encoder uses a lot of floating point math, which be optimized differently by various compilers/compiler settings. If output determinism is *really* important to your use case, use the WASM WASI single threaded build in `bin/basisu_st.wasm` with [Wasmtime](https://wasmtime.dev/).
-- Fuzzing: The encoder is fuzzed with artificially generated test inputs. All three profiles of the transcoder have also been fuzzed. The ASTC decoder used in ASTC transcoding has also been fuzzed.
+- Fuzzing: The encoder is fuzzed with artificially generated test inputs. All three entropy profiles of the transcoder, and the physical block ASTC decoder, have also been fuzzed.
 
 ---
 
