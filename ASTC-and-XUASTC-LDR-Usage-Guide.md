@@ -356,9 +356,7 @@ The [1,100] quality level values are roughly libjpeg compatible, because similar
 - The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding speed" knob. Output quality is independent of profile (it only impacts entropy coding efficiency).
 - The `-effort` level impacts compression speed by trading off maximum achievable quality, ringing prevention, and overall sharpness.
 
-## Other notes:
-
-### Block Size & Content Characteristics
+## Block Size & Content Characteristics
 
 - The larger the block, the more effective DCT can be. 4x4 block size is least effective. Small blocks raise the minimum representable spatial frequency, forcing even smooth signals to project onto many DCT coefficients, resulting in less energy compaction and making quantization expensive.
 - At the individual block level, XUASTC/ASTC excels on smooth gradients (due to upsampled weight grids and dual plane support). Conversely, on blocks with highly complex, high frequency chroma variation it is weakest, because multiple subsets place higher bitrate pressure on the rest of the block's metadata.
@@ -366,20 +364,20 @@ The [1,100] quality level values are roughly libjpeg compatible, because similar
 - Block edges and other high frequency details can be represented by partition patterns at the texel level, and/or by full-res or upsampled weight grids. The AbS encoder will try to pick the XUASTC+DCT configuration that minimizes overall error, ringing, etc. The higher the `-effort` level, the more effective this process is.
 - The larger the block size (especially beyond ~8x6), the more the encoder has to rely on subsets and partition patterns to preserve edges/structure. Very large block sizes will have fuzzier high frequency details when they can't be represented using a partition pattern.
 
-### DCT & Weight Grids
+## DCT & Weight Grids
 
 - The DCT is applied only to each plane's weight grids, either within the encoder (to estimate SSE/distortion introduced by smaller weight grids relative to the block size), or during transcoding to unpack weights. Never to raw pixels.
 - Weight grids are not reused across blocks or predicted against, allowing Weight Grid DCT to be implemented using floating point or integer math. The current implementation uses floating point math.
 - The current floating point IDCT could be greatly improved for various dimensions, even without SIMD, using more advanced techniques.
 
-### Lossless Guarantees
+## Lossless Guarantees
 
 - Per-block CEM encoded endpoints are losslessly encoded, unless optional windowed/bounded RDO is enabled.
 - Weight Grid DPCM is always lossless in the current encoder.
 - When DCT is disabled and windowed RDO is disabled, the supercompression (profile encoder) stage is always purely lossless relative to the input XUASTC LDR data.
 - Setting "Min Acceptable PSNR" and "Min Acceptable Alpha PSNR" in the WebGL KTX2 testbed (equivalent to `-ls_min_psnr` and `-ls_min_alpha_psnr`) to 95.0 dB each essentially disables windowed RDO (because no block with lower than 95.0 dB PSNR can be modified, which is a very high bar for ASTC LDR).
 
-### Validation & Correctness
+## Validation & Correctness
 
 - The encoder is paranoid:
   - It currently always validates the candidate XUASTC solutions before the profile's backend compressor creates the final bitstream.
@@ -387,16 +385,17 @@ The [1,100] quality level values are roughly libjpeg compatible, because similar
 - Compressed XUASTC LDR streams have a small marker at the end of the compressed mipmap to detect decode desyncs. Markers at the beginning of each stream are used to ensure correctness before decoding the entire stream.
 - The encoder is fuzzed with artificially generated test inputs. All three entropy profiles of the transcoder, and the physical block ASTC decoder, have also been fuzzed.
 
-### Transcoding & Performance
+## Transcoding & Performance
 
 - The larger the block size, the faster transcoding goes: fewer symbols, less XUASTC metadata, fewer weight grids, fewer endpoints etc.
 - Transcoding performance can radically differ on modern mobile CPUs vs. modern x64 desktop CPUs. Our optimization priorities have been plain WASM (non-SIMD) and mobile CPU's first, followed by desktop CPU's.
 - All transcoders are thread safe at the .KTX2/.basis file format level, i.e. you can transcode different textures in parallel. Different XUASTC LDR mipmaps can be transcoded in parallel too (once loaded there is no mutable shared state to transcode XUASTC LDR mipmaps). We'll be documenting this more and shipping a sample in the future.
 
-### Determinism & Threading
+## Determinism & Threading
 
 - We've invested development time ensuring the encoder is deterministic when threading is enabled (which is tricky, as to prevent constant slow heap reallocations it can reuse temporary basic encoder structures across threads). The encoder uses a lot of floating point math, which may be optimized differently by various compilers/compiler settings. If full compiler, compiler optimization, platform, and compression determinism is *really* important to your use case, use the WASM WASI single threaded build in `bin/basisu_st.wasm` with [Wasmtime](https://wasmtime.dev/).
 
-### Future Improvements
+## Future Improvements
 
+- The XUASTC LDR encoder is a conservative design. 10-15% compression gains are possible with more work on joint optimization, smarter bitstream compression, etc. without changing the format.
 - RDO ASTC could be greatly improved by adding more aggressive searching/reuse, but it's not been the priority. An RDO ASTC codec that uses preprocessing techniques (already popular in the BC1-BC7 world), by splitting the ASTC bitstream into multiple independent sections, is also possible.
