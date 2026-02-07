@@ -6,6 +6,7 @@ Table of Contents
 
 - [Quick Start](#quick-start)
 - [Intro](#intro)
+- [Encoder Error Metrics, System Notes, Tips](#encoder-error-metrics-system-notes-tips)
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Modes](#available-supercompression-modes)
@@ -76,6 +77,28 @@ Typically, `basisu` command line tool options directly correspond to individual 
 Both transcoders have been extensively fuzzed. **Importantly, the ASTC transcoder is NOT limited to the XUASTC subset, i.e. it can handle ANY valid, standard ASTC blocks, including ones emitted by other ASTC compressors.**
 
 Like the other codecs supported by Basis Universal, the ASTC/XUASTC transcoders only support transcoding to PVRTC1 textures with square power of 2 texture dimensions. (This constraint could be easily relaxed, but PVRTC1 is a very old format at this point and most devices that support it today also support more flexible texture formats like ASTC LDR, ETC1, or BC1.) There are no such limitations for any of the other supported target formats.
+
+Encoder Error Metrics, System Notes, Tips
+-----------------------------------------
+
+- The XUASTC LDR encoder is purely MSE/SSE or RGBA PSNR-based, and is colorspace independent. 
+The `-linear` option only change which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
+- The `-weights` option can be used to change the relative channel weightings (which default to all 1's for RGBA). For alpha textures, it can be useful to use higher alpha weights, but by default the system doesn't favor alpha over other channels.
+- The current encoder design is conservative:
+  - L and L/A CEM's will only be chosen on pure luminance blocks (i.e. R=G=B).
+  - Lagrangian RDO is purposely not used in this encoder to avoid the complexity of normalizing R with perceptual D (which is virtually impossible to do reliably across all different LDR texture content types). Instead, the encoder generally jointly optimizes for lowest distortion factoring in DCT with AbS.
+- Textures with very complex alpha channels look better with smaller block sizes, even if the RGB content isn't very demanding.
+- The DCT is applied only to each plane's weight grids, either within the encoder (to estimate SSE errors introduced by smaller weight grids relative to the block size), or during transcoding to unpack weights. 
+- Per-block CEM encoded endpoints are losslessly encoded, unless optional windowed/bounded RDO is enabled.
+- Weight Grid DPCM is always lossless in the v2.0 encoder.
+- Weight grids are not reused across blocks or predicted against, allowing the Weight Grid DCT to be implemented using floating point or integer math. The current implementation uses floating point math.
+- The larger the block size, the faster transcoding goes: fewer symbols, less XUASTC metadata, less weight grids, less endpoints etc.
+
+About the various primary system "knobs":
+- The block size is the overall "VRAM size/detail preservation vs. fuzziness/blockiness/min bitrate/overall transcoding speed" knob.
+- The larger the block, the more effective DCT can be. 4x4 block size is least effective.
+- The DCT quality factor is the "spectral knob", and is fairly block size independent.
+- The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding size" knob.
 
 ASTC Features Supported
 -----------------------
