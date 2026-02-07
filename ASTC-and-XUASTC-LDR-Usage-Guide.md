@@ -14,6 +14,7 @@ Table of Contents
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ Encoder API Parameters](#c-encoder-parameters)
 - [Transcoder Decode Flags](#transcoder-decode-flags)
+- [Supported LDR Texture Formats (Transcode Targets), and Format Specific Flags/Options](#supported-ldr-texture-formats-transcode-targets-and-format-specific-flagsoptions)
 - [Advanced Low-Level Compressor and Transcoder Usage](#advanced-low-level-compressor-and-transcoder-usage)
 - [More Tips and Low-Level System Notes](#more-tips-and-low-level-system-notes)
 
@@ -335,6 +336,56 @@ These same decode flags are also available to JavaScript users: see `transcode_u
 They are also available via the pure C API: See the `bt_ktx2_transcode_image_level()` function in [encoder/basisu_wasm_transcoder_api.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h), parameter `decode_flags`.
 
 In XUASTC LDR 4x4 specifically, if you're targeting a non-ASTC format such as BC7: You can use very low Weight Grid DCT quality factors (1-15) if you force adaptive deblocking on all block sizes (which includes 4x4), and also enable stronger deblocking. (Deblocking permits the very lowest bitrates, or the largest block sizes, to become useable, but is currently only available when transcoding to a format other than ASTC.)
+
+---
+
+Supported LDR Texture Formats (Transcode Targets) and Format-Specific Flags/Options
+-----------------------------------------------------------------------------------
+
+- `transcoder_texture_format::cTFETC1_RGB`  
+Supports transcoding RGB or alpha to ETC1 using the `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats` flag.  
+
+- `transcoder_texture_format::cTFETC2_RGBA`  
+Always packs RGBA to output.  
+`cDecodeFlagsHighQuality` flag supported for slightly higher quality.  
+
+- `transcoder_texture_format::cTFBC1_RGB`  
+Always packs RGB to output (alpha ignored).  
+`cDecodeFlagsHighQuality` flag supported for slightly higher quality.  
+
+- `transcoder_texture_format::cTFBC3_RGBA`  
+Always packs RGBA to output.  
+`cDecodeFlagsHighQuality` flag supported for slightly higher quality.  
+
+- `transcoder_texture_format::cTFBC4_R`  
+Packs R channel by default (can override using `channel0` transcoder parameter).  
+
+- `transcoder_texture_format::cTFBC5_RG`  
+Packs R,A channels by default (can override using `channel0`/`channel1` transcoder parameters).  
+
+- `transcoder_texture_format::cTFBC7_RGBA`  
+Always packs RGB or RGBA to output (automatically determined per output block).  
+Default is fully analytical encoding. `cDecodeFlagsHighQuality` flag supported for slightly higher quality (partially analytical).  
+
+- `transcoder_texture_format::cTFPVRTC1_4_RGB`, `transcoder_texture_format::cTFPVRTC1_4_RGBA`   
+*Important: The texture MUST be square and a power of 2.*    
+Low quality fallback: prefer any other GPU texture format if available.  
+Supports transcoding RGB or alpha to ETC1 using the `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats` flag.    
+
+- `transcoder_texture_format::cTFASTC_LDR_4x4_RGBA` through `transcoder_texture_format::cTFASTC_LDR_12x12_RGBA` (all 14 block sizes)   
+*Important: The transcode texture format's ASTC block size MUST match the source file's block size.*  
+
+- `transcoder_texture_format::cTFETC2_EAC_R11`  
+Packs R channel by default (can override using `channel0` transcoder parameter).  
+`cDecodeFlagsHighQuality` flag supported for slightly higher quality (much slower transcoding).  
+
+- `transcoder_texture_format::cTFETC2_EAC_RG11`  
+Packs R,A channels by default (can override using `channel0`/`channel1` transcoder parameters).  
+`cDecodeFlagsHighQuality` flag supported for slightly higher quality (much slower transcoding).  
+
+## Plain pixel formats:
+- `transcoder_texture_format::cTFRGBA32`, `transcoder_texture_format::cTFRGB565`, `transcoder_texture_format::cTFBGR565`, `transcoder_texture_format::cTFRGBA4444`  
+Just plain quantization, no dithering.
 
 ---
 
