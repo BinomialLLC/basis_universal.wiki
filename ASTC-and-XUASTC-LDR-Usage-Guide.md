@@ -172,6 +172,8 @@ Other features can also impact the rate vs. distortion tradeoff in a relatively 
 Encoder Error Metrics, Low-Level System Notes, More Tips
 --------------------------------------------------------
 
+This section documents low-level encoder behavior, tradeoffs, and intentional design decisions for advanced users.
+
 About the various primary system "knobs":
 - The block size is the overall "VRAM size vs. detail preservation/fuzziness/blockiness/bitrate range/transcoding speed" knob.
 - The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors transcode faster due to less non-zero AC coefficients, which also results in faster IDCT's.
