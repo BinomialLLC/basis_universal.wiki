@@ -148,7 +148,7 @@ The codec's basic knobs, what they impact, and the distortion type:
 | Block size      | Bitrate (major), VRAM ceiling, transcode speed, block artifacts | Structural      |
 | DCT quality     | Bitrate (heavily), Spectral energy   | Structured, Perceptual |
 | Windowed RDO    | Bitrate (minor), Bit reuse         | Unstructured, Blocky |
-| Entropy profile | File size, transcode speed | None            |
+| Entropy profile | Encoding density, transcode speed | None            |
 | Effort          | Search depth, encode speed | Quality ceiling |
 
 The rate vs. distortion tradeoff can be controlled via two primary features, beyond changing the block size:
