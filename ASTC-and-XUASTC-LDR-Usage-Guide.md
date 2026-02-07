@@ -191,7 +191,7 @@ Other notes:
 - The encoder can be VERY memory hungry, because it needs to store multiple candidate solutions for every block. It really needs WASM64 to be practical in the browser. WASM threading is also *highly* recommended.
 - The encoder is paranoid:
   - It currently always validates the candidate XUASTC solutions before the profile's backend compressor creates the final bitstream.
-  - Physical ASTC blocks are decoded and validated using three separate ASTC block decoders at compression time: Our generic decoder, our XUASTC LDR-only decoder, and an open source 3rd party decoder from the Android testing framework. Mismatches (which should never happen unless there's a regression) immediately cause the compressor to fail with an error.
+  - Packed (standard) physical ASTC blocks are decoded and validated using three separate physical block decoders at compression time: Our generic decoder, our XUASTC LDR-only decoder, and an open source 3rd party decoder from the Android testing framework. Mismatches (which should never happen unless there's a regression) immediately cause the compressor to fail with an error.
 - The majority of compression time is spent ASTC encoding, not XUASTC bitstream compression which is quite fast.
 - Textures with very complex alpha channels look better with smaller block sizes, even if the RGB content isn't very demanding.
 - The DCT is applied only to each plane's weight grids, either within the encoder (to estimate SSE errors introduced by smaller weight grids relative to the block size), or during transcoding to unpack weights. Never to raw pixels.
