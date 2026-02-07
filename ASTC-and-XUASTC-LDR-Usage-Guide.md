@@ -81,12 +81,14 @@ Like the other codecs supported by Basis Universal, the ASTC/XUASTC transcoders 
 Encoder Error Metrics, System Notes, Tips
 -----------------------------------------
 
-- The XUASTC LDR encoder is purely MSE/SSE or RGBA PSNR-based, and is colorspace independent. 
-The `-linear` option only change which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
-- The `-weights` option can be used to change the relative channel weightings (which default to all 1's for RGBA). For alpha textures, it can be useful to use higher alpha weights, but by default the system doesn't favor alpha over other channels.
-- The current encoder design is conservative:
+- The XUASTC LDR encoder itself is purely MSE/SSE or RGBA PSNR-based and is colorspace independent (i.e. is independent of sRGB or other transfer functions). The `-linear` option only change which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
+- The current encoder design is purposely conservative:
   - L and L/A CEM's will only be chosen on pure luminance blocks (i.e. R=G=B).
-  - Lagrangian RDO is purposely not used in this encoder to avoid the complexity of normalizing R with perceptual D (which is virtually impossible to do reliably across all different LDR texture content types). Instead, the encoder generally jointly optimizes for lowest distortion factoring in DCT with AbS.
+  - Lagrangian RDO is not used anywhere in this encoder to avoid the challenge of normalizing R with perceptual D (which is virtually impossible to do reliably across all different texture content types). Instead, the encoder jointly optimizes for lowest distortion factoring in DCT with AbS at the current `-effort` level, then optional windowed RDO is allowed to slightly increase block distortion (by choosing a slightly worse candidate) if endpoints don't violate the PSNR window thresholds.
+- Most `-effort` levels configure the encoder to use 3 "superpasses": Superpass 0 encodes the entire texture at basic settings, superpass 1 tries nearby candidate solutions, and superpass 2 refines the worse blocks using higher settings.
+- The encoder is optimized to be useable in pure WASM without any SIMD at low effort levels. The encoder can be very memory hungry (because it can store candidate solutions for every block), and really needs WASM64. WASM threading is *highly* recommended.
+- The encoder currently always validates the returned solutions before the profile's backend encoder creates the bitstream.
+- Physical ASTC blocks are decoded and validated using three separate ASTC block decoders at compression time: Our generic decoder, our XUASTC-only decoder, and an open source 3rd party decoder from the Android testing framework. 
 - Textures with very complex alpha channels look better with smaller block sizes, even if the RGB content isn't very demanding.
 - The DCT is applied only to each plane's weight grids, either within the encoder (to estimate SSE errors introduced by smaller weight grids relative to the block size), or during transcoding to unpack weights. 
 - Per-block CEM encoded endpoints are losslessly encoded, unless optional windowed/bounded RDO is enabled.
@@ -258,7 +260,7 @@ The XUASTC->BC7 transcoder supports a faster direct path to BC7 for 4x4, 6x6 and
 
 ### Encoder Channel Weights
 
-- `-weights X Y Z W`: Set unsigned integer channel error weights. Defaults are 1,1,1,1. Useful to favor certain channels during compression. (Note very high or 0 weights are not well tested.)
+- `-weights X Y Z W`: Set unsigned integer channel error weights. Defaults are 1,1,1,1. Useful to favor certain channels during compression. Weights must be between [1,256]. For alpha textures, setting the alpha channel weight above 1 can be quite useful.
 
 ### Windowed RDO Control
 
