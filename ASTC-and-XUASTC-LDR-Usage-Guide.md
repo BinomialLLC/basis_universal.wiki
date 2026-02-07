@@ -350,7 +350,7 @@ This section documents low-level encoder behavior, tradeoffs, and intentional de
 
 ## About the various primary system "knobs":
 
-- The block size is the overall "VRAM size vs. detail preservation/fuzziness/blockiness/bitrate range/transcoding speed" knob.
+- The block size is the overall "VRAM size vs. detail preservation/fuzziness/blockiness/bitrate range/transcoding speed" knob. It sets the bitrate ceiling.
 - The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors transcode faster due to less non-zero AC coefficients, which also results in faster IDCTs.
 - The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding speed" knob. Output quality is independent of profile (it only impacts entropy coding efficiency).
 - The `-effort` level impacts compression speed by trading off maximum achievable quality, ringing prevention, and overall sharpness.
@@ -363,6 +363,7 @@ This section documents low-level encoder behavior, tradeoffs, and intentional de
 - At the individual block level, XUASTC/ASTC excels on smooth gradients (due to upsampled weight grids and dual plane support). Conversely, on blocks with highly complex, high frequency chroma variation it is weakest, because multiple subsets place higher bitrate pressure on the rest of the block's metadata.
 - Textures with very complex alpha channels look better with smaller block sizes, even if the RGB content isn't very demanding.
 - Block edges and other high frequency details can be represented by partition patterns at the texel level, and/or by full-res or upsampled weight grids. The AbS encoder will try to pick the XUASTC+DCT configuration that minimizes overall error, ringing, etc. The higher the `-effort` level, the more effective this process is.
+- The larger the block size (especially beyond ~8x6), the more the encoder has to rely on subsets and partition patterns to preserve edges/structure. Very large block sizes will have fuzzier high frequency details when they can't be represented using a partition pattern.
 
 ### DCT & Weight Grids
 
