@@ -370,6 +370,7 @@ Default is fully analytical encoding. `cDecodeFlagsHighQuality` flag supported f
 - `transcoder_texture_format::cTFPVRTC1_4_RGB`, `transcoder_texture_format::cTFPVRTC1_4_RGBA`   
 *Important: The texture dimensions MUST be a power of 2.*    
 Low quality fallback: prefer any other GPU texture format if available.  
+Transcoder must temporarily allocate a buffer of 4*`num_dst_blocks_x`*`num_dst_blocks_y` bytes on the heap to transcode the output.  
 Supports transcoding RGB or alpha to PVRTC1 using the `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats` flag.    
 
 - `transcoder_texture_format::cTFASTC_LDR_4x4_RGBA` through `transcoder_texture_format::cTFASTC_LDR_12x12_RGBA` (all 14 ASTC block sizes)   
