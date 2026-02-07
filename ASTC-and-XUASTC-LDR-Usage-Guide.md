@@ -366,7 +366,7 @@ This section documents low-level encoder behavior, tradeoffs, and intentional de
 
 ### DCT & Weight Grids
 
-- The DCT is applied only to each plane's weight grids, either within the encoder (to estimate SSE errors introduced by smaller weight grids relative to the block size), or during transcoding to unpack weights. Never to raw pixels.
+- The DCT is applied only to each plane's weight grids, either within the encoder (to estimate SSE/distortion introduced by smaller weight grids relative to the block size), or during transcoding to unpack weights. Never to raw pixels.
 - Weight grids are not reused across blocks or predicted against, allowing Weight Grid DCT to be implemented using floating point or integer math. The current implementation uses floating point math.
 - The current floating point IDCT could be greatly improved for various dimensions, even without SIMD, using more advanced techniques.
 
