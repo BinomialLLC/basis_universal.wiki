@@ -359,7 +359,7 @@ This section documents low-level encoder behavior, tradeoffs, and intentional de
 
 ### Block Size & Content Characteristics
 
-- The larger the block, the more effective DCT can be. 4x4 block size is least effective.
+- The larger the block, the more effective DCT can be. 4x4 block size is least effective. Small blocks raise the minimum representable spatial frequency, forcing even smooth signals to project onto many DCT coefficients, resulting in less energy compaction and making quantization expensive.
 - At the individual block level, XUASTC/ASTC excels on smooth gradients (due to upsampled weight grids and dual plane support). Conversely, on blocks with highly complex, high frequency chroma variation it is weakest, because multiple subsets place higher bitrate pressure on the rest of the block's metadata.
 - Textures with very complex alpha channels look better with smaller block sizes, even if the RGB content isn't very demanding.
 - Block edges and other high frequency details can be represented by partition patterns at the texel level, and/or by full-res or upsampled weight grids. The AbS encoder will try to pick the XUASTC+DCT configuration that minimizes overall error, ringing, etc. The higher the `-effort` level, the more effective this process is.
