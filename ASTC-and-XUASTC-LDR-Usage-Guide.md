@@ -139,7 +139,17 @@ Note the current primary development focus is XUASTC LDR and Weight Grid DCT fol
 Rate vs. Distortion Control
 ---------------------------
 
-The rate vs. distortion tradeoff can be controlled via two primary features:
+### 5. Rate–Distortion Controls: Clean Separation
+
+| Knob            | Affects           | Distortion Type |
+|-----------------|-------------------|-----------------|
+| Block size      | VRAM ceiling      | Structural      |
+| DCT quality     | Spectral energy   | Structured/Spectral |
+| Windowed RDO    | Bit reuse         | Unstructured/Broadband/Blocky |
+| Entropy profile | File size         | None            |
+| Effort          | Search depth      | None (indirect) |
+
+The rate vs. distortion tradeoff can be controlled via two primary features, beyond changing the block size:
 
 ### Weight Grid DCT
 
