@@ -183,7 +183,9 @@ About the various primary system "knobs":
 Other notes:
 - The larger the block, the more effective DCT can be. 4x4 block size is least effective.
 - At the individual block level, XUASTC/ASTC excels on smooth gradients (due to upsampled weight grids and dual plane support). Conversely, on blocks with highly complex, high frequency chroma variation it is weakest, because multiple subsets place higher bitrate pressure on the rest of the block's metadata.
-- The XUASTC LDR encoder itself is purely MSE/SSE or RGBA PSNR-based and is colorspace independent, and apart from ASTC block decoding is independent of sRGB or other transfer functions. The `-linear` option only changes which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels. 
+- The XUASTC LDR encoder itself is purely MSE/SSE or RGBA PSNR-based and is colorspace independent, and apart from ASTC block decoding is independent of sRGB or other transfer functions. The `-linear` option only changes which ASTC decode profile the analysis-by-synthesis (AbS) stages use to decode candidate ASTC blocks to texels.
+- For extra file format (container) independence the linear vs. sRGB decode profile flag is stored as part of the compressed XUASTC stream.
+- Compressed XUASTC LDR streams have a smaller marker at the end of the compressed mipmap to detect decode desyncs. Markers at the beginning of each stream are used to ensure correctness before decoding the entire stream.
 - The encoder is highly adaptive and is designed for both photographic content with or without alpha channels, and multiple classes of typical texture content, including 2-3 channel normal maps.
 - The current encoder design is purposely conservative:
   - L and L/A CEMs will only be chosen on pure luminance blocks (i.e. R=G=B).
