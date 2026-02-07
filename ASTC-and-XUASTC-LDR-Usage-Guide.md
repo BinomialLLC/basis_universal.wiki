@@ -10,7 +10,7 @@ Table of Contents
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Modes](#available-supercompression-modes)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
-- [Encoder Error Metrics, Low-level System Notes, More Tips](encoder-error-metrics-low-level-system-notes-more-tips)
+- [Encoder Error Metrics, Low-level System Notes, More Tips](#encoder-error-metrics-low-level-system-notes-more-tips)
 - [WebGL KTX2 Encoding/Transcoding Testbed Specific Notes](#webgl-ktx2-encodingtranscoding-testbed-specific-notes)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ Encoder API Parameters](#c-encoder-parameters)
