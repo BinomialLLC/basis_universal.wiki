@@ -370,9 +370,9 @@ Default is fully analytical encoding. `cDecodeFlagsHighQuality` flag supported f
 - `transcoder_texture_format::cTFPVRTC1_4_RGB`, `transcoder_texture_format::cTFPVRTC1_4_RGBA`   
 *Important: The texture MUST be square and a power of 2.*    
 Low quality fallback: prefer any other GPU texture format if available.  
-Supports transcoding RGB or alpha to ETC1 using the `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats` flag.    
+Supports transcoding RGB or alpha to PVRTC1 using the `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats` flag.    
 
-- `transcoder_texture_format::cTFASTC_LDR_4x4_RGBA` through `transcoder_texture_format::cTFASTC_LDR_12x12_RGBA` (all 14 block sizes)   
+- `transcoder_texture_format::cTFASTC_LDR_4x4_RGBA` through `transcoder_texture_format::cTFASTC_LDR_12x12_RGBA` (all 14 ASTC block sizes)   
 *Important: The transcode texture format's ASTC block size MUST match the source file's block size.*  
 
 - `transcoder_texture_format::cTFETC2_EAC_R11`  
@@ -385,7 +385,7 @@ Packs R,A channels by default (can override using `channel0`/`channel1` transcod
 
 ## Plain pixel formats:
 - `transcoder_texture_format::cTFRGBA32`, `transcoder_texture_format::cTFRGB565`, `transcoder_texture_format::cTFBGR565`, `transcoder_texture_format::cTFRGBA4444`  
-Just plain quantization, no dithering.
+Just plain quantization, no dithering, no resizing.
 
 ---
 
