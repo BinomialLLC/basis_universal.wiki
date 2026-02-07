@@ -176,7 +176,7 @@ About the various primary system "knobs":
 - The block size is the overall "VRAM size/detail preservation vs. fuzziness/blockiness/bitrate range/transcoding speed" knob.
 - The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors decompress faster due to less AC coefficients.
 - The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding speed" knob. Output quality is independent of profile (it only impacts entropy coding efficiency).
-- The `-effort` level impacts compression speed by trading off max achievable quality, ringing prevention, overall sharpness.
+- The `-effort` level impacts compression speed by trading off max achievable quality, ringing prevention, and overall sharpness.
 
 Other notes:
 - The larger the block, the more effective DCT can be. 4x4 block size is least effective.
