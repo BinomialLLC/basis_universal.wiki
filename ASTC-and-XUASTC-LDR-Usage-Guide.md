@@ -240,13 +240,9 @@ In XUASTC mode, windowed RDO will be automatically enabled if the quality factor
 
 ### Effort and Profile Settings
 
-- `-effort X`: The primary unified "effort" option, which controls the encoding time vs. max achievable quality tradeoff.
+- `-effort X`: The primary unified "effort" option, which controls the encoding time vs. max achievable quality tradeoff. Must be between [0,10]. Higher values=slower but higher overall quality. Default=3, 0=Fastest, 9=Max Practical, 10=Insane.
 
-Sets the encoder's effort level, which ranges from [0,10]. Higher values=slower but higher overall quality. Default=3, 0=Fastest, 10=Insane.
-
-The higher this setting, the more of the ASTC/XUASTC LDR latent space that will be explored by the encoder. Higher settings are recommended on the larger block sizes for better quality.
-
-Higher effort settings result in noticeably higher quality when Weight Grid DCT is enabled. Effort 0 sacrifices a significant amount of quality.
+The higher the effort setting, the more of the ASTC/XUASTC LDR latent space that will be explored by the encoder. Higher settings are recommended on the larger block sizes for better quality. Higher effort settings result in noticeably higher quality when Weight Grid DCT is enabled. Effort 0 sacrifices a significant amount of quality.
 
 - `-xuastc_arith`, `-xuastc_hybrid`, `-xuastc_zstd`: Selects the entropy coding profile, which controls the transcoding speed vs. overall compression ratio tradeoff.
 
