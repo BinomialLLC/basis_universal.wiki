@@ -23,6 +23,8 @@
 
 This document assumes familiarity with the KTX2 container format, Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats.
 
+To see exactly how the compressor creates the output KTX2 file's DFD, see [encoder/basisu_comp.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.cpp), method `basis_compressor::get_dfd()`.
+
 In the KTX2 header, the `vk_format` field must be KTX2_UNDEFINED (0), or one of these values:
 
 ```
@@ -185,8 +187,8 @@ XUASTC LDR 4x4-12x12 may have an alpha channel.
 For LDR formats, the DFD's transfer function field will be set to either LINEAR or sRGB, which indicates which ASTC LDR decoding profile was used during encoding. The HDR, it'll always be LINEAR (i.e. no transfer function).
 
 ```
-const uint32_t KTX2_KHR_DF_TRANSFER_LINEAR = 1;
-const uint32_t KTX2_KHR_DF_TRANSFER_SRGB = 2;
+uint32_t KTX2_KHR_DF_TRANSFER_LINEAR = 1;
+uint32_t KTX2_KHR_DF_TRANSFER_SRGB = 2;
 ```
 
 ---
