@@ -1,5 +1,3 @@
-Copyright (C) 2026 Binomial LLC, All rights reserved.
-
 ## Overview
 
 Basis Universal formats can be best understood as a family of **universal texture [latents](https://grokipedia.com/page/Latent_space)**. Latents in this context are explicitly engineered representations, not learned or neural.
