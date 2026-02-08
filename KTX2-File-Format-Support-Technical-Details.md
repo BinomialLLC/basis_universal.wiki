@@ -81,7 +81,7 @@ ETC1S textures may have an alpha channel.
 
 The supercompression type must be `KTX2_SS_BASISLZ`.
 
-The supercompression global data contains compressed codebooks.
+The supercompression global data contains compressed codebooks. See our [ETC1S spec](https://github.com/BinomialLLC/basis_universal/wiki/.basis-File-Format-and-ETC1S-Texture-Video-Specification) for details on the format.
 
 ## 2. UASTC LDR 4x4
 
