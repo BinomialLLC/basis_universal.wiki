@@ -91,7 +91,7 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 uint32_t KTX2_KDF_DF_MODEL_UASTC_LDR_4X4 = 166; // 0xA6
 `
 
-UASTC LDR 4x4 textures may have an alpha channel.
+UASTC LDR 4x4 textures may have an alpha channel. Here's the [UASTC LDR 4x4 spec](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification).
 
 UASTC LDR 4x4 data may be supercompressed with Zstd.
 
