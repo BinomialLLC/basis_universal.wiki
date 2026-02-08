@@ -3,6 +3,8 @@
 - [Useful External References](#useful-external-references)
 - [Intro](#intro)
 - [Basis Universal Formats](#basis-universal-formats)
+- [DFD - Linear vs. sRGB Determination](#dfd---linear-vs-srgb-determination)
+- [DFD - REC 2020/BT2100 Color Gamut Determination](#dfd---rec-2020bt2100-color-gamut-determination)
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
 - [Special HDR Key Value Fields](#special-hdr-key-value-fields)
 
@@ -152,7 +154,7 @@ uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 
 The block size fields in the DFD must be set correctly and match the `vk_format` field. 
 
-The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. This field slightly modifies how ASTC LDR blocks will be decoded by the transcoder (see the ASTC LDR specification). The DFD's transfer function field will be set to either linear or sRGB.
+The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. This field slightly modifies how ASTC LDR blocks will be decoded by the transcoder (see the ASTC LDR specification).
 
 The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode these formats.
 
@@ -170,11 +172,47 @@ uint32_t KTX2_KDF_DF_MODEL_XUASTC_LDR_INTERMEDIATE = 169; // 0xA9
 
 The supercompression type must be `KTX2_SS_BASISLZ`.
 
-The ASTC block dimensions are written into the DFD. The DFD's transfer function field will be set to either linear or sRGB, which indicates which ASTC LDR decoding profile was used during encoding.
+The ASTC block dimensions are written into the DFD. 
 
 The supercompression global data contains seek tables (see UASTC HDR 6x6i above).
 
 XUASTC LDR 4x4-12x12 may have an alpha channel.
+
+---
+
+# DFD - Linear vs. sRGB Determination
+
+For LDR formats, the DFD's transfer function field will be set to either LINEAR or sRGB, which indicates which ASTC LDR decoding profile was used during encoding. The HDR, it'll always be LINEAR (i.e. no transfer function).
+
+```
+const uint32_t KTX2_KHR_DF_TRANSFER_LINEAR = 1;
+const uint32_t KTX2_KHR_DF_TRANSFER_SRGB = 2;
+```
+
+---
+
+# DFD - REC 2020/BT2100 Color Gamut Determination
+
+The C++ compressor API has numerous low-level settings (in `struct basis_compressor_params`) controlling compression and KTX2 file format generation. If the `m_astc_hdr_6x6_options.m_rec2020_bt2100_color_gamut` bool flag was set to true, the DFD's color primary field will be set to BC2020 (4). This is done even if the output format isn't ASTC HDR 6x6 or UASTC HDR 6x6i. (We'll be improving how this is handled in the future.)
+
+```
+enum ktx2_df_color_primaries
+{
+    KTX2_DF_PRIMARIES_UNSPECIFIED = 0,
+    KTX2_DF_PRIMARIES_BT709 = 1,
+    KTX2_DF_PRIMARIES_SRGB = 1,
+    KTX2_DF_PRIMARIES_BT601_EBU = 2,
+    KTX2_DF_PRIMARIES_BT601_SMPTE = 3,
+    KTX2_DF_PRIMARIES_BT2020 = 4,
+    KTX2_DF_PRIMARIES_CIEXYZ = 5,
+    KTX2_DF_PRIMARIES_ACES = 6,
+    KTX2_DF_PRIMARIES_ACESCC = 7,
+    KTX2_DF_PRIMARIES_NTSC1953 = 8,
+    KTX2_DF_PRIMARIES_PAL525 = 9,
+    KTX2_DF_PRIMARIES_DISPLAYP3 = 10,
+    KTX2_DF_PRIMARIES_ADOBERGB = 11
+};
+```
 
 ---
 
