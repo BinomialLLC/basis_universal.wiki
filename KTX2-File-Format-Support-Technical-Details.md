@@ -99,9 +99,9 @@ The `vk_format` field must be `KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK`, and the DFD c
 uint32_t KTX2_KDF_DF_MODEL_UASTC_HDR_4X4 = 167; // 0xA7
 `
 
-UASTC HDR 4x4 data is 100% standard ASTC HDR 4x4 data, but constrained for fast transcoding to BC6H.
+UASTC HDR 4x4 data is 100% standard ASTC HDR 4x4 data, but constrained for fast transcoding to BC6H unsigned variant only.
 
-UASTC HDR 4x4 textures do not support alpha channels.
+UASTC HDR 4x4 textures do not support alpha channels. ASTC HDR 4x4 does, but the constrained subset of ASTC HDR we support to enable fast, simple transcoding to BC6H does not. (BC6H doesn't support alpha.)
 
 UASTC HDR 4x4 data may be supercompressed with Zstd.
 
@@ -113,9 +113,7 @@ The `vk_format` field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK`, and the DFD c
 uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 `
 
-The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format.
-
-UASTC HDR 6x6 textures do not support alpha channels. If the ASTC HDR 6x6 block data has alpha, it will still be decoded but the alpha data will be ignored.
+The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format to plain texels. If the ASTC HDR 6x6 block data has alpha, it will be decoded correctly but the alpha data may be ignored depending on the output transcode format. (BC6H doesn't support alpha.)
 
 ASTC HDR 6x6 data may be supercompressed with Zstd. 
 
@@ -129,7 +127,7 @@ uint32_t KTX2_KDF_DF_MODEL_UASTC_HDR_6X6_INTERMEDIATE = 168; // 0xA8
 
 The supercompression type must be `KTX2_SS_BASISLZ`.
 
-The supercompressed global data contains a seek table: an array of `ktx2_slice_offset_len_desc` struct's, one per KTX2 "image" (max(header.layer_count, 1) * header.face_count * header.m_level_count):
+The supercompressed global data contains a seek table: an array of `ktx2_slice_offset_len_desc` struct's, one per KTX2 "image" (the image count = `max(header.layer_count, 1) * header.face_count * header.m_level_count`):
 
 ```
 struct ktx2_slice_offset_len_desc
@@ -139,7 +137,7 @@ struct ktx2_slice_offset_len_desc
 };
 ```
 
-UASTC HDR 6x6i doesn't support alpha channels.
+UASTC HDR 6x6i doesn't support alpha channels at all.
 
 ## 6. ASTC LDR 4x4-12x12
 ASTC LDR data may be supercompressed with Zstd.
@@ -154,7 +152,7 @@ uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 
 The block size fields in the DFD must be set correctly and match the `vk_format` field. 
 
-The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. This field slightly modifies how ASTC LDR blocks will be decoded by the transcoder (see the ASTC LDR specification).
+The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. This field slightly modifies how ASTC LDR blocks will be decoded by the transcoder (see the ASTC LDR specification). The DFD's transfer function field will be set to either linear or sRGB.
 
 The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode these formats.
 
@@ -171,6 +169,8 @@ uint32_t KTX2_KDF_DF_MODEL_XUASTC_LDR_INTERMEDIATE = 169; // 0xA9
 `
 
 The supercompression type must be `KTX2_SS_BASISLZ`.
+
+The ASTC block dimensions are written into the DFD. The DFD's transfer function field will be set to either linear or sRGB, which indicates which ASTC LDR decoding profile was used during encoding.
 
 The supercompression global data contains seek tables (see UASTC HDR 6x6i above).
 
