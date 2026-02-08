@@ -50,7 +50,7 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 - Supports temporal supercompression, BC7 transcoder adds real-time chroma filtering
 - Ideal for large-scale distribution of geospatial texture data
 
-### UASTC LDR  
+### UASTC LDR 4x4 
 **High-quality, low-distortion latent for textures**
 - High bitrate: roughly 4.5-8 bpp over network, 4 bpp or 8 bpp in memory
 - Latent grammar consists of 19 modes
@@ -59,13 +59,13 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 - Fast, mostly analytical transcodes  
 - Suitable for high-quality universal delivery  
 
-### XUASTC LDR   
+### XUASTC LDR 4x4-12x12  
 **Hyper-adaptive and scalable transform-domain latent**
 - Explicit prediction, the first supercompressed format with Weight Grid DCT, and multiple entropy coding profiles  
 - Latent grammar consists of 13,659 ASTC LDR configurations
 - Bitrate range: roughly 0.3-5.7 bpp over network, 0.89-8.00 bpp in memory (on ASTC devices, otherwise 4 bpp or 8bpp)
 - Tunable bitrate / quality tradeoffs, adaptive deblocking at larger block sizes  
-- Supports all ASTC block sizes, fast direct latent to latent transcoding to BC7 for common 4x4, 6x6, and 8x6 block sizes  
+- Supports all 14 ASTC block sizes, fast direct latent to latent transcoding to BC7 for common 4x4, 6x6, and 8x6 block sizes  
 - Highly analytical AbS (analysis by synthesis) encoder uses DCT to measure weight grid downsampling error, with closed form calculations to estimate weight/endpoint quantization errors
 
 ### UASTC HDR 4×4  
@@ -76,7 +76,7 @@ Each Basis Universal format defines a latent optimized for a specific region of 
 - Directly compatible with ASTC HDR, with direct latent to latent transcode to BC6H  
 - HDR AbS encoder results in predictable quality
 
-### UASTC HDR 6×6 Intermediate  
+### UASTC HDR 6×6i (Intermediate)
 **Photographic HDR latent**
 - Much richer latent grammar than HDR 4×4 (75 modes), but still practical to encode
 - Perceptual Lagrangian encoder uses a modern HDR colorspace (delta E ITP) and SSIM, targets roughly .75-3 bpp over network, 3.56 bpp (ASTC) or 8.0 bpp (BC6H) in memory
