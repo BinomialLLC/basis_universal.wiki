@@ -24,26 +24,29 @@ Here are the [Release Notes](Release-Notes).
 - [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification-v1.1)
 - [UASTC HDR 6x6 Intermediate Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6))
 
-## References, Notes
+## Codec Specific Articles
 
 - [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide)
+- [UASTC LDR 4x4 Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-implementation-details)
+- [ASTC HDR 6x6 and UASTC HDR 6x6i Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
+
+## References, Notes
+
 - [How to Use and Configure the Transcoder](How-to-Use-and-Configure-the-Transcoder)
 - [How to Deploy ETC1S Texture Content Using Basis Universal](How-to-Deploy-ETC1S-Texture-Content-Using-Basis-Universal)
 - [Transcoder Texture Format Support for ETC1S and UASTC LDR 4x4](Transcoder-Texture-Format-Support-for-ETC1S-and-UASTC-LDR-4x4)
+- A [table](OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 - [ETC1S Compression Effort Levels](ETC1S-Compression-Effort-Levels)
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
-- [UASTC HDR 6x6 Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
-- [UASTC LDR 4x4 Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-implementation-details)
 - [Transcoder Debugging](Transcoder-Debugging)
-- A [table](OpenGL-texture-format-enums-table) showing which OpenGL texture format corresponds to each supported transcoder texture format.
 
-## File Format Related References, Notes
-- [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details)
+## File Format Related References
+- [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details) - Documents how we utilize the KTX2 file format (header ID's, DFD info, key-value fields etc.)
 - [.basis File Format Overview](.basis-file-format-overview)
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
 
-## Internals
+## Encoder and Transcoder Library Internals
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
 - [Transcoder Internals: Analytical Real-time Encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders) - These internal real-time GPU texture block encoders are available for use by developers for advanced use cases
-- [How to benchmark or directly call the UASTC functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
+- [How to benchmark or directly call the UASTC LDR 4x4 functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 
