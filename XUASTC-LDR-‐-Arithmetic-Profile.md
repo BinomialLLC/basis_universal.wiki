@@ -814,7 +814,16 @@ function const uint_vec& get_tm_candidates(const grouped_trial_modes& grouped_en
 	assert(grid_aniso < OTM_NUM_GRID_ANISOS);
 
 	const uint_vec& modes = grouped_enc_trial_modes.m_tm_groups[cem_index][subset_index][ccs_index][grid_size][grid_aniso];
-	return modes;
+        return modes;
+}
+
+function uint32_t get_total_unique_patterns(uint32_t astc_block_size_index, uint32_t num_parts)
+{
+    assert(astc_block_size_index < astc_helpers::NUM_ASTC_BLOCK_SIZES);
+    assert((num_parts >= 2) && (num_parts <= 3));
+
+    // Array defined in the main Zstd spec, Appendix 1 
+    return g_total_unique_patterns[astc_block_size_index][num_parts - 2];
 }
 
 local function decode_full_astc_config()
