@@ -244,7 +244,7 @@ Our other formats don't support alpha channels.
 
 ## Compressor Version
 
-The key `KTXwriter` will be set to the value `Basis Universal 2.00`.
+The key `KTXwriter` will be set to the string `Basis Universal 2.00`.
 
 ## HDR Upconversion Nit Multiplier
 
