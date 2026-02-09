@@ -25,7 +25,7 @@ This document assumes familiarity with the KTX2 container format, Khronos Data F
 
 To see exactly how the compressor creates the output KTX2 file's DFD, see [encoder/basisu_comp.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.cpp), method `basis_compressor::get_dfd()`.
 
-In the KTX2 header, the `vk_format` field must be KTX2_UNDEFINED (0), or one of these values:
+In the KTX2 header, the `vk_format` field must be `KTX2_UNDEFINED` (0), or one of these values:
 
 ```
 // vk_format's basisu v2.0 supports:
@@ -53,7 +53,7 @@ uint32_t KTX2_FORMAT_ASTC_12x10_UNORM_BLOCK = 181, KTX2_FORMAT_ASTC_12x10_SRGB_B
 uint32_t KTX2_FORMAT_ASTC_12x12_UNORM_BLOCK = 183, KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK = 184;
 ```
 
-If `vk_format` is not KTX2_UNDEFINED, the transcoder expects the block data to be bit-compatible with the corresponding Vulkan/Khronos texture format, and the DFD must not contradict it.
+If `vk_format` is not `KTX2_UNDEFINED`, the transcoder expects the block data to be bit-compatible with the corresponding Vulkan/Khronos texture format, and the DFD must not contradict it.
 
 ---
 
