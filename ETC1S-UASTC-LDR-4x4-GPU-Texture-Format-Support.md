@@ -1,10 +1,10 @@
 ### GPU texture format support details
 
+*Note: This content was written before the ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 texture formats were added to the system. These other formats are significantly higher quality than ETC1S/UASTC LDR 4x4.*
+
 Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-texture-format-enums-table) showing the supported compressed texture formats and their corresponding OpenGL texture formats.
 
-Note: This content was written before the UASTC texture format was added to the system. UASTC is significantly higher quality than ETC1S.
-
-Internally, all ETC1S/UASTC format slice textures can be converted to any GPU texture format. The system supports all known GPU texture formats, including obscure ones like FXT1/ATC. The transcoder's API supports converting alpha slices to color texture formats, which allows the user to transcode textures with alpha to two ETC1 images, etc.
+Internally, all ETC1S/UASTC LDR 4x4 format slice textures can be converted to any GPU texture format. The system supports all known LDR GPU texture formats, including obscure ones like FXT1/ATC. The transcoder's API supports converting alpha slices to color texture formats, which allows the user to transcode textures with alpha to two ETC1 images, etc.
 
 **ETC1** - The system's internal texture format is ETC1S (for ETC1S format files), which is a pure subset of the ETC1 texture format, so outputting ETC1 texture data is trivial (it's a no-op). We only use differential encodings, each subblock uses the same base color (the differential color is always [0,0,0]), and flips are always enabled.
 
@@ -21,6 +21,8 @@ Internally, all ETC1S/UASTC format slice textures can be converted to any GPU te
 **BC7** - There are two transcoders, one for mode 6 RGB, and another for mode 5 RGB/RGBA. The conversion from ETC1S->BC7 mode 6 is nearly lossless, but the tables are very large. It is highly recommended you disable BC7 entirely (BASISD_SUPPORT_BC7=0) or disable the mode 6 transcoder (BASISD_SUPPORT_BC7_MODE6_OPAQUE_ONLY=0) at compilation time on platforms (like WebAssembly) where the compiled transcoder size matters.
 
 Transcoding to BC7 mode 5 is very fast, mode 6 is slightly slower.
+
+**Basis Universal v1.6 or later now supports ETC1S block chroma artifact filtering** specifically when transcoding to BC7. This actually makes BC7 a useful transcode target vs. BC1 or BC3 for ETC1S source content, but it does slow down transcoding. This behavior can be disabled by using the `cDecodeFlagsNoETC1SChromaFiltering` transcoder (decode) flag (see `enum basisu_decode_flags` in `transcoder/basisu_transcoder.h`).
 
 **PVRTC1 4bpp** - There are two transcoders, one for RGB and another for RGBA. The conversion from ETC1S->PVRTC1 RGB is a two step process. The first step finds the RGB bounding boxes of each ETC1S block, which is fast (we don't need to process the entire block's pixels, just the 1-4 used block colors). The first pass occurs during ETC1S transcoding. The second pass computes the per-pixel 2-bpp modulation values, which is fast because we can do this in a luma-like colorspace using simple scalar (not full RGB) operations. The second pass is highly optimized, and threading it would be easy. Quality is roughly the same as PVRTexTool's "Normal (Good Quality)" setting. ETC1S->PVRTC1 loses the most quality - several Y dB PSNR. 
 
