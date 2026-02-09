@@ -372,7 +372,7 @@ struct prev_block_state
 
     void clear()
     { 
-        // The decoder explicitly sets m_tm_index = -1 for solid-color blocks.
+        // The decoder will explicitly set m_tm_index to -1 for solid-color blocks.
         memset(this, 0, sizeof(*this));
     }
 };
