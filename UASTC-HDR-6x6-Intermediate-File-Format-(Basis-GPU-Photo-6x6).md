@@ -540,6 +540,7 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
                         if (!sample.m_weights[yo][xo])
                             continue;
                         
+                        // header_prefix is the profile ID (first little endian uint16_t in the mipmap)
                         if (header_prefix == 0xABCD)
                         {                                                
                           // The original v1.6 release always samples the 1st or 2nd sample here, which very slightly hurts R-D performance (but still results in correct encoding/decoding). The v2.0 release (Jan. 2026) changed this to the intended behavior.
