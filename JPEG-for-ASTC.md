@@ -234,7 +234,7 @@ What is happening with ASTC supercompression closely mirrors earlier transitions
 | **Image compression** | Pixels | Frequency coefficients → quantized latent space |
 | **Video compression** | Frames | Motion-compensated prediction → residual signals |
 | **Audio compression** | Waveform Samples | Psychoacoustic models → transform coefficients |
-| **GPU texture compression (now)** | Pixels or Bit Packed Block Data | ASTC latent parameters → transform-coded blocks |
+| **GPU texture compression (now)** | Pixels or Bit Packed Block Data | ASTC latent parameters, Psychovisual models → transform-coded blocks |
 
 The pattern is the same in every case:
 - A fixed decoder defines a synthesis model.
