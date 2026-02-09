@@ -267,4 +267,4 @@ Once a domain becomes *signal compression*, several long-term dynamics become in
 In other words, a **codec ecosystem** forms.
 
 This represents a structural transition for GPU texture compression:  
-from ad-hoc engineering under rigid constraints to a modern, theory-backed signal compression discipline with a clear and extensible path forward.
+*from ad-hoc engineering under rigid constraints to a modern, theory-backed signal compression discipline with a clear and extensible path forward.*
