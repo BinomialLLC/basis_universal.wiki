@@ -92,7 +92,7 @@ Importantly, **the ISE encoded values (for both endpoints and weights) stored in
 
 ## Final marker
 
-A 16-bit value, 0xA742, will be present at the end of the stream.
+A 16-bit value, 0xA742, will be present at the end of the stream, to help rapidly detect decoder desynchronization (due to file corruption or a decoding bug).
 
 ***
 
