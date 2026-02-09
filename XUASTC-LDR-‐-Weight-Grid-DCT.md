@@ -269,19 +269,20 @@ function compute_level_scale(
     level_scale = level_scale * (1.0 / 100.0)
 
     #--------------------------------------------------------------------------------------
-    # 2. Adaptive quantization based on block endpoint span
+    # 2. Adaptive quantization based on largest block endpoint span of any subset
     #--------------------------------------------------------------------------------------
     # Span floor prevents overly aggressive scaling for tiny spans.
     const float span_floor = 14.0
 
-    # span_len is the decoded HDR/LD range the weights operate over.
+    # span_len is the endpoint range the weights lerp between.
     # Smaller spans → higher adaptive_factor → more aggressive quant.
+    # This is a normalization factor, as the input signal into the DCT is always [0,64].
     float adaptive_factor = 64.0 / max(span_len, span_floor)
 
     #--------------------------------------------------------------------------------------
     # 3. Adaptive scaling based on number of ASTC weight levels
     #--------------------------------------------------------------------------------------
-    # The fewer ISE levels available, the more quant noise will spread
+    # The fewer ISE levels available, the more weight quant noise will spread
     # into multiple AC coefficients. g_scale_quant_steps compensates.
     float weight_quant_adaptive_factor = g_scale_quant_steps[weight_ise_range]
 
