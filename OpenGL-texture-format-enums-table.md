@@ -1,3 +1,5 @@
+*Note: This content was written before the ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs were added to the system. This table needs to be updated, as we now support transcoding all 14 ASTC block sizes from these two codec formats.*
+
 Here's a table of OpenGL texture formats/internal formats enums corresponding to each compressed texture format in the `transcoder_texture_format` enum in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h). The command line tool uses these OpenGL enums when it writes .KTX format texture files. 
 
 The transcoder supports all of these GPU texture formats, and the encoder library has code to decompress all of these formats.
