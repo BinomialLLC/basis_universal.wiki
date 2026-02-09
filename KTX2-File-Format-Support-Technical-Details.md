@@ -182,7 +182,7 @@ The supercompression global data contains seek tables (see UASTC HDR 6x6i above)
 
 XUASTC LDR 4x4-12x12 may have an alpha channel. See the [XUASTC LDR spec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR).
 
-Note: XUASTC LDR is the "Codec". Each mipmap level has a small header which defines the exact XUASTC LDR entropy "profile" (arithmetic, hybrid, or full Zstd), and the "version" (or variant, or semantic contract) used by that mipmap level. Each mipmap level may used a different profile, and (in theory) a different version. (In practice, they'll very likely all use the same profile version.) The version field allows Binomial to change how the data is interpreted to address transcoding bugs or security issues. Binomial will always keep transcoder compatibility with all versions whenever possible. Currently there is only a single version of XUASTC LDR for all profiles.
+Note: XUASTC LDR is the "Codec". Each mipmap level has a small header which defines the exact XUASTC LDR entropy "profile" (arithmetic, hybrid, or full Zstd), and the "version" (or variant, or semantic contract) used by that mipmap level. Each mipmap level may use a different profile, and (in theory) a different version. (In practice, they'll very likely all use the same profile version.) The version field allows Binomial to change how the data is interpreted to address transcoding bugs or security issues. Binomial will always keep transcoder compatibility with all versions whenever possible. Currently there is only a single version of XUASTC LDR for all profiles.
 
 ---
 
