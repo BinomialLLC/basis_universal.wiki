@@ -822,7 +822,7 @@ function uint32_t get_total_unique_patterns(uint32_t astc_block_size_index, uint
     assert(astc_block_size_index < astc_helpers::NUM_ASTC_BLOCK_SIZES);
     assert((num_parts >= 2) && (num_parts <= 3));
 
-    // Array defined in the main Zstd spec, Appendix 1 
+    // Array defined in the main Zstd profile spec, Appendix 1 
     return g_total_unique_patterns[astc_block_size_index][num_parts - 2];
 }
 
