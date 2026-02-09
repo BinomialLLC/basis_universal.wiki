@@ -29,7 +29,7 @@ Here are the [Release Notes](Release-Notes).
 - [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide)
 - [How to Use and Configure the Transcoder](How-to-Use-and-Configure-the-Transcoder)
 - [How to Deploy ETC1S Texture Content Using Basis Universal](How-to-Deploy-ETC1S-Texture-Content-Using-Basis-Universal)
-- [GPU Texture Format Support](GPU-Texture-Format-Support)
+- [GPU Texture Format Support](ETC1S-UASTC-LDR-4x4-GPU-Texture-Format-Support)
 - [ETC1S Compression Effort Levels](ETC1S-Compression-Effort-Levels)
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
 - [UASTC HDR 6x6 Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
