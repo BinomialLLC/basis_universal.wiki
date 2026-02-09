@@ -117,7 +117,7 @@ Every other ASTC LDR feature not listed in this section is included in XUASTC LD
 * [XUASTC LDR - Arithmetic Profile](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Arithmetic-Profile)
 * [XUASTC LDR - Arithmetic/Range Coding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
 * [UASTC LDR 4x4 Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification)
-* [UASTC HDR 4x4 Texture Specification - Standard ASTC ISE Range Table Reference](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification-v1.0#standard-astc-ise-range-table-reference)
+* [UASTC HDR 4x4 Texture Specification - Standard ASTC ISE Range Table Reference](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification#standard-astc-ise-range-table-reference)
 
 # External References
 
@@ -1266,7 +1266,7 @@ uint32_t CFG_PACK_GRID_BITS = 7; // at MSB of 24-bit value, encoded weight grid 
 
 To unpack each configuration, first read the little endian 24-bit integer value from the table, then extract each field one at a time starting at the LSB. 
 
-* The first field (at bit position 0) containing 5 bits is the endpoint ISE range index minus 4 (BISE_6_LEVELS, the lowest valid BISE endpoint range for endpoints). See the BISE range table in the [UASTC HDR 4x4 Specification - Standard ASTC ISE Range Table Reference](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification-v1.0). 
+* The first field (at bit position 0) containing 5 bits is the endpoint ISE range index minus 4 (BISE_6_LEVELS, the lowest valid BISE endpoint range for endpoints). See the BISE range table in the [UASTC HDR 4x4 Specification - Standard ASTC ISE Range Table Reference](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification). 
 
 * The second field, at bit position 5, contains 4 bits and defines the weight ISE range index.
 
