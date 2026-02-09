@@ -464,4 +464,5 @@ The [1,100] quality level values are roughly libjpeg-ish, because quite similar 
 ## Future Improvements
 
 - The XUASTC LDR encoder is a conservative design. 10-15% compression gains are possible with more work on joint optimization, smarter bitstream compression, etc. without changing the format.
+- The ASTC/XUASTC encoder won't consider L or L/A CEMs unless R=G=B. Also, alpha CEM's will always be used if any pixel in the block has A<255, which isn't always optimal but simplified the encoder. Similarly, many of the search heuristics used to speed up compression can be improved.
 - RDO ASTC could be greatly improved by adding more aggressive searching/reuse, but it's not been the priority. An RDO ASTC codec that uses preprocessing techniques (already popular in the BC1-BC7 world), by splitting the ASTC bitstream into multiple independent sections, is also possible.
