@@ -7,6 +7,7 @@
 - [DFD - REC 2020/BT2100 Color Gamut Determination](#dfd---rec-2020bt2100-color-gamut-determination)
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
 - [Special HDR Key Value Fields](#special-hdr-key-value-fields)
+- [Using the basisu command line tool to dump basic KTX2 header info](#using-the-basisu-command-line-tool-to-dump-basic-ktx2-header-info)
 
 # Useful External References
 
@@ -244,3 +245,63 @@ Our other formats don't support alpha channels.
 The `ldrHDRUpconversionNitMultiplier` key indicates the HDR texture was automatically upconverted to HDR from an SDR/LDR asset (i.e. by converting it to linear light by undoing the sRGB transfer function and then multiplying the normalized linear [0.0, 1.0] intensity value by typically 80-100 nits). The value will be a decimal number, typically 100 nits unless changed by the user during compression time.
 
 An additional key value field, indicating the HDR scale value to be applied to the decoded half-float texels, is planned to be added.
+
+# Using the basisu command line tool to dump basic KTX2 header info
+
+Our command line tool can help examine our generated .KTX2 files. Example on bik158.ktx2:
+
+```
+C:\dev\bin>wasmtime --wasm threads=yes --wasi threads=yes --dir=. basisu_mt.wasm -info bik158.ktx2
+
+Basis Universal LDR/HDR GPU Texture Supercompression System v2.00.0 (WASI Threaded)
+Copyright (C) 2019-2026 Binomial LLC, All rights reserved
+No SSE, Multithreading: 1, Zstandard support: 1, OpenCL: 0
+
+Input file "bik158.ktx2", KTX2: 1
+Resolution: 960x960
+Block size: 6x6
+Mipmap Levels: 1
+Texture Array Size (layers): 0
+Total Faces: 1 (2D)
+Is Texture Video: 0
+Supercompression Format: XUASTC_LDR_6x6
+Supercompression Scheme: BASISLZ
+Has Alpha: 0
+
+KTX2 header vk_format: 0x0 (decimal 0)
+
+Data Format Descriptor (DFD):
+DFD length in bytes: 44
+DFD color model: 169
+DFD color primaries: 1 (BT709)
+DFD transfer func: 2 (SRGB)
+DFD flags: 0
+DFD samples: 1
+DFD chan0: RGB
+DFD hex values:
+0x2C,0x0,0x0,0x0,
+0x0,0x0,0x0,0x0,
+0x2,0x0,0x28,0x0,
+0xA9,0x1,0x2,0x0,
+0x5,0x5,0x0,0x0,
+0x0,0x0,0x0,0x0,
+0x0,0x0,0x0,0x0,
+0x0,0x0,0x7F,0x0,
+0x0,0x0,0x0,0x0,
+0x0,0x0,0x0,0x0,
+0xFF,0xFF,0xFF,0xFF
+
+Total key values: 1
+0. Key: "KTXwriter", Value length in bytes: 22 Value Bytes: 0x42,0x61,0x73,0x69,0x73,0x20,0x55,0x6E,0x69,0x76,0x65,0x72,0x73,0x61,0x6C,0x20,0x32,0x2E,0x30,0x30,0x0,0x0
+Levels:
+0. Offset: 192, Length: 149083, Uncompressed Length: 0
+Image level info:
+--- Level Index: 0, Layer Index: 0, Face Index: 0
+Orig width/height: 960x960
+Width/height: 960x960
+Block width/height: 6x6
+Num blocks: 160x160, Total blocks: 25600
+Alpha flag: false, I-frame flag: false
+
+Success
+```
