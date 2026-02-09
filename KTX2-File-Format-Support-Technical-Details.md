@@ -6,7 +6,7 @@
 - [DFD - Linear vs. sRGB Determination](#dfd---linear-vs-srgb-determination)
 - [DFD - REC 2020/BT2100 Color Gamut Determination](#dfd---rec-2020bt2100-color-gamut-determination)
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
-- [Special HDR Key Value Fields](#special-hdr-key-value-fields)
+- [Key Value Fields](#key-value-fields)
 - [Using the basisu command line tool to dump basic KTX2 header info](#using-the-basisu-command-line-tool-to-dump-basic-ktx2-header-info)
 
 # Useful External References
@@ -240,7 +240,13 @@ If `channelType` is either of these values, it's assumed the texture has an alph
  
 Our other formats don't support alpha channels.
 
-# Special HDR Key Value Fields
+# Key Value Fields
+
+## Compressor Version
+
+"KTXwriter" will be set to "Basis Universal 2.00".
+
+## HDR Upconversion Nit Multiplier
 
 The `ldrHDRUpconversionNitMultiplier` key indicates the HDR texture was automatically upconverted to HDR from an SDR/LDR asset (i.e. by converting it to linear light by undoing the sRGB transfer function and then multiplying the normalized linear [0.0, 1.0] intensity value by typically 80-100 nits). The value will be a decimal number, typically 100 nits unless changed by the user during compression time.
 
