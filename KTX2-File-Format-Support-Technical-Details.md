@@ -79,7 +79,7 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 uint32_t KTX2_KDF_DF_MODEL_ETC1S = 163; // 0xA3
 `
 
-ETC1S textures may have an alpha channel.
+ETC1S textures may have an alpha channel (see below).
 
 The supercompression type must be `KTX2_SS_BASISLZ`.
 
