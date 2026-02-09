@@ -21,7 +21,7 @@ Here are the [Release Notes](Release-Notes).
 
 ## Copyrighted (Apache 2.0) Open Specifications
 - [XUASTC LDR Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR)
-- [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification-v1.1)
+- [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification)
 - [UASTC HDR 6x6 Intermediate Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6))
 
 ## Codec Specific Articles
