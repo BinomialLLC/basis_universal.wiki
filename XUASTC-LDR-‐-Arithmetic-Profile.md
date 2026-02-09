@@ -957,6 +957,7 @@ local function decode_full_astc_config()
     if (unique_pat_index >= get_total_unique_patterns(astc_block_size_index, tm.m_num_parts))
       fail()
 
+    // See the arrays in main Zstd profile spec, Appendix 1, g_unique_to_seed_4x4_p2[] etc.
     log_blk.m_partition_id =
       unique_pat_index_to_part_seed(astc_block_size_index, tm.m_num_parts, unique_pat_index)
   }
