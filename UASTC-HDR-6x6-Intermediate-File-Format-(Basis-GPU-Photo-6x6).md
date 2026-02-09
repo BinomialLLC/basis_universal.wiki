@@ -29,11 +29,9 @@ Variable length bit codes are packed into the output stream starting at the LSB 
 
 # Header
 
-The header, which is always at the very beginning of the compressed data stream, contains 3 fields: an ID, width, and height. Each field is 16 bits. 
+The header, which is always at the very beginning of the compressed data stream, contains 3 fields: an combined ID field containing the entropy profile and stream semantic version, width, and height. Each field is 16 bits, each little-endian.
 
-The first value in the header is a 16-bit little endian field. Bits 15–8 (the upper byte) contain the profile ID, and bits 7–0 (lower byte) contain the stream semantic version. It must be 0xABCD (for the v1.6 release), or 0xABCE in our v2.0 release (Jan. 2026). 0xABCE signifies a small change in how 2x2 weight grids are upsampled to 4x4; see function `copy_weight_grid()` below for the exact differences. Therefore, the first byte in the stream will always be 0xCD or 0xCE, and the subsequent byte in the stream will be 0xAB. In Basis Universal v2.0, the prefix is now 0xABCE, but the transcoder accepts both semantic versions. Transcoding must fail if they do not recognize either the profile ID or the stream semantic ID.
-
-The first value in the header is a 16-bit little-endian field. Bits 15–8 (the upper byte) contain the profile ID, and bits 7–0 (the lower byte) contain the stream semantic version.
+The first value in the header is a 16-bit field. Bits 15–8 (the upper byte) contain the profile ID, and bits 7–0 (the lower byte) contain the stream semantic version.
 
 The only currently supported profile ID is 0xAB. The stream semantic version is 0xCD for the v1.6 release and 0xCE for the v2.0 release (January 2026). The value 0xCE signifies a small change in how 2×2 weight grids are upsampled to 4×4 (see `copy_weight_grid()` below for details).
 
@@ -41,7 +39,7 @@ In the file, the first byte in the stream will therefore be 0xCD or 0xCE, follow
 
 In Basis Universal v2.0, the header prefix is 0xABCE. The transcoder accepts both semantic versions. Transcoding must fail if either the profile ID or the stream semantic version is not recognized.
 
-The next two codes are also 16 bits each, or totaling 32 bits. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels in either dimension are typically padded by replicating rows or columns. Bitstreams without valid, or expected, width/height fields must be rejected.
+The next two values are also 16 bits each. These fields are the width and height of the texture, in texels. These values do not need to be a multiple of 6 texels, and can range from [1,32768] texels. These fields must match the expected image's dimensions. Images or textures which are not a multiple of 6 texels in either dimension are typically padded by replicating rows or columns. Bitstreams without valid, or expected, width/height fields must be rejected.
 
 The number of unpacked ASTC HDR 6x6 blocks in the file will be `floor((width + 5) / 6) * floor((height + 5) / 6)`.
 
