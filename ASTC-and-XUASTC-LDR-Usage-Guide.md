@@ -104,7 +104,9 @@ In ASTC/XUASTC mode all 14 standard ASTC block sizes are fully supported through
 - **Large block sizes**: 10x5, 10x6, 8x8, 10x8, 10x10, 12x10, 12x12  
    ASTC VRAM usage: 2.56 bpp-0.89 bpp  
 
-The default ASTC/XUASTC transcoder behavior is to adaptively deblock the large block sizes when transcoding to *other* LDR texture/pixel formats like BC7 etc. (This behavior can be overridden using a transcoder flag.) In the future we hope to ship an example deblocking pixel shader for ASTC.
+The default ASTC/XUASTC transcoder behavior is to adaptively deblock the large block sizes when transcoding to *other* LDR texture/pixel formats like BC7 etc. (This behavior can be overridden using a transcoder flag.) 
+
+For directly sampling an ASTC texture with a deblocking filter in a simple pixel shader, see our [shader_deblocking](https://github.com/BinomialLLC/basis_universal/blob/master/shader_deblocking/README.md) demo. This shader is compatible with mipmapping, bilinear and trilinear filtering. It's compatible with any ASTC block size, but was designed with the large block sizes in mind.
 
 Available Supercompression Modes
 --------------------------------
