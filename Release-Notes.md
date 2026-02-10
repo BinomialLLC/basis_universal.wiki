@@ -1,5 +1,7 @@
 ## Release Notes
 
+### 2/10/2026: [Shader deblocking sample added](https://github.com/BinomialLLC/basis_universal/blob/master/shader_deblocking/README.md)
+
 ### 2/4/2026: Minor additions
 - Added "khronos/CMakeLists.txt" file, specifically for isolated [KTX-Software](https://github.com/KhronosGroup/KTX-Software) build usage
 - Added [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details) document
