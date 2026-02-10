@@ -37,5 +37,5 @@ If you file a bug or PR about a warning without providing the exact compiler nam
 
 ## C++ Version
 
-From the README: We use C++17 for compiling the software. Anything later is too new for us. Compiling the software with a newer C++ version is not supported by us yet. (Others are doing this, but aren't testing that ourselves yet.)
+From the README: We use C++17 for compiling the software. Anything later is too new for us. Compiling the software with a newer C++ version is not supported by us yet. (Others are doing this, but we aren't testing that ourselves yet.)
 
