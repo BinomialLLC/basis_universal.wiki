@@ -33,6 +33,8 @@ In cases where a proposal is compelling but the implementation raises concerns, 
 
 Warnings from older compiler versions may be spurious or already addressed in newer compiler versions. Spending excessive time investigating these warnings would significantly slow progress on adding new features and codecs.
 
+If you file a bug or PR about a warning without providing the exact compiler name and version to us, along with the exact compiler options used, there's not much we can do.
+
 ## C++ Version
 
 From the README: We use C++17 for compiling the software. Anything later is too new for us. Compiling the software with a newer C++ version is not supported by us yet.
