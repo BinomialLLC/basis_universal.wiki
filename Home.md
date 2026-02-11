@@ -32,6 +32,7 @@ Here are the [Release Notes](Release-Notes).
 
 ## References, Notes
 
+- [Project Policies](#Project-Policies:-PR's,-compiler-warnings,-release-cadence,-etc.)
 - [How to Use and Configure the Transcoder](How-to-Use-and-Configure-the-Transcoder)
 - [How to Deploy ETC1S Texture Content Using Basis Universal](How-to-Deploy-ETC1S-Texture-Content-Using-Basis-Universal)
 - [Transcoder Texture Format Support for ETC1S and UASTC LDR 4x4](Transcoder-Texture-Format-Support-for-ETC1S-and-UASTC-LDR-4x4)
