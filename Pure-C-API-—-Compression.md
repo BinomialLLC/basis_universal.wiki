@@ -258,7 +258,7 @@ See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/mast
 
 --- 
 
-## API Notes
+## API Usage
 
 The developer can use either the unified, codec-independent quality/effort levels (recommended for simplicity), or lower level codec-specific parameters. It's possible to mix unified quality with a non-unified effort setting, or vice versa, but it's not recommended.
 
@@ -275,7 +275,7 @@ These codecs do not support RDO (at least not via the C API), and the quality le
 
 - UASTC HDR 4x4, ASTC LDR 4x4-12x12 (this codec does support Windowed RDO, which can be directly controlled via the command line, or the C++/Javascript API's, but the gains are currently relatively minor).
 
-API usage note: For the HDR codecs, the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
+For the HDR codecs, the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
 
 ## Example Parameters
 
