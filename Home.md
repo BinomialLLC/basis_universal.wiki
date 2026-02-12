@@ -42,8 +42,11 @@ Here are the [Release Notes](Release-Notes).
 - [Transcoder Debugging](Transcoder-Debugging)
 
 ## Encoder and Transcoding Pure C API Documentation
+The library and transcoder module is written in C++, but we do support a plain C-API that exposes all key functionality. This is the API we use for native Python and in our WASI WASM modules, but it's also callable from any language that supports plain C API's.
+
 - [C API: Common Definitions](Pure-C-API-%E2%80%94-Common-Definitions)
 - [C API: Compression](Pure-C-API-%E2%80%94-Compression)
+- [C API: Transcoding](Pure-C-API-%E2%80%94-Transcoding)
 
 ## File Format Related References
 - [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details) - Documents how we utilize the KTX2 file format (header ID's, DFD info, key-value fields etc.)
