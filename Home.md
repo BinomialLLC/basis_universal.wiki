@@ -14,12 +14,14 @@ Here are the [Release Notes](Release-Notes).
 - [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution based on shader compilation principles
 - [Basis Universal: Textures as Universal Latents](https://github.com/BinomialLLC/basis_universal/wiki/Basis-Universal:-Textures-as-Universal-Latents)
 
-## Non-Copyrighted (Public Domain/CC0) Open Specifications
+## Codec Bitstream Specifications
+
+### Non-Copyrighted (Public Domain/CC0) Open Specifications
 
 - [Basis File Format and ETC1S Texture/Texture Video Specification](.basis-File-Format-and-ETC1S-Texture-Video-Specification)
 - [UASTC LDR 4x4 Texture Specification](UASTC-LDR-4x4-Texture-Specification)
 
-## Copyrighted (Apache 2.0) Open Specifications
+### Copyrighted (Apache 2.0) Open Specifications
 - [XUASTC LDR Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR)
 - [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification)
 - [UASTC HDR 6x6 Intermediate Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6))
