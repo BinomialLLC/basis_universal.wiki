@@ -262,8 +262,8 @@ Note: For the HDR codecs, the input image(s) MUST be float RGBA HDR: use `bu_com
 
 ### Using the unified quality/effort options (preferred, recommended):
 
-Quality ranges from [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
-Effort level ranges from [0,10], where 0=fastest (but brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
+- Quality ranges from [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
+- Effort level ranges from [0,10], where 0=fastest (but brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
 
 - ETC1S
 
