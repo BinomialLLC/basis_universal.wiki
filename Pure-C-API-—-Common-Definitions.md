@@ -5,6 +5,8 @@ See **Header:** [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basi
 This header provides shared type definitions, macros, and constants used by both the
 Basis Universal encoder (`basisu_wasm_api.h`) and transcoder (`basisu_wasm_transcoder_api.h`) C-style API's, which is also used for native Python support and to support WASM/WASI Modules.
 
+*Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's.*
+
 ---
 
 ## Export Macro
