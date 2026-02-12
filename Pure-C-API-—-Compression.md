@@ -296,7 +296,7 @@ bu_compress_texture(params_ofs,
 ```
 bu_compress_texture(params_ofs, 
     BTF_UASTC_LDR_4X4, // codec selection
-    75, 2,  // quality 75, effort 2
+    75, 2,  // quality 75 (100=no RDO), effort 2
     BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, sRGB, KTX2
     0.0f);
 ```
@@ -308,7 +308,7 @@ No support for quality levels/RDO.
 ```
 bu_compress_texture(params_ofs, 
     BTF_UASTC_HDR_4X4, // codec selection
-    100, 2,  // quality 100, effort 2
+    100, 2,  // quality 100 (ignored), effort 2
     BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
@@ -320,7 +320,7 @@ Internally the same codec is used for ASTC HDR 6x6 and UASTC HDR 6x6i.
 ```
 bu_compress_texture(params_ofs, 
     BTF_ASTC_HDR_6X6, // codec selection
-    85, 2,  // quality 85, effort 2
+    85, 2,  // quality 85 (100=no RDO), effort 2
     BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
@@ -332,7 +332,7 @@ Internally the same codec is used for ASTC HDR 6x6 and UASTC HDR 6x6i.
 ```
 bu_compress_texture(params_ofs, 
     BTF_UASTC_HDR_6X6, // codec selection
-    95, 2,  // quality 95, effort 2
+    95, 2,  // quality 95 (100=no RDO), effort 2
     BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
@@ -346,7 +346,7 @@ No support for quality levels/RDO via the C API.
 ```
 bu_compress_texture(params_ofs, 
     BTF_ASTC_LDR_4X4, // codec selection
-    100, 3,  // quality 100, effort 3
+    100, 3,  // quality 100 (ignored), effort 3
     BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
@@ -358,7 +358,7 @@ Internally the same codec is used for ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x1
 ```
 bu_compress_texture(params_ofs, 
     BTF_XUASTC_LDR_4X4, // codec selection
-    75, 3,  // quality 75, effort 3, set quality to 100 to disable DCT
+    75, 3,  // quality 75 (100=no DCT), effort 3
     BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
@@ -440,7 +440,7 @@ Internally the same codec is used for ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x1
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB;
 int old_effort_level = 2; // use ASTC LDR 4x4-12x12 default effort level 2, valid range [0,10]
-float dct_quality = 75.0f; // use DCT level 75, valid range [1,100], 100=disable DCT
+float dct_quality = 75.0f; // use DCT level 75, valid range [1,99], 0=disable DCT (note: not 100)
 bu_compress_texture(comp_params, BTF_XUASTC_LDR_4X4, -1, -1, flags | old_effort_level, dct_quality);
 ```
 
