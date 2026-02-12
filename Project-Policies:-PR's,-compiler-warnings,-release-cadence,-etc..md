@@ -48,3 +48,4 @@ If you file an Issue or PR about a warning, without providing the exact compiler
 The encoder consists of the source files in the "encoder" directory. The transcoder consists of a single .cpp file in the "transcoder" directory. The transcoder only depends on Zstd, while the encoder depends on the transcoder and Zstd. All other dependencies are already in the repo.
 
 We also use Microsoft Visual Studio to build and develop the project. Visual Studio solution and project files are in the repo, and are fully independent of cmake.
+
