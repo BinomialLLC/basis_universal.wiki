@@ -265,6 +265,8 @@ The developer can use either the unified, codec-independent quality/effort level
 - The unified `quality_level` ranges between [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
 - The unified `effort_level` ranges between [0,10], where 0=fastest (brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
 
+Codec unified effort/quality level support matrix:
+
 | Codec | Quality Control | Effort Control | Built-in Compression/RDO+Zstd Support |
 |-------|----------------|----------------|-------------|
 | ETC1S | ✅ Unified | ⚠️ Limited | Built-in, VQ codebooks+entropy coding |
