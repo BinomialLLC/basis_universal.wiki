@@ -31,7 +31,7 @@ Returns the Basis Universal library version number (decimal 200 for library vers
 void bu_enable_debug_printf(uint32_t flag);
 ```
 
-Enables or disables internal debug `printf` output globally. To see any debug output, this flag MUST be globally enabled, then use the `BU_COMP_FLAGS_DEBUG_OUTPUT` flag during compression.
+Enables or disables internal debug `printf` output globally. To see any debug output, this function MUST be called, then use the `BU_COMP_FLAGS_DEBUG_OUTPUT` flag during compression.
 
 | Parameter | Type       | Description                              |
 |-----------|------------|------------------------------------------|
