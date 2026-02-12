@@ -31,7 +31,7 @@ Returns the Basis Universal library version number (decimal 200 for library vers
 void bu_enable_debug_printf(uint32_t flag);
 ```
 
-Enables or disables internal debug `printf` output globally.
+Enables or disables internal debug `printf` output globally. To see any debug output, this flag MUST be globally enabled, then use the `BU_COMP_FLAGS_DEBUG_OUTPUT` flag during compression.
 
 | Parameter | Type       | Description                              |
 |-----------|------------|------------------------------------------|
@@ -165,7 +165,9 @@ Returns the size in bytes of the compressed output data.
 
 Source images are set on the parameter block before compression. Each image is
 identified by an `image_index` (starting at `0`). The pixel data must already be
-allocated in linear memory via `bu_alloc`.
+allocated in linear memory via `bu_alloc`. 
+
+For the LDR codecs, the `bu_comp_params_set_image_rgba32()` API must be used, and for the HDR codecs, the `bu_comp_params_set_image_float_rgba()` must be used. The current C API does not support automatic LDR/SDR->HDR upconversion, but the C++ and Javascript API's do.
 
 ### `bu_comp_params_set_image_rgba32()`
 
