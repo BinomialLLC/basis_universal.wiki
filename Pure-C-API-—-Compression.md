@@ -303,6 +303,8 @@ bu_compress_texture(params_ofs,
 
 - UASTC HDR 4x4
 
+No support for quality levels/RDO.
+
 ```
 bu_compress_texture(params_ofs, 
     BTF_UASTC_HDR_4X4, // codec selection
@@ -312,6 +314,8 @@ bu_compress_texture(params_ofs,
 ```
 
 - ASTC HDR 6x6
+
+Internally the same codec is used for ASTC HDR 6x6 and UASTC HDR 6x6i.
 
 ```
 bu_compress_texture(params_ofs, 
@@ -323,6 +327,8 @@ bu_compress_texture(params_ofs,
 
 - UASTC HDR 6x6i (intermediate)
 
+Internally the same codec is used for ASTC HDR 6x6 and UASTC HDR 6x6i.
+
 ```
 bu_compress_texture(params_ofs, 
     BTF_UASTC_HDR_6X6, // codec selection
@@ -333,6 +339,10 @@ bu_compress_texture(params_ofs,
 
 - ASTC LDR 4x4-12x12
 
+Internally the same codec is used for ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12.
+
+No support for quality levels/RDO via the C API.
+
 ```
 bu_compress_texture(params_ofs, 
     BTF_ASTC_LDR_4X4, // codec selection
@@ -342,6 +352,8 @@ bu_compress_texture(params_ofs,
 ```
 
 - XUASTC LDR 4x4-12x12
+
+Internally the same codec is used for ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12.
 
 ```
 bu_compress_texture(params_ofs, 
@@ -386,6 +398,8 @@ bu_compress_texture(comp_params, BTF_UASTC_HDR_4X4, -1, -1, flags | old_quality_
 
 - ASTC HDR 6x6
 
+Internally the same codec is used for ASTC HDR 6x6 and UASTC HDR 6x6i.
+
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED;
 int old_quality_effort = 2; // use RDO ASTC HDR 6x6 default effort level 2, valid range [0,12]
@@ -393,7 +407,9 @@ float rdo_lambda = 500.0f; // RDO lambda (0.0f=no RDO, higher=more distortion/sm
 bu_compress_texture(comp_params, BTF_ASTC_HDR_6X6, -1, -1, flags | old_quality_effort, rdo_lambda);
 ```
 
-- UASTC HDR 6x6i
+- UASTC HDR 6x6i (intermediate)
+
+Internally the same codec is used for ASTC HDR 6x6 and UASTC HDR 6x6i.
 
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED;
@@ -403,6 +419,8 @@ bu_compress_texture(comp_params, BTF_UASTC_HDR_6X6, -1, -1, flags | old_quality_
 ```
 
 - ASTC LDR 4x4-12x12
+
+Internally the same codec is used for ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12.
 
 No support for quality levels/RDO via the C API.
 
@@ -414,6 +432,8 @@ bu_compress_texture(comp_params, BTF_ASTC_LDR_4X4, -1, -1, flags | old_effort_le
 ```
 
 - XUASTC LDR 4x4-12x12
+
+Internally the same codec is used for ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12.
 
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB;
