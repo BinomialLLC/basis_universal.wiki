@@ -137,7 +137,7 @@ These flags select the compression syntax used for XUASTC LDR formats.
 They occupy a 2-bit field at bit position 23. Only one may be set.
 
 ```c
-#define BU_COMP_FLAGS_XUASTC_LDR_FULL_ARITH   0
+#define BU_COMP_FLAGS_XUASTC_LDR_FULL_ARITH    0
 #define BU_COMP_FLAGS_XUASTC_LDR_HYBRID        (1 << 23)
 #define BU_COMP_FLAGS_XUASTC_LDR_FULL_ZSTD     (2 << 23)
 
@@ -202,8 +202,8 @@ and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 |------------------------|-------|-----------------------------------------------------|
 | `BTF_ETC1S`            | 0     | ETC1S.    |
 | `BTF_UASTC_LDR_4X4`   | 1     | UASTC LDR with 4×4 block size. |
-| `BTF_UASTC_HDR_4X4`   | 2     | UASTC HDR with 4×4 block size. |
-| `BTF_ASTC_HDR_6X6`    | 3     | ASTC HDR with 6×6 block size.                      |
+| `BTF_UASTC_HDR_4X4`   | 2     | UASTC HDR with 4×4 block size. (also standard ASTC HDR 4x4) |
+| `BTF_ASTC_HDR_6X6`    | 3     | Standard ASTC HDR with 6×6 block size.                      |
 | `BTF_UASTC_HDR_6X6`   | 4     | UASTC HDR intermediate (UASTC HDR 6x6i) with 6×6 block size. |
 
 ### XUASTC LDR Formats (All 14 Standard Block Sizes)
@@ -260,7 +260,7 @@ direct transcoding to ASTC and other LDR formats without block-size conversion.
 ```
 
 These constants identify the **GPU texture format** that the transcoder will
-produce when decoding a `.ktx2` or `.basis` file. They correspond to
+output when transcoding a `.ktx2` or `.basis` file. They correspond to
 `basist::transcoder_texture_format`.
 
 Pass one of these to `bt_ktx2_transcode_image_level()` as the
