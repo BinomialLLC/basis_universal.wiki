@@ -273,9 +273,9 @@ Codec unified effort/quality level support matrix:
 | UASTC LDR 4×4 | ✅ Unified | ✅ Unified | Via RDO lambda+Zstd |
 | UASTC HDR 4×4 | ❌ Ignored | ✅ Unified | No (non-RDO+Zstd) |
 | ASTC HDR 6×6 | ✅ Unified | ✅ Unified | Via RDO lambda+Zstd |
-| UASTC HDR 6×6i | ✅ Unified | ✅ Unified | Built-in: RDO+endpoint DPCM/cfg reuse, custom format |
-| ASTC LDR 4×4-12×12 | ❌ Ignored | ✅ Unified | No (non-RDO+Zstd, Windowed RDO not yet exposed via C API) |
-| XUASTC LDR 4×4-12×12 | ✅ Unified | ✅ Unified | Built-in: RDO+endpoint DPCM/cfg reuse+DCT+entropy coding |
+| UASTC HDR 6×6i | ✅ Unified | ✅ Unified | Built-in: latent compression, custom format |
+| ASTC LDR 4×4-12×12 | ❌ Ignored | ✅ Unified | No (non-RDO+Zstd, Windowed RDO not yet exposed) |
+| XUASTC LDR 4×4-12×12 | ✅ Unified | ✅ Unified | Built-in: latent compression+Weight Grid DCT |
 
 These codecs support direct quality control or RDO:
 
