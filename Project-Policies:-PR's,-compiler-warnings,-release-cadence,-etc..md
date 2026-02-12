@@ -9,7 +9,7 @@ To amortize testing costs and minimize merge overhead, we prefer to merge substa
 
 If we find a serious bug or security issue, we will rapidly check the changes into the main repo and document the change in the [Release Notes](https://github.com/BinomialLLC/basis_universal/wiki/Release-Notes).
 
-If this release cadence doesn't fit your custom needs, you can always contact us directly. We optimize our development goals for our sponsors.
+If this release cadence doesn't fit your custom needs, you can always contact us directly. **We optimize our development goals for our sponsors.**
 
 ## PR Submissions
 
