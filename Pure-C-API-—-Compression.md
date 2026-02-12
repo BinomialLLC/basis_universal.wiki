@@ -245,7 +245,7 @@ Compresses the source image(s) previously set on the parameter block.
 
 **Returns:** Non-zero on success, `0` on failure.
 
-After a successful return, retrieve the compressed data using
+After a successful return, retrieve the output file data using
 `bu_comp_params_get_comp_data_ofs()` and `bu_comp_params_get_comp_data_size()`.
 
 ---
