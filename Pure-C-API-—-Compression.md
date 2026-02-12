@@ -268,7 +268,7 @@ Using the unified quality/effort options:
 bu_compress_texture(params_ofs, 
     BTF_ETC1S, // codec selection
     75, 2,  // quality 75, effort 2
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, sRGB, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, sRGB, KTX2
     0.0f);
 ```
 
@@ -278,7 +278,7 @@ bu_compress_texture(params_ofs,
 bu_compress_texture(params_ofs, 
     BTF_UASTC_LDR_4X4, // codec selection
     75, 2,  // quality 75, effort 2
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, sRGB, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, sRGB, KTX2
     0.0f);
 ```
 
@@ -288,7 +288,7 @@ bu_compress_texture(params_ofs,
 bu_compress_texture(params_ofs, 
     BTF_UASTC_HDR_4X4, // codec selection
     100, 2,  // quality 100, effort 2
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
 
@@ -298,7 +298,7 @@ bu_compress_texture(params_ofs,
 bu_compress_texture(params_ofs, 
     BTF_ASTC_HDR_6X6, // codec selection
     100, 2,  // quality 100, effort 2
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
 
@@ -308,7 +308,7 @@ bu_compress_texture(params_ofs,
 bu_compress_texture(params_ofs, 
     BTF_UASTC_HDR_6X6, // codec selection
     95, 2,  // quality 95, effort 2
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
 
@@ -318,7 +318,7 @@ bu_compress_texture(params_ofs,
 bu_compress_texture(params_ofs, 
     BTF_ASTC_LDR_4X4, // codec selection
     75, 3,  // quality 75, effort 3
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
 
@@ -328,19 +328,77 @@ bu_compress_texture(params_ofs,
 bu_compress_texture(params_ofs, 
     BTF_XUASTC_LDR_4X4, // codec selection
     75, 3,  // quality 75, effort 3
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
 
 Using the older/original non-unified (i.e. codec-specific) options, for lower level control:
 
 - ETC1S
+
+```
+uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_THREADED;
+int old_quality_effort = 200; // select ETC1S quality level 200, valid range [1,255]
+bu_compress_texture(comp_params, BTF_ETC1S, -1, -1, flags | old_quality_effort, 0.0f))
+```
+
 - UASTC LDR 4x4
+
+```
+uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_THREADED;
+int old_quality_effort = 2; // select UASTC LDR 4x4 with default effort level 2 (cPackUASTCLevelDefault), valid range [0,4]
+bu_compress_texture(comp_params, BTF_UASTC_LDR_4X4, -1, -1, flags | old_quality_effort, 0.0f))
+```
+
 - UASTC HDR 4x4
+
+Note the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
+
+```
+uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED;
+int old_quality_effort = 1; // use UASTC HDR 4x4 default effort level 1, valid range [0,4]
+bu_compress_texture(comp_params, BTF_UASTC_HDR_4X4, -1, -1, flags | old_quality_effort, 0.0f);
+```
+
 - ASTC HDR 6x6
+
+Note the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
+
+```
+uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED;
+int old_quality_effort = 2; // use RDO ASTC HDR 6x6 default effort level 2, valid range [0,12]
+float lambda = 500.0f; // RDO lambda (0.0f=disable, higher=more distortion/smaller files)
+bu_compress_texture(comp_params, BTF_ASTC_HDR_6X6, -1, -1, flags | old_quality_effort, lambda);
+```
+
 - UASTC HDR 6x6i
+
+Note the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
+
+```
+uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED;
+int old_quality_effort = 2; // use UASTC HDR 6x6i default effort level 2, valid range [0,12]
+float lambda = 500.0f; // RDO lambda (0.0f=disable, higher=more distortion/smaller files)
+bu_compress_texture(comp_params, BTF_UASTC_HDR_6X6, -1, -1, flags | old_quality_effort, lambda);
+```
+
 - ASTC LDR 4x4-12x12
+
+```
+uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB;
+int old_effort_level = 2; // use ASTC LDR 4x4-12x12 default effort level 2, valid range [0,10]
+float dct_quality = 0.0f; // ASTC LDR doesn't support DCT, so set to 0
+bu_compress_texture(comp_params, BTF_ASTC_LDR_4X4, -1, -1, flags | old_effort_level, dct_quality);
+```
+
 - XUASTC LDR 4x4-12x12
+
+```
+uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB;
+int old_effort_level = 2; // use ASTC LDR 4x4-12x12 default effort level 2, valid range [0,10]
+float dct_quality = 75.0f; // use DCT level 75, valid range [1,100]
+bu_compress_texture(comp_params, BTF_ASTC_LDR_4X4, -1, -1, flags | old_effort_level, dct_quality);
+```
 
 ---
 
