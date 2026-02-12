@@ -1,7 +1,7 @@
 The Basis Universal encoder/transcoder libraries contain easy to use functions to unpack the following standard compressed GPU texture formats:
 
 ## Full support:
-- ASTC - Full specification, any block size, LDR/HDR, all standard ASTCdecode profiles (linear vs. sRGB etc.), 9E5 support, logical and physical block packing and unpacking, CEM decoding, BISE quant/dequant, two low-level decoders (for correctness checking): See `transcoder/basisu_astc_helpers.h` or `encoder/3rdparty/android_astc_decomp.h`.
+- ASTC - Full specification, any block size, LDR/HDR, all standard ASTCdecode profiles (linear vs. sRGB etc.), 9E5 support, logical and physical block packing and unpacking, CEM decoding, BISE quant/dequant, optimized partition pattern subset index calculation, two low-level decoders (for correctness checking): See `transcoder/basisu_astc_helpers.h` or `encoder/3rdparty/android_astc_decomp.h`.
 - BC7 - Fully specification, in transcoder .cpp module, see `transcoder/basisu_transcoder_internal.h`, low-level function `basist::bc7u::unpack_bc7()`.
 - BC6H - Full specification (signed or unsigned variant), in encoder library.
 - BC1-5 - Full format
