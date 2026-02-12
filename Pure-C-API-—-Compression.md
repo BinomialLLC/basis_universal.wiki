@@ -258,7 +258,7 @@ See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/mast
 
 ## Example Parameters
 
-*Under Construction*
+Note: For the HDR codecs, the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
 
 ### Using the unified quality/effort options (preferred, recommended):
 
@@ -352,8 +352,6 @@ bu_compress_texture(comp_params, BTF_UASTC_LDR_4X4, -1, -1, flags | old_quality_
 
 - UASTC HDR 4x4
 
-Note the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
-
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED;
 int old_quality_effort = 1; // use UASTC HDR 4x4 default effort level 1, valid range [0,4]
@@ -361,8 +359,6 @@ bu_compress_texture(comp_params, BTF_UASTC_HDR_4X4, -1, -1, flags | old_quality_
 ```
 
 - ASTC HDR 6x6
-
-Note the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
 
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED;
@@ -372,8 +368,6 @@ bu_compress_texture(comp_params, BTF_ASTC_HDR_6X6, -1, -1, flags | old_quality_e
 ```
 
 - UASTC HDR 6x6i
-
-Note the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
 
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED;
