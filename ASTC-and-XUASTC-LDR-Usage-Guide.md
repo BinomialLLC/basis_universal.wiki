@@ -166,8 +166,8 @@ At larger block sizes, higher `-effort X` settings are recommended to allow the 
 
 The block size and the Weight Grid DCT quality setting are the primary quality vs. bitrate knobs available in XUASTC LDR.
 
-Weight Grid DCT shapes distortion in the frequency domain, making pixel-wise 
-error metrics (PSNR, MSE, RMSE) unreliable. Perceptual metrics like 
+Weight Grid DCT shapes distortion in the frequency domain (like JPEG), making pixel-wise 
+error metrics (PSNR, MSE, RMSE) unreliable (also like JPEG). Perceptual metrics like 
 [SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2) are recommended for quality evaluation.
 
 ### Bounded/Windowed RDO
