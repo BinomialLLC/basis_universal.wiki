@@ -189,14 +189,10 @@ They occupy a 2-bit field at bit position 25. Only one may be set.
 
 ## Basis Texture Formats (`BTF_*`)
 
-```c
-/* basis_tex_format — the on-disk format stored in .ktx2 / .basis files */
-```
-
-These constants identify the **file-level** texture encoding used by the encoder
+These constants identify the container **file-level** texture encoding (or codec) used by the encoder
 and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 
-### ETC1S and UASTC Core Formats
+### ETC1S, UASTC LDR/HDR, and ASTC HDR Formats
 
 | Constant               | Value | Description                                         |
 |------------------------|-------|-----------------------------------------------------|
@@ -206,10 +202,7 @@ and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 | `BTF_ASTC_HDR_6X6`    | 3     | Standard ASTC HDR with 6×6 block size.                      |
 | `BTF_UASTC_HDR_6X6`   | 4     | UASTC HDR intermediate (UASTC HDR 6x6i) with 6×6 block size. |
 
-### XUASTC LDR Formats (All 14 Standard Block Sizes)
-
-XUASTC LDR formats map to the full set of ASTC LDR block sizes, enabling
-direct transcoding to ASTC and other LDR formats without block-size conversion.
+### XUASTC LDR Formats (All 14 Standard ASTC Block Sizes)
 
 | Constant                | Value | Block Size |
 |-------------------------|-------|------------|
@@ -228,7 +221,7 @@ direct transcoding to ASTC and other LDR formats without block-size conversion.
 | `BTF_XUASTC_LDR_12X10` | 17    | 12×10      |
 | `BTF_XUASTC_LDR_12X12` | 18    | 12×12      |
 
-### Standard ASTC LDR Formats (All 14 Standard Block Sizes)
+### Standard ASTC LDR Formats (All 14 Standard ASTC Block Sizes)
 
 | Constant                | Value | Block Size |
 |-------------------------|-------|------------|
