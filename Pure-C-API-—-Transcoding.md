@@ -3,7 +3,7 @@ This documentation is up to date as of Basis Universal v2.0.
 See **Header:** [`basisu_wasm_transcoder_api.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h)
 
 This header provides the C-style transcoder API for Basis Universal. It supports
-opening `.ktx2` (and `.basis`) files, querying their properties, and transcoding
+opening `.ktx2` or `.basis` files, querying their properties, and transcoding
 image levels to a wide range of GPU texture formats (BC1–BC7, ETC1/2, ASTC, PVRTC, etc.)
 and uncompressed pixel formats (RGBA32, half-float, RGB 9E5, etc.).
 
@@ -11,6 +11,8 @@ All common constants, types, and flags referenced below are defined in
 [Pure C API — Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) page (or see [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)).
 
 These API's are essentially C-style wrappers to the C++ transcoder class `basist::ktx2_transcoder`, defined in [`transcoder/basisu_transcoder.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
+
+Note the transcoder itself doesn't do any sort of multithreaded synchronization on behalf of the caller. The transcoder doesn't use any threading related API's. Parallel transcoding is supported at the file level, or the mipmap level by most codecs. The primary exception is ETC1S, which supports global codebooks, which must be unpacked before parallel transcoding. ETC1S texture video frames must be decompressed serially (in order).
 
 *Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's, and for native Python support.*
 
@@ -44,7 +46,7 @@ Enables or disables internal debug `printf` output globally.
 void bt_init();
 ```
 
-Initializes the Basis Universal transcoder. **Must be called once before any other `bt_*` functions.**
+Initializes the Basis Universal transcoder. **MUST be called once before any other `bt_*` functions.**
 
 ---
 
