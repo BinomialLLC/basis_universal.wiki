@@ -255,4 +255,4 @@ See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/mast
 ## See Also
 
 - [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) — Common definitions
-- [`basisu_wasm_transcoder_api.h`](basisu_wasm_transcoder_api.md) — Transcoder API
+- [`basisu_wasm_transcoder_api.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding) — Transcoder API
