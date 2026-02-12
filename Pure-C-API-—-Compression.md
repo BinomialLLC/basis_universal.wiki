@@ -260,12 +260,14 @@ See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/mast
 
 ## Example Parameters
 
-- Quality ranges from [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
-- Effort level ranges from [0,10], where 0=fastest (but brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
+The developer can use either the unified, codec-independent quality/effort levels (recommended for simplicity), or lower level codec-specific parameters. It's possible to mix unified quality with a non-unified effort setting, or vice versa, but it's not recommended.
+
+- The unified quality level ranges from [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
+- The unified effort level ranges from [0,10], where 0=fastest (but brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
 
 Not all codecs support direct quality control/RDO. These codes support RDO:
 
-- ETC1S, UASTC LDR 4x4, ASTC HDR 6x6, UASTC HDR 6x6i, XUASTC LDR 4x4-12x12
+- ETC1S (built-in compression), UASTC LDR 4x4 (RDO+Zstd), ASTC HDR 6x6 (RDO+Zstd), UASTC HDR 6x6i (built-in compression), XUASTC LDR 4x4-12x12 (built-in compression)
 
 These codes do not support RDO (at least not via the C API):
 
@@ -310,7 +312,7 @@ bu_compress_texture(params_ofs,
 ```
 bu_compress_texture(params_ofs, 
     BTF_ASTC_HDR_6X6, // codec selection
-    100, 2,  // quality 100, effort 2
+    85, 2,  // quality 85, effort 2
     BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
@@ -330,7 +332,7 @@ bu_compress_texture(params_ofs,
 ```
 bu_compress_texture(params_ofs, 
     BTF_ASTC_LDR_4X4, // codec selection
-    75, 3,  // quality 75, effort 3
+    100, 3,  // quality 100, effort 3
     BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
     0.0f);
 ```
