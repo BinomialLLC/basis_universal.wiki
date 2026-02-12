@@ -13,7 +13,7 @@ All common constants, types, and flags referenced below are defined in
 
 ## Initialization
 
-### `bu_get_version`
+### `bu_get_version()`
 
 ```c
 uint32_t bu_get_version();
@@ -21,7 +21,7 @@ uint32_t bu_get_version();
 
 Returns the Basis Universal library version number (decimal 200 for library version v2.00).
 
-### `bu_enable_debug_printf`
+### `bu_enable_debug_printf()`
 
 ```c
 void bu_enable_debug_printf(uint32_t flag);
@@ -33,7 +33,7 @@ Enables or disables internal debug `printf` output globally.
 |-----------|------------|------------------------------------------|
 | `flag`    | `uint32_t` | Non-zero to enable, `0` to disable.      |
 
-### `bu_init`
+### `bu_init()`
 
 ```c
 void bu_init();
@@ -47,7 +47,7 @@ Initializes the Basis Universal encoder. **Must be called once before any other 
 
 Use `bu_alloc` and `bu_free` to manage heap allocated buffers that you pass to the API. In WASI modules, the returned `uint64_t`'s are casted pointers into the module's internal address space.
 
-### `bu_alloc`
+### `bu_alloc()`
 
 ```c
 uint64_t bu_alloc(uint64_t size);
@@ -61,7 +61,7 @@ Allocates a block of memory (alias to the module's `malloc()` function).
 
 **Returns:** Module offset (address) of the allocated block, or `0` on failure.
 
-### `bu_free`
+### `bu_free()`
 
 ```c
 void bu_free(uint64_t ofs);
@@ -81,7 +81,7 @@ Compression parameters are managed through an opaque handle (a `uint64_t` offset
 Create a parameter block, configure it with source images, then pass it to
 `bu_compress_texture()`.
 
-### `bu_new_comp_params`
+### `bu_new_comp_params()`
 
 ```c
 uint64_t bu_new_comp_params();
@@ -91,7 +91,7 @@ Allocates and returns a new compression parameter block with default settings.
 
 **Returns:** Offset of the new parameter block, or `0` on failure.
 
-### `bu_delete_comp_params`
+### `bu_delete_comp_params()`
 
 ```c
 wasm_bool_t bu_delete_comp_params(uint64_t params_ofs);
@@ -105,7 +105,7 @@ Frees a compression parameter block.
 
 **Returns:** Non-zero on success, `0` on failure.
 
-### `bu_comp_params_clear`
+### `bu_comp_params_clear()`
 
 ```c
 wasm_bool_t bu_comp_params_clear(uint64_t params_ofs);
@@ -127,7 +127,7 @@ for a new compression without reallocating.
 After a successful call to `bu_compress_texture()`, the compressed data is stored
 inside the parameter block. Use these functions to retrieve it.
 
-### `bu_comp_params_get_comp_data_ofs`
+### `bu_comp_params_get_comp_data_ofs()`
 
 ```c
 uint64_t bu_comp_params_get_comp_data_ofs(uint64_t params_ofs);
@@ -141,7 +141,7 @@ Returns the memory offset of the compressed output data.
 
 **Returns:** Offset of the compressed `.basis` or `.ktx2` file data in memory.
 
-### `bu_comp_params_get_comp_data_size`
+### `bu_comp_params_get_comp_data_size()`
 
 ```c
 uint64_t bu_comp_params_get_comp_data_size(uint64_t params_ofs);
@@ -163,7 +163,7 @@ Source images are set on the parameter block before compression. Each image is
 identified by an `image_index` (starting at `0`). The pixel data must already be
 allocated in linear memory via `bu_alloc`.
 
-### `bu_comp_params_set_image_rgba32`
+### `bu_comp_params_set_image_rgba32()`
 
 ```c
 wasm_bool_t bu_comp_params_set_image_rgba32(
@@ -187,7 +187,7 @@ Sets an 8-bit-per-channel RGBA source image (4 bytes per pixel).
 
 **Returns:** Non-zero on success, `0` on failure.
 
-### `bu_comp_params_set_image_float_rgba`
+### `bu_comp_params_set_image_float_rgba()`
 
 ```c
 wasm_bool_t bu_comp_params_set_image_float_rgba(
@@ -216,7 +216,7 @@ Use this for HDR content or when your pipeline works in floating point.
 
 ## Compression
 
-### `bu_compress_texture`
+### `bu_compress_texture()`
 
 ```c
 wasm_bool_t bu_compress_texture(
