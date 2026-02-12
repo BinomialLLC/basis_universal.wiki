@@ -258,12 +258,20 @@ See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/mast
 
 ## Example Parameters
 
-Note: For the HDR codecs, the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
-
-### Using the unified quality/effort options (preferred, recommended):
-
 - Quality ranges from [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
 - Effort level ranges from [0,10], where 0=fastest (but brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
+
+Not all codecs support direct quality control/RDO. These codes support RDO:
+
+- ETC1S, UASTC LDR 4x4, ASTC HDR 6x6, UASTC HDR 6x6i, XUASTC LDR 4x4-12x12
+
+These codes do not support RDO (at least not via the C API):
+
+- UASTC HDR 4x4, ASTC LDR 4x4-12x12 (this codec does support Windowed RDO, which can be directly controlled via the command line, or the C++/Javascript API's, but the gains are currently relatively minor).
+
+API usage note: For the HDR codecs, the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
+
+### Using the unified quality/effort options (preferred, recommended):
 
 - ETC1S
 
