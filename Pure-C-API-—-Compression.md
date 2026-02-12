@@ -19,7 +19,7 @@ All common constants, types, and flags referenced below are defined in
 uint32_t bu_get_version();
 ```
 
-Returns the Basis Universal library version number.
+Returns the Basis Universal library version number (decimal 200 for library version v2.00).
 
 ### `bu_enable_debug_printf`
 
