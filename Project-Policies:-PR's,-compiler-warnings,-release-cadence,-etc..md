@@ -39,3 +39,10 @@ If you file a bug or PR about a warning without providing the exact compiler nam
 
 From the README: We use C++17 for compiling the software. Anything later is too new for us. Compiling the software with a newer C++ version is not supported by us yet. (Others are doing this, but we aren't testing that ourselves yet.)
 
+## CMakeLists.txt
+
+**This file is intended to build our command line tool (either native or WASM WASI), WASI modules, and Python modules.** It may or may not work out of the box for custom build scenarios (i.e. encoder library integration into other projects). The library is simple enough that if this CMakeLists.txt file doesn't work in your builds, it should be easy to modify it, or make your own that fits your specific needs.
+
+The encoder consists of the source files in the "encoder" directory. The transcoder consists of a single .cpp file in the "transcoder" directory. The transcoder only depends on Zstd, while the encoder depends on the transcoder and Zstd. All other dependencies are already in the repo.
+
+We also use Microsoft Visual Studio to build and develop the project. Visual Studio solution and project files are in the repo, and are fully independent of cmake.
