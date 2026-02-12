@@ -45,7 +45,7 @@ Initializes the Basis Universal encoder. **Must be called once before any other 
 
 ## Memory Management
 
-Use `bu_alloc` and `bu_free` to manage heap allocated buffers that you pass to the API. In WASI modules, the returned `uint64_t`'s are casted pointers into the module's internal address space.
+Use `bu_alloc` and `bu_free` to manage heap allocated buffers that you pass to the API. In WASI modules, the returned `uint64_t`'s are casted pointers into the module's internal address space. In WASM mode, all heap buffers you pass to the C API *must* be allocated via these API's.
 
 ### `bu_alloc()`
 
