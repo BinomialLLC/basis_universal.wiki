@@ -343,5 +343,5 @@ to `bt_ktx2_transcode_image_level()`.
 
 ## See Also
 
-- [`basisu_wasm_api.h`](basisu_wasm_api.md) — Encoder / compressor API
+- [`basisu_wasm_api.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) — Encoder / compressor API
 - [`basisu_wasm_transcoder_api.h`](basisu_wasm_transcoder_api.md) — Transcoder API
