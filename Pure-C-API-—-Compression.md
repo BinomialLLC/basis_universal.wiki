@@ -262,8 +262,8 @@ See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/mast
 
 The developer can use either the unified, codec-independent quality/effort levels (recommended for simplicity), or lower level codec-specific parameters. It's possible to mix unified quality with a non-unified effort setting, or vice versa, but it's not recommended.
 
-- The unified quality level ranges between [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
-- The unified effort level ranges between [0,10], where 0=fastest (brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
+- The unified `quality_level` ranges between [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
+- The unified `effort_level` ranges between [0,10], where 0=fastest (brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
 
 | Codec | Quality Control | Effort Control | Built-in Compression/RDO+Zstd Support |
 |-------|----------------|----------------|-------------|
@@ -283,7 +283,11 @@ Note Zstd is only available when writing .KTX2 target files, and is only applied
 
 These codecs do not support RDO (at least not via the C API), and the quality level will be ignored:
 
-- UASTC HDR 4x4, ASTC LDR 4x4-12x12 (this codec does support Windowed RDO, which can be directly controlled via the command line, or the C++/Javascript API's, but the gains are currently relatively minor)
+- UASTC HDR 4x4, ASTC LDR 4x4-12x12 (this codec does support Windowed RDO, which can be directly controlled via the command line, or the C++/Javascript API's, but the gains are currently relatively minor). 
+
+If you specify a quality level less than 100 for a codec which doesn't support quality levels, a warning message will be printed to stdout.
+
+For the ETC1S codec: The effort level can only be controlled via the C API when using the unified `effort_level` parameter.
 
 For the HDR codecs, the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
 
