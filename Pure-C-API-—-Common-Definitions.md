@@ -183,7 +183,7 @@ They occupy a 2-bit field at bit position 25. Only one may be set.
 | `2D`              | `0`      | Single 2D texture (default).                             |
 | `2D_ARRAY`        | `1 << 25`| Array of 2D textures (layered).                          |
 | `CUBEMAP_ARRAY`   | `2 << 25`| Cubemap or cubemap array (6 faces per element).          |
-| `VIDEO_FRAMES`    | `3 << 25`| Sequence of video frames (enables inter-frame coding).   |
+| `VIDEO_FRAMES`    | `3 << 25`| Sequence of video frames (enables inter-frame coding in ETC1S mode).   |
 
 ---
 
