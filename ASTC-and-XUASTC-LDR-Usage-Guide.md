@@ -285,6 +285,8 @@ Default is disabled in both ASTC/XUASTC mode, except for XUASTC when the unified
 C++ Encoder Parameters
 ----------------------
 
+Also see our [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) reference, which is a simple wrapper on top of the (harder to use, but more powerful) C++ API.
+
 The following `struct basis_compressor_params` members in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h) directly control ASTC/XUASTC specific options:
 
 ### Format and Block Size - Unified Options
