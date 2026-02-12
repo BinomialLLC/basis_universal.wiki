@@ -265,11 +265,11 @@ The developer can use either the unified, codec-independent quality/effort level
 - The unified quality level ranges from [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
 - The unified effort level ranges from [0,10], where 0=fastest (brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
 
-Not all codecs support direct quality control/RDO. These codes support RDO:
+These codes support direct quality control or RDO:
 
 - ETC1S (built-in compression), UASTC LDR 4x4 (RDO+Zstd), ASTC HDR 6x6 (RDO+Zstd), UASTC HDR 6x6i (built-in compression), XUASTC LDR 4x4-12x12 (built-in compression)
 
-These codes do not support RDO (at least not via the C API):
+These codes do not support RDO (at least not via the C API), and the quality level will be ignored:
 
 - UASTC HDR 4x4, ASTC LDR 4x4-12x12 (this codec does support Windowed RDO, which can be directly controlled via the command line, or the C++/Javascript API's, but the gains are currently relatively minor).
 
