@@ -269,7 +269,7 @@ Codec unified effort/quality level support matrix:
 
 | Codec | Quality Control | Effort Control | Built-in Compression/RDO+Zstd Support |
 |-------|----------------|----------------|-------------|
-| ETC1S | ✅ Unified | ⚠️ Limited | Built-in, VQ codebooks+entropy coding |
+| ETC1S | ✅ Unified | ✅ (But only unified) | Built-in, VQ codebooks+entropy coding |
 | UASTC LDR 4×4 | ✅ Unified | ✅ Unified | Via RDO lambda+Zstd |
 | UASTC HDR 4×4 | ❌ Ignored | ✅ Unified | No (non-RDO+Zstd) |
 | ASTC HDR 6×6 | ✅ Unified | ✅ Unified | Via RDO lambda+Zstd |
