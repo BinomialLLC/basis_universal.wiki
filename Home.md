@@ -41,9 +41,9 @@ Here are the [Release Notes](Release-Notes).
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
 - [Transcoder Debugging](Transcoder-Debugging)
 
-## Encoder and Transcoding C API Documentation
-- [Pure C API: Common Definitions](Pure-C-API-%E2%80%94-Common-Definitions)
-- [Pure C API: Compression](Pure-C-API-%E2%80%94-Compression)
+## Encoder and Transcoding Pure C API Documentation
+- [C API: Common Definitions](Pure-C-API-%E2%80%94-Common-Definitions)
+- [C API: Compression](Pure-C-API-%E2%80%94-Compression)
 
 ## File Format Related References
 - [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details) - Documents how we utilize the KTX2 file format (header ID's, DFD info, key-value fields etc.)
