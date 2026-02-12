@@ -327,30 +327,16 @@ Pass one of these to `bt_ktx2_transcode_image_level()` as the
 These flags are combined (bitwise OR) and passed as the `decode_flags` parameter
 to `bt_ktx2_transcode_image_level()`.
 
-```c
-#define DECODE_FLAGS_PVRTC_DECODE_TO_NEXT_POW2                    2
-#define DECODE_FLAGS_TRANSCODE_ALPHA_DATA_TO_OPAQUE_FORMATS       4
-#define DECODE_FLAGS_BC1_FORBID_THREE_COLOR_BLOCKS                8
-#define DECODE_FLAGS_OUTPUT_HAS_ALPHA_INDICES                     16
-#define DECODE_FLAGS_HIGH_QUALITY                                 32
-#define DECODE_FLAGS_NO_ETC1S_CHROMA_FILTERING                    64
-#define DECODE_FLAGS_NO_DEBLOCK_FILTERING                         128
-#define DECODE_FLAGS_STRONGER_DEBLOCK_FILTERING                   256
-#define DECODE_FLAGS_FORCE_DEBLOCK_FILTERING                      512
-#define DECODE_FLAGS_XUASTC_LDR_DISABLE_FAST_BC7_TRANSCODING      1024
-```
-
 | Flag                                           | Value | Description                                                                              |
 |------------------------------------------------|-------|------------------------------------------------------------------------------------------|
-| `PVRTC_DECODE_TO_NEXT_POW2`                    | 2     | Pad PVRTC output to the next power-of-2 dimensions (required by PVRTC1 hardware).        |
-| `TRANSCODE_ALPHA_DATA_TO_OPAQUE_FORMATS`       | 4     | When transcoding to an opaque format (e.g. `TF_ETC1_RGB`), transcode the alpha slice instead of the color slice. Useful for extracting alpha into a separate opaque texture. |
-| `BC1_FORBID_THREE_COLOR_BLOCKS`                | 8     | Forbid 3-color BC1 blocks. Some older GPUs have issues with these blocks.                |
-| `OUTPUT_HAS_ALPHA_INDICES`                     | 16    | Hint that the output buffer layout includes alpha index data.                            |
+| `PVRTC_DECODE_TO_NEXT_POW2`                    | 2     | Currently unsupported. Pad PVRTC output to the next power-of-2 dimensions (required by PVRTC1 hardware).        |
+| `TRANSCODE_ALPHA_DATA_TO_OPAQUE_FORMATS`       | 4     | When transcoding to an opaque format (e.g. `TF_ETC1_RGB` or `TF_PVRTC1_4_RGB`), transcode the alpha slice instead of the color slice. Useful for extracting alpha into a separate opaque texture. |
+| `BC1_FORBID_THREE_COLOR_BLOCKS`                | 8     | Forbid 3-color BC1 blocks.               |
+| `OUTPUT_HAS_ALPHA_INDICES`                     | 16    | Internal hint flag that the output buffer layout includes alpha index data. |       
 | `HIGH_QUALITY`                                 | 32    | Prefer higher-quality (but slower) transcode paths when available.                       |
 | `NO_ETC1S_CHROMA_FILTERING`                    | 64    | Disable chroma filtering during ETC1S transcoding.                                       |
-| `NO_DEBLOCK_FILTERING`                         | 128   | Disable deblocking filter on ETC1S transcoded output.                                    |
-| `STRONGER_DEBLOCK_FILTERING`                   | 256   | Apply a stronger deblocking filter (ETC1S only).                                         |
-| `FORCE_DEBLOCK_FILTERING`                      | 512   | Force deblocking filter even in cases where it is normally skipped.                      |
+| `NO_DEBLOCK_FILTERING`                         | 128   | Disable deblocking filter on ASTC LDR/XUASTC LDR transcoded output.                       |             
+| `STRONGER_DEBLOCK_FILTERING`                   | 256   | Apply a stronger deblocking filter (ASTC LDR/XUASTC LDR only).                                         | `FORCE_DEBLOCK_FILTERING`                      | 512   | Force deblocking filter even in cases where it is normally skipped (ASTC LDR/XUASTC LDR).|
 | `XUASTC_LDR_DISABLE_FAST_BC7_TRANSCODING`      | 1024  | Disable the accelerated XUASTC → BC7 transcode path (for debugging or compatibility).    |
 
 ---
