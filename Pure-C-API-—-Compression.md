@@ -7,7 +7,7 @@ compressing RGBA32 or float RGBA images into `.basis` or `.ktx2` files using ETC
 XUASTC LDR, or ASTC LDR/HDR formats.
 
 All common constants, types, and flags referenced below are defined in
-[Pure C API - Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) page (or see [`basisu_wasm_api_common.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)).
+[Pure C API - Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) page (or see [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)).
 
 ---
 
