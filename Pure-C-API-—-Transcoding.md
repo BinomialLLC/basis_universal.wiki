@@ -1,1 +1,702 @@
-TODO
+This documentation is up to date as of Basis Universal v2.0.
+
+See **Header:** [`basisu_wasm_transcoder_api.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_wasm_transcoder_api.h)
+
+This header provides the C-style transcoder API for Basis Universal. It supports
+opening `.ktx2` (and `.basis`) files, querying their properties, and transcoding
+image levels to a wide range of GPU texture formats (BC1–BC7, ETC1/2, ASTC, PVRTC, etc.)
+and uncompressed pixel formats (RGBA32, half-float, RGB 9E5, etc.).
+
+All common constants, types, and flags referenced below are defined in
+[Pure C API — Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) page (or see [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)).
+
+These API's are essentially C-style wrappers to the C++ transcoder class `basist::ktx2_transcoder`, defined in `transcoder/basisu_transcoder.h`.
+
+*Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's, and for native Python support.*
+
+---
+
+## Initialization
+
+### `bt_get_version()`
+
+```c
+uint32_t bt_get_version();
+```
+
+Returns the Basis Universal library version number (decimal 200 for library version v2.00).
+
+### `bt_enable_debug_printf()`
+
+```c
+void bt_enable_debug_printf(uint32_t flag);
+```
+
+Enables or disables internal debug `printf` output globally.
+
+| Parameter | Type       | Description                              |
+|-----------|------------|------------------------------------------|
+| `flag`    | `uint32_t` | Non-zero to enable, `0` to disable.      |
+
+### `bt_init()`
+
+```c
+void bt_init();
+```
+
+Initializes the Basis Universal transcoder. **Must be called once before any other `bt_*` functions.**
+
+---
+
+## Memory Management
+
+Use `bt_alloc` and `bt_free` to manage heap allocated buffers that you pass to the API. In WASI modules, the returned `uint64_t`'s are casted pointers into the module's internal address space. In WASM mode, all heap buffers you pass to the C API **must** be allocated via these API's.
+
+### `bt_alloc()`
+
+```c
+uint64_t bt_alloc(uint64_t size);
+```
+
+Allocates a block of memory (alias to the module's `malloc()` function).
+
+| Parameter | Type       | Description                          |
+|-----------|------------|--------------------------------------|
+| `size`    | `uint64_t` | Number of bytes to allocate.         |
+
+**Returns:** Module offset (address) of the allocated block, or `0` on failure.
+
+### `bt_free()`
+
+```c
+void bt_free(uint64_t ofs);
+```
+
+Frees a block of memory previously allocated by `bt_alloc`. Alias to the module's `free()` function.
+
+| Parameter | Type       | Description                                  |
+|-----------|------------|----------------------------------------------|
+| `ofs`     | `uint64_t` | Offset returned by a prior `bt_alloc` call.  |
+
+---
+
+## Basis Texture Format Helpers
+
+These functions query properties of `basis_tex_format` values (the `BTF_*` constants).
+They are useful for determining the characteristics of the format stored in a `.ktx2` or `.basis` file
+before transcoding.
+
+### `bt_basis_tex_format_is_xuastc_ldr()`
+
+```c
+wasm_bool_t bt_basis_tex_format_is_xuastc_ldr(uint32_t basis_tex_fmt_u32);
+```
+
+**Returns:** Non-zero if the format is an XUASTC LDR format (`BTF_XUASTC_LDR_4X4` through `BTF_XUASTC_LDR_12X12`).
+
+### `bt_basis_tex_format_is_astc_ldr()`
+
+```c
+wasm_bool_t bt_basis_tex_format_is_astc_ldr(uint32_t basis_tex_fmt_u32);
+```
+
+**Returns:** Non-zero if the format is a standard ASTC LDR format (`BTF_ASTC_LDR_4X4` through `BTF_ASTC_LDR_12X12`).
+
+### `bt_basis_tex_format_get_block_width()`
+
+```c
+uint32_t bt_basis_tex_format_get_block_width(uint32_t basis_tex_fmt_u32);
+```
+
+**Returns:** The block width in texels for the given basis texture format (e.g. `4` for `BTF_UASTC_LDR_4X4`, `12` for `BTF_XUASTC_LDR_12X12`).
+
+### `bt_basis_tex_format_get_block_height()`
+
+```c
+uint32_t bt_basis_tex_format_get_block_height(uint32_t basis_tex_fmt_u32);
+```
+
+**Returns:** The block height in texels for the given basis texture format.
+
+### `bt_basis_tex_format_is_hdr()`
+
+```c
+wasm_bool_t bt_basis_tex_format_is_hdr(uint32_t basis_tex_format_u32);
+```
+
+**Returns:** Non-zero if the format is an HDR format (`BTF_UASTC_HDR_4X4`, `BTF_ASTC_HDR_6X6`, `BTF_UASTC_HDR_6X6`).
+
+### `bt_basis_tex_format_is_ldr()`
+
+```c
+wasm_bool_t bt_basis_tex_format_is_ldr(uint32_t basis_tex_format_u32);
+```
+
+**Returns:** Non-zero if the format is an LDR format (ETC1S, UASTC LDR, XUASTC LDR, ASTC LDR).
+
+---
+
+## Transcoder Texture Format Helpers
+
+These functions query properties of `transcoder_texture_format` values (the `TF_*` constants).
+They are useful for determining output buffer sizes and characteristics before transcoding.
+
+### `bt_basis_get_bytes_per_block_or_pixel()`
+
+```c
+uint32_t bt_basis_get_bytes_per_block_or_pixel(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** The number of bytes per compressed block or per uncompressed pixel for the given transcoder format.
+
+### `bt_basis_transcoder_format_has_alpha()`
+
+```c
+wasm_bool_t bt_basis_transcoder_format_has_alpha(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** Non-zero if the transcoder format includes an alpha channel.
+
+### `bt_basis_transcoder_format_is_hdr()`
+
+```c
+wasm_bool_t bt_basis_transcoder_format_is_hdr(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** Non-zero if the transcoder format is an HDR format (e.g. `TF_BC6H`, `TF_ASTC_HDR_4X4_RGBA`, `TF_RGB_HALF`, `TF_RGBA_HALF`, `TF_RGB_9E5`).
+
+### `bt_basis_transcoder_format_is_ldr()`
+
+```c
+wasm_bool_t bt_basis_transcoder_format_is_ldr(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** Non-zero if the transcoder format is an LDR format.
+
+### `bt_basis_transcoder_texture_format_is_astc()`
+
+```c
+wasm_bool_t bt_basis_transcoder_texture_format_is_astc(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** Non-zero if the transcoder format is any ASTC format (LDR or HDR, any block size).
+
+### `bt_basis_transcoder_format_is_uncompressed()`
+
+```c
+wasm_bool_t bt_basis_transcoder_format_is_uncompressed(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** Non-zero if the format is an uncompressed pixel format (`TF_RGBA32`, `TF_RGB565`, `TF_BGR565`, `TF_RGBA4444`, `TF_RGB_HALF`, `TF_RGBA_HALF`, `TF_RGB_9E5`).
+
+### `bt_basis_get_uncompressed_bytes_per_pixel()`
+
+```c
+uint32_t bt_basis_get_uncompressed_bytes_per_pixel(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** The number of bytes per pixel for uncompressed formats. Returns `0` for block-compressed formats.
+
+### `bt_basis_get_block_width()`
+
+```c
+uint32_t bt_basis_get_block_width(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** The block width in texels for the given transcoder format (e.g. `4` for `TF_BC1_RGB`, `1` for uncompressed formats).
+
+### `bt_basis_get_block_height()`
+
+```c
+uint32_t bt_basis_get_block_height(uint32_t transcoder_texture_format_u32);
+```
+
+**Returns:** The block height in texels for the given transcoder format.
+
+### `bt_basis_get_transcoder_texture_format_from_basis_tex_format()`
+
+```c
+uint32_t bt_basis_get_transcoder_texture_format_from_basis_tex_format(uint32_t basis_tex_format_u32);
+```
+
+Returns the matching transcoder texture format (`TF_*`) for a given basis texture format (`BTF_*`). For example, `BTF_XUASTC_LDR_6X6` → `TF_ASTC_LDR_6X6_RGBA`.
+
+**Returns:** The corresponding `TF_*` constant.
+
+### `bt_basis_is_format_supported()`
+
+```c
+wasm_bool_t bt_basis_is_format_supported(
+    uint32_t transcoder_texture_format_u32,
+    uint32_t basis_tex_format_u32);
+```
+
+Checks whether a given transcoder output format is supported for a given basis texture format.
+
+| Parameter                       | Type       | Description                                    |
+|---------------------------------|------------|------------------------------------------------|
+| `transcoder_texture_format_u32` | `uint32_t` | Target GPU format — a `TF_*` constant.         |
+| `basis_tex_format_u32`          | `uint32_t` | Source file format — a `BTF_*` constant.       |
+
+**Returns:** Non-zero if the transcoding path is supported, `0` otherwise.
+
+### `bt_basis_compute_transcoded_image_size_in_bytes()`
+
+```c
+uint32_t bt_basis_compute_transcoded_image_size_in_bytes(
+    uint32_t transcoder_texture_format_u32,
+    uint32_t orig_width,
+    uint32_t orig_height);
+```
+
+Computes the output buffer size in bytes needed to transcode an image of the given dimensions to the given format.
+
+| Parameter                       | Type       | Description                                    |
+|---------------------------------|------------|------------------------------------------------|
+| `transcoder_texture_format_u32` | `uint32_t` | Target GPU format — a `TF_*` constant.         |
+| `orig_width`                    | `uint32_t` | Image width in pixels.                         |
+| `orig_height`                   | `uint32_t` | Image height in pixels.                        |
+
+**Returns:** Required output buffer size in bytes.
+
+---
+
+## KTX2 File Operations
+
+### Opening and Closing
+
+#### `bt_ktx2_open()`
+
+```c
+uint64_t bt_ktx2_open(uint64_t data_mem_ofs, uint32_t data_len);
+```
+
+Opens and validates a `.ktx2` (or `.basis`) file from memory. The file data must remain valid (allocated via `bt_alloc`) for the lifetime of the returned handle.
+
+| Parameter      | Type       | Description                                                      |
+|----------------|------------|------------------------------------------------------------------|
+| `data_mem_ofs` | `uint64_t` | Offset of the file data in memory (allocated via `bt_alloc`).    |
+| `data_len`     | `uint32_t` | Size of the file data in bytes.                                  |
+
+**Returns:** A non-zero handle on success, or `0` on failure (invalid file, corrupt data, etc.).
+
+#### `bt_ktx2_close()`
+
+```c
+void bt_ktx2_close(uint64_t handle);
+```
+
+Closes a KTX2 file handle and frees associated internal resources. Does **not** free the original file data buffer — call `bt_free()` on that separately.
+
+| Parameter | Type       | Description                                       |
+|-----------|------------|---------------------------------------------------|
+| `handle`  | `uint64_t` | Handle returned by `bt_ktx2_open()`.              |
+
+---
+
+### Basic Properties
+
+#### `bt_ktx2_get_width()`
+
+```c
+uint32_t bt_ktx2_get_width(uint64_t handle);
+```
+
+**Returns:** Base mip level width in pixels.
+
+#### `bt_ktx2_get_height()`
+
+```c
+uint32_t bt_ktx2_get_height(uint64_t handle);
+```
+
+**Returns:** Base mip level height in pixels.
+
+#### `bt_ktx2_get_levels()`
+
+```c
+uint32_t bt_ktx2_get_levels(uint64_t handle);
+```
+
+**Returns:** Number of mipmap levels in the file.
+
+#### `bt_ktx2_get_faces()`
+
+```c
+uint32_t bt_ktx2_get_faces(uint64_t handle);
+```
+
+**Returns:** Number of faces (1 for 2D textures, 6 for cubemaps).
+
+#### `bt_ktx2_get_layers()`
+
+```c
+uint32_t bt_ktx2_get_layers(uint64_t handle);
+```
+
+**Returns:** Number of array layers (0 or 1 for non-array textures).
+
+#### `bt_ktx2_get_basis_tex_format()`
+
+```c
+uint32_t bt_ktx2_get_basis_tex_format(uint64_t handle);
+```
+
+**Returns:** The basis texture format (`BTF_*` constant) used in the file.
+
+#### `bt_ktx2_get_block_width()`
+
+```c
+uint32_t bt_ktx2_get_block_width(uint64_t handle);
+```
+
+**Returns:** Block width in texels for the file's format.
+
+#### `bt_ktx2_get_block_height()`
+
+```c
+uint32_t bt_ktx2_get_block_height(uint64_t handle);
+```
+
+**Returns:** Block height in texels for the file's format.
+
+#### `bt_ktx2_has_alpha()`
+
+```c
+wasm_bool_t bt_ktx2_has_alpha(uint64_t handle);
+```
+
+**Returns:** Non-zero if the texture contains alpha channel data.
+
+#### `bt_ktx2_is_video()`
+
+```c
+wasm_bool_t bt_ktx2_is_video(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file contains video frame data (ETC1S only).
+
+---
+
+### Format Detection
+
+#### `bt_ktx2_is_etc1s()`
+
+```c
+wasm_bool_t bt_ktx2_is_etc1s(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file uses ETC1S format (`BTF_ETC1S`).
+
+#### `bt_ktx2_is_uastc_ldr_4x4()`
+
+```c
+wasm_bool_t bt_ktx2_is_uastc_ldr_4x4(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file uses UASTC LDR 4×4 format (`BTF_UASTC_LDR_4X4`).
+
+#### `bt_ktx2_is_hdr()`
+
+```c
+wasm_bool_t bt_ktx2_is_hdr(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file uses any HDR format.
+
+#### `bt_ktx2_is_hdr_4x4()`
+
+```c
+wasm_bool_t bt_ktx2_is_hdr_4x4(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file uses UASTC HDR 4×4 format (`BTF_UASTC_HDR_4X4`).
+
+#### `bt_ktx2_is_hdr_6x6()`
+
+```c
+wasm_bool_t bt_ktx2_is_hdr_6x6(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file uses an HDR 6×6 format (`BTF_ASTC_HDR_6X6` or `BTF_UASTC_HDR_6X6`).
+
+#### `bt_ktx2_is_ldr()`
+
+```c
+wasm_bool_t bt_ktx2_is_ldr(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file uses any LDR format.
+
+#### `bt_ktx2_is_astc_ldr()`
+
+```c
+wasm_bool_t bt_ktx2_is_astc_ldr(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file uses a standard ASTC LDR format (`BTF_ASTC_LDR_4X4` through `BTF_ASTC_LDR_12X12`).
+
+#### `bt_ktx2_is_xuastc_ldr()`
+
+```c
+wasm_bool_t bt_ktx2_is_xuastc_ldr(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file uses an XUASTC LDR format (`BTF_XUASTC_LDR_4X4` through `BTF_XUASTC_LDR_12X12`).
+
+---
+
+### KTX2 Data Format Descriptor (DFD)
+
+These functions expose fields from the KTX2 file's Data Format Descriptor, which describes color model, primaries, transfer function, and channel layout.
+
+#### `bt_ktx2_get_dfd_color_model()`
+
+```c
+uint32_t bt_ktx2_get_dfd_color_model(uint64_t handle);
+```
+
+**Returns:** The DFD color model value (e.g. `KHR_DF_MODEL_ASTC` for ASTC formats, `KHR_DF_MODEL_ETC1S` for ETC1S).
+
+#### `bt_ktx2_get_dfd_color_primaries()`
+
+```c
+uint32_t bt_ktx2_get_dfd_color_primaries(uint64_t handle);
+```
+
+**Returns:** The DFD color primaries value (e.g. `KHR_DF_PRIMARIES_BT709` for sRGB/Rec.709, `KHR_DF_PRIMARIES_BT2020` for Rec.2020).
+
+#### `bt_ktx2_get_dfd_transfer_func()`
+
+```c
+uint32_t bt_ktx2_get_dfd_transfer_func(uint64_t handle);
+```
+
+**Returns:** The DFD transfer function value (e.g. `KHR_DF_TRANSFER_SRGB` for sRGB, `KHR_DF_TRANSFER_LINEAR` for linear).
+
+#### `bt_ktx2_is_srgb()`
+
+```c
+wasm_bool_t bt_ktx2_is_srgb(uint64_t handle);
+```
+
+**Returns:** Non-zero if the file's DFD transfer function is sRGB.
+
+#### `bt_ktx2_get_dfd_flags()`
+
+```c
+uint32_t bt_ktx2_get_dfd_flags(uint64_t handle);
+```
+
+**Returns:** The DFD flags value.
+
+#### `bt_ktx2_get_dfd_total_samples()`
+
+```c
+uint32_t bt_ktx2_get_dfd_total_samples(uint64_t handle);
+```
+
+**Returns:** The total number of DFD sample entries (typically matching the number of channels).
+
+#### `bt_ktx2_get_dfd_channel_id0()`
+
+```c
+uint32_t bt_ktx2_get_dfd_channel_id0(uint64_t handle);
+```
+
+**Returns:** The channel ID of the first DFD sample.
+
+#### `bt_ktx2_get_dfd_channel_id1()`
+
+```c
+uint32_t bt_ktx2_get_dfd_channel_id1(uint64_t handle);
+```
+
+**Returns:** The channel ID of the second DFD sample (if present).
+
+---
+
+### HDR Properties
+
+#### `bt_ktx2_get_ldr_hdr_upconversion_nit_multiplier()`
+
+```c
+float bt_ktx2_get_ldr_hdr_upconversion_nit_multiplier(uint64_t handle);
+```
+
+**Returns:** The nit multiplier used when upconverting LDR content to HDR output. Returns `0.0` if not applicable.
+
+---
+
+### Per-Level / Per-Layer / Per-Face Properties
+
+These functions query properties of individual image levels within the KTX2 file.
+All take the same `(handle, level_index, layer_index, face_index)` parameters.
+
+| Parameter     | Type       | Description                                                    |
+|---------------|------------|----------------------------------------------------------------|
+| `handle`      | `uint64_t` | Handle returned by `bt_ktx2_open()`.                          |
+| `level_index` | `uint32_t` | Mipmap level index (0 = base level).                           |
+| `layer_index` | `uint32_t` | Array layer index (0 for non-array textures).                  |
+| `face_index`  | `uint32_t` | Cubemap face index (0–5 for cubemaps, 0 for 2D textures).     |
+
+#### `bt_ktx2_get_level_orig_width()`
+
+```c
+uint32_t bt_ktx2_get_level_orig_width(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Original (unpadded) width of the image at this level, in pixels.
+
+#### `bt_ktx2_get_level_orig_height()`
+
+```c
+uint32_t bt_ktx2_get_level_orig_height(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Original (unpadded) height of the image at this level, in pixels.
+
+#### `bt_ktx2_get_level_actual_width()`
+
+```c
+uint32_t bt_ktx2_get_level_actual_width(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Actual (block-padded) width of the image at this level, in pixels.
+
+#### `bt_ktx2_get_level_actual_height()`
+
+```c
+uint32_t bt_ktx2_get_level_actual_height(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Actual (block-padded) height of the image at this level, in pixels.
+
+#### `bt_ktx2_get_level_num_blocks_x()`
+
+```c
+uint32_t bt_ktx2_get_level_num_blocks_x(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Number of blocks in the horizontal direction at this level.
+
+#### `bt_ktx2_get_level_num_blocks_y()`
+
+```c
+uint32_t bt_ktx2_get_level_num_blocks_y(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Number of blocks in the vertical direction at this level.
+
+#### `bt_ktx2_get_level_total_blocks()`
+
+```c
+uint32_t bt_ktx2_get_level_total_blocks(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Total number of blocks at this level (`num_blocks_x * num_blocks_y`).
+
+#### `bt_ktx2_get_level_alpha_flag()`
+
+```c
+wasm_bool_t bt_ktx2_get_level_alpha_flag(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Non-zero if this level contains non-trivial alpha data.
+
+#### `bt_ktx2_get_level_iframe_flag()`
+
+```c
+wasm_bool_t bt_ktx2_get_level_iframe_flag(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
+```
+
+**Returns:** Non-zero if this level is an I-frame (ETC1S video only). I-frames can be decoded independently; P-frames depend on the previous frame.
+
+---
+
+## Transcoding
+
+### `bt_ktx2_start_transcoding()`
+
+```c
+wasm_bool_t bt_ktx2_start_transcoding(uint64_t handle);
+```
+
+Prepares the KTX2 file for transcoding. This must be called once after `bt_ktx2_open()` and before any calls to `bt_ktx2_transcode_image_level()`. For ETC1S files, this decompresses the global codebooks.
+
+| Parameter | Type       | Description                                       |
+|-----------|------------|---------------------------------------------------|
+| `handle`  | `uint64_t` | Handle returned by `bt_ktx2_open()`.              |
+
+**Returns:** Non-zero on success, `0` on failure.
+
+### `bt_ktx2_create_transcode_state()`
+
+```c
+uint64_t bt_ktx2_create_transcode_state();
+```
+
+Creates a thread-local transcoding state object. Using per-thread state allows multiple threads to transcode from the same KTX2 handle concurrently.
+
+**Returns:** A non-zero state handle on success, or `0` on failure.
+
+### `bt_ktx2_destroy_transcode_state()`
+
+```c
+void bt_ktx2_destroy_transcode_state(uint64_t handle);
+```
+
+Destroys a transcode state object previously created by `bt_ktx2_create_transcode_state()`.
+
+| Parameter | Type       | Description                                                  |
+|-----------|------------|--------------------------------------------------------------|
+| `handle`  | `uint64_t` | State handle to destroy.                                     |
+
+### `bt_ktx2_transcode_image_level()`
+
+```c
+wasm_bool_t bt_ktx2_transcode_image_level(
+    uint64_t ktx2_handle,
+    uint32_t level_index, uint32_t layer_index, uint32_t face_index,
+    uint64_t output_block_mem_ofs,
+    uint32_t output_blocks_buf_size_in_blocks_or_pixels,
+    uint32_t transcoder_texture_format_u32,
+    uint32_t decode_flags,
+    uint32_t output_row_pitch_in_blocks_or_pixels,
+    uint32_t output_rows_in_pixels,
+    int      channel0, int channel1,
+    uint64_t state_handle);
+```
+
+Transcodes a single image level from a KTX2 file to the specified GPU texture format.
+
+| Parameter                                    | Type       | Description                                                                                                              |
+|----------------------------------------------|------------|--------------------------------------------------------------------------------------------------------------------------|
+| `ktx2_handle`                                | `uint64_t` | Handle returned by `bt_ktx2_open()`.                                                                                    |
+| `level_index`                                | `uint32_t` | Mipmap level index (0 = base level).                                                                                     |
+| `layer_index`                                | `uint32_t` | Array layer index (0 for non-array textures).                                                                            |
+| `face_index`                                 | `uint32_t` | Cubemap face index (0–5 for cubemaps, 0 for 2D textures).                                                               |
+| `output_block_mem_ofs`                       | `uint64_t` | Offset of the output buffer (allocated via `bt_alloc`).                                                                  |
+| `output_blocks_buf_size_in_blocks_or_pixels` | `uint32_t` | Size of the output buffer in blocks (for block-compressed formats) or pixels (for uncompressed formats). Use `bt_basis_compute_transcoded_image_size_in_bytes()` and `bt_basis_get_bytes_per_block_or_pixel()` to compute this. |
+| `transcoder_texture_format_u32`              | `uint32_t` | Target GPU format — one of the `TF_*` constants.                                                                         |
+| `decode_flags`                               | `uint32_t` | Bitwise OR of `DECODE_FLAGS_*` constants, or `0` for defaults.                                                           |
+| `output_row_pitch_in_blocks_or_pixels`       | `uint32_t` | Output row pitch in blocks or pixels. Pass `0` to use the default (tightly packed rows).                                 |
+| `output_rows_in_pixels`                      | `uint32_t` | Number of output rows in pixels. Pass `0` to use the default (full image height).                                        |
+| `channel0`                                   | `int`      | First channel remap index. Pass `-1` for default behavior.                                                               |
+| `channel1`                                   | `int`      | Second channel remap index. Pass `-1` for default behavior.                                                              |
+| `state_handle`                               | `uint64_t` | Thread-local state from `bt_ktx2_create_transcode_state()`, or `0` to use the default internal state (single-threaded).  |
+
+**Returns:** Non-zero on success, `0` on failure.
+
+---
+
+## Typical Usage
+
+See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
+
+---
+
+## See Also
+
+- [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) — Common definitions
+- [`basisu_wasm_api.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Encoding) — Encoder / compressor API
