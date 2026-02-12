@@ -1,6 +1,6 @@
 This documentation is up to date as of Basis Universal v2.0.
 
-See **Header:** [`basisu_wasm_transcoder_api.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_wasm_transcoder_api.h)
+See **Header:** [`basisu_wasm_transcoder_api.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h)
 
 This header provides the C-style transcoder API for Basis Universal. It supports
 opening `.ktx2` (and `.basis`) files, querying their properties, and transcoding
