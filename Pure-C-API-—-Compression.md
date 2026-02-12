@@ -269,7 +269,7 @@ These codes support direct quality control or RDO:
 
 - ETC1S (built-in compression), UASTC LDR 4x4 (RDO+Zstd), ASTC HDR 6x6 (RDO+Zstd), UASTC HDR 6x6i (built-in compression), XUASTC LDR 4x4-12x12 (built-in compression)
 
-Note Zstd is only available when writing .KTX2 target files, and is only applies when the `BU_COMP_FLAGS_KTX2_UASTC_ZSTD` flag (which enables Zstd supercompression) is specified during compression.
+Note Zstd is only available when writing .KTX2 target files, and is only applied when the `BU_COMP_FLAGS_KTX2_UASTC_ZSTD` flag (which enables Zstd supercompression) is specified during compression.
 
 These codes do not support RDO (at least not via the C API), and the quality level will be ignored:
 
