@@ -263,7 +263,7 @@ See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/mast
 The developer can use either the unified, codec-independent quality/effort levels (recommended for simplicity), or lower level codec-specific parameters. It's possible to mix unified quality with a non-unified effort setting, or vice versa, but it's not recommended.
 
 - The unified quality level ranges from [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
-- The unified effort level ranges from [0,10], where 0=fastest (but brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
+- The unified effort level ranges from [0,10], where 0=fastest (brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
 
 Not all codecs support direct quality control/RDO. These codes support RDO:
 
