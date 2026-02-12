@@ -273,7 +273,7 @@ Note Zstd is only available when writing .KTX2 target files, and is only applied
 
 These codecs do not support RDO (at least not via the C API), and the quality level will be ignored:
 
-- UASTC HDR 4x4, ASTC LDR 4x4-12x12 (this codec does support Windowed RDO, which can be directly controlled via the command line, or the C++/Javascript API's, but the gains are currently relatively minor).
+- UASTC HDR 4x4, ASTC LDR 4x4-12x12 (this codec does support Windowed RDO, which can be directly controlled via the command line, or the C++/Javascript API's, but the gains are currently relatively minor)
 
 For the HDR codecs, the input image(s) MUST be float RGBA HDR: use `bu_comp_params_set_image_float_rgba()` to provide the input image(s). Automatic SDR/LDR->HDR upconversion isn't supported yet via the pure C API.
 
