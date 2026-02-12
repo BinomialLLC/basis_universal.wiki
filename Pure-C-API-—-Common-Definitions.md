@@ -193,7 +193,45 @@ They occupy a 2-bit field at bit position 25. Only one may be set.
 
 ## Basis Texture Formats (`BTF_*`)
 
-These constants identify the container **file-level** texture encoding (or codec) used by the encoder
+```
+// basist::basis_tex_format: the supported .ktx2 and .basis codec types
+#define BTF_ETC1S 0
+#define BTF_UASTC_LDR_4X4 1
+#define BTF_UASTC_HDR_4X4 2
+#define BTF_ASTC_HDR_6X6 3
+#define BTF_UASTC_HDR_6X6 4
+#define BTF_XUASTC_LDR_4X4 5
+#define BTF_XUASTC_LDR_5X4 6
+#define BTF_XUASTC_LDR_5X5 7
+#define BTF_XUASTC_LDR_6X5 8
+#define BTF_XUASTC_LDR_6X6 9
+#define BTF_XUASTC_LDR_8X5 10
+#define BTF_XUASTC_LDR_8X6 11
+#define BTF_XUASTC_LDR_10X5 12
+#define BTF_XUASTC_LDR_10X6 13
+#define BTF_XUASTC_LDR_8X8 14
+#define BTF_XUASTC_LDR_10X8 15
+#define BTF_XUASTC_LDR_10X10 16
+#define BTF_XUASTC_LDR_12X10 17
+#define BTF_XUASTC_LDR_12X12 18
+#define BTF_ASTC_LDR_4X4 19
+#define BTF_ASTC_LDR_5X4 20
+#define BTF_ASTC_LDR_5X5 21
+#define BTF_ASTC_LDR_6X5 22
+#define BTF_ASTC_LDR_6X6 23
+#define BTF_ASTC_LDR_8X5 24
+#define BTF_ASTC_LDR_8X6 25
+#define BTF_ASTC_LDR_10X5 26
+#define BTF_ASTC_LDR_10X6 27
+#define BTF_ASTC_LDR_8X8 28
+#define BTF_ASTC_LDR_10X8 29
+#define BTF_ASTC_LDR_10X10 30
+#define BTF_ASTC_LDR_12X10 31
+#define BTF_ASTC_LDR_12X12 32
+#define BTF_TOTAL_FORMATS 33
+```
+
+These constants identify the container **file-level** texture codec used by the encoder
 and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 
 ### ETC1S, UASTC LDR/HDR, and ASTC HDR Formats
@@ -252,8 +290,49 @@ and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 
 ## Transcoder Texture Formats (`TF_*`)
 
-```c
-/* transcoder_texture_format — target GPU format for transcoding */
+```
+// basist::transcoder_texture_format: the supported transcode GPU texture formats
+#define TF_ETC1_RGB 0
+#define TF_ETC2_RGBA 1
+#define TF_BC1_RGB 2
+#define TF_BC3_RGBA 3
+#define TF_BC4_R 4
+#define TF_BC5_RG 5
+#define TF_BC7_RGBA 6
+#define TF_PVRTC1_4_RGB 8
+#define TF_PVRTC1_4_RGBA 9
+#define TF_ASTC_LDR_4X4_RGBA 10
+#define TF_ATC_RGB 11
+#define TF_ATC_RGBA 12
+#define TF_FXT1_RGB 17
+#define TF_PVRTC2_4_RGB 18
+#define TF_PVRTC2_4_RGBA 19
+#define TF_ETC2_EAC_R11 20
+#define TF_ETC2_EAC_RG11 21
+#define TF_BC6H 22
+#define TF_ASTC_HDR_4X4_RGBA 23
+#define TF_RGBA32 13
+#define TF_RGB565 14
+#define TF_BGR565 15
+#define TF_RGBA4444 16
+#define TF_RGB_HALF 24
+#define TF_RGBA_HALF 25
+#define TF_RGB_9E5 26
+#define TF_ASTC_HDR_6X6_RGBA 27
+#define TF_ASTC_LDR_5X4_RGBA 28
+#define TF_ASTC_LDR_5X5_RGBA 29
+#define TF_ASTC_LDR_6X5_RGBA 30
+#define TF_ASTC_LDR_6X6_RGBA 31
+#define TF_ASTC_LDR_8X5_RGBA 32
+#define TF_ASTC_LDR_8X6_RGBA 33
+#define TF_ASTC_LDR_10X5_RGBA 34
+#define TF_ASTC_LDR_10X6_RGBA 35
+#define TF_ASTC_LDR_8X8_RGBA 36
+#define TF_ASTC_LDR_10X8_RGBA 37
+#define TF_ASTC_LDR_10X10_RGBA 38
+#define TF_ASTC_LDR_12X10_RGBA 39
+#define TF_ASTC_LDR_12X12_RGBA 40
+#define TF_TOTAL_TEXTURE_FORMATS 41
 ```
 
 These constants identify the **GPU texture format** that the transcoder will
@@ -325,6 +404,20 @@ Pass one of these to `bt_ktx2_transcode_image_level()` as the
 ---
 
 ## Transcoder Decode Flags (`DECODE_FLAGS_*`)
+
+```
+// basist::basisu_decode_flags: Transcode decode flags (bt_ktx2_transcode_image_level decode_flags parameter, logically OR'd)
+#define DECODE_FLAGS_PVRTC_DECODE_TO_NEXT_POW2 2
+#define DECODE_FLAGS_TRANSCODE_ALPHA_DATA_TO_OPAQUE_FORMATS 4
+#define DECODE_FLAGS_BC1_FORBID_THREE_COLOR_BLOCKS 8
+#define DECODE_FLAGS_OUTPUT_HAS_ALPHA_INDICES 16
+#define DECODE_FLAGS_HIGH_QUALITY 32
+#define DECODE_FLAGS_NO_ETC1S_CHROMA_FILTERING 64
+#define DECODE_FLAGS_NO_DEBLOCK_FILTERING 128
+#define DECODE_FLAGS_STRONGER_DEBLOCK_FILTERING 256
+#define DECODE_FLAGS_FORCE_DEBLOCK_FILTERING 512
+#define DECODE_FLAGS_XUASTC_LDR_DISABLE_FAST_BC7_TRANSCODING 1024
+```
 
 These flags are combined (bitwise OR) and passed as the `decode_flags` parameter
 to `bt_ktx2_transcode_image_level()`.
