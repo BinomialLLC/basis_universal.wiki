@@ -267,15 +267,15 @@ The developer can use either the unified, codec-independent quality/effort level
 
 Codec unified effort/quality level support matrix:
 
-| Codec | Quality Control | Effort Control | Built-in Compression/RDO+Zstd Support |
-|-------|----------------|----------------|-------------|
-| ETC1S | ✅ Unified | ✅ Unified (Only) | Built-in: VQ+entropy coding, custom format |
-| UASTC LDR 4×4 | ✅ Unified | ✅ Unified | Via RDO lambda+Zstd |
-| UASTC HDR 4×4 | ❌ Ignored | ✅ Unified | No (non-RDO+Zstd) |
-| ASTC HDR 6×6 | ✅ Unified | ✅ Unified | Via RDO lambda+Zstd |
-| UASTC HDR 6×6i | ✅ Unified | ✅ Unified | Built-in: latent compression, custom format |
-| ASTC LDR 4×4-12×12 | ❌ Ignored | ✅ Unified | No (non-RDO+Zstd, Windowed RDO not yet exposed) |
-| XUASTC LDR 4×4-12×12 | ✅ Unified | ✅ Unified | Built-in: latent compression+DCT+entropy, custom format |
+| Codec | Quality Control | Effort Control | Standard ASTC in .KTX2 File | Built-in Compression/RDO+Zstd Support |
+|-------|----------------|----------------|-------------|-------------|
+| ETC1S | ✅ Unified | ✅ Unified (Only) | No | Built-in: VQ+entropy coding, custom format |
+| UASTC LDR 4×4 | ✅ Unified | ✅ Unified | No | Via RDO lambda+Zstd |
+| UASTC HDR 4×4 | ❌ Ignored | ✅ Unified | Yes | No (non-RDO+Zstd) |
+| ASTC HDR 6×6 | ✅ Unified | ✅ Unified | Yes | Via RDO lambda+Zstd |
+| UASTC HDR 6×6i | ✅ Unified | ✅ Unified | No | Built-in: latent compression, custom format |
+| ASTC LDR 4×4-12×12 | ❌ Ignored | ✅ Unified | Yes | No (non-RDO+Zstd, Windowed RDO not yet exposed) |
+| XUASTC LDR 4×4-12×12 | ✅ Unified | ✅ Unified | No | Built-in: latent compression+DCT+entropy, custom format |
 
 These codecs support direct quality control or RDO:
 
