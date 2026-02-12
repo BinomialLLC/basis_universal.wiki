@@ -9,6 +9,8 @@ XUASTC LDR, or ASTC LDR/HDR formats.
 All common constants, types, and flags referenced below are defined in
 [Pure C API - Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) page (or see [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)).
 
+These API's are essentially C-style wrappers to the C++ API's [`basis_compress2()` compression helper functions](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), defined in `encoder/basisu_comp.h`. Also see the remarks before this function.
+
 *Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's.*
 
 ---
