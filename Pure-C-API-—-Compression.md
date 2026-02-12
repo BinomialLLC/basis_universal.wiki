@@ -371,7 +371,7 @@ This method does enable direct control over RDO lambda for the HDR codecs, which
 
 - ETC1S
 
-Only the quality level is controllable, not the effort level. 
+Only the quality level is controllable (via this API using non-unified effort levels), not the effort level. 
 
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_THREADED;
