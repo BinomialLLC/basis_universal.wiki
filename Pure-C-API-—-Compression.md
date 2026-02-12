@@ -265,14 +265,14 @@ The developer can use either the unified, codec-independent quality/effort level
 - The unified quality level ranges between [1,100], where 1=lowest quality/smallest files, 100=highest quality/largest files.
 - The unified effort level ranges between [0,10], where 0=fastest (brittle, lowest quality ceiling), 9=highest practical (quality ceiling goes up), 10=very slow (highest quality ceiling).
 
-| Codec | Quality Control | Effort Control | Compression/RDO+Zstd Support |
+| Codec | Quality Control | Effort Control | Built-in Compression/RDO+Zstd Support |
 |-------|----------------|----------------|-------------|
 | ETC1S | ✅ Unified | ⚠️ Limited | Built-in, VQ codebooks+entropy coding |
 | UASTC LDR 4×4 | ✅ Unified | ✅ Unified | Via RDO lambda+Zstd |
-| UASTC HDR 4×4 | ❌ Ignored | ✅ Unified | No |
+| UASTC HDR 4×4 | ❌ Ignored | ✅ Unified | No (non-RDO+Zstd) |
 | ASTC HDR 6×6 | ✅ Unified | ✅ Unified | Via RDO lambda+Zstd |
 | UASTC HDR 6×6i | ✅ Unified | ✅ Unified | Built-in, RDO+endpoint/cfg reuse |
-| ASTC LDR 4×4-12×12 | ❌ Ignored | ✅ Unified | No (not exposed in C API) |
+| ASTC LDR 4×4-12×12 | ❌ Ignored | ✅ Unified | No (non-RDO+Zstd, Windowed RDO not yet exposed via C API) |
 | XUASTC LDR 4×4-12×12 | ✅ Unified | ✅ Unified | Built-in, DCT+entropy |
 
 These codecs support direct quality control or RDO:
