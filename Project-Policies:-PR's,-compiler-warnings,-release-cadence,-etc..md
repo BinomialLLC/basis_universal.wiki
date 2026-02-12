@@ -41,7 +41,7 @@ From the README: We use C++17 for compiling the software. Anything later is too 
 
 ## CMakeLists.txt
 
-**This file is intended to build our command line tool (either native or WASM WASI), WASI modules, and Python modules.** It may or may not work out of the box for custom build scenarios that don't involve building our command line tool and examples. The library is simple enough that if this CMakeLists.txt file doesn't work in your builds, it should be easy to modify it or make your own that fits your specific needs.
+**This file is intended to build our command line tool (either native or WASM WASI), WASI modules, and Python modules.** It may or may not work out of the box for custom build scenarios that don't involve building our command line tool and examples. The library is simple enough that if this CMakeLists.txt file doesn't work in your builds, it should be easy to fork and customize it, or make your own that fits your specific needs.
 
 The encoder consists of the source files in the "encoder" directory. The transcoder consists of a single .cpp file in the "transcoder" directory. The transcoder only depends on Zstd, while the encoder depends on the transcoder and Zstd. All other dependencies are already in the repo.
 
