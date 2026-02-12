@@ -254,6 +254,94 @@ After a successful return, retrieve the output file data using
 
 See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
 
+--- 
+
+## Example Parameters
+
+*Under Construction*
+
+Using the unified quality/effort options:
+
+- ETC1S
+
+```
+bu_compress_texture(params_ofs, 
+    BTF_ETC1S, // codec selection
+    75, 2,  // quality 75, effort 2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, sRGB, KTX2
+    0.0f);
+```
+
+- UASTC LDR 4x4
+
+```
+bu_compress_texture(params_ofs, 
+    BTF_UASTC_LDR_4X4, // codec selection
+    75, 2,  // quality 75, effort 2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, sRGB, KTX2
+    0.0f);
+```
+
+- UASTC HDR 4x4
+
+```
+bu_compress_texture(params_ofs, 
+    BTF_UASTC_HDR_4X4, // codec selection
+    100, 2,  // quality 100, effort 2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    0.0f);
+```
+
+- ASTC HDR 6x6
+
+```
+bu_compress_texture(params_ofs, 
+    BTF_ASTC_HDR_6X6, // codec selection
+    100, 2,  // quality 100, effort 2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    0.0f);
+```
+
+- UASTC HDR 6x6i (intermediate)
+
+```
+bu_compress_texture(params_ofs, 
+    BTF_UASTC_HDR_6X6, // codec selection
+    95, 2,  // quality 95, effort 2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    0.0f);
+```
+
+- ASTC LDR 4x4-12x12
+
+```
+bu_compress_texture(params_ofs, 
+    BTF_ASTC_LDR_4X4, // codec selection
+    75, 3,  // quality 75, effort 3
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    0.0f);
+```
+
+- XUASTC LDR 4x4-12x12
+
+```
+bu_compress_texture(params_ofs, 
+    BTF_XUASTC_LDR_4X4, // codec selection
+    75, 3,  // quality 75, effort 3
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT, // flags: threaded, KTX2
+    0.0f);
+```
+
+Using the older/original non-unified (i.e. codec-specific) options, for lower level control:
+
+- ETC1S
+- UASTC LDR 4x4
+- UASTC HDR 4x4
+- ASTC HDR 6x6
+- UASTC HDR 6x6i
+- ASTC LDR 4x4-12x12
+- XUASTC LDR 4x4-12x12
+
 ---
 
 ## See Also
