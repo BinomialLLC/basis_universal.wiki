@@ -42,7 +42,7 @@ Here are the [Release Notes](Release-Notes).
 - [Transcoder Debugging](Transcoder-Debugging)
 
 ## Encoder and Transcoding Pure C API Documentation
-The library and transcoder module is written in C++, but we do support a plain C-API that exposes all key functionality. This is the API we use for native Python and in our WASI WASM modules, but it's also callable from any language that supports plain C API's. Also see the [pure C API example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
+The library and transcoder module is written in C++, but we do support a plain C-API that exposes all key functionality. The C API is FFI-friendly and also designed for use in WASM WASI module. This is the API we use for native Python and in our WASI WASM modules, but it's also callable from any language that supports plain C API's. Also see the [pure C API example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
 
 - [C API: Common Definitions](Pure-C-API-%E2%80%94-Common-Definitions)
 - [C API: Compression](Pure-C-API-%E2%80%94-Compression)
