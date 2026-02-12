@@ -48,6 +48,14 @@ The library and transcoder module is written in C++, but we do support a plain C
 - [C API: Compression](Pure-C-API-%E2%80%94-Compression)
 - [C API: Transcoding](Pure-C-API-%E2%80%94-Transcoding)
 
+## Examples
+
+- [Python+OpenGL Pixel Shader Deblocking Sample](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) - It's trivial to filter block artifacts from large block size ASTC textures using a simple pixel shader to sample the texture.
+- [Pure C API example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
+- [WebGL examples](https://github.com/BinomialLLC/basis_universal/tree/master/webgl) - Also see our [Javascript emscripten API wrappers](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/transcoder/basis_wrappers.cpp)
+- [C++ Transcoding Example](https://github.com/BinomialLLC/basis_universal/tree/master/example_transcoding)
+- [C++ Compression/Transcoding Example](https://github.com/BinomialLLC/basis_universal/tree/master/example)
+
 ## File Format Related References
 - [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details) - Documents how we utilize the KTX2 file format (header ID's, DFD info, key-value fields etc.)
 - [.basis File Format Overview](.basis-file-format-overview)
