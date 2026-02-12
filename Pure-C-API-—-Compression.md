@@ -260,7 +260,7 @@ See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/mast
 
 *Under Construction*
 
-Using the unified quality/effort options:
+### Using the unified quality/effort options (preferred, recommended):
 
 - ETC1S
 
@@ -332,7 +332,7 @@ bu_compress_texture(params_ofs,
     0.0f);
 ```
 
-Using the older/original non-unified (i.e. codec-specific) options, for lower level control:
+### Using the older/original non-unified (i.e. codec-specific) options, for lower level control:
 
 - ETC1S
 
