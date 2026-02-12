@@ -365,7 +365,7 @@ bu_compress_texture(params_ofs,
 
 ### Using the older/original non-unified (i.e. codec-specific) options, for lower level control:
 
-**Beware: This older method for controlling codec quality and effort has way sharper edges, i.e. it's easy to set the wrong parameters because the quality and effort level are highly codec-specific.** We highly recommend enabling debug output (call `bu_enable_debug_printf()` and enable the `BU_COMP_FLAGS_DEBUG_OUTPUT`flag) to double check you've set the parameters as you expect. 
+**Beware: This older method for controlling codec quality and effort has way sharper edges, i.e. it's easy to set the wrong parameters because the quality and effort level are highly codec-specific.** We recommend enabling codec debug output (call `bu_enable_debug_printf()` and enable the `BU_COMP_FLAGS_DEBUG_OUTPUT`flag) to double check you've set the parameters as you expect. 
 
 This method does enable direct control over RDO lambda for the HDR codecs, which can be quite useful. It's challenging for us to map a unified [1,100] quality range to a useable lambda setting that works well across a diverse range of HDR imagery.
 
