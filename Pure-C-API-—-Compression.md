@@ -236,7 +236,7 @@ Compresses the source image(s) previously set on the parameter block.
 | `desired_basis_tex_format`            | `uint32_t` | Target file format — one of the `BTF_*` constants (e.g. `BTF_ETC1S`, `BTF_UASTC_LDR_4X4`).           |
 | `quality_level`                       | `int`      | Unified Quality level, `BU_QUALITY_MIN` (0) to `BU_QUALITY_MAX` (100). Use -1 to use older non-unified/direct codec-specific quality level or lambda (low 8-bits of `flags_and_quality`, or via `low_level_uastc_rdo_or_dct_quality`). |
 | `effort_level`                        | `int`      | Unified Encoder effort, `BU_EFFORT_MIN` (0) to `BU_EFFORT_MAX` (10). See `BU_EFFORT_*` presets. Use -1 to use older non-unified/direct codec-specific effort level (low 8-bits of `flags_and_quality` for some codecs).              |
-| `flags_and_quality`                   | `uint64_t` | Bitwise OR of `BU_COMP_FLAGS_*` constants. Controls output format, mipmaps, color space, etc.         |
+| `flags_and_quality`                   | `uint64_t` | Bitwise OR of `BU_COMP_FLAGS_*` constants. Controls output format, mipmaps, color space, etc. Low 8-bits are either the older non-unified quality level, or for some codecs the non-unified effort level. |
 | `low_level_uastc_rdo_or_dct_quality`  | `float`    | Low-level (non-unified) quality or lambda parameter for UASTC RDO encoding. Typically `0.0` for defaults. Must be 0.0 if using unified (not -1) quality level. |
 
 **Returns:** Non-zero on success, `0` on failure.
