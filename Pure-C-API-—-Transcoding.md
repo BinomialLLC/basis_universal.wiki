@@ -3,7 +3,7 @@ This documentation is up to date as of Basis Universal v2.0.
 See **Header:** [`basisu_wasm_transcoder_api.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h)
 
 This header provides the C-style transcoder API for Basis Universal. It supports
-opening `.ktx2` or `.basis` files, querying their properties, and transcoding
+opening `.ktx2` files, querying their properties, and transcoding
 image levels to a wide range of GPU texture formats (BC1–BC7, ETC1/2, ASTC, PVRTC, etc.)
 and uncompressed pixel formats (RGBA32, half-float, RGB 9E5, etc.).
 
@@ -256,8 +256,12 @@ Computes the output buffer size in bytes needed to transcode an image of the giv
 | Parameter                       | Type       | Description                                    |
 |---------------------------------|------------|------------------------------------------------|
 | `transcoder_texture_format_u32` | `uint32_t` | Target GPU format — a `TF_*` constant.         |
-| `orig_width`                    | `uint32_t` | Image width in pixels.                         |
-| `orig_height`                   | `uint32_t` | Image height in pixels.                        |
+| `orig_width`                    | `uint32_t` | Actual ("original", unpadded) image width in pixels.     |
+| `orig_height`                   | `uint32_t` | Actual ("original", unpadded) image height in pixels.    |
+
+The `orig_width` and `orig_height` parameters are the actual, unpadded image dimensions, which don't need to be aligned or padded to the block dimensions. This is a wrapper on top of the transcoder's `basis_compute_transcoded_image_size_in_bytes()` function, which works with plain raster images or GPU block formats.
+
+Note PVRTC1 textures have odd minimum size conventions concerning the smallest mipmap levels, which this function factors in.
 
 **Returns:** Required output buffer size in bytes.
 
@@ -273,7 +277,7 @@ Computes the output buffer size in bytes needed to transcode an image of the giv
 uint64_t bt_ktx2_open(uint64_t data_mem_ofs, uint32_t data_len);
 ```
 
-Opens and validates a `.ktx2` (or `.basis`) file from memory. The file data must remain valid (allocated via `bt_alloc`) for the lifetime of the returned handle.
+Opens and validates a `.ktx2` file from memory. The file data must remain valid (allocated via `bt_alloc`) for the lifetime of the returned handle.
 
 | Parameter      | Type       | Description                                                      |
 |----------------|------------|------------------------------------------------------------------|
@@ -304,7 +308,7 @@ Closes a KTX2 file handle and frees associated internal resources. Does **not** 
 uint32_t bt_ktx2_get_width(uint64_t handle);
 ```
 
-**Returns:** Base mip level width in pixels.
+**Returns:** Base mip level actual width in pixels. Note: May not be divisible by the codec's block width in pixels.
 
 #### `bt_ktx2_get_height()`
 
@@ -312,7 +316,7 @@ uint32_t bt_ktx2_get_width(uint64_t handle);
 uint32_t bt_ktx2_get_height(uint64_t handle);
 ```
 
-**Returns:** Base mip level height in pixels.
+**Returns:** Base mip level height in pixels. Note: May not be divisible by the codec's block height in pixels.
 
 #### `bt_ktx2_get_levels()`
 
@@ -336,7 +340,7 @@ uint32_t bt_ktx2_get_faces(uint64_t handle);
 uint32_t bt_ktx2_get_layers(uint64_t handle);
 ```
 
-**Returns:** Number of array layers (0 or 1 for non-array textures).
+**Returns:** Number of array layers (0 for non-array textures).
 
 #### `bt_ktx2_get_basis_tex_format()`
 
@@ -368,7 +372,7 @@ uint32_t bt_ktx2_get_block_height(uint64_t handle);
 wasm_bool_t bt_ktx2_has_alpha(uint64_t handle);
 ```
 
-**Returns:** Non-zero if the texture contains alpha channel data.
+**Returns:** Non-zero if the texture contains alpha channel data, according to the KTX2 header's DFD.
 
 #### `bt_ktx2_is_video()`
 
@@ -376,7 +380,7 @@ wasm_bool_t bt_ktx2_has_alpha(uint64_t handle);
 wasm_bool_t bt_ktx2_is_video(uint64_t handle);
 ```
 
-**Returns:** Non-zero if the file contains video frame data (ETC1S only).
+**Returns:** Non-zero if the file contains texture video frame data (ETC1S only).
 
 ---
 
@@ -498,7 +502,7 @@ uint32_t bt_ktx2_get_dfd_flags(uint64_t handle);
 uint32_t bt_ktx2_get_dfd_total_samples(uint64_t handle);
 ```
 
-**Returns:** The total number of DFD sample entries (typically matching the number of channels).
+**Returns:** The total number of DFD sample entries.
 
 #### `bt_ktx2_get_dfd_channel_id0()`
 
@@ -514,7 +518,7 @@ uint32_t bt_ktx2_get_dfd_channel_id0(uint64_t handle);
 uint32_t bt_ktx2_get_dfd_channel_id1(uint64_t handle);
 ```
 
-**Returns:** The channel ID of the second DFD sample (if present).
+**Returns:** The channel ID of the second DFD sample.
 
 ---
 
@@ -526,7 +530,7 @@ uint32_t bt_ktx2_get_dfd_channel_id1(uint64_t handle);
 float bt_ktx2_get_ldr_hdr_upconversion_nit_multiplier(uint64_t handle);
 ```
 
-**Returns:** The nit multiplier used when upconverting LDR content to HDR output. Returns `0.0` if not applicable.
+**Returns:** The nit multiplier used when upconverting LDR content to HDR output. Returns `0.0` if not applicable. For upconverted SDR/LDR content using library defaults compressed to HDR, this will typically be 100.0.
 
 ---
 
@@ -604,7 +608,7 @@ uint32_t bt_ktx2_get_level_total_blocks(uint64_t handle, uint32_t level_index, u
 wasm_bool_t bt_ktx2_get_level_alpha_flag(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
 ```
 
-**Returns:** Non-zero if this level contains non-trivial alpha data.
+**Returns:** Non-zero if this level contains alpha data.
 
 #### `bt_ktx2_get_level_iframe_flag()`
 
@@ -684,8 +688,8 @@ Transcodes a single image level from a KTX2 file to the specified GPU texture fo
 | `decode_flags`                               | `uint32_t` | Bitwise OR of `DECODE_FLAGS_*` constants, or `0` for defaults.                                                           |
 | `output_row_pitch_in_blocks_or_pixels`       | `uint32_t` | Output row pitch in blocks or pixels. Pass `0` to use the default (tightly packed rows).                                 |
 | `output_rows_in_pixels`                      | `uint32_t` | Number of output rows in pixels. Pass `0` to use the default (full image height).                                        |
-| `channel0`                                   | `int`      | First channel remap index. Pass `-1` for default behavior.                                                               |
-| `channel1`                                   | `int`      | Second channel remap index. Pass `-1` for default behavior.                                                              |
+| `channel0`                                   | `int`      | First channel remap index for some texture targets. Pass `-1` for default behavior.                                                               |
+| `channel1`                                   | `int`      | Second channel remap index for some texture targets. Pass `-1` for default behavior.                                                              |
 | `state_handle`                               | `uint64_t` | Thread-local state from `bt_ktx2_create_transcode_state()`, or `0` to use the default internal state (single-threaded).  |
 
 **Returns:** Non-zero on success, `0` on failure.
