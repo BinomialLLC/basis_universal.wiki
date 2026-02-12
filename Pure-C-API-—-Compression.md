@@ -363,7 +363,7 @@ No support for quality levels/RDO via the C API.
 bu_compress_texture(params_ofs, 
     BTF_ASTC_LDR_4X4, // codec selection
     100, 3,  // quality 100 (ignored), effort 3
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2, sRGB
     0.0f);
 ```
 
@@ -375,7 +375,7 @@ Internally the same codec is used for ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x1
 bu_compress_texture(params_ofs, 
     BTF_XUASTC_LDR_4X4, // codec selection
     75, 3,  // quality 75 (100=no DCT), effort 3
-    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2
+    BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD, // flags: threaded, KTX2, sRGB
     0.0f);
 ```
 
