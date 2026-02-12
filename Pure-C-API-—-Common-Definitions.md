@@ -1,5 +1,3 @@
-# Basis Universal C API — Common Definitions
-
 **Header:** [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)
 
 This header provides shared type definitions, macros, and constants used by both the
