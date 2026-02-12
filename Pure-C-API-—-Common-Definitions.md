@@ -68,8 +68,8 @@ Higher effort means longer encode times but potentially better quality at a give
 
 | Preset            | Value | Use Case                             |
 |-------------------|-------|--------------------------------------|
-| `SUPER_FAST`      | 0     | Real-time or bulk batch encoding     |
-| `FAST` / `DEFAULT`| 2     | Good balance for interactive tools   |
+| `SUPER_FAST`      | 0     | Fastest, but lowest quality          |
+| `FAST` / `DEFAULT`| 2     | Good balance for small/medium block sizes |
 | `NORMAL`          | 5     | Offline encoding, moderate quality   |
 | `SLOW`            | 8     | High-quality offline encoding        |
 | `VERY_SLOW`       | 10    | Maximum quality, longest encode time |
