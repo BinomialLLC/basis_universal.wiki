@@ -106,12 +106,12 @@ and other encoder behaviors.
 | Flag                      | Description                                                                 |
 |---------------------------|-----------------------------------------------------------------------------|
 | `NONE`                    | No flags set. Produces a `.basis` or `.ktx2` file with default settings.    |
-| `USE_OPENCL`              | Enable OpenCL GPU acceleration (if available in the build, currently ETC1S only).                 |
-| `THREADED`                | Enable multithreaded encoding.                                              |
+| `USE_OPENCL`              | Enable OpenCL GPU acceleration (if available in the build, currently ETC1S only).|
+| `THREADED`                | Enable multithreaded encoding (highly recommended).                         |
 | `DEBUG_OUTPUT`            | Emit detailed debug information to stdout during compression.               |
 | `KTX2_OUTPUT`             | Output a `.ktx2` file instead of a `.basis` file.                           |
-| `KTX2_UASTC_ZSTD`         | Enable Zstandard supercompression to data in KTX2 output.               |
-| `SRGB`                    | Treat input images as sRGB. Affects mipmap generation, quality metrics, ASTC decode profile.  |
+| `KTX2_UASTC_ZSTD`         | Enable Zstandard supercompression to data in KTX2 output.                   |
+| `SRGB`                    | Treat input images as sRGB. Affects mipmap generation, quality metrics, ASTC decode profile.|
 | `GEN_MIPS_CLAMP`          | Auto-generate mipmaps with clamped (edge) addressing.                       |
 | `GEN_MIPS_WRAP`           | Auto-generate mipmaps with wrapped (tiled) addressing.                      |
 | `Y_FLIP`                  | Flip images vertically before encoding (useful for OpenGL conventions).     |
