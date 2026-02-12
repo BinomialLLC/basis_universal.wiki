@@ -45,9 +45,7 @@ Initializes the Basis Universal encoder. **Must be called once before any other 
 
 ## Memory Management
 
-The encoder operates on linear memory. All image data and compression parameter
-structures live in this address space. Use `bu_alloc` and `bu_free` to manage
-buffers that you pass to the API.
+Use `bu_alloc` and `bu_free` to manage heap allocated buffers that you pass to the API. In WASI modules, the returned `uint64_t`'s are casted pointers into the module's internal address space.
 
 ### `bu_alloc`
 
@@ -55,13 +53,13 @@ buffers that you pass to the API.
 uint64_t bu_alloc(uint64_t size);
 ```
 
-Allocates a block of memory.
+Allocates a block of memory (alias to the module's `malloc()` function).
 
 | Parameter | Type       | Description                          |
 |-----------|------------|--------------------------------------|
 | `size`    | `uint64_t` | Number of bytes to allocate.         |
 
-**Returns:** Offset (address) of the allocated block, or `0` on failure.
+**Returns:** Module offset (address) of the allocated block, or `0` on failure.
 
 ### `bu_free`
 
@@ -69,7 +67,7 @@ Allocates a block of memory.
 void bu_free(uint64_t ofs);
 ```
 
-Frees a block of memory previously allocated by `bu_alloc`.
+Frees a block of memory previously allocated by `bu_alloc`. Alias to the module's `free()` function.
 
 | Parameter | Type       | Description                                  |
 |-----------|------------|----------------------------------------------|
@@ -236,10 +234,10 @@ Compresses the source image(s) previously set on the parameter block.
 |---------------------------------------|------------|-------------------------------------------------------------------------------------------------------|
 | `params_ofs`                          | `uint64_t` | Offset of the parameter block (with source images already set).                                       |
 | `desired_basis_tex_format`            | `uint32_t` | Target file format — one of the `BTF_*` constants (e.g. `BTF_ETC1S`, `BTF_UASTC_LDR_4X4`).           |
-| `quality_level`                       | `int`      | Quality level, `BU_QUALITY_MIN` (0) to `BU_QUALITY_MAX` (100).                                       |
-| `effort_level`                        | `int`      | Encoder effort, `BU_EFFORT_MIN` (0) to `BU_EFFORT_MAX` (10). See `BU_EFFORT_*` presets.              |
+| `quality_level`                       | `int`      | Unified Quality level, `BU_QUALITY_MIN` (0) to `BU_QUALITY_MAX` (100). Use -1 to use older non-unified/direct codec-specific quality level or lambda (low 8-bits of `flags_and_quality`, or via `low_level_uastc_rdo_or_dct_quality`). |
+| `effort_level`                        | `int`      | Unified Encoder effort, `BU_EFFORT_MIN` (0) to `BU_EFFORT_MAX` (10). See `BU_EFFORT_*` presets. Use -1 to use older non-unified/direct codec-specific effort level (low 8-bits of `flags_and_quality` for some codecs).              |
 | `flags_and_quality`                   | `uint64_t` | Bitwise OR of `BU_COMP_FLAGS_*` constants. Controls output format, mipmaps, color space, etc.         |
-| `low_level_uastc_rdo_or_dct_quality`  | `float`    | Low-level quality parameter for UASTC RDO or DCT-based encoding. Typically `0.0` for defaults.        |
+| `low_level_uastc_rdo_or_dct_quality`  | `float`    | Low-level (non-unified) quality or lambda parameter for UASTC RDO encoding. Typically `0.0` for defaults. Must be 0.0 if using unified (not -1) quality level. |
 
 **Returns:** Non-zero on success, `0` on failure.
 
@@ -250,50 +248,11 @@ After a successful return, retrieve the compressed data using
 
 ## Typical Usage
 
-```c
-#include "basisu_wasm_api.h"
-
-/* 1. Initialize */
-bu_init();
-
-/* 2. Allocate source image buffer and fill with RGBA32 pixel data */
-uint32_t w = 512, h = 512;
-uint64_t img_size = (uint64_t)w * h * 4;
-uint64_t img_ofs = bu_alloc(img_size);
-/* ... copy RGBA pixel data into memory at img_ofs ... */
-
-/* 3. Create and configure compression parameters */
-uint64_t params = bu_new_comp_params();
-bu_comp_params_set_image_rgba32(params, 0, img_ofs, w, h, w * 4);
-
-/* 4. Compress to UASTC LDR 4×4 as KTX2 with sRGB and auto-mipmaps */
-uint64_t flags = BU_COMP_FLAGS_KTX2_OUTPUT
-               | BU_COMP_FLAGS_SRGB
-               | BU_COMP_FLAGS_GEN_MIPS_CLAMP
-               | BU_COMP_FLAGS_THREADED;
-
-wasm_bool_t ok = bu_compress_texture(
-    params,
-    BTF_UASTC_LDR_4X4,     /* desired_basis_tex_format */
-    80,                     /* quality_level */
-    BU_EFFORT_DEFAULT,      /* effort_level */
-    flags,                  /* flags_and_quality */
-    0.0f);                  /* low_level_uastc_rdo_or_dct_quality (default) */
-
-if (ok) {
-    uint64_t data_ofs  = bu_comp_params_get_comp_data_ofs(params);
-    uint64_t data_size = bu_comp_params_get_comp_data_size(params);
-    /* ... read compressed .ktx2 data from data_ofs, data_size bytes ... */
-}
-
-/* 5. Clean up */
-bu_delete_comp_params(params);
-bu_free(img_ofs);
-```
+See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
 
 ---
 
 ## See Also
 
-- [`basisu_wasm_api_common.h`](basisu_wasm_api_common.md) — Shared types, constants, and flags
+- [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) — Common definitions
 - [`basisu_wasm_transcoder_api.h`](basisu_wasm_transcoder_api.md) — Transcoder API
