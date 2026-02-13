@@ -280,14 +280,18 @@ uint64_t img_ofs = bu_alloc(width * height * 4);
 
 memcpy((void*)img_ofs, source_image_pixels, width * height * 4);
 
+// Compressor copies data internally
 bu_comp_params_set_image_rgba32(params, 0, img_ofs, width, height, width * 4);
 
-bu_free(img_ofs); // Compressor copies data internally
+// Free allocation
+bu_free(img_ofs); 
+img_ofs = 0;
 
 // Compress to XUASTC LDR 6x6 with quality 75, effort 3
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_DEBUG_OUTPUT;
 if (!bu_compress_texture(params, BTF_XUASTC_LDR_6X6, 75, 3, flags, 0.0f)) 
 {
+    // Cleanup
     bu_delete_comp_params(params);
 
     // Handle error
@@ -295,7 +299,16 @@ if (!bu_compress_texture(params, BTF_XUASTC_LDR_6X6, 75, 3, flags, 0.0f))
 
 // Retrieve compressed output
 uint64_t size = bu_comp_params_get_comp_data_size(params);
+if (!size)
+{
+    // Handle error   
+}
+
 void* data = (void*)bu_comp_params_get_comp_data_ofs(params);
+if (!data)
+{
+    // Handle error   
+}
 
 // ... write file data to file or use as needed ...
 
