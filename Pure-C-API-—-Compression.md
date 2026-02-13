@@ -4,6 +4,7 @@
 - [Initialization](#initialization)
 - [Memory Management](#memory-management)
 - [Compression Parameters](#compression-parameters)
+- [Retrieving Compressed Output](#retrieving-compressed-output)
 
 ## Intro
 
