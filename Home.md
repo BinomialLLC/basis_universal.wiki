@@ -9,9 +9,7 @@ Here are the [Release Notes](Release-Notes).
 - [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE) - Our NOTICE file, provided in accordance with the Apache License, Version 2.0 (§4(d))
 - Other [Legal/IP/License Information](Legal-IP-License-Information) - GPU Texture Formats, Zstd, etc.
 
-## Conceptual Architecture
-
-*GPU textures are infrastructure.*
+## Conceptual Architecture: GPU Textures are Infrastructure
 
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
 - [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution based on shader compilation principles
