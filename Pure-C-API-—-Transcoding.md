@@ -38,11 +38,15 @@ Note the transcoder itself doesn't do any sort of multithreaded synchronization 
 
 The [ASTC and XUASTC Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide) contains more information about transcoding ASTC/XUASTC LDR format files. 
 
+*Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's, and for native Python support.*
+
+---
+
+## ASTC Block Size Matching
+
 ASTC LDR and XUASTC LDR, of any ASTC block size, can be transcoded to most other supported LDR texture formats, even if the target block size is different. For BC7 it can do this directly via ASTC latent to BC7 latent conversion for several common ASTC block sizes (4x4, 6x6, 8x6), otherwise it'll unpack the ASTC/XUASTC blocks to texels on the fly and use analytical block encoders to pack to the output format. **Importantly, when you're transcoding to an ASTC LDR format, the target ASTC block size must match the input file's block size (i.e. when the transcoder is outputting specifically ASTC LDR, it cannot change the input block size).** See the `bt_basis_get_transcoder_texture_format_from_basis_tex_format()` helper function below which makes it easier to match source and target ASTC block sizes.
 
 This transcoding "ASTC to ASTC" block size constraint applies to HDR formats, too. When transcoding to an ASTC target format, the output block size must match the input block size: ASTC HDR 6x6 or UASTC HDR 6x6i must be transcoded to ASTC HDR 6x6. When transcoding HDR content to non-ASTC formats, the block size can change (i.e. ASTC HDR 6x6 content can be transcoded to BC6H, which is 4x4). (This constraint is in place because most of our latent formats are ASTC-based internally, and we don't support real-time encoding to any ASTC formats yet.)
-
-*Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's, and for native Python support.*
 
 ---
 
