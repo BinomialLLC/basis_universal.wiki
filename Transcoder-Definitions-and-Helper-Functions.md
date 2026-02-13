@@ -140,7 +140,7 @@ bool basis_tex_format_is_ldr(basis_tex_format fmt);
 
 ### enum class `transcoder_texture_format`
 
-This enum defines all the target texture or pixel formats supported by the transcoder. 
+This enum defines all the target texture or pixel formats supported by the transcoder. These values directly correspond to the `TF_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
 
 Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
 
