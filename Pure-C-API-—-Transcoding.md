@@ -45,6 +45,8 @@ The [ASTC and XUASTC Usage Guide](https://github.com/BinomialLLC/basis_universal
 
 ## ASTC Block Size Format Matching
 
+When compressing, your choice of block size is "baked in" for ASTC-to-ASTC LDR/HDR transcoding:
+
 ### LDR
 ASTC LDR and XUASTC LDR, of any ASTC block size, can be transcoded to most other supported LDR texture formats, even if the target block size is different. For BC7 it can do this directly via ASTC latent to BC7 latent conversion for several common ASTC block sizes (4x4, 6x6, 8x6), otherwise it'll unpack the ASTC/XUASTC blocks to texels on the fly and use analytical block encoders to pack to the output format. **Importantly, when you're transcoding to an ASTC LDR format, the target ASTC block size must match the input file's block size (i.e. when the transcoder is outputting specifically ASTC LDR, it cannot change the input block size).** 
 
