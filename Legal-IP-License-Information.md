@@ -22,4 +22,4 @@ Basis Universal's KTX2 transcoder and encoder utilize [Zstandard](https://github
 
 See the [DDS Programming Guide](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dx-graphics-dds-pguide) and the [KTX File Format](https://www.khronos.org/ktx/).
 
-Khronos® and Vulkan® are registered trademarks, and KTX™️ and WebGL™️ are trademarks of The Khronos Group Inc. ASTC is a trademark of ARM Holdings PLC. All other product names, trademarks, and/or company names are used solely for identification and belong to their respective owners.
+Khronos® and Vulkan® are registered trademarks, and KTX™ and WebGL™ are trademarks of The Khronos Group Inc. ASTC is a trademark of ARM Holdings PLC. All other product names, trademarks, and/or company names are used solely for identification and belong to their respective owners.
