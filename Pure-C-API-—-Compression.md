@@ -266,6 +266,8 @@ Compresses the source image(s) previously set on the parameter block.
 After a successful return, retrieve the output file data using
 `bu_comp_params_get_comp_data_ofs()` and `bu_comp_params_get_comp_data_size()`.
 
+This function is thread-safe, i.e. you can compress multiple textures in parallel on different threads. 
+
 ---
 
 ## Typical Usage
