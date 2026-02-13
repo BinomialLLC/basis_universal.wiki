@@ -699,7 +699,7 @@ wasm_bool_t bt_ktx2_transcode_image_level(
 Transcodes a single image level from a KTX2 file to the specified GPU texture format.
 
 | Parameter                                    | Type       | Description                                                                                                              |
-|----------------------------------------------|------------|--------------------------------------------------------------------------------------------------------------------------|
+|----------------------------------------------|------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | `ktx2_handle`                                | `uint64_t` | Handle returned by `bt_ktx2_open()`.                                                                                    |
 | `level_index`                                | `uint32_t` | Mipmap level index (0 = base level).                                                                                     |
 | `layer_index`                                | `uint32_t` | Array layer index (0 for non-array textures).                                                                            |
