@@ -7,6 +7,7 @@
 - [Retrieving Compressed Output](#retrieving-compressed-output)
 - [Setting Source Images](#setting-source-images)
 - [Compression](#compression)
+- [Typical Usage](#typical-usage)
 
 ## Intro
 
