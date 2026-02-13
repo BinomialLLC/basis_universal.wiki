@@ -10,6 +10,9 @@ Here are the [Release Notes](Release-Notes).
 - Other [Legal/IP/License Information](Legal-IP-License-Information) - GPU Texture Formats, Zstd, etc.
 
 ## Conceptual Architecture
+
+*GPU textures are infrastructure.*
+
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
 - [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution based on shader compilation principles
 - [Basis Universal: Textures as Universal Latents](https://github.com/BinomialLLC/basis_universal/wiki/Basis-Universal:-Textures-as-Universal-Latents)
