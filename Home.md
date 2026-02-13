@@ -63,6 +63,7 @@ The higher level Python API's are not stable yet (we are new to Python), but the
 - [WebGL examples](https://github.com/BinomialLLC/basis_universal/tree/master/webgl) - Also see our [Javascript emscripten API wrappers](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/transcoder/basis_wrappers.cpp)
 - [C++ Transcoding Example](https://github.com/BinomialLLC/basis_universal/tree/master/example_transcoding)
 - [C++ Compression/Transcoding Example](https://github.com/BinomialLLC/basis_universal/tree/master/example)
+- [Python Examples](https://github.com/BinomialLLC/basis_universal/tree/master/python)
 
 ## File Format Related References
 - [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details) - Documents how we utilize the KTX2 file format (header ID's, DFD info, key-value fields etc.)
