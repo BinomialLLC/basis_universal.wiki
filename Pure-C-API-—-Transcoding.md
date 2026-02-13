@@ -39,6 +39,8 @@ Note the transcoder itself doesn't do any sort of multithreaded synchronization 
 
 The [ASTC and XUASTC Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide) contains more information about transcoding ASTC/XUASTC LDR format files. 
 
+Native code specific performance note: The API and examples below are for either WASM or native builds. In WASM builds, the transcoder has its own linear WASM address space. In native builds, the `uint64_t` offsets (allocated by `bt_alloc()`) are really just casted memory pointers, and the transcoder and the caller both can read and write to the same linear address spaces. For example, the key transcoder function (`bt_ktx2_transcode_image_level()`) accepts a `uint64_t` offset to the output buffer: `output_block_mem_ofs`. For maximum performance in native code, you can pass a user-managed buffer pointer to this function casted to a `uint64_t`, instead of allocating a buffer, `memcpy`'ing from it, and then freeing the buffer.
+
 *Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's, and for native Python support.*
 
 ---
