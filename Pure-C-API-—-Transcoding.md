@@ -1,3 +1,16 @@
+## Table of Contents
+
+- [Intro](#intro)
+- [Initialization](#initialization)
+- [Memory Management](#memory-management)
+- [Basis Texture Format Helpers](#basis-texture-format-helpers)
+- [Transcoder Texture Format Helpers](#transcoder-texture-format-helpers)
+- [KTX2 File Operations](#ktx2-file-operations)
+- [Typical Usage](#typical-usage)
+- [See Also](#see-also)
+
+## Intro
+
 This documentation is up to date as of Basis Universal v2.0.
 
 See **Header:** [`basisu_wasm_transcoder_api.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h)
@@ -6,6 +19,8 @@ This header provides the C-style transcoder API for Basis Universal. It supports
 opening `.ktx2` files, querying their properties, and transcoding
 image levels to a wide range of GPU texture formats (BC1–BC7, ETC1/2, ASTC, PVRTC, etc.)
 and uncompressed pixel formats (RGBA32, half-float, RGB 9E5, etc.).
+
+The transcoder library (or module) does not depend on the encoder, i.e. it's a fully stand-alone library. However the encoder depends on the transcoder internally.
 
 All common constants, types, and flags referenced below are defined in
 [Pure C API — Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) page (or see [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)).
