@@ -1,7 +1,7 @@
 ## Table of Contents
 
 - [Intro](#intro)
-- [ASTC Block Size Format Matching](#astc-block-size-matching)
+- [ASTC Block Size Format Matching](#astc-block-size-format-matching)
 - [Initialization](#initialization)
 - [Memory Management](#memory-management)
 - [Basis Texture Format Helpers](#basis-texture-format-helpers)
