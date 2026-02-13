@@ -50,6 +50,12 @@ The library and transcoder module is written in C++, but we do support a plain C
 - [C API: Compression](Pure-C-API-%E2%80%94-Compression)
 - [C API: Transcoding](Pure-C-API-%E2%80%94-Transcoding)
 
+## Python Support
+
+Python support is layered on top of our C API, which is documented above. We support calling this API from Python either via the libraries compiled as WASM WASI modules (single threaded only, unfortunately, so compression is slow, but transcoding is fast), or via native .so or .pyd files (which internally supports multithreaded compression). We've so far tested under Windows and Ubuntu Linux, Python 3.12.3. More info is [here](https://github.com/BinomialLLC/basis_universal/tree/master/python).
+
+The higher level Python API's are not stable yet, but the lower level C API it depends on is quite stable.
+
 ## Examples
 
 - [Python+OpenGL Pixel Shader Deblocking Sample](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) - It's easy to greatly reduce block artifacts from large block size ASTC textures by using a special pixel shader to sample the texture. The shader detects when it's going to sample near a block border (which is entirely predictable and easy to determine) and applies a small horizontal and/or vertical filter across only block boundaries. This shader is compatible with mipmapping, bilinear and trilinear filtering, and anisotropic filtering, and any ASTC block size.
