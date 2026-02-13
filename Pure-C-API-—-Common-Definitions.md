@@ -124,7 +124,7 @@ and other encoder behaviors.
 | `PRINT_STATS`             | Print compression statistics after encoding.                                |
 | `PRINT_STATUS`            | Print status/progress messages during encoding.                             |
 | `DEBUG_IMAGES`            | Write intermediate debug images to disk.                                    |
-| `REC2020`                 | Treat input as Rec. 2020 color space (for HDR workflows). Gamut value set in KTX2 header. |
+| `REC2020`                 | Treat input as Rec. 2020/BT2100 color space vs. default Rec. 709 (for HDR workflows). Gamut value set in KTX2 header for LDR/HDR. |
 | `VALIDATE_OUTPUT`         | Validate the compressed output by trial-transcoding after encoding.         |
 
 Depending on the compressor API used, the low 8-bits of the compression flags can also define the codec's quality level.
