@@ -286,10 +286,6 @@ Note `BTF_UASTC_HDR_6X6` is the same as "UASTC HDR 6x6i" or "UASTC HDR 6x6 Inter
 | `BTF_ASTC_LDR_12X10`   | 31    | 12×10      |
 | `BTF_ASTC_LDR_12X12`   | 32    | 12×12      |
 
-```c
-#define BTF_TOTAL_FORMATS  33
-```
-
 ---
 
 ## Transcoder Texture Formats (`TF_*`)
