@@ -7,6 +7,7 @@
 - [`enum class basis_tex_format`](#enum-class-basis_tex_format)
 - [`basis_tex_format` helper functions](#basis_tex_format-helper-functions)
 - [`enum class transcoder_texture_format`](#enum-class-transcoder_texture_format)
+- [Transcoder Decode Flags](#transcode-decode-flags)
 
 ## Intro
 
