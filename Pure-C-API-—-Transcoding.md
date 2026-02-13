@@ -748,7 +748,7 @@ uint64_t output_ofs = bt_alloc(output_size);
 bt_ktx2_transcode_image_level(
     ktx2_handle,
     0, 0, 0,  // level 0, layer 0, face 0
-    output_ofs, output_size / 16,  // output buffer (size in blocks - ASTC uses 16 bytes/block)
+    output_ofs, output_size / 16,  // output buffer (API parameter is size in blocks or pixels, not bytes; ASTC uses 16 bytes/block)
     astc_format,
     0,  // decode_flags
     0, 0, -1, -1,  // default pitch/rows/channels
