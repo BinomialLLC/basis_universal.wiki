@@ -227,7 +227,7 @@ uint32_t bt_basis_get_uncompressed_bytes_per_pixel(uint32_t transcoder_texture_f
 uint32_t bt_basis_get_block_width(uint32_t transcoder_texture_format_u32);
 ```
 
-**Returns:** The block width in texels for the given transcoder format (e.g. `4` for `TF_BC1_RGB`, `1` for uncompressed formats).
+**Returns:** The block width in texels for the given transcoder format (always 4 or higher).
 
 ### `bt_basis_get_block_height()`
 
@@ -235,7 +235,7 @@ uint32_t bt_basis_get_block_width(uint32_t transcoder_texture_format_u32);
 uint32_t bt_basis_get_block_height(uint32_t transcoder_texture_format_u32);
 ```
 
-**Returns:** The block height in texels for the given transcoder format.
+**Returns:** The block height in texels for the given transcoder format (always 4 or higher).
 
 ### `bt_basis_get_transcoder_texture_format_from_basis_tex_format()`
 
@@ -243,7 +243,9 @@ uint32_t bt_basis_get_block_height(uint32_t transcoder_texture_format_u32);
 uint32_t bt_basis_get_transcoder_texture_format_from_basis_tex_format(uint32_t basis_tex_format_u32);
 ```
 
-Returns the matching transcoder texture format (`TF_*`) for a given basis texture format (`BTF_*`). For example, `BTF_XUASTC_LDR_6X6` → `TF_ASTC_LDR_6X6_RGBA`.
+Returns the matching ASTC LDR or HDR transcoder texture format (`TF_*`) for a given basis texture format (`BTF_*`). For example, `BTF_XUASTC_LDR_6X6` → `TF_ASTC_LDR_6X6_RGBA`. 
+
+This function is useful when matching the target format's ASTC block size to the source file codec's ASTC block size (which cannot be changed while transcoding).
 
 **Returns:** The corresponding `TF_*` constant.
 
@@ -255,7 +257,7 @@ wasm_bool_t bt_basis_is_format_supported(
     uint32_t basis_tex_format_u32);
 ```
 
-Checks whether a given transcoder output format is supported for a given basis texture format.
+Checks whether a given transcoder output format is supported for a given basis texture format. The returned value may change depending on how the transcoder was compiled.
 
 | Parameter                       | Type       | Description                                    |
 |---------------------------------|------------|------------------------------------------------|
@@ -283,7 +285,7 @@ Computes the output buffer size in bytes needed to transcode an image of the giv
 
 The `orig_width` and `orig_height` parameters are the actual, unpadded image dimensions, which don't need to be aligned or padded to the block dimensions. This is a wrapper on top of the transcoder's `basis_compute_transcoded_image_size_in_bytes()` function, which works with plain raster images or GPU block formats.
 
-Note PVRTC1 textures have odd minimum size conventions concerning the smallest mipmap levels, which this function factors in.
+Note PVRTC1 textures have odd required minimum size conventions concerning the smallest mipmap levels, which this function factors in.
 
 **Returns:** Required output buffer size in bytes.
 
