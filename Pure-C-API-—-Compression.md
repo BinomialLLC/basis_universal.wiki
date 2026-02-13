@@ -2,6 +2,8 @@
 
 - [Intro](#intro)
 - [Initialization](#initialization)
+- [Memory Management](#memory-management)
+- [Compression Parameters](#compression-parameters)
 
 ## Intro
 
