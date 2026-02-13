@@ -50,6 +50,10 @@ The library and transcoder module is written in C++, but we do support a plain C
 - [C API: Compression](Pure-C-API-%E2%80%94-Compression)
 - [C API: Transcoding](Pure-C-API-%E2%80%94-Transcoding)
 
+## C++ API Documentation
+
+- [Transcoder Definitions and Helper Functions](Transcoder-Definitions-and-Basic-Helper-Functions)
+
 ## Python Support
 
 Python support is layered on top of our C API, which is documented above. We support calling this API from Python either via the libraries compiled as WASM WASI modules (single threaded only, so compression is slow, but transcoding is fast), or via native .so or .pyd files (which internally supports multithreaded compression). We've so far tested Python support under Windows and Ubuntu Linux with Python v3.12.3. More info is [here](https://github.com/BinomialLLC/basis_universal/tree/master/python), or see the [Windows build instructions](https://github.com/BinomialLLC/basis_universal/blob/master/python/README_win.md). The module first tries to load native .so's or .pyd's, and if this fails it'll try falling back to our WASM WASI modules via the [wasmtime package](https://pypi.org/project/wasmtime/). The native code's C API is completely made available to Python using [pybind11](https://github.com/pybind/pybind11).
