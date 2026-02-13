@@ -399,10 +399,6 @@ Note when transcoding to ASTC, the block size of the source file must match the 
 | `TF_RGBA_HALF`            | 25    | 64-bit RGBA half-float (16 bits/channel)   |
 | `TF_RGB_9E5`              | 26    | 32-bit shared-exponent RGB (9-9-9-e5)      |
 
-```c
-#define TF_TOTAL_TEXTURE_FORMATS  41
-```
-
 ---
 
 ## Transcoder Decode Flags (`DECODE_FLAGS_*`)
