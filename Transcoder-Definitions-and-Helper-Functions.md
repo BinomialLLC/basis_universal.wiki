@@ -25,7 +25,7 @@ Our C++17 code doesn't explicitly use C++ exceptions.
 
 This function MUST be called once before using any transcoder functionality. It is not mutexed, so if that is important to your use case, you'll need to implement a lock around all calls to this function yourself.
 
-Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
+Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
 ```
 void basisu_transcoder_init();
@@ -121,7 +121,7 @@ enum class basis_tex_format
 
 These functions return basic information about each `basis_tex_format` format (or codec format) supported by the library.
 
-Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h) or [transcoder/basisu_transcoder.h](basisu_transcoder.h).
+Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h) or [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
 These functions directly correspond to the `bt_basis_tex_format_get_block_width()` etc. helpers in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding).
 
@@ -143,7 +143,7 @@ bool basis_tex_format_is_ldr(basis_tex_format fmt);
 
 This enum defines all the target texture or pixel formats supported by the transcoder. They directly correspond to the `TF_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
 
-Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
+Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
 ```
 enum class transcoder_texture_format
@@ -246,7 +246,7 @@ enum class transcoder_texture_format
 
 This enum defines the transcoder decode flags. They directly correspond to the `DECODE_FLAGS_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions). These flags allow the developer to fine tune the transcoder's behavior.
 
-Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
+Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
 ```
 // Low-level helper classes that do the actual transcoding.
