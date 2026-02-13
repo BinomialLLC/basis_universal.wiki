@@ -111,7 +111,7 @@ For directly sampling an ASTC texture with a deblocking filter in a simple pixel
 Available Supercompression Modes
 --------------------------------
 
-The system supports two primary forms of lossy supercompression: **perceptually/spectrally shaped or structured distortion (Weight Grid DCT, which is essentially a port of JPEG's key machinery into ASTC, with the union of the two methods being [surprisingly ringing artifact resilient](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC/#emergent-artifact-resistance))**, and **perceptually unstructured distortion (windowed/bounded RDO via nearby ASTC config/endpoint reuse)**. Windowed RDO results in relatively minor compression gains, while Weight Grid DCT (XUASTC only) can result in enormous compression gains. Weight Grid DCT errors are not random; they map to visually less-noticeable spectral energy.
+The system supports two primary forms of lossy supercompression (i.e. compression applied beyond standard ASTC itself): **perceptually/spectrally shaped or structured distortion (Weight Grid DCT, which is essentially a port of JPEG's key machinery into ASTC, with the union of the two methods being [surprisingly ringing artifact resilient](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC/#emergent-artifact-resistance))**, and **perceptually unstructured distortion (windowed/bounded RDO via nearby ASTC config/endpoint reuse)**. Windowed RDO results in relatively minor compression gains, while Weight Grid DCT (XUASTC only) can result in enormous compression gains. Weight Grid DCT errors are not random; they map to visually less-noticeable spectral energy.
 
 The system also supports completely lossless supercompression of ASTC/XUASTC data when neither Weight Grid DCT or windowed RDO are enabled.
 
@@ -133,7 +133,7 @@ The XUASTC transcoder, at specific block sizes 4x4, 6x6 and 8x6, supports faster
 
 The KTX2 file format standard (but not the .basis file format) supports additional, but optional, lossless Zstd supercompression applied on top of the raw ASTC block texture data. Our encoder is capable of trading off quality for increased LZ compression efficiency in a perceptually unstructured way.
 
-The primary rate-distortion tradeoff available in this mode is optional windowed RDO or "lossy supercompression" (enabled via `-xy`), which is controlled via the PSNR window size settings: `-ls_min_psnr X` etc. In windowed RDO mode the compressor will reuse nearby ASTC configurations if doing so wouldn't drop the block's PSNR too much (where "too much" is controllable by the user). 
+The primary rate-distortion tradeoff available in this mode is optional windowed/bounded RDO (enabled via `-xy`), which is controlled via the PSNR window size settings: `-ls_min_psnr X` etc. In windowed RDO mode the compressor will reuse nearby ASTC configurations if doing so wouldn't drop the block's PSNR too much (where "too much" is controllable by the user). 
 
 In ASTC mode, by default windowed RDO is disabled unless the `-xy` command line parameter is used to enable it.
 
@@ -257,11 +257,11 @@ The XUASTC->BC7 transcoder supports a faster direct path to BC7 for 4x4, 6x6 and
 
 ### Windowed RDO Control
 
-- `-xy`: Enables lossy supercompression using windowed/bounded RDO for extra compression
+- `-xy`: Enables windowed/bounded RDO for extra compression
 
 Default is disabled in both ASTC/XUASTC mode, except for XUASTC when the unified `-quality X` option is used, in which case windowed RDO is automatically enabled unless the `-xyd` option is specified.
 
-- `-xyd`: Disables lossy supercompression (the default is disabled, unless Weight Grid DCT is enabled)
+- `-xyd`: Disables windowed/bounded RDO (the default is disabled, unless Weight Grid DCT is enabled)
 
 ### Windowed RDO Settings
 
