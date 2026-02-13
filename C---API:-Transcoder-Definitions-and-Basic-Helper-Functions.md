@@ -3,7 +3,9 @@
 ## Table of Contents
 - [Intro](#intro)
 - [Transcoder Global Initialization](#transcoder-global-initialization)
-- [enum basis_texture_type](#enum-basis_texture_type)
+- [`enum basis_texture_type`](#enum-basis_texture_type)
+- [`enum class basis_tex_format`](#enum-class-basis_tex_format)
+- [`basis_tex_format` helper functions](#basis_tex_format-helper-functions)
 
 ## Intro
 
