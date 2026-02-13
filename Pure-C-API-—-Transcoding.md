@@ -6,6 +6,7 @@
 - [Basis Texture Format Helpers](#basis-texture-format-helpers)
 - [Transcoder Texture Format Helpers](#transcoder-texture-format-helpers)
 - [KTX2 File Operations](#ktx2-file-operations)
+  - [Opening and Closing](#opening-and-closing)
 - [Typical Usage](#typical-usage)
 - [See Also](#see-also)
 
