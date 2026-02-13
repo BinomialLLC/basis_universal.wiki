@@ -280,10 +280,10 @@ Computes the output buffer size in bytes needed to transcode an image of the giv
 | Parameter                       | Type       | Description                                    |
 |---------------------------------|------------|------------------------------------------------|
 | `transcoder_texture_format_u32` | `uint32_t` | Target GPU format — a `TF_*` constant.         |
-| `orig_width`                    | `uint32_t` | Actual ("original", unpadded) image width in pixels.     |
-| `orig_height`                   | `uint32_t` | Actual ("original", unpadded) image height in pixels.    |
+| `orig_width`                    | `uint32_t` | Original/unpadded image width in pixels.       |
+| `orig_height`                   | `uint32_t` | Original/unpadded image height in pixels.      |
 
-The `orig_width` and `orig_height` parameters are the actual, unpadded image dimensions, which don't need to be aligned or padded to the block dimensions. This is a wrapper on top of the transcoder's `basis_compute_transcoded_image_size_in_bytes()` function, which works with plain raster images or GPU block formats.
+The `orig_width` and `orig_height` parameters are the unpadded image dimensions, which don't need to be aligned or padded to the block dimensions. This is a wrapper on top of the transcoder's `basis_compute_transcoded_image_size_in_bytes()` function, which works with plain raster images or GPU block formats.
 
 Note PVRTC1 textures have odd required minimum size conventions concerning the smallest mipmap levels, which this function factors in.
 
@@ -332,7 +332,7 @@ Closes a KTX2 file handle and frees associated internal resources. Does **not** 
 uint32_t bt_ktx2_get_width(uint64_t handle);
 ```
 
-**Returns:** Base mip level actual width in pixels. Note: May not be divisible by the codec's block width in pixels.
+**Returns:** Base mip level unpadded width in pixels. Note: May not be divisible by the codec's block width in pixels.
 
 #### `bt_ktx2_get_height()`
 
@@ -340,7 +340,7 @@ uint32_t bt_ktx2_get_width(uint64_t handle);
 uint32_t bt_ktx2_get_height(uint64_t handle);
 ```
 
-**Returns:** Base mip level height in pixels. Note: May not be divisible by the codec's block height in pixels.
+**Returns:** Base mip level unpadded height in pixels. Note: May not be divisible by the codec's block height in pixels.
 
 #### `bt_ktx2_get_levels()`
 
@@ -372,7 +372,7 @@ uint32_t bt_ktx2_get_layers(uint64_t handle);
 uint32_t bt_ktx2_get_basis_tex_format(uint64_t handle);
 ```
 
-**Returns:** The basis texture format (`BTF_*` constant) used in the file.
+**Returns:** The basis texture format (`BTF_*` constant) (or codec) used in the file.
 
 #### `bt_ktx2_get_block_width()`
 
@@ -404,7 +404,7 @@ wasm_bool_t bt_ktx2_has_alpha(uint64_t handle);
 wasm_bool_t bt_ktx2_is_video(uint64_t handle);
 ```
 
-**Returns:** Non-zero if the file contains texture video frame data (ETC1S only).
+**Returns:** Non-zero if the file contains texture video frame data (used by ETC1S texture video).
 
 ---
 
@@ -592,7 +592,7 @@ uint32_t bt_ktx2_get_level_orig_height(uint64_t handle, uint32_t level_index, ui
 uint32_t bt_ktx2_get_level_actual_width(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
 ```
 
-**Returns:** Actual (block-padded) width of the image at this level, in pixels.
+**Returns:** Actual (physical, block-padded) width of the image at this level, in pixels.
 
 #### `bt_ktx2_get_level_actual_height()`
 
@@ -600,7 +600,7 @@ uint32_t bt_ktx2_get_level_actual_width(uint64_t handle, uint32_t level_index, u
 uint32_t bt_ktx2_get_level_actual_height(uint64_t handle, uint32_t level_index, uint32_t layer_index, uint32_t face_index);
 ```
 
-**Returns:** Actual (block-padded) height of the image at this level, in pixels.
+**Returns:** Actual (physical, block-padded) height of the image at this level, in pixels.
 
 #### `bt_ktx2_get_level_num_blocks_x()`
 
