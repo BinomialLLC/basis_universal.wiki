@@ -198,7 +198,7 @@ They occupy a 2-bit field at bit position 25. Only one may be set.
 These constants identify the container **file-level** texture codec used by the encoder
 and reported by the transcoder. They correspond to `basist::basis_tex_format`. 
 
-Note `BTF_UASTC_HDR_6X6` is also "UASTC HDR 6x6i" or "UASTC HDR 6x6 intermediate".
+Note `BTF_UASTC_HDR_6X6` is the same as "UASTC HDR 6x6i" or "UASTC HDR 6x6 Intermediate".
 
 ```
 // basist::basis_tex_format: the supported .ktx2 and .basis codec types
