@@ -238,8 +238,3 @@ enum class transcoder_texture_format
     cTFASTC_4x4_RGBA = cTFASTC_LDR_4x4_RGBA
 };
 ```
-
-## `struct basis_compressor_params`
-
-## `class basis_compressor`
-
