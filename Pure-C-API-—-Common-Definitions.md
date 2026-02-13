@@ -193,7 +193,8 @@ They occupy a 2-bit field at bit position 25. Only one may be set.
 
 ## Basis Texture Formats (`BTF_*`)
 
-These macros define the various codecs supported at the file container level: ETC1S, UASTC LDR 4x4, ASTC LDR, or XUASTC LDR, etc.
+These constants identify the container **file-level** texture codec used by the encoder
+and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 
 ```
 // basist::basis_tex_format: the supported .ktx2 and .basis codec types
@@ -232,9 +233,6 @@ These macros define the various codecs supported at the file container level: ET
 #define BTF_ASTC_LDR_12X12 32
 #define BTF_TOTAL_FORMATS 33
 ```
-
-These constants identify the container **file-level** texture codec used by the encoder
-and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 
 ### ETC1S, UASTC LDR/HDR, and ASTC HDR Formats
 
@@ -292,6 +290,13 @@ and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 
 ## Transcoder Texture Formats (`TF_*`)
 
+These constants identify the **GPU texture format** that the transcoder will
+output when transcoding a `.ktx2` or `.basis` file. They correspond to
+`basist::transcoder_texture_format`.
+
+Pass one of these to `bt_ktx2_transcode_image_level()` as the
+`transcoder_texture_format_u32` parameter.
+
 ```
 // basist::transcoder_texture_format: the supported transcode GPU texture formats
 #define TF_ETC1_RGB 0
@@ -337,21 +342,14 @@ and reported by the transcoder. They correspond to `basist::basis_tex_format`.
 #define TF_TOTAL_TEXTURE_FORMATS 41
 ```
 
-These constants identify the **GPU texture format** that the transcoder will
-output when transcoding a `.ktx2` or `.basis` file. They correspond to
-`basist::transcoder_texture_format`.
-
-Pass one of these to `bt_ktx2_transcode_image_level()` as the
-`transcoder_texture_format_u32` parameter.
-
 ### Block-Compressed Formats
 
 | Constant                  | Value | Description                                |
 |---------------------------|-------|--------------------------------------------|
 | `TF_ETC1_RGB`             | 0     | ETC1 RGB (4 bpp, no alpha)                 |
 | `TF_ETC2_RGBA`            | 1     | ETC2 RGBA (8 bpp)                          |
-| `TF_BC1_RGB`              | 2     | BC1 / DXT1 RGB (4 bpp)       |
-| `TF_BC3_RGBA`             | 3     | BC3 / DXT5 RGBA (8 bpp)                   |
+| `TF_BC1_RGB`              | 2     | BC1 / DXT1 RGB (4 bpp, always opaque)      |
+| `TF_BC3_RGBA`             | 3     | BC3 / DXT5 RGBA (8 bpp)                    |
 | `TF_BC4_R`                | 4     | BC4 single-channel (4 bpp)                 |
 | `TF_BC5_RG`               | 5     | BC5 two-channel (8 bpp)                    |
 | `TF_BC7_RGBA`             | 6     | BC7 RGBA (8 bpp, high quality)             |
@@ -407,6 +405,9 @@ Pass one of these to `bt_ktx2_transcode_image_level()` as the
 
 ## Transcoder Decode Flags (`DECODE_FLAGS_*`)
 
+These flags are combined (bitwise OR) and passed as the `decode_flags` parameter
+to `bt_ktx2_transcode_image_level()`.
+
 ```
 // basist::basisu_decode_flags: Transcode decode flags (bt_ktx2_transcode_image_level decode_flags parameter, logically OR'd)
 #define DECODE_FLAGS_PVRTC_DECODE_TO_NEXT_POW2 2
@@ -420,9 +421,6 @@ Pass one of these to `bt_ktx2_transcode_image_level()` as the
 #define DECODE_FLAGS_FORCE_DEBLOCK_FILTERING 512
 #define DECODE_FLAGS_XUASTC_LDR_DISABLE_FAST_BC7_TRANSCODING 1024
 ```
-
-These flags are combined (bitwise OR) and passed as the `decode_flags` parameter
-to `bt_ktx2_transcode_image_level()`.
 
 | Flag                                           | Value | Description                                                                              |
 |------------------------------------------------|-------|------------------------------------------------------------------------------------------|
