@@ -1,10 +1,28 @@
 > 🚧 **This page is under construction.**
 
-Originally, Basis Universal was simply a command line tool (`bin/basisu.exe`) with a single transcoder .cpp file (`transcoder/basisu_transcoder.cpp`), so there was no C++ API for compression. Over time, as new functionality and codecs were added, we split the encoder into a [library of its own](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) and introduced a simple API. The command line tool, C API, and the emscripten JavaScript wrappers internally use this API.
+## Table of Contents
+- [Intro](#intro)
+- [Transcoder Global Initialization](#transcoder-global-initialization)
+
+## Intro
+
+Originally, Basis Universal was simply a command line tool (`bin/basisu.exe`) with a single transcoder .cpp file (`transcoder/basisu_transcoder.cpp`), so there was no well-defined C++ API for compression. This didn't stop others from building the compressor as a library and calling it like our command line tool does, however.
+
+Over time, as new functionality and codecs were added, we split the encoder into a [library of its own](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) and introduced a simple API. The command line tool, C API, and the emscripten JavaScript wrappers internally use this API.
 
 Also see our [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) and related pages for complementary info. The C API is layered on top of the C++ API.
 
 **There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc. We try to keep this API as stable as possible (to avoid breaking external code, and our own wrappers) as new codecs and features are added.
+
+## Transcoder Global Initialization
+
+This function MUST be called once before using any transcoder functionality. It is not mutexed, so if that is important to your use case, you'll need to implement a lock around all calls to this function yourself.
+
+Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
+
+```
+void basisu_transcoder_init();
+```
 
 ## `enum basis_texture_type`
 
