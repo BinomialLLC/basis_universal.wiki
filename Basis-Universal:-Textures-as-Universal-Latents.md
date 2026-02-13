@@ -39,7 +39,7 @@ Unlike traditional intermediates, Basis Universal latents are:
 
 ## The Basis Universal Latent Family
 
-Each Basis Universal format defines a latent optimized for a specific region of the design space (bitrate, quality, HDR/LDR, block size).
+Each Basis Universal format defines a latent optimized for a specific region of the design space (bitrate, quality, HDR/LDR, block size, transcoding throughput/complexity, specification complexity, transcoder WASM code size). 
 
 ### ETC1S  
 **Very low-rate, simple latent**
