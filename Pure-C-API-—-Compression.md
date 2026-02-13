@@ -8,6 +8,7 @@
 - [Setting Source Images](#setting-source-images)
 - [Compression](#compression)
 - [Typical Usage](#typical-usage)
+- [API Usage Details](#api-usage-details)
 
 ## Intro
 
@@ -331,7 +332,7 @@ bu_delete_comp_params(params);
 
 --- 
 
-## API Usage
+## API Usage Details
 
 The developer can use either the unified, codec-independent quality/effort levels (recommended for simplicity), or lower level codec-specific parameters. It's possible to mix unified quality with a non-unified effort setting, or vice versa, but it's not recommended.
 
