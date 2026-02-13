@@ -7,11 +7,20 @@ In [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_unive
 ```
 enum basis_texture_type
 {
-    cBASISTexType2D = 0,                // An arbitrary array of 2D RGB or RGBA images with optional mipmaps, array size = # images, each image may have a different resolution and # of mipmap levels
-    cBASISTexType2DArray = 1,           // An array of 2D RGB or RGBA images with optional mipmaps, array size = # images, each image has the same resolution and mipmap levels
-    cBASISTexTypeCubemapArray = 2,      // an array of cubemap levels, total # of images must be divisable by 6, in X+, X-, Y+, Y-, Z+, Z- order, with optional mipmaps
-    cBASISTexTypeVideoFrames = 3,       // An array of 2D video frames, with optional mipmaps, # frames = # images, each image has the same resolution and # of mipmap levels
-    cBASISTexTypeVolume = 4,            // A 3D texture with optional mipmaps, Z dimension = # images, each image has the same resolution and # of mipmap levels
+    // An arbitrary array of 2D RGB or RGBA images with optional mipmaps, array size = # images, each image may have a different resolution and # of mipmap levels
+    cBASISTexType2D = 0,                
+
+    // An array of 2D RGB or RGBA images with optional mipmaps, array size = # images, each image has the same resolution and mipmap levels
+    cBASISTexType2DArray = 1,           
+    
+    // An array of cubemap levels, total # of images must be divisable by 6, in X+, X-, Y+, Y-, Z+, Z- order, with optional mipmaps
+    cBASISTexTypeCubemapArray = 2,      
+    
+    // An array of 2D video frames, with optional mipmaps, # frames = # images, each image has the same resolution and # of mipmap levels
+    cBASISTexTypeVideoFrames = 3,           
+    
+    // A 3D texture with optional mipmaps, Z dimension = # images, each image has the same resolution and # of mipmap levels
+    cBASISTexTypeVolume = 4,            
 
     cBASISTexTypeTotal
 };
@@ -31,7 +40,7 @@ enum class basis_tex_format
     // HDR formats
     cUASTC_HDR_4x4 = 2,
     cASTC_HDR_6x6 = 3,
-    cUASTC_HDR_6x6_INTERMEDIATE = 4, // TODO: rename to UASTC_HDR_6x6
+    cUASTC_HDR_6x6_INTERMEDIATE = 4, // or UASTC_HDR_6x6/UASTC_HDR_6x6i
 
     // XUASTC (supercompressed) LDR variants (the standard ASTC block sizes)
     cXUASTC_LDR_4x4 = 5,
