@@ -715,6 +715,54 @@ Transcodes a single image level from a KTX2 file to the specified GPU texture fo
 
 See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
 
+This example (with error checking omitted for brevity) opens a .KTX2 file, retrieves the top mipmap level's dimensions, and transcodes it to the ASTC LDR with the right block size.
+
+```c
+// Initialize library
+bt_init();
+
+// Load KTX2 file into memory (assume you have file_data and file_size)
+uint64_t ktx2_ofs = bt_alloc(file_size);
+memcpy((void*)ktx2_ofs, file_data, file_size);
+
+// Open and validate
+uint64_t ktx2_handle = bt_ktx2_open(ktx2_ofs, file_size);
+
+// Start transcoding (decompresses global tables for ETC1S)
+bt_ktx2_start_transcoding(ktx2_handle);
+
+// Get image properties
+uint32_t width = bt_ktx2_get_width(ktx2_handle);
+uint32_t height = bt_ktx2_get_height(ktx2_handle);
+
+// Determine the ASTC format that matches the source file's block size
+// (e.g., BTF_XUASTC_LDR_6X6 → TF_ASTC_LDR_6X6_RGBA)
+uint32_t basis_tex_format = bt_ktx2_get_basis_tex_format(ktx2_handle);
+uint32_t astc_format = bt_basis_get_transcoder_texture_format_from_basis_tex_format(basis_tex_format);
+
+// Allocate output buffer
+uint32_t output_size = bt_basis_compute_transcoded_image_size_in_bytes(astc_format, width, height);
+uint64_t output_ofs = bt_alloc(output_size);
+
+// Transcode level 0 to ASTC
+bt_ktx2_transcode_image_level(
+    ktx2_handle,
+    0, 0, 0,  // level 0, layer 0, face 0
+    output_ofs, output_size / 16,  // output buffer (size in blocks - ASTC uses 16 bytes/block)
+    astc_format,
+    0,  // decode_flags
+    0, 0, -1, -1,  // default pitch/rows/channels
+    0  // no thread-local state
+);
+
+// ... use transcoded ASTC data ...
+
+// Cleanup
+bt_free(output_ofs);
+bt_ktx2_close(ktx2_handle);
+bt_free(ktx2_ofs);
+```
+
 ---
 
 ## See Also
