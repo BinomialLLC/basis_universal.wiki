@@ -193,6 +193,8 @@ They occupy a 2-bit field at bit position 25. Only one may be set.
 
 ## Basis Texture Formats (`BTF_*`)
 
+These macros define the various codecs supported at the file container level: ETC1S, UASTC LDR 4x4, ASTC LDR, or XUASTC LDR, etc.
+
 ```
 // basist::basis_tex_format: the supported .ktx2 and .basis codec types
 #define BTF_ETC1S 0
