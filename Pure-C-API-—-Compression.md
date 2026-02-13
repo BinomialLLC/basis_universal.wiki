@@ -6,6 +6,7 @@
 - [Compression Parameters](#compression-parameters)
 - [Retrieving Compressed Output](#retrieving-compressed-output)
 - [Setting Source Images](#setting-source-images)
+- [Compression](#compression)
 
 ## Intro
 
