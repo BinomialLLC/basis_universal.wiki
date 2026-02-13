@@ -6,6 +6,7 @@
 - [`enum basis_texture_type`](#enum-basis_texture_type)
 - [`enum class basis_tex_format`](#enum-class-basis_tex_format)
 - [`basis_tex_format` helper functions](#basis_tex_format-helper-functions)
+- [`enum class transcoder_texture_format`](#enum-class-transcoder_texture_format)
 
 ## Intro
 
