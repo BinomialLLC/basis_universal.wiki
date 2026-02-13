@@ -7,6 +7,12 @@
 - [Transcoder Texture Format Helpers](#transcoder-texture-format-helpers)
 - [KTX2 File Operations](#ktx2-file-operations)
   - [Opening and Closing](#opening-and-closing)
+  - [Basic Properties](#basic-properties)
+  - [Format Detection](#format-detection)
+  - [KTX2 Data Format Descriptor (DFD)](#ktx2-data-format-descriptor-dfd)
+  - [HDR Properties](#hdr-properties)
+  - [Per-Level / Per-Layer / Per-Face Properties](#per-level--per-layer--per-face-properties)
+  - [Transcoding](#transcoding)
 - [Typical Usage](#typical-usage)
 - [See Also](#see-also)
 
@@ -699,7 +705,7 @@ Transcodes a single image level from a KTX2 file to the specified GPU texture fo
 | `layer_index`                                | `uint32_t` | Array layer index (0 for non-array textures).                                                                            |
 | `face_index`                                 | `uint32_t` | Cubemap face index (0–5 for cubemaps, 0 for 2D textures).                                                               |
 | `output_block_mem_ofs`                       | `uint64_t` | Offset of the output buffer (allocated via `bt_alloc`).                                                                  |
-| `output_blocks_buf_size_in_blocks_or_pixels` | `uint32_t` | Size of the output buffer in blocks (for block-compressed formats) or pixels (for uncompressed formats). Use `bt_basis_compute_transcoded_image_size_in_bytes()` and `bt_basis_get_bytes_per_block_or_pixel()` to compute this. |
+| `output_blocks_buf_size_in_blocks_or_pixels` | `uint32_t` | Size of the output buffer in blocks (for block-compressed formats) or pixels (for uncompressed formats). Use `bt_basis_compute_transcoded_image_size_in_bytes()` and `bt_basis_get_bytes_per_block_or_pixel()` to compute this. Important: NOT bytes. This parameter is used for buffer overflow checking internally. |
 | `transcoder_texture_format_u32`              | `uint32_t` | Target GPU format — one of the `TF_*` constants.                                                                         |
 | `decode_flags`                               | `uint32_t` | Bitwise OR of `DECODE_FLAGS_*` constants, or `0` for defaults.                                                           |
 | `output_row_pitch_in_blocks_or_pixels`       | `uint32_t` | Output row pitch in blocks or pixels. Pass `0` to use the default (tightly packed rows).                                 |
@@ -749,7 +755,7 @@ uint64_t output_ofs = bt_alloc(output_size);
 bt_ktx2_transcode_image_level(
     ktx2_handle,
     0, 0, 0,  // level 0, layer 0, face 0
-    output_ofs, output_size / 16,  // output buffer (API parameter is size in blocks or pixels, not bytes; ASTC uses 16 bytes/block)
+    output_ofs, output_size / 16,  // output buffer (size parameter is number of blocks or pixels, NOT bytes; ASTC uses 16 bytes/block)
     astc_format,
     0,  // decode_flags
     0, 0, -1, -1,  // default pitch/rows/channels
