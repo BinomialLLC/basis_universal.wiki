@@ -561,7 +561,9 @@ float bt_ktx2_get_ldr_hdr_upconversion_nit_multiplier(uint64_t handle);
 ### Per-Level / Per-Layer / Per-Face Properties
 
 These functions query properties of individual image levels within the KTX2 file.
-All take the same `(handle, level_index, layer_index, face_index)` parameters.
+All take the same `(handle, level_index, layer_index, face_index)` parameters. 
+
+Note there is some overhead in using these API's: the C API retrieve's the level's description structure, then returns the requested value (throwing away the rest of the description structure).
 
 | Parameter     | Type       | Description                                                    |
 |---------------|------------|----------------------------------------------------------------|
