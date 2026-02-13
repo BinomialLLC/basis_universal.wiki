@@ -36,6 +36,8 @@ These API's are essentially C-style wrappers to the C++ transcoder class `basist
 
 Note the transcoder itself doesn't do any sort of multithreaded synchronization on behalf of the caller. The transcoder doesn't use any threading related API's. Parallel transcoding is supported at the file level, or the mipmap level by most codecs. The primary exception is ETC1S, which supports global codebooks, which must be unpacked before parallel transcoding. ETC1S texture video frames must be decompressed serially (in order). If you're going to call the transcoder on the same file to transcode different levels across multiple threads, use state objects: `bt_ktx2_create_transcode_state()` etc.
 
+The [ASTC and XUASTC Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide) contains more information about transcoding ASTC/XUASTC LDR format files.
+
 *Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's, and for native Python support.*
 
 ---
