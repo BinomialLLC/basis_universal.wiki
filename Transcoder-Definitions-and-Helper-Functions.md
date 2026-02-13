@@ -141,7 +141,7 @@ bool basis_tex_format_is_ldr(basis_tex_format fmt);
 
 ### enum class `transcoder_texture_format`
 
-This enum defines all the target texture or pixel formats supported by the transcoder. These values directly correspond to the `TF_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
+This enum defines all the target texture or pixel formats supported by the transcoder. They directly correspond to the `TF_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
 
 Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
 
@@ -244,7 +244,7 @@ enum class transcoder_texture_format
 
 ## Transcode Decode Flags
 
-This enum defines the transcoder decode flags. They directly corresponds to the `DECODE_FLAGS_*` flags in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions). These flags allow the developer to fine tune the transcoder's behavior.
+This enum defines the transcoder decode flags. They directly correspond to the `DECODE_FLAGS_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions). These flags allow the developer to fine tune the transcoder's behavior.
 
 Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
 
