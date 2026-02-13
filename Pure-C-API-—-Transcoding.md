@@ -1,6 +1,7 @@
 ## Table of Contents
 
 - [Intro](#intro)
+- [ASTC Block Size Format Matching](#astc-block-size-matching)
 - [Initialization](#initialization)
 - [Memory Management](#memory-management)
 - [Basis Texture Format Helpers](#basis-texture-format-helpers)
@@ -42,7 +43,7 @@ The [ASTC and XUASTC Usage Guide](https://github.com/BinomialLLC/basis_universal
 
 ---
 
-## ASTC Block Size Matching
+## ASTC Block Size Format Matching
 
 ASTC LDR and XUASTC LDR, of any ASTC block size, can be transcoded to most other supported LDR texture formats, even if the target block size is different. For BC7 it can do this directly via ASTC latent to BC7 latent conversion for several common ASTC block sizes (4x4, 6x6, 8x6), otherwise it'll unpack the ASTC/XUASTC blocks to texels on the fly and use analytical block encoders to pack to the output format. **Importantly, when you're transcoding to an ASTC LDR format, the target ASTC block size must match the input file's block size (i.e. when the transcoder is outputting specifically ASTC LDR, it cannot change the input block size).** See the `bt_basis_get_transcoder_texture_format_from_basis_tex_format()` helper function below which makes it easier to match source and target ASTC block sizes.
 
