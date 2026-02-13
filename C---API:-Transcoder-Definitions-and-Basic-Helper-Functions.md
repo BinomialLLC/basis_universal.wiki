@@ -1,0 +1,223 @@
+> 🚧 **This page is under construction.**
+
+Originally, Basis Universal was simply a command line tool (`bin/basisu.exe`) with a single transcoder .cpp file (`transcoder/basisu_transcoder.cpp`), so there was no C++ API for compression. Over time, as new functionality and codecs were added, we split the encoder into a [library of its own](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) and introduced a simple API. The command line tool, C API, and the emscripten JavaScript wrappers internally use this API.
+
+Also see our [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) and related pages for complementary info. The C API is layered on top of the C++ API.
+
+**There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc.
+
+## `enum basis_texture_type`
+
+Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h). This enum defines the basic texture types supported by the library: 2D, 2D array, cubemaps, texture video frames, etc. Note volumes are defined here, but we don't support 3D volume textures.
+
+```
+enum basis_texture_type
+{
+    // An arbitrary array of 2D RGB or RGBA images with optional mipmaps, array size = # images, each image may have a different resolution and # of mipmap levels
+    cBASISTexType2D = 0,                
+
+    // An array of 2D RGB or RGBA images with optional mipmaps, array size = # images, each image has the same resolution and mipmap levels
+    cBASISTexType2DArray = 1,           
+    
+    // An array of cubemap levels, total # of images must be divisable by 6, in X+, X-, Y+, Y-, Z+, Z- order, with optional mipmaps
+    cBASISTexTypeCubemapArray = 2,      
+    
+    // An array of 2D video frames, with optional mipmaps, # frames = # images, each image has the same resolution and # of mipmap levels
+    cBASISTexTypeVideoFrames = 3,           
+    
+    // A 3D texture with optional mipmaps, Z dimension = # images, each image has the same resolution and # of mipmap levels
+    cBASISTexTypeVolume = 4,            
+
+    cBASISTexTypeTotal
+};
+```
+
+## `enum class basis_tex_format` 
+
+This enum defines all the basis texture formats, or codecs, supported by the library. It directly corresponds to the BTF_ETC1S etc. macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
+
+Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h). 
+
+```
+enum class basis_tex_format
+{
+    // Original LDR formats
+    cETC1S = 0,
+    cUASTC_LDR_4x4 = 1,
+
+    // HDR formats
+    cUASTC_HDR_4x4 = 2,
+    cASTC_HDR_6x6 = 3,
+    cUASTC_HDR_6x6_INTERMEDIATE = 4, // or UASTC_HDR_6x6/UASTC_HDR_6x6i
+
+    // XUASTC (supercompressed) LDR variants (the standard ASTC block sizes)
+    cXUASTC_LDR_4x4 = 5,
+    cXUASTC_LDR_5x4 = 6,
+    cXUASTC_LDR_5x5 = 7,
+    cXUASTC_LDR_6x5 = 8,
+
+    cXUASTC_LDR_6x6 = 9,
+    cXUASTC_LDR_8x5 = 10,
+    cXUASTC_LDR_8x6 = 11,
+    cXUASTC_LDR_10x5 = 12,
+
+    cXUASTC_LDR_10x6 = 13,
+    cXUASTC_LDR_8x8 = 14,
+    cXUASTC_LDR_10x8 = 15,
+    cXUASTC_LDR_10x10 = 16,
+
+    cXUASTC_LDR_12x10 = 17,
+    cXUASTC_LDR_12x12 = 18,
+    
+    // Standard (non-supercompressed) ASTC LDR variants (the standard ASTC block sizes)
+    cASTC_LDR_4x4 = 19,
+    cASTC_LDR_5x4 = 20,
+    cASTC_LDR_5x5 = 21,
+    cASTC_LDR_6x5 = 22,
+
+    cASTC_LDR_6x6 = 23,
+    cASTC_LDR_8x5 = 24,
+    cASTC_LDR_8x6 = 25,
+    cASTC_LDR_10x5 = 26,
+
+    cASTC_LDR_10x6 = 27,
+    cASTC_LDR_8x8 = 28,
+    cASTC_LDR_10x8 = 29,
+    cASTC_LDR_10x10 = 30,
+
+    cASTC_LDR_12x10 = 31,
+    cASTC_LDR_12x12 = 32,
+
+    cTotalFormats
+};
+```
+
+## `basis_tex_format` helper functions
+
+These functions return basic information about each `basis_tex_format` format (or codec format) supported by the library.
+
+Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h) or [transcoder/basisu_transcoder.h](basisu_transcoder.h).
+
+These functions directly correspond to the `bt_basis_tex_format_get_block_width()` etc. helpers in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding).
+
+
+```
+inline bool basis_tex_format_is_xuastc_ldr(basis_tex_format tex_fmt)
+inline bool basis_tex_format_is_astc_ldr(basis_tex_format tex_fmt)
+inline void get_basis_tex_format_block_size(basis_tex_format tex_fmt, uint32_t &width, uint32_t &height)
+const char* basis_get_tex_format_name(basis_tex_format fmt);
+transcoder_texture_format basis_get_transcoder_texture_format_from_basis_tex_format(basis_tex_format fmt);
+bool basis_is_format_supported(transcoder_texture_format tex_type, basis_tex_format fmt = basis_tex_format::cETC1S);
+uint32_t basis_tex_format_get_block_width(basis_tex_format fmt);
+uint32_t basis_tex_format_get_block_height(basis_tex_format fmt);
+bool basis_tex_format_is_hdr(basis_tex_format fmt);
+bool basis_tex_format_is_ldr(basis_tex_format fmt);
+```
+
+### enum class `transcoder_texture_format`
+
+This enum defines all the target texture or pixel formats supported by the transcoder. 
+
+Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
+
+```
+enum class transcoder_texture_format
+{
+    // Compressed formats
+
+    // ETC1-2
+    cTFETC1_RGB = 0,                            // Opaque only, returns RGB or alpha data if cDecodeFlagsTranscodeAlphaDataToOpaqueFormats flag is specified
+    cTFETC2_RGBA = 1,                           // Opaque+alpha, ETC2_EAC_A8 block followed by a ETC1 block, alpha channel will be opaque for opaque .basis files
+
+    // BC1-5, BC7 (desktop, some mobile devices)
+    cTFBC1_RGB = 2,                             // Opaque only, no punchthrough alpha support yet, transcodes alpha slice if cDecodeFlagsTranscodeAlphaDataToOpaqueFormats flag is specified
+    cTFBC3_RGBA = 3,                            // Opaque+alpha, BC4 followed by a BC1 block, alpha channel will be opaque for opaque .basis files
+    cTFBC4_R = 4,                               // Red only, alpha slice is transcoded to output if cDecodeFlagsTranscodeAlphaDataToOpaqueFormats flag is specified
+    cTFBC5_RG = 5,                              // XY: Two BC4 blocks, X=R and Y=Alpha, .basis file should have alpha data (if not Y will be all 255's)
+    cTFBC7_RGBA = 6,                            // RGB or RGBA, mode 5 for ETC1S, modes (1,2,3,5,6,7) for UASTC
+
+    // PVRTC1 4bpp (mobile, PowerVR devices)
+    cTFPVRTC1_4_RGB = 8,                        // Opaque only, RGB or alpha if cDecodeFlagsTranscodeAlphaDataToOpaqueFormats flag is specified, nearly lowest quality of any texture format.
+    cTFPVRTC1_4_RGBA = 9,                       // Opaque+alpha, most useful for simple opacity maps. If .basis file doesn't have alpha cTFPVRTC1_4_RGB will be used instead. Lowest quality of any supported texture format.
+
+    // ASTC (mobile, some Intel CPU's, hopefully all desktop GPU's one day)
+    cTFASTC_LDR_4x4_RGBA = 10,                  // LDR. Opaque+alpha, ASTC 4x4, alpha channel will be opaque for opaque .basis files. 
+                                                // LDR: Transcoder uses RGB/RGBA/L/LA modes, void extent, and up to two ([0,47] and [0,255]) endpoint precisions.
+
+    // ATC (mobile, Adreno devices, this is a niche format)
+    cTFATC_RGB = 11,                            // Opaque, RGB or alpha if cDecodeFlagsTranscodeAlphaDataToOpaqueFormats flag is specified. ATI ATC (GL_ATC_RGB_AMD)
+    cTFATC_RGBA = 12,                           // Opaque+alpha, alpha channel will be opaque for opaque .basis files. ATI ATC (GL_ATC_RGBA_INTERPOLATED_ALPHA_AMD) 
+
+    // FXT1 (desktop, Intel devices, this is a super obscure format)
+    cTFFXT1_RGB = 17,                           // Opaque only, uses exclusively CC_MIXED blocks. Notable for having a 8x4 block size. GL_3DFX_texture_compression_FXT1 is supported on Intel integrated GPU's (such as HD 630).
+                                                // Punch-through alpha is relatively easy to support, but full alpha is harder. This format is only here for completeness so opaque-only is fine for now.
+                                                // See the BASISU_USE_ORIGINAL_3DFX_FXT1_ENCODING macro in basisu_transcoder_internal.h.
+
+    cTFPVRTC2_4_RGB = 18,                       // Opaque-only, almost BC1 quality, much faster to transcode and supports arbitrary texture dimensions (unlike PVRTC1 RGB).
+    cTFPVRTC2_4_RGBA = 19,                      // Opaque+alpha, slower to encode than cTFPVRTC2_4_RGB. Premultiplied alpha is highly recommended, otherwise the color channel can leak into the alpha channel on transparent blocks.
+
+    cTFETC2_EAC_R11 = 20,                       // R only (ETC2 EAC R11 unsigned)
+    cTFETC2_EAC_RG11 = 21,                      // RG only (ETC2 EAC RG11 unsigned), R=opaque.r, G=alpha - for tangent space normal maps
+
+    cTFBC6H = 22,                               // HDR, RGB only, unsigned
+    cTFASTC_HDR_4x4_RGBA = 23,                  // HDR, RGBA (currently UASTC HDR 4x4 encoders are only RGB), unsigned
+
+    // Uncompressed (raw pixel) formats
+    // Note these uncompressed formats (RGBA32, 565, and 4444) can only be transcoded to from LDR input files (ETC1S or UASTC LDR).
+    cTFRGBA32 = 13,                             // 32bpp RGBA image stored in raster (not block) order in memory, R is first byte, A is last byte.
+    cTFRGB565 = 14,                             // 16bpp RGB image stored in raster (not block) order in memory, R at bit position 11
+    cTFBGR565 = 15,                             // 16bpp RGB image stored in raster (not block) order in memory, R at bit position 0
+    cTFRGBA4444 = 16,                           // 16bpp RGBA image stored in raster (not block) order in memory, R at bit position 12, A at bit position 0
+    
+    // Note these uncompressed formats (HALF and 9E5) can only be transcoded to from HDR input files (UASTC HDR 4x4 or ASTC HDR 6x6).
+    cTFRGB_HALF = 24,                           // 48bpp RGB half (16-bits/component, 3 components)
+    cTFRGBA_HALF = 25,                          // 64bpp RGBA half (16-bits/component, 4 components) (A will always currently 1.0, UASTC_HDR doesn't support alpha)
+    cTFRGB_9E5 = 26,                            // 32bpp RGB 9E5 (shared exponent, positive only, see GL_EXT_texture_shared_exponent)
+
+    cTFASTC_HDR_6x6_RGBA = 27,                  // HDR, RGBA (currently our ASTC HDR 6x6 encodes are only RGB), unsigned
+
+    
+    // The remaining LDR ASTC block sizes, excluding 4x4 (which is above). There are 14 total valid ASTC LDR/HDR block sizes.
+    cTFASTC_LDR_5x4_RGBA = 28,
+    cTFASTC_LDR_5x5_RGBA = 29,
+    cTFASTC_LDR_6x5_RGBA = 30,
+    cTFASTC_LDR_6x6_RGBA = 31,
+    cTFASTC_LDR_8x5_RGBA = 32,
+    cTFASTC_LDR_8x6_RGBA = 33,
+    cTFASTC_LDR_10x5_RGBA = 34,
+    cTFASTC_LDR_10x6_RGBA = 35,
+    cTFASTC_LDR_8x8_RGBA = 36,
+    cTFASTC_LDR_10x8_RGBA = 37,
+    cTFASTC_LDR_10x10_RGBA = 38,
+    cTFASTC_LDR_12x10_RGBA = 39,
+    cTFASTC_LDR_12x12_RGBA = 40,
+
+    cTFTotalTextureFormats = 41,
+
+    // ----- The following are old/legacy enums for compatibility with code compiled against previous versions
+    cTFETC1 = cTFETC1_RGB,
+    cTFETC2 = cTFETC2_RGBA,
+    cTFBC1 = cTFBC1_RGB,
+    cTFBC3 = cTFBC3_RGBA,
+    cTFBC4 = cTFBC4_R,
+    cTFBC5 = cTFBC5_RG,
+
+    // Previously, the caller had some control over which BC7 mode the transcoder output. We've simplified this due to UASTC LDR 4x4, which supports numerous modes.
+    cTFBC7_M6_RGB = cTFBC7_RGBA,                // Opaque only, RGB or alpha if cDecodeFlagsTranscodeAlphaDataToOpaqueFormats flag is specified. Highest quality of all the non-ETC1 formats.
+    cTFBC7_M5_RGBA = cTFBC7_RGBA,               // Opaque+alpha, alpha channel will be opaque for opaque .basis files
+    cTFBC7_M6_OPAQUE_ONLY = cTFBC7_RGBA,
+    cTFBC7_M5 = cTFBC7_RGBA,
+    cTFBC7_ALT = 7,
+
+    cTFASTC_4x4 = cTFASTC_LDR_4x4_RGBA,
+
+    cTFATC_RGBA_INTERPOLATED_ALPHA = cTFATC_RGBA,
+
+    cTFASTC_4x4_RGBA = cTFASTC_LDR_4x4_RGBA
+};
+```
+
+## `struct basis_compressor_params`
+
+## `class basis_compressor`
+
