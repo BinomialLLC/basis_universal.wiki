@@ -52,7 +52,7 @@ The library and transcoder module is written in C++, but we do support a plain C
 
 ## C++ API Documentation
 
-- [Transcoder Definitions and Helper Functions](Transcoder-Definitions-and-Basic-Helper-Functions)
+- [Transcoder Definitions and Helper Functions](Transcoder-Definitions-and-Helper-Functions)
 
 ## Python Support
 
