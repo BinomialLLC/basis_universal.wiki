@@ -16,6 +16,8 @@ Over time, as new functionality and codecs were added, we split the encoder into
 
 Also see our [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) and related pages for complementary info. The C API is layered on top of the C++ API.
 
+Our C++17 code doesn't explicitly use C++ exceptions.
+
 **There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc. We try to keep this API as stable as possible, to avoid breaking external code, our command line tool, or our own wrappers as new codecs and features are added.
 
 ## Transcoder Global Initialization
@@ -129,7 +131,7 @@ inline bool basis_tex_format_is_astc_ldr(basis_tex_format tex_fmt)
 inline void get_basis_tex_format_block_size(basis_tex_format tex_fmt, uint32_t &width, uint32_t &height)
 const char* basis_get_tex_format_name(basis_tex_format fmt);
 transcoder_texture_format basis_get_transcoder_texture_format_from_basis_tex_format(basis_tex_format fmt);
-bool basis_is_format_supported(transcoder_texture_format tex_type, basis_tex_format fmt = basis_tex_format::cETC1S);
+bool basis_is_format_supported(transcoder_texture_format tex_type, basis_tex_format fmt);
 uint32_t basis_tex_format_get_block_width(basis_tex_format fmt);
 uint32_t basis_tex_format_get_block_height(basis_tex_format fmt);
 bool basis_tex_format_is_hdr(basis_tex_format fmt);
@@ -236,5 +238,50 @@ enum class transcoder_texture_format
     cTFATC_RGBA_INTERPOLATED_ALPHA = cTFATC_RGBA,
 
     cTFASTC_4x4_RGBA = cTFASTC_LDR_4x4_RGBA
+};
+```
+
+## Transcode Decode Flags
+
+```
+// Low-level helper classes that do the actual transcoding.
+enum basisu_decode_flags
+{
+    // PVRTC1: decode non-pow2 ETC1S texture level to the next larger power of 2 (not implemented yet, but we're going to support it). Ignored if the slice's dimensions are already a power of 2.
+    cDecodeFlagsPVRTCDecodeToNextPow2 = 2,
+
+    // When decoding to an opaque texture format, if the basis file has alpha, decode the alpha slice instead of the color slice to the output texture format.
+    // This is primarily to allow decoding of textures with alpha to multiple ETC1 textures (one for color, another for alpha).
+    cDecodeFlagsTranscodeAlphaDataToOpaqueFormats = 4,
+
+    // Forbid usage of BC1 3 color blocks (we don't support BC1 punchthrough alpha yet).
+    // This flag is used internally when decoding to BC3.
+    cDecodeFlagsBC1ForbidThreeColorBlocks = 8,
+
+    // The output buffer contains alpha endpoint/selector indices. 
+    // Used internally when decoding formats like ASTC that require both color and alpha data to be available when transcoding to the output format.
+    cDecodeFlagsOutputHasAlphaIndices = 16,
+
+    // Enable slower, but higher quality transcoding for some formats.
+    // For ASTC/XUASTC->BC7, this enables partially analytical encoding vs. fully analytical.
+    cDecodeFlagsHighQuality = 32,
+
+    // Disable ETC1S->BC7 adaptive chroma filtering, for much faster transcoding to BC7.
+    cDecodeFlagsNoETC1SChromaFiltering = 64,
+
+    // Disable deblock filtering for XUASTC LDR transcoding to non-ASTC formats. 
+    // For ASTC 8x6 or smaller block sizes, deblocking is always disabled unless you force it on using cDecodeFlagsForceDeblockFiltering.
+    cDecodeFlagsNoDeblockFiltering = 128,
+    
+    // More aggressive deblock filtering (only used when it's enabled)
+    cDecodeFlagsStrongerDeblockFiltering = 256,
+    
+    // Always apply deblocking, even for smaller ASTC block sizes (4x4-8x6).
+    cDecodeFlagsForceDeblockFiltering = 512, 
+
+    // By default XUASTC LDR 4x4, 6x6 and 8x6 are directly transcoded to BC7 without always requiring a full ASTC block unpack and analytical BC7 encode. This is 1.4x up to 3x faster in WASM.
+    // This trade offs some quality. The largest transcoding speed gain is achieved when the source XUASTC data isn't dual plane and only uses 1 subset. Otherwise the actual perf. gain is variable.
+    // To disable this optimization for all XUASTC block sizes and always use the fallback encoder, specify cDecodeFlagXUASTCLDRDisableFastBC7Transcoding.
+    cDecodeFlagXUASTCLDRDisableFastBC7Transcoding = 1024
 };
 ```
