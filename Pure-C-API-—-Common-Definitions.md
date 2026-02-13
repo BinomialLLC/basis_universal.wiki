@@ -295,7 +295,9 @@ output when transcoding a `.ktx2` or `.basis` file. They correspond to
 `basist::transcoder_texture_format`.
 
 Pass one of these to `bt_ktx2_transcode_image_level()` as the
-`transcoder_texture_format_u32` parameter.
+`transcoder_texture_format_u32` parameter. 
+
+Note when transcoding to ASTC, the block size of the source file must match the block size of the target ASTC format. See the helper function [`bt_basis_get_transcoder_texture_format_from_basis_tex_format()`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding#bt_basis_get_transcoder_texture_format_from_basis_tex_format).
 
 ```
 // basist::transcoder_texture_format: the supported transcode GPU texture formats
