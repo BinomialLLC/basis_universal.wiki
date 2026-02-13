@@ -243,6 +243,10 @@ enum class transcoder_texture_format
 
 ## Transcode Decode Flags
 
+This enum defines the transcoder decode flags. They directly corresponds to the `DECODE_FLAGS_*` flags in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions). These flags allow the developer to fine tune the transcoder's behavior.
+
+Defined in [transcoder/basisu_transcoder.h](basisu_transcoder.h).
+
 ```
 // Low-level helper classes that do the actual transcoding.
 enum basisu_decode_flags
