@@ -4,7 +4,7 @@ Originally, Basis Universal was simply a command line tool (`bin/basisu.exe`) wi
 
 Also see our [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) and related pages for complementary info. The C API is layered on top of the C++ API.
 
-**There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc.
+**There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc. We try to keep this API as stable as possible (to avoid breaking external code, and our own wrappers) as new codecs and features are added.
 
 ## `enum basis_texture_type`
 
