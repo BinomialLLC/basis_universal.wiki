@@ -1,3 +1,5 @@
+Basis Universal™ Supercompressed GPU Texture Compression Library
+
 Copyright © 2016–2026 Binomial LLC. 
 All rights reserved except as granted under the [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
 
