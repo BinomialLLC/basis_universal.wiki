@@ -1,10 +1,11 @@
-# Table of Contents
+## Table of Contents
 
 - [Intro](#intro)
 - [Initialization](#initialization)
 - [Memory Management](#memory-management)
 - [Compression Parameters](#compression-parameters)
 - [Retrieving Compressed Output](#retrieving-compressed-output)
+- [Setting Source Images](#setting-source-images)
 
 ## Intro
 
