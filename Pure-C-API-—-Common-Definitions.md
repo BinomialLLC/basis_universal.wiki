@@ -427,7 +427,7 @@ to `bt_ktx2_transcode_image_level()`.
 | `BC1_FORBID_THREE_COLOR_BLOCKS`                | 8     | Forbid 3-color BC1 blocks.               |
 | `OUTPUT_HAS_ALPHA_INDICES`                     | 16    | Internal hint flag that the output buffer layout includes alpha index data. |       
 | `HIGH_QUALITY`                                 | 32    | Prefer higher-quality (but slower) transcode paths when available.                       |
-| `NO_ETC1S_CHROMA_FILTERING`                    | 64    | Disable chroma filtering during ETC1S transcoding.                                       |
+| `NO_ETC1S_CHROMA_FILTERING`                    | 64    | Disable chroma filtering during ETC1S transcoding (currently impacts only BC7 target).          |
 | `NO_DEBLOCK_FILTERING`                         | 128   | Disable deblocking filter on ASTC LDR/XUASTC LDR transcoded output.                       |             
 | `STRONGER_DEBLOCK_FILTERING`                   | 256   | Apply a stronger deblocking filter (ASTC LDR/XUASTC LDR only).                                         | `FORCE_DEBLOCK_FILTERING`                      | 512   | Force deblocking filter even in cases where it is normally skipped (ASTC LDR/XUASTC LDR).|
 | `XUASTC_LDR_DISABLE_FAST_BC7_TRANSCODING`      | 1024  | Disable the accelerated XUASTC → BC7 transcode path (for debugging or compatibility).    |
