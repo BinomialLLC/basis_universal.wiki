@@ -256,6 +256,53 @@ After a successful return, retrieve the output file data using
 
 See the [C API Example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
 
+High level C example:
+
+```c
+#define TRUE (1)
+#define FALSE (0)
+
+// Initialize library (once at startup)
+bu_init();
+
+// Globally enable library debug output
+bu_enable_debug_printf(TRUE);
+
+// Create compression parameters handle
+uint64_t params = bu_new_comp_params();
+
+// 32bpp RGBA image's width/height (created elsewhere)
+int width, height;
+const void *source_image_pixels;
+
+// Allocate and set source image (assume you have RGBA data)
+uint64_t img_ofs = bu_alloc(width * height * 4);
+
+memcpy((void*)img_ofs, source_image_pixels, width * height * 4);
+
+bu_comp_params_set_image_rgba32(params, 0, img_ofs, width, height, width * 4);
+
+bu_free(img_ofs); // Compressor copies data internally
+
+// Compress to XUASTC LDR 6x6 with quality 75, effort 3
+uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_SRGB | BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_DEBUG_OUTPUT;
+if (!bu_compress_texture(params, BTF_XUASTC_LDR_6X6, 75, 3, flags, 0.0f)) 
+{
+    bu_delete_comp_params(params);
+
+    // Handle error
+}
+
+// Retrieve compressed output
+uint64_t size = bu_comp_params_get_comp_data_size(params);
+void* data = (void*)bu_comp_params_get_comp_data_ofs(params);
+
+// ... write file data to file or use as needed ...
+
+// Cleanup
+bu_delete_comp_params(params);
+```
+
 --- 
 
 ## API Usage
