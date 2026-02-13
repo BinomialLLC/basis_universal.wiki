@@ -1,5 +1,9 @@
 ### Legal/IP/license stuff
 
+Basis Universal™ is a trademark of Binomial LLC.
+
+Khronos® and Vulkan® are registered trademarks, and KTX™ and WebGL™ are trademarks of The Khronos Group Inc. ASTC is a trademark of ARM Holdings PLC. All other product names, trademarks, and/or company names are used solely for identification and belong to their respective owners.
+
 Basis Universal uses texture compression formats or technologies created by several companies: ARM Holdings, AMD, Ericsson, Microsoft, and Imagination Technologies Limited. All are supported by various open standards or API's from [The Khronos Group](https://www.khronos.org/), such as OpenGL 4.5, WebGL, OpenGL ES, or Vulkan. 
 
 A few texture formats (such as AMD/ATI's ATC texture format, or PVRTC2) were not documented sufficiently by the originator of the format. In these cases, we relied on open source code references from other authors, or information in published articles/papers to implement support for those texture formats in our transcoder. These references are included here.
@@ -21,7 +25,3 @@ Also see [Intel(R) Open Source HD Graphics Programmers' Reference Manual (PRM)](
 Basis Universal's KTX2 transcoder and encoder utilize [Zstandard](https://github.com/facebook/zstd), a stable lossless compressed file format defined by [IETF RFC 8478](https://tools.ietf.org/html/rfc8478). The Zstandard library uses the BSD license and is Copyright (c) 2016-present, Facebook, Inc. 
 
 See the [DDS Programming Guide](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dx-graphics-dds-pguide) and the [KTX File Format](https://www.khronos.org/ktx/).
-
-Khronos® and Vulkan® are registered trademarks, and KTX™ and WebGL™ are trademarks of The Khronos Group Inc. ASTC is a trademark of ARM Holdings PLC. All other product names, trademarks, and/or company names are used solely for identification and belong to their respective owners.
-
-Basis Universal™ is a trademark of Binomial LLC.
