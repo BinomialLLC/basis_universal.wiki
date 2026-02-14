@@ -472,7 +472,8 @@ bool ktx2_transcoder::transcode_image_level(
     uint32_t level_index, uint32_t layer_index, uint32_t face_index,
     void* pOutput_blocks, uint32_t output_blocks_buf_size_in_blocks_or_pixels,
     basist::transcoder_texture_format fmt,
-    uint32_t decode_flags = 0, uint32_t output_row_pitch_in_blocks_or_pixels = 0, uint32_t output_rows_in_pixels = 0, int channel0 = -1, int channel1 = -1,
+    uint32_t decode_flags = 0, uint32_t output_row_pitch_in_blocks_or_pixels = 0, uint32_t output_rows_in_pixels = 0, 
+    int channel0 = -1, int channel1 = -1,
     ktx2_transcoder_state *pState = nullptr);
 ```
 
