@@ -480,7 +480,7 @@ bool ktx2_transcoder::transcode_image_level(
 | `face_index`                                 | `uint32_t` | Cubemap face index (0–5 for cubemaps, 0 for 2D textures).                                                               |
 | `pOutput_blocks`                       | `void *` | Pointer to output buffer.                                                                  |
 | `output_blocks_buf_size_in_blocks_or_pixels` | `uint32_t` | Size of the output buffer in blocks (for block-compressed formats) or pixels (for uncompressed formats). Important: **This is NOT bytes.** Used for buffer overflow checking. |
-| `fmt`              | `[uint32_t](basist::transcoder_texture_format)` | Target GPU or pixel format. For ASTC: the target block size must match the source file's block size. |
+| `fmt`              | `basist::transcoder_texture_format` | Target GPU or pixel format. For ASTC: the target block size must match the source file's block size. |
 | `decode_flags`                               | `uint32_t` | Bitwise OR of `transcoder_texture_format` constants, or `0` for defaults.                                                           |
 | `output_row_pitch_in_blocks_or_pixels`       | `uint32_t` | Output row pitch in blocks or pixels. Pass `0` to use the default (tightly packed rows).                                 |
 | `output_rows_in_pixels`                      | `uint32_t` | Number of output rows in pixels. Pass `0` to use the default (full image height).                                        |
