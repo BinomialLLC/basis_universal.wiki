@@ -37,7 +37,7 @@ Unlike traditional intermediates, Basis Universal latents are:
 
 ---
 
-## Basis Universal Texture Pipeline
+## Basis Universal Image/Texture Pipeline
 
 ```
 Source Image
