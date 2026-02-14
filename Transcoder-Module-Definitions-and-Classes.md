@@ -29,7 +29,7 @@ Our C++17 code doesn't explicitly use C++ exceptions.
 
 ## Transcoder Global Initialization
 
-This function MUST be called once before using any transcoder functionality. It is not mutexed, so if that is important to your use case, you'll need to implement a lock around all calls to this function yourself.
+**This function MUST be called once, and allowed to complete and return, before using any transcoder functionality. It is not mutexed, so if that is important to your use case, you'll need to implement a lock around all calls to this function yourself.**
 
 Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
