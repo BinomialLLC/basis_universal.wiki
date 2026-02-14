@@ -1,5 +1,7 @@
 > 🚧 **This page is under construction.**
 
+This documentation is up to date as of Basis Universal v2.0.
+
 ## Table of Contents
 - [Intro](#intro)
 - [Transcoder Global Initialization](#transcoder-global-initialization)
@@ -289,4 +291,69 @@ enum basisu_decode_flags
     // To disable this optimization for all XUASTC block sizes and always use the fallback encoder, specify cDecodeFlagXUASTCLDRDisableFastBC7Transcoding.
     cDecodeFlagXUASTCLDRDisableFastBC7Transcoding = 1024
 };
+```
+
+## KTX2 Transcoding using the `ktx2_transcoder` class
+
+Construction, initialization, metadata querying:
+
+```
+ktx2_transcoder::ktx2_transcoder()
+void ktx2_transcoder::clear();
+
+// Parses the KTD2 header and DFD. The passed in buffer must remain valid.
+bool ktx2_transcoder::init(const void* pData, uint32_t data_size);
+
+// Returns the buffer and size passed into init().
+const uint8_t* ktx2_transcoder::get_data() const;
+uint32_t ktx2_transcoder::get_data_size() const;
+
+// Returns the KTX2 header. Valid after init().
+const ktx2_header& ktx2_transcoder::get_header() const;
+
+// Returns the KTX2 level index array.
+const basisu::vector<ktx2_level_index>& ktx2_transcoder::get_level_index();
+
+// Returns the texture's width in texels. Always non-zero, unpadded, might not be divisible by the block size. Valid after init().
+uint32_t ktx2_transcoder::get_width() const;
+
+// Returns the texture's height in texels. Always non-zero, unpadded, might not be divisible by the block size. Valid after init().
+uint32_t ktx2_transcoder::get_height() const;
+
+// Returns the texture's number of mipmap levels. Always returns 1 or higher. Valid after init().
+uint32_t ktx2_transcoder::get_levels() const;
+
+// Returns the number of faces. Returns 1 for 2D textures and or 6 for cubemaps. Valid after init().
+uint32_t ktx2_transcoder::get_faces() const;
+
+// Returns 0 or the number of layers in the texture array or texture video. Valid after init().
+uint32_t ktx2_transcoder::get_layers() const;
+
+// Returns the codec (basis_tex_format) used by the texture file: 
+// cETC1S, cUASTC4x4, cUASTC_HDR_4x4, cASTC_HDR_6x6, cUASTC_HDR_6x6_INTERMEDIATE, etc. Valid after init().
+basist::basis_tex_format ktx2_transcoder::get_basis_tex_format() const;
+
+// Returns true if ETC1S LDR 4x4
+bool ktx2_transcoder::is_etc1s() const;
+
+// Returns true if UASTC LDR 4x4 (only)
+bool ktx2_transcoder::is_uastc() const;
+		
+// Returns true if ASTC HDR 4x4 or 6x6
+bool ktx2_transcoder::is_hdr() const;
+
+// Returns true if ASTC LDR
+bool ktx2_transcoder::is_ldr() const;
+
+// Returns true if UASTC HDR 4x4
+bool ktx2_transcoder::is_hdr_4x4() const;
+
+// Returns true if ASTC HDR 6x6 or UASTC HDR 6x6i
+bool ktx2_transcoder::is_hdr_6x6() const;
+		
+// Returns true if ASTC LDR 4x4-12x12 (only)
+bool is_astc_ldr() const;
+
+// Returns true if XUASTC LDR 4x4-12x12 (only)
+bool is_xuastc_ldr() const;
 ```
