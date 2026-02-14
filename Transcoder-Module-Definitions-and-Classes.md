@@ -18,7 +18,7 @@ Originally, Basis Universal was simply a command line tool (`bin/basisu.exe`) wi
 
 Over time, as new functionality and codecs were added, we split the encoder into a [library of its own](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) and introduced a simple API. The command line tool, C API, and the emscripten JavaScript wrappers internally use this API.
 
-It's recommend to first study our C API before using the C++ API, which is directly layered on top of the low-level C++ API:
+It's recommend to first study our C API before using the C++ API, which is directly layered above the lower level C++ API:
 - [Pure C API - Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions)
 - [Pure C API - Transcoding](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding)
 - [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression)
