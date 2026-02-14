@@ -297,10 +297,11 @@ enum basisu_decode_flags
 };
 ```
 
-## 
+## `struct ktx2_image_level_info`
+
+This structure contains information about a specific 2D texture "image" in a KTX2 file. It's passed into the `ktx2_transcoder::get_image_level_info()` method below, which is used to query information about a specific KTX2 level/layer/face.
 
 ```
-// Information about a single 2D texture "image" in a KTX2 file.
 struct ktx2_image_level_info
 {
     // The mipmap level index (0=largest), texture array layer index, and cubemap face index of the image.
@@ -308,7 +309,7 @@ struct ktx2_image_level_info
     uint32_t m_layer_index;
     uint32_t m_face_index;
 
-    // The image's ACTUAL (or the original source image's) width/height in pixels, which may not be divisible by the block size (4-12 pixels).
+    // The image's ACTUAL (or the original source image's) unpadded width/height in pixels, which may not be divisible by the block size (4-12 pixels).
     uint32_t m_orig_width;
     uint32_t m_orig_height;
 
@@ -487,7 +488,7 @@ bool ktx2_transcoder::start_transcoding();
 
 ### `ktx2_transcoder::get_image_level_info()`
 
-This method returns detailed information about a specific KTX2 level/level/face. For texture video, the `m_iframe_flag` fields won't be valid until after `start_transcoding()` is called.
+This method returns detailed information about a specific KTX2 level/layer/face. For texture video, the `m_iframe_flag` fields won't be valid until after `start_transcoding()` is called.
 
 ```                     
 bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, uint32_t level_index, uint32_t layer_index, uint32_t face_index) const;
