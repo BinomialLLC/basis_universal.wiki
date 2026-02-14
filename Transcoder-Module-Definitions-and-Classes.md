@@ -123,7 +123,7 @@ enum class basis_tex_format
 };
 ```
 
-## `basis_tex_format` helper functions
+## `basis_tex_format` introspection helper functions
 
 These functions return basic information about each `basis_tex_format` format (or codec format) supported by the library.
 
@@ -299,7 +299,7 @@ enum basisu_decode_flags
 
 ## `struct ktx2_image_level_info`
 
-This structure contains information about a specific 2D texture "image" in a KTX2 file. It's passed into the `ktx2_transcoder::get_image_level_info()` method below, which is used to query information about a specific KTX2 level/layer/face.
+This structure contains information about a specific 2D texture "image" in a KTX2 file. It's passed into the `ktx2_transcoder::get_image_level_info()` introspection method below, which is used to query information about a specific KTX2 level/layer/face.
 
 ```
 struct ktx2_image_level_info
@@ -352,7 +352,7 @@ const uint8_t* ktx2_transcoder::get_data() const;
 uint32_t ktx2_transcoder::get_data_size() const;
 ```
 
-The following query methods can be used after `init()` is successfully called:
+The following introspection methods can be used after `init()` is successfully called:
 
 ```
 // Returns the parsed KTX2 header. 
