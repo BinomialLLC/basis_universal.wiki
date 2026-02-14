@@ -1,5 +1,3 @@
-> 🚧 **This page is under construction.**
-
 This documentation is up to date as of Basis Universal v2.0.
 
 # Table of Contents
