@@ -4,6 +4,7 @@ This documentation is up to date as of Basis Universal v2.0.
 
 # Table of Contents
 - [Intro](#intro)
+- [Basis Universal API Architecture](#basis-universal-api-architecture)
 - [Transcoder Global Initialization](#transcoder-global-initialization)
 - [`enum basis_texture_type`](#enum-basis_texture_type)
 - [`enum class basis_tex_format`](#enum-class-basis_tex_format)
