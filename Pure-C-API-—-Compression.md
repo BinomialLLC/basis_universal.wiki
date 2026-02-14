@@ -63,6 +63,8 @@ void bu_init();
 
 Initializes the Basis Universal encoder. **Must be called once, and allowed to finish and fully return, before any other `bu_*` functions are called.**
 
+Internally this calls `basisu_encoder_init()`, which is mutexed.
+
 ---
 
 ## Memory Management
