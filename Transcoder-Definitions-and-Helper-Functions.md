@@ -18,7 +18,10 @@ Originally, Basis Universal was simply a command line tool (`bin/basisu.exe`) wi
 
 Over time, as new functionality and codecs were added, we split the encoder into a [library of its own](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) and introduced a simple API. The command line tool, C API, and the emscripten JavaScript wrappers internally use this API.
 
-Also see our [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) and related pages for complementary info. The C API is layered on top of the C++ API.
+Also see our C API and related pages for complementary info. The C API is directly layered on top of the C++ API.
+- [Pure C API - Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions)
+- [Pure C API - Transcoding](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding)
+- [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression)
 
 Our C++17 code doesn't explicitly use C++ exceptions.
 
@@ -369,7 +372,7 @@ uint32_t ktx2_transcoder::get_block_height() const;
 uint32_t ktx2_transcoder::get_has_alpha() const;
 ```
 
-[DFD](https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.html#_the_khronos_data_format_descriptor_overview) related methods, also valid to call after a successful call `init()`:
+[DFD](https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.html#_the_khronos_data_format_descriptor_overview) related methods, valid to call after a successful call `init()`:
 
 ```
 // Returns the entire Data Format Descriptor (DFD) from the KTX2 file. 
@@ -399,4 +402,62 @@ uint32_t ktx2_transcoder::get_dfd_total_samples() const;
 // It's up to the caller to decide what to do if the value isn't in the enum.
 ktx2_df_channel_id ktx2_transcoder::get_dfd_channel_id0() const;
 ktx2_df_channel_id ktx2_transcoder::get_dfd_channel_id1() const;
+```
+
+KTX2 key-value access:
+
+```
+// Key value field data.
+struct key_value
+{
+    // The key field is UTF8 and always zero terminated. 
+    // In memory we always append a zero terminator to the key.
+    basisu::uint8_vec m_key;
+
+    // The value may be empty. In the KTX2 file it consists of raw bytes which may or may not be zero terminated. 
+    // In memory we always append a zero terminator to the value.
+    basisu::uint8_vec m_value;
+};
+typedef basisu::vector<key_value> key_value_vec;
+
+// Returns the array of key-value entries. This may be empty. Valid after init().
+// The order of key values fields in this array exactly matches the order they were stored in the file. The keys are supposed to be sorted by their Unicode code points, but we don't validate this.
+const key_value_vec& ktx2_transcoder::get_key_values() const;
+
+const basisu::uint8_vec *ktx2_transcoder::find_key(const std::string& key_name) const;
+```
+
+Other metadata: texture video querying, LDR/SDR->HDR upconversion multiplier using before compression of HDR textures:
+
+```
+// For ETC1S data, if this returns true you must currently transcode the file from first to last frame, in order, without skipping any frames.
+bool ktx2_transcoder::is_video() const;
+
+// Defaults to 0, only non-zero if the key existed in the source KTX2 file.
+float ktx2_transcoder::get_ldr_hdr_upconversion_nit_multiplier() const;
+```
+
+Transcoding functionality:
+
+```
+// start_transcoding() MUST be called before calling transcode_image_level().
+// This method decompresses the ETC1S global endpoint/selector codebooks, which is not free, so try to avoid calling it excessively.
+bool ktx2_transcoder::start_transcoding();
+						
+// get_image_level_info() be called after init(), but the m_iframe_flag's won't be valid until start_transcoding() is called.
+// You can call this method before calling transcode_image_level() to retrieve basic information about the mipmap level's dimensions, etc.
+bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, uint32_t level_index, uint32_t layer_index, uint32_t face_index) const;
+
+// transcode_image_level() transcodes a single 2D texture or cubemap face from the KTX2 file.
+// Internally it uses the same low-level transcode API's as basisu_transcoder::transcode_image_level().
+// If the file is UASTC and is supercompressed with Zstandard, and the file is a texture array or cubemap, it's highly recommended that each mipmap level is 
+// completely transcoded before switching to another level. Every time the mipmap level is changed all supercompressed level data must be decompressed using Zstandard as a single unit.
+// Currently ETC1S videos must always be transcoded from first to last frame (or KTX2 "layer"), in order, with no skipping of frames.
+// By default this method is not thread safe unless you specify a pointer to a user allocated thread-specific transcoder_state struct.
+bool ktx2_transcoder::transcode_image_level(
+	uint32_t level_index, uint32_t layer_index, uint32_t face_index,
+	void* pOutput_blocks, uint32_t output_blocks_buf_size_in_blocks_or_pixels,
+	basist::transcoder_texture_format fmt,
+	uint32_t decode_flags = 0, uint32_t output_row_pitch_in_blocks_or_pixels = 0, uint32_t output_rows_in_pixels = 0, int channel0 = -1, int channel1 = -1,
+	ktx2_transcoder_state *pState = nullptr);
 ```
