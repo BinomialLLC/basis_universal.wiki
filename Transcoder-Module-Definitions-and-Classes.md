@@ -29,6 +29,48 @@ Our C++17 code doesn't explicitly use C++ exceptions.
 
 **There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc. We try to keep this API as stable as possible, to avoid breaking external code, our command line tool, or our own wrappers as new codecs and features are added.
 
+# Basis Universal API Architecture
+
+Basis Universal provides multiple API layers to support different platforms and languages:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                     C++ Core API                            │
+│  • Full feature access                                      │
+│  • transcoder/basisu_transcoder.h                          │
+│  • encoder/basisu_comp.h                                   │
+│  • Direct class interfaces (ktx2_transcoder, etc.)         │
+└──────────────────┬──────────────────────┬───────────────────┘
+                   │                      │
+                   │                      │ (Emscripten embind)
+                   ↓                      ↓
+         ┌──────────────────┐   ┌─────────────────────┐
+         │   Pure C API     │   │   JavaScript API    │
+         │  • Stable ABI    │   │  • Direct C++       │
+         │  • Handle-based  │   │    bindings         │
+         │  • basisu_wasm_  │   │  • Emscripten       │
+         │    api*.h        │   │  • WebAssembly      │
+         └────────┬─────────┘   └─────────────────────┘
+                  │
+                  │ (Foreign Function Interface)
+                  ↓
+    ┌─────────────────────────────────────┐
+    │    Language Bindings & Platforms    │
+    │  • WebAssembly/WASI Modules         │
+    │  • Python (native FFI)              │
+    │  • Other languages via FFI          │
+    └─────────────────────────────────────┘
+```
+
+## API Layer Details
+
+| Layer | Target Users | Key Characteristics |
+|-------|--------------|---------------------|
+| **C++ Core** | C++ developers, library integrators | Full access to all features, codecs, and configuration parameters |
+| **Pure C API** | Native C code, cross-language bindings | Stable ABI, opaque handles, comprehensive documentation |
+| **JavaScript** | Web developers, Node.js | Direct Emscripten bindings to C++ classes, WebAssembly optimized |
+| **WASM/Python/FFI** | WASI modules, Python apps, other languages | Uses C API for maximum portability and stability |
+
 # Transcoder Global Initialization
 
 **This function MUST be called once, and allowed to complete and return, before using any transcoder functionality. It is not mutexed, so if that is important to your use case, you'll need to implement a lock around all calls to this function yourself.**
