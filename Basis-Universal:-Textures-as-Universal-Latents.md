@@ -1,6 +1,6 @@
 ## Overview
 
-Basis Universal formats can be best understood as a family of **universal texture [latents](https://grokipedia.com/page/Latent_space)**. Latents in this context are explicitly engineered representations, not learned or neural.
+Basis Universal formats can be best understood as a family of **universal texture [latents](https://grokipedia.com/page/Latent_space)**. Latents in this context are explicitly engineered representations, not learned or neural. 
 
 Rather than treating GPU texture formats (ASTC, BCn, ETC, PVRTC, etc.) as canonical assets, Basis Universal defines a set of **compact, structured latent representations** that are:
 
@@ -34,6 +34,8 @@ Unlike traditional intermediates, Basis Universal latents are:
 - **block-native**
 - **structured for prediction, transforms, and entropy coding**
 - designed for **direct block synthesis**, not decode → recompress workflows
+
+The Basis Universal latents are structured, entropy-coded intermediate representations for standardized GPU generative decoders.
 
 ---
 
