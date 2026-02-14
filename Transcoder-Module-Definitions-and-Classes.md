@@ -32,7 +32,6 @@ Our C++17 code doesn't explicitly use C++ exceptions.
 # Basis Universal API Architecture
 
 Basis Universal provides multiple API layers to support different platforms and languages:
-
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                     C++ Core API                            │
@@ -40,26 +39,35 @@ Basis Universal provides multiple API layers to support different platforms and 
 │  • transcoder/basisu_transcoder.h                           │
 │  • encoder/basisu_comp.h                                    │
 │  • Direct class interfaces (ktx2_transcoder, etc.)          │
-└──────────────────┬──────────────────────┬───────────────────┘
-                   │                      │
-                   │                      │ (Emscripten embind)
-                   ↓                      ↓
-         ┌──────────────────┐   ┌─────────────────────┐
-         │   Pure C API     │   │   JavaScript API    │
-         │  • Stable ABI    │   │  • Direct C++       │
-         │  • Handle-based  │   │    bindings         │
-         │  • basisu_wasm_  │   │  • Emscripten       │
-         │    api*.h        │   │  • WebAssembly      │
-         └────────┬─────────┘   └─────────────────────┘
-                  │
-                  │ (Foreign Function Interface)
-                  ↓
-    ┌─────────────────────────────────────┐
-    │    Language Bindings & Platforms    │
-    │  • WebAssembly/WASI Modules         │
-    │  • Python (native FFI)              │
-    │  • Other languages via FFI          │
-    └─────────────────────────────────────┘
+└──────────┬──────────────────────┬──────────────┬────────────┘
+           │                      │              │
+           │                      │              │ (Direct)
+           ↓                      │              ↓
+  ┌─────────────────┐             │   ┌──────────────────────┐
+  │  basisu Command │             │   │   JavaScript API     │
+  │   Line Tool     │             │   │  • Direct C++        │
+  │  • bin/basisu   │             │   │    bindings          │
+  │  • Compression  │             │   │  • Emscripten        │
+  │  • Transcoding  │             │   │  • WebAssembly       │
+  └─────────────────┘             │   └──────────────────────┘
+                                  │ (Emscripten embind)
+                                  ↓
+                        ┌──────────────────┐
+                        │   Pure C API     │
+                        │  • Stable ABI    │
+                        │  • Handle-based  │
+                        │  • basisu_wasm_  │
+                        │    api*.h        │
+                        └────────┬─────────┘
+                                 │
+                                 │ (Foreign Function Interface)
+                                 ↓
+                   ┌─────────────────────────────────────┐
+                   │    Language Bindings & Platforms    │
+                   │  • WebAssembly/WASI Modules         │
+                   │  • Python (native FFI)              │
+                   │  • Other languages via FFI          │
+                   └─────────────────────────────────────┘
 ```
 
 ## API Layer Details
