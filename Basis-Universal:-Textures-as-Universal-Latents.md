@@ -37,6 +37,39 @@ Unlike traditional intermediates, Basis Universal latents are:
 
 ---
 
+## Basis Universal Texture Pipeline
+
+```
+Source Image
+    ↓
+[Encode to Universal Latent]
+    ↓ (Analysis-by-Synthesis encoder)
+ETC1S / UASTC / XUASTC / UASTC HDR
+    ↓ (stored/transmitted)
+[Transcode to GPU Format, Potentially with Deblocking for non-ASTC]
+    ↓ (direct latent to latent, or analytically encoded with no search)
+ASTC / BC7 / BC6H / ETC1 / etc.
+    ↓
+GPU Hardware: Standardized Generative Decoder
+    ↓
+Pixels (Potentially Deblocked Using a Pixel Shader for ASTC)
+```
+
+## Key Insight
+
+**GPU formats are execution formats.**  
+**Universal latents are distribution formats.**
+
+The latent is **closer to the reconstruction model** than to pixels.  
+Transform coding the latent is **more efficient** than coding pixels directly.
+
+This decouples:
+- **Authoring** (encode once)
+- **Distribution** (very compact, universal)
+- **Execution** (GPU-specific, potentially cached locally - like shader binaries)
+
+---
+
 ## The Basis Universal Latent Family
 
 Each Basis Universal format defines a latent optimized for a specific region of the design space (bitrate, quality, HDR/LDR, block size, transcoding throughput/complexity, specification complexity, transcoder WASM code size). 
