@@ -43,7 +43,7 @@ Unlike traditional intermediates, Basis Universal latents are:
 Source Image
     ↓
 [Encode to Universal Latent]
-    ↓ (Analysis-by-Synthesis encoder)
+    ↓ (Analysis-by-Synthesis encoder, hyper-adaptive to texture content)
 ETC1S / UASTC / XUASTC / UASTC HDR
     ↓ (stored/transmitted)
 [Transcode to GPU Format, Potentially with Deblocking for non-ASTC]
