@@ -35,7 +35,7 @@ Unlike traditional intermediates, Basis Universal latents are:
 - **structured for prediction, transforms, and entropy coding**
 - designed for **direct block synthesis**, not decode → recompress workflows
 
-The Basis Universal latents are structured, entropy-coded intermediate representations for standardized GPU generative decoders.
+The Basis Universal latents are structured, entropy-coded intermediate representations for standardized GPU generative decoders. The decoders are globally standardized generative models in silicon, and Basis Universal is now wrapping an IR around it.
 
 ---
 
