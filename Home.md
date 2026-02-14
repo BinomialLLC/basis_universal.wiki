@@ -45,7 +45,7 @@ Here are the [Release Notes](Release-Notes).
 - [Transcoder Debugging](Transcoder-Debugging)
 
 ## Encoder and Transcoding Pure C API Documentation
-The library and transcoder module is written in C++, but we do support a plain C-API that exposes all key functionality. The C API is [FFI-friendly](https://grokipedia.com/page/Foreign_function_interface) and also designed for WASM use (when the encoder library or transcoder is compiled as a WASM WASI module). This is the API we use for native Python and in our WASI WASM modules, but it's also callable from any language that supports plain C API's. Also see the [pure C API example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
+The library and transcoder module is written in C++, but we do support a plain C-API that exposes all key functionality. The C API is [FFI-friendly](https://grokipedia.com/page/Foreign_function_interface) and also designed for WASM use (i.e. when the encoder library or transcoder is compiled as a WASM WASI module). This is the API we use for native Python and in our WASI WASM modules, but it's also callable from any language that supports plain C API's. Also see the [pure C API example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
 
 - [C API: Common Definitions](Pure-C-API-%E2%80%94-Common-Definitions)
 - [C API: Compression](Pure-C-API-%E2%80%94-Compression)
@@ -66,7 +66,7 @@ The higher level Python API's are not stable yet (we are new to Python), but the
 
 - [Python+OpenGL Pixel Shader Deblocking Sample](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) - It's easy to greatly reduce block artifacts from large block size ASTC textures by using a special pixel shader to sample the texture. The shader detects when it's going to sample near a block border (which is entirely predictable and easy to determine) and applies a small horizontal and/or vertical filter across only block boundaries. This shader is compatible with mipmapping, bilinear and trilinear filtering, and anisotropic filtering, and any ASTC block size.
 - [Pure C API example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi) - Written in C, shows how to use our plain C API.
-- [WebGL examples](https://github.com/BinomialLLC/basis_universal/tree/master/webgl) - Also see our [Javascript emscripten API wrappers](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/transcoder/basis_wrappers.cpp)
+- [WebGL examples](https://github.com/BinomialLLC/basis_universal/tree/master/webgl) - Also see our [Javascript emscripten API wrappers](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/transcoder/basis_wrappers.cpp), which are layered on top of the C++ API.
 - [C++ Transcoding Example](https://github.com/BinomialLLC/basis_universal/tree/master/example_transcoding)
 - [C++ Compression/Transcoding Example](https://github.com/BinomialLLC/basis_universal/tree/master/example)
 - [Python Examples](https://github.com/BinomialLLC/basis_universal/tree/master/python)
