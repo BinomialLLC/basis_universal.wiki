@@ -457,20 +457,23 @@ bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, ui
 
 ### `ktx2_transcoder::transcode_image_level()`
 
-This method transcodes a specific level/layer/face to a GPU texture or raster image. This methods corresponds to the C API's `bt_ktx2_transcode_image_level()` function. For multithreaded transcoding, a state object must be created and passed to this method, otherwise it'll use a state object associated with the `ktx2_transcoder` object.
+This method transcodes a specific level/layer/face to a GPU texture or raster image. This methods corresponds to the C API's `bt_ktx2_transcode_image_level()` function. 
+
+For multithreaded transcoding, a user-controlled state object must be created and passed to this method, otherwise it'll use a state object associated with the `ktx2_transcoder` object (which is not thread safe).
+
+Currently, ETC1S texture video must always be transcoded from first to last frame (or KTX2 "layer"), in order, with no skipping of frames.
+
+If the file is supercompressed with Zstandard, and the file is a texture array or cubemap, it's recommended that each mipmap level is 
+completely transcoded before switching to another level. Every time the mipmap level is changed all supercompressed level data must be decompressed 
+using Zstandard as a single unit.
 
 ```
-// transcode_image_level() transcodes a single 2D texture or cubemap face from the KTX2 file.
-// If the file is supercompressed with Zstandard, and the file is a texture array or cubemap, it's recommended that each mipmap level is 
-// completely transcoded before switching to another level. Every time the mipmap level is changed all supercompressed level data must be decompressed using Zstandard as a single unit.
-// Currently ETC1S videos must always be transcoded from first to last frame (or KTX2 "layer"), in order, with no skipping of frames.
-// By default this method is not thread safe unless you specify a pointer to a user allocated thread-specific transcoder_state struct.
 bool ktx2_transcoder::transcode_image_level(
-	uint32_t level_index, uint32_t layer_index, uint32_t face_index,
-	void* pOutput_blocks, uint32_t output_blocks_buf_size_in_blocks_or_pixels,
-	basist::transcoder_texture_format fmt,
-	uint32_t decode_flags = 0, uint32_t output_row_pitch_in_blocks_or_pixels = 0, uint32_t output_rows_in_pixels = 0, int channel0 = -1, int channel1 = -1,
-	ktx2_transcoder_state *pState = nullptr);
+    uint32_t level_index, uint32_t layer_index, uint32_t face_index,
+    void* pOutput_blocks, uint32_t output_blocks_buf_size_in_blocks_or_pixels,
+    basist::transcoder_texture_format fmt,
+    uint32_t decode_flags = 0, uint32_t output_row_pitch_in_blocks_or_pixels = 0, uint32_t output_rows_in_pixels = 0, int channel0 = -1, int channel1 = -1,
+    ktx2_transcoder_state *pState = nullptr);
 ```
 
 | Parameter                                    | Type       | Description                                                                                                              |
