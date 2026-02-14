@@ -37,9 +37,9 @@ Basis Universal provides multiple API layers to support different platforms and 
 ┌─────────────────────────────────────────────────────────────┐
 │                     C++ Core API                            │
 │  • Full feature access                                      │
-│  • transcoder/basisu_transcoder.h                          │
-│  • encoder/basisu_comp.h                                   │
-│  • Direct class interfaces (ktx2_transcoder, etc.)         │
+│  • transcoder/basisu_transcoder.h                           │
+│  • encoder/basisu_comp.h                                    │
+│  • Direct class interfaces (ktx2_transcoder, etc.)          │
 └──────────────────┬──────────────────────┬───────────────────┘
                    │                      │
                    │                      │ (Emscripten embind)
