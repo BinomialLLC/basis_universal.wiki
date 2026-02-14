@@ -10,6 +10,7 @@ This documentation is up to date as of Basis Universal v2.0.
 - [`basis_tex_format` helper functions](#basis_tex_format-helper-functions)
 - [`enum class transcoder_texture_format`](#enum-class-transcoder_texture_format)
 - [Transcoder Decode Flags](#transcode-decode-flags)
+- [KTX2 Transcoding Using the KTX2 Transcoder Class](#ktx2-transcoding-using-the-ktx2_transcoder-class)
 
 ## Intro
 
