@@ -75,9 +75,9 @@ Basis Universal provides multiple API layers to support different platforms and 
 | Layer | Target Users | Key Characteristics |
 |-------|--------------|---------------------|
 | **C++ Core** | C++ developers, library integrators | Full access to all features, codecs, and configuration parameters, but sharper edges. |
-| **Pure C API** | Native C code, cross-language bindings | Stable ABI, opaque handles, comprehensive documentation |
-| **JavaScript** | Web developers, Node.js | Direct Emscripten bindings to C++ classes, WebAssembly optimized |
-| **WASM/Python/FFI** | WASI modules, Python apps, other languages | Uses C API for maximum portability and stability |
+| **Pure C API** | Native C code, cross-language bindings | Stable ABI, opaque handles, comprehensive documentation. |
+| **JavaScript** | Web developers, Node.js | Direct Emscripten bindings to C++ classes, WebAssembly optimized: WASM, WASM64, WASM threading. |
+| **WASM/Python/FFI** | WASI modules, Python apps, other languages | Uses C API for maximum portability and stability. |
 
 # Transcoder Global Initialization
 
