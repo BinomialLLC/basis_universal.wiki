@@ -7,7 +7,7 @@
   - [2. UASTC LDR 4x4](#2-uastc-ldr-4x4)
   - [3. UASTC HDR 4x4](#3-uastc-hdr-4x4)
   - [4. ASTC HDR 6x6](#4-astc-hdr-6x6)
-  - [5. UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate)
+  - [5. UASTC HDR 6x6i (intermediate)](#5-uastc-hdr-6x6i-intermediate)
   - [6. ASTC LDR 4x4-12x12](#6-astc-ldr-4x4-12x12)
   - [7. XUASTC LDR 4x4-12x12](#7-xuastc-ldr-4x4-12x12)
 - [DFD - Linear vs. sRGB Determination](#dfd---linear-vs-srgb-determination)
