@@ -50,7 +50,7 @@ ETC1S / UASTC / XUASTC / UASTC HDR
     ↓ (direct latent to latent, or analytically encoded with no search)
 ASTC / BC7 / BC6H / ETC1 / etc.
     ↓
-GPU Hardware: Standardized Generative Decoder
+GPU Hardware: Standardized Generative Decoders Already in Billions of Devices
     ↓
 Pixels (Potentially Deblocked Using a Pixel Shader for ASTC)
 ```
