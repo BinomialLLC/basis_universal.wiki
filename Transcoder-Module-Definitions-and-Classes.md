@@ -23,7 +23,7 @@ It's recommend to first study our C API before using the C++ API, which is direc
 - [Pure C API - Transcoding](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding)
 - [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression)
 
-**The KTX2 file parser in the transcoder only supports the formats we support**, i.e. we don't attempt to support generic KTX2 files. See the page [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
+**The KTX2 file parser in the transcoder module only supports the specific codecs supported by our compression library**, i.e. we don't attempt to support generic KTX2 files using any texture format. See the page [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
 
 Our C++17 code doesn't explicitly use C++ exceptions.
 
