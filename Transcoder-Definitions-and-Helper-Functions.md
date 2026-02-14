@@ -450,7 +450,7 @@ bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, ui
 
 // transcode_image_level() transcodes a single 2D texture or cubemap face from the KTX2 file.
 // Internally it uses the same low-level transcode API's as basisu_transcoder::transcode_image_level().
-// If the file is UASTC and is supercompressed with Zstandard, and the file is a texture array or cubemap, it's highly recommended that each mipmap level is 
+// If the file is supercompressed with Zstandard, and the file is a texture array or cubemap, it's recommended that each mipmap level is 
 // completely transcoded before switching to another level. Every time the mipmap level is changed all supercompressed level data must be decompressed using Zstandard as a single unit.
 // Currently ETC1S videos must always be transcoded from first to last frame (or KTX2 "layer"), in order, with no skipping of frames.
 // By default this method is not thread safe unless you specify a pointer to a user allocated thread-specific transcoder_state struct.
