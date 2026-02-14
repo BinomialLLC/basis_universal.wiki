@@ -61,7 +61,7 @@ Enables or disables internal debug `printf` output globally. To see any debug ou
 void bu_init();
 ```
 
-Initializes the Basis Universal encoder. **Must be called once before any other `bu_*` functions.**
+Initializes the Basis Universal encoder. **Must be called once, and allowed to finish and fully return, before any other `bu_*` functions are called.**
 
 ---
 
