@@ -295,7 +295,7 @@ enum basisu_decode_flags
 
 ## KTX2 Transcoding using the `ktx2_transcoder` class
 
-Construction, initialization, metadata querying:
+Construction, initialization from an entire .KTX2 file in memory:
 
 ```
 ktx2_transcoder::ktx2_transcoder()
@@ -307,30 +307,33 @@ bool ktx2_transcoder::init(const void* pData, uint32_t data_size);
 // Returns the buffer and size passed into init().
 const uint8_t* ktx2_transcoder::get_data() const;
 uint32_t ktx2_transcoder::get_data_size() const;
+```
 
-// Returns the KTX2 header. Valid after init().
+The following methods can be used after `init()` is successfully called:
+
+```
+// Returns the parsed KTX2 header. 
 const ktx2_header& ktx2_transcoder::get_header() const;
 
 // Returns the KTX2 level index array.
 const basisu::vector<ktx2_level_index>& ktx2_transcoder::get_level_index();
 
-// Returns the texture's width in texels. Always non-zero, unpadded, might not be divisible by the block size. Valid after init().
+// Returns the texture's width in texels. Always non-zero, unpadded, might not be divisible by the block size.
 uint32_t ktx2_transcoder::get_width() const;
 
-// Returns the texture's height in texels. Always non-zero, unpadded, might not be divisible by the block size. Valid after init().
+// Returns the texture's height in texels. Always non-zero, unpadded, might not be divisible by the block size.
 uint32_t ktx2_transcoder::get_height() const;
 
-// Returns the texture's number of mipmap levels. Always returns 1 or higher. Valid after init().
+// Returns the texture's number of mipmap levels. Always returns 1 or higher.
 uint32_t ktx2_transcoder::get_levels() const;
 
-// Returns the number of faces. Returns 1 for 2D textures and or 6 for cubemaps. Valid after init().
+// Returns the number of faces. Returns 1 for 2D textures and or 6 for cubemaps.
 uint32_t ktx2_transcoder::get_faces() const;
 
-// Returns 0 or the number of layers in the texture array or texture video. Valid after init().
+// Returns 0 or the number of layers in the texture array or texture video.
 uint32_t ktx2_transcoder::get_layers() const;
 
-// Returns the codec (basis_tex_format) used by the texture file: 
-// cETC1S, cUASTC4x4, cUASTC_HDR_4x4, cASTC_HDR_6x6, cUASTC_HDR_6x6_INTERMEDIATE, etc. Valid after init().
+// Returns the texture's codec (basis_tex_format): cETC1S, cUASTC4x4, cUASTC_HDR_4x4, etc. 
 basist::basis_tex_format ktx2_transcoder::get_basis_tex_format() const;
 
 // Returns true if ETC1S LDR 4x4
@@ -339,10 +342,10 @@ bool ktx2_transcoder::is_etc1s() const;
 // Returns true if UASTC LDR 4x4 (only)
 bool ktx2_transcoder::is_uastc() const;
 		
-// Returns true if ASTC HDR 4x4 or 6x6
+// Returns true if HDR
 bool ktx2_transcoder::is_hdr() const;
 
-// Returns true if ASTC LDR
+// Returns true if LDR
 bool ktx2_transcoder::is_ldr() const;
 
 // Returns true if UASTC HDR 4x4
@@ -352,8 +355,47 @@ bool ktx2_transcoder::is_hdr_4x4() const;
 bool ktx2_transcoder::is_hdr_6x6() const;
 		
 // Returns true if ASTC LDR 4x4-12x12 (only)
-bool is_astc_ldr() const;
+bool ktx2_transcoder::is_astc_ldr() const;
 
 // Returns true if XUASTC LDR 4x4-12x12 (only)
-bool is_xuastc_ldr() const;
+bool ktx2_transcoder::is_xuastc_ldr() const;
+
+// Returns the file's internal latent block width/height (4x4-12x12)
+uint32_t ktx2_transcoder::get_block_width() const;
+uint32_t ktx2_transcoder::get_block_height() const;
+
+// Returns true if the file has alpha data.
+uint32_t ktx2_transcoder::get_has_alpha() const;
+```
+
+[DFD](https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.html#_the_khronos_data_format_descriptor_overview) related methods, also valid to call after a successful call `init()`:
+
+```
+// Returns the entire Data Format Descriptor (DFD) from the KTX2 file. 
+const basisu::uint8_vec& ktx2_transcoder::get_dfd() const;
+
+// Some basic DFD accessors.
+uint32_t ktx2_transcoder::get_dfd_color_model() const;
+
+// Returns the DFD color primary.
+// We do not validate the color primaries, so the returned value may not be in the ktx2_df_color_primaries enum.
+ktx2_df_color_primaries ktx2_transcoder::get_dfd_color_primaries() const;
+
+// Returns KTX2_KHR_DF_TRANSFER_LINEAR or KTX2_KHR_DF_TRANSFER_SRGB.
+uint32_t ktx2_transcoder::get_dfd_transfer_func() const;
+
+// Returns true if the DFD indicates the SRGB transfer function.
+bool ktx2_transcoder::is_srgb() const;
+
+// DFD flags
+uint32_t ktx2_transcoder::get_dfd_flags() const;
+
+// Returns 1 (ETC1S/UASTC) or 2 (ETC1S with an internal alpha channel).
+uint32_t ktx2_transcoder::get_dfd_total_samples() const;
+
+// Returns the channel mapping for each DFD "sample". UASTC LDR 4x4 always has 1 sample, ETC1S can have one or two. 
+// Note the returned value SHOULD be one of the ktx2_df_channel_id enums, but we don't validate that. 
+// It's up to the caller to decide what to do if the value isn't in the enum.
+ktx2_df_channel_id ktx2_transcoder::get_dfd_channel_id0() const;
+ktx2_df_channel_id ktx2_transcoder::get_dfd_channel_id1() const;
 ```
