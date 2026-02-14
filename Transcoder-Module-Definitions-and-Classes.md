@@ -2,7 +2,7 @@
 
 This documentation is up to date as of Basis Universal v2.0.
 
-## Table of Contents
+# Table of Contents
 - [Intro](#intro)
 - [Transcoder Global Initialization](#transcoder-global-initialization)
 - [`enum basis_texture_type`](#enum-basis_texture_type)
@@ -12,7 +12,7 @@ This documentation is up to date as of Basis Universal v2.0.
 - [Transcoder Decode Flags](#transcode-decode-flags)
 - [KTX2 Transcoding Using the KTX2 Transcoder Class](#ktx2-transcoding-using-the-ktx2_transcoder-class)
 
-## Intro
+# Intro
 
 Originally, Basis Universal was simply a command line tool (`bin/basisu.exe`) with a single transcoder .cpp file (`transcoder/basisu_transcoder.cpp`), so there was no well-defined C++ API for compression. This didn't stop others from building the compressor as a library and calling it like our command line tool does, however.
 
@@ -27,7 +27,7 @@ Our C++17 code doesn't explicitly use C++ exceptions.
 
 **There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc. We try to keep this API as stable as possible, to avoid breaking external code, our command line tool, or our own wrappers as new codecs and features are added.
 
-## Transcoder Global Initialization
+# Transcoder Global Initialization
 
 **This function MUST be called once, and allowed to complete and return, before using any transcoder functionality. It is not mutexed, so if that is important to your use case, you'll need to implement a lock around all calls to this function yourself.**
 
@@ -37,7 +37,7 @@ Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis
 void basisu_transcoder_init();
 ```
 
-## `enum basis_texture_type`
+# `enum basis_texture_type`
 
 Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h). This enum defines the basic texture types supported by the library: 2D, 2D array, cubemaps, texture video frames, etc. Note volumes are defined here, but we don't support 3D volume textures.
 
@@ -63,7 +63,7 @@ enum basis_texture_type
 };
 ```
 
-## `enum class basis_tex_format` 
+# `enum class basis_tex_format` 
 
 This enum defines all the basis texture formats, or codecs, supported by the library. It directly corresponds to the BTF_ETC1S etc. macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
 
@@ -123,7 +123,7 @@ enum class basis_tex_format
 };
 ```
 
-## `basis_tex_format` introspection helper functions
+# `basis_tex_format` introspection helper functions
 
 These functions return basic information about each `basis_tex_format` format (or codec format) supported by the library.
 
@@ -145,7 +145,7 @@ bool basis_tex_format_is_hdr(basis_tex_format fmt);
 bool basis_tex_format_is_ldr(basis_tex_format fmt);
 ```
 
-### enum class `transcoder_texture_format`
+# enum class `transcoder_texture_format`
 
 This enum defines all the target texture or pixel formats supported by the transcoder. They directly correspond to the `TF_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
 
@@ -248,7 +248,7 @@ enum class transcoder_texture_format
 };
 ```
 
-## Transcode Decode Flags
+# Transcode Decode Flags
 
 These flags allow the developer to fine tune the transcoder's behavior. They directly correspond to the `DECODE_FLAGS_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions). 
 
@@ -297,7 +297,7 @@ enum basisu_decode_flags
 };
 ```
 
-## `struct ktx2_image_level_info`
+# `struct ktx2_image_level_info`
 
 This structure contains information about a specific 2D texture "image" in a KTX2 file. It's passed into the `ktx2_transcoder::get_image_level_info()` introspection method below, which is used to query information about a specific KTX2 level/layer/face.
 
@@ -336,21 +336,23 @@ struct ktx2_image_level_info
 };
 ```
 
-## KTX2 Transcoding using the `ktx2_transcoder` class
+# KTX2 Transcoding using the `ktx2_transcoder` class
 
-Construction, initialization from an entire .KTX2 file in memory:
+## Construction, Initialization
 
 ```
 ktx2_transcoder::ktx2_transcoder()
 void ktx2_transcoder::clear();
 
-// Parses the KTD2 header and DFD. The passed in buffer must remain valid.
+// Parses the KTD2 header and DFD. The passed in buffer must remain valid unless clear() is called, or the object is destructed.
 bool ktx2_transcoder::init(const void* pData, uint32_t data_size);
 
 // Returns the buffer and size passed into init().
 const uint8_t* ktx2_transcoder::get_data() const;
 uint32_t ktx2_transcoder::get_data_size() const;
 ```
+
+## KTX2 File Introspection Methods
 
 The following introspection methods can be used after `init()` is successfully called:
 
@@ -411,7 +413,7 @@ uint32_t ktx2_transcoder::get_block_height() const;
 uint32_t ktx2_transcoder::get_has_alpha() const;
 ```
 
-[DFD](https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.html#_the_khronos_data_format_descriptor_overview) related methods, valid to call after a successful call `init()`:
+## [DFD](https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.html#_the_khronos_data_format_descriptor_overview) introspection related methods, valid to call after a successful call `init()`:
 
 ```
 // Returns the entire Data Format Descriptor (DFD) from the KTX2 file. 
@@ -443,7 +445,7 @@ ktx2_df_channel_id ktx2_transcoder::get_dfd_channel_id0() const;
 ktx2_df_channel_id ktx2_transcoder::get_dfd_channel_id1() const;
 ```
 
-KTX2 key-value access:
+## KTX2 Key-Value Access
 
 ```
 // Key value field data.
@@ -466,7 +468,7 @@ const key_value_vec& ktx2_transcoder::get_key_values() const;
 const basisu::uint8_vec *ktx2_transcoder::find_key(const std::string& key_name) const;
 ```
 
-Other metadata: texture video querying, LDR/SDR->HDR upconversion multiplier using before compression of HDR textures:
+## Other Metadata: Texture Video Querying, LDR/SDR->HDR Upconversion Multiplier etc.
 
 ```
 // For ETC1S data, if this returns true you must currently transcode the file from first to last frame, in order, without skipping any frames.
@@ -476,7 +478,15 @@ bool ktx2_transcoder::is_video() const;
 float ktx2_transcoder::get_ldr_hdr_upconversion_nit_multiplier() const;
 ```
 
-Transcoding functionality:
+## Image Level Introspection: `ktx2_transcoder::get_image_level_info()`
+
+This method returns detailed information about a specific KTX2 level/layer/face. For texture video, the `m_iframe_flag` fields won't be valid until after `start_transcoding()` is called.
+
+```                     
+bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, uint32_t level_index, uint32_t layer_index, uint32_t face_index) const;
+```
+
+## Transcoding Methods
 
 ### `ktx2_transcoder::start_transcoding()`
 
@@ -484,14 +494,6 @@ Transcoding functionality:
 // start_transcoding() MUST be called before calling transcode_image_level().
 // This method decompresses the ETC1S global endpoint/selector codebooks, which is not free, so try to avoid calling it excessively.
 bool ktx2_transcoder::start_transcoding();
-```
-
-### `ktx2_transcoder::get_image_level_info()`
-
-This method returns detailed information about a specific KTX2 level/layer/face. For texture video, the `m_iframe_flag` fields won't be valid until after `start_transcoding()` is called.
-
-```                     
-bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, uint32_t level_index, uint32_t layer_index, uint32_t face_index) const;
 ```
 
 ### `ktx2_transcoder::transcode_image_level()`
