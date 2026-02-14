@@ -439,17 +439,28 @@ float ktx2_transcoder::get_ldr_hdr_upconversion_nit_multiplier() const;
 
 Transcoding functionality:
 
+### `ktx2_transcoder::start_transcoding()`
+
 ```
 // start_transcoding() MUST be called before calling transcode_image_level().
 // This method decompresses the ETC1S global endpoint/selector codebooks, which is not free, so try to avoid calling it excessively.
 bool ktx2_transcoder::start_transcoding();
-						
-// get_image_level_info() be called after init(), but the m_iframe_flag's won't be valid until start_transcoding() is called.
-// You can call this method before calling transcode_image_level() to retrieve basic information about the mipmap level's dimensions, etc.
-bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, uint32_t level_index, uint32_t layer_index, uint32_t face_index) const;
+```
 
+### `ktx2_transcoder::get_image_level_info()`
+
+This method returns detailed information about a specific KTX2 level/level/face. For texture video, the `m_iframe_flag` fields won't be valid until after `start_transcoding()` is called.
+
+```						
+bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, uint32_t level_index, uint32_t layer_index, uint32_t face_index) const;
+```
+
+### `ktx2_transcoder::transcode_image_level()`
+
+This method transcodes a specific level/layer/face to a GPU texture or raster image. This methods corresponds to the C API's `bt_ktx2_transcode_image_level()` function. For multithreaded transcoding, a state object must be created and passed to this method, otherwise it'll use a state object associated with the `ktx2_transcoder` object.
+
+```
 // transcode_image_level() transcodes a single 2D texture or cubemap face from the KTX2 file.
-// Internally it uses the same low-level transcode API's as basisu_transcoder::transcode_image_level().
 // If the file is supercompressed with Zstandard, and the file is a texture array or cubemap, it's recommended that each mipmap level is 
 // completely transcoded before switching to another level. Every time the mipmap level is changed all supercompressed level data must be decompressed using Zstandard as a single unit.
 // Currently ETC1S videos must always be transcoded from first to last frame (or KTX2 "layer"), in order, with no skipping of frames.
@@ -461,3 +472,20 @@ bool ktx2_transcoder::transcode_image_level(
 	uint32_t decode_flags = 0, uint32_t output_row_pitch_in_blocks_or_pixels = 0, uint32_t output_rows_in_pixels = 0, int channel0 = -1, int channel1 = -1,
 	ktx2_transcoder_state *pState = nullptr);
 ```
+
+| Parameter                                    | Type       | Description                                                                                                              |
+|----------------------------------------------|------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `level_index`                                | `uint32_t` | Mipmap level index (0 = base level).                                                                                     |
+| `layer_index`                                | `uint32_t` | Array layer index (0 for non-array textures).                                                                            |
+| `face_index`                                 | `uint32_t` | Cubemap face index (0–5 for cubemaps, 0 for 2D textures).                                                               |
+| `pOutput_blocks`                       | `void *` | Pointer to output buffer.                                                                  |
+| `output_blocks_buf_size_in_blocks_or_pixels` | `uint32_t` | Size of the output buffer in blocks (for block-compressed formats) or pixels (for uncompressed formats). Important: **This is NOT bytes.** Used for buffer overflow checking. |
+| `fmt`              | `[uint32_t](basist::transcoder_texture_format)` | Target GPU or pixel format. For ASTC: the target block size must match the source file's block size. |
+| `decode_flags`                               | `uint32_t` | Bitwise OR of `transcoder_texture_format` constants, or `0` for defaults.                                                           |
+| `output_row_pitch_in_blocks_or_pixels`       | `uint32_t` | Output row pitch in blocks or pixels. Pass `0` to use the default (tightly packed rows).                                 |
+| `output_rows_in_pixels`                      | `uint32_t` | Number of output rows in pixels. Pass `0` to use the default (full image height).                                        |
+| `channel0`                                   | `int`      | First channel remap index for some texture targets. Pass `-1` for default behavior.                                                               |
+| `channel1`                                   | `int`      | Second channel remap index for some texture targets. Pass `-1` for default behavior.                                                              |
+| `pState `                               | `ktx2_transcoder_state *` | Thread-local state, or nullptr to use the default internal state (single-threaded).  |
+
+**Returns:** True on success, false on failure.
