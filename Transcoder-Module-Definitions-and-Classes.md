@@ -73,7 +73,7 @@ Basis Universal provides multiple API layers to support different platforms and 
                    ┌─────────────────────────────────────┐
                    │    Language Bindings & Platforms    │
                    │  • WebAssembly/WASI Modules         │
-                   │  • Python (native FFI or WASM WASI) │
+                   │  • Python (native FFI or WASI)      │
                    │     • Python tooling (explode_ktx2) |               
                    │  • Other languages via FFI          │
                    └─────────────────────────────────────┘
