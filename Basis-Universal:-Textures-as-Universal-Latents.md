@@ -213,5 +213,3 @@ These latents:
 - project extremely efficiently into real GPU texture formats
 - scale consistently across LDR and HDR
 - and form a new, stable layer in the graphics stack
-
-This latent-first architecture explains why constrained grammars outperform brute-force mode searches, why perceptual metrics are essential, and why the approach continues to scale across formats and generations.
