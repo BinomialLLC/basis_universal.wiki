@@ -57,6 +57,7 @@ Basis Universal provides multiple API layers to support different platforms and 
   │  • bin/basisu   │             │   │    bindings          │
   │  • Compression  │             │   │  • Emscripten        │
   │  • Transcoding  │             │   │  • WebAssembly       │
+  │  • Validation   │             │   │  • ktx2_encode_test  │
   └─────────────────┘             │   └──────────────────────┘
                                   │
                                   ↓
