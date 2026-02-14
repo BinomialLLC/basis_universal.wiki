@@ -41,7 +41,7 @@ Basis Universal provides multiple API layers to support different platforms and 
 │  • Direct class interfaces (ktx2_transcoder, etc.)          │
 └──────────┬──────────────────────┬──────────────┬────────────┘
            │                      │              │
-           │                      │              │ (Direct)
+           │                      │              │ (Emscripten embind: webgl/transcoder/basis_wrappers.cpp)
            ↓                      │              ↓
   ┌─────────────────┐             │   ┌──────────────────────┐
   │  basisu Command │             │   │   JavaScript API     │
@@ -50,7 +50,7 @@ Basis Universal provides multiple API layers to support different platforms and 
   │  • Compression  │             │   │  • Emscripten        │
   │  • Transcoding  │             │   │  • WebAssembly       │
   └─────────────────┘             │   └──────────────────────┘
-                                  │ (Emscripten embind)
+                                  │
                                   ↓
                         ┌──────────────────┐
                         │   Pure C API     │
@@ -60,7 +60,7 @@ Basis Universal provides multiple API layers to support different platforms and 
                         │    api*.h        │
                         └────────┬─────────┘
                                  │
-                                 │ (Foreign Function Interface)
+                                 │ (FFI: ctypes, pybind11, etc.)
                                  ↓
                    ┌─────────────────────────────────────┐
                    │    Language Bindings & Platforms    │
