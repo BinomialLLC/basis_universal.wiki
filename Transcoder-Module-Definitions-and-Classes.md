@@ -11,6 +11,13 @@ This documentation is up to date as of Basis Universal v2.0.
 - [`enum class transcoder_texture_format`](#enum-class-transcoder_texture_format)
 - [Transcoder Decode Flags](#transcode-decode-flags)
 - [KTX2 Transcoding Using the KTX2 Transcoder Class](#ktx2-transcoding-using-the-ktx2_transcoder-class)
+  - [Construction and Initialization](#construction-initialization)
+  - [KTX2 File Introspection Methods](#ktx2-file-introspection-methods)
+  - [Khronos DFD Introspection Related Methods](#khronos-dfd-introspection-related-methods-valid-to-call-after-a-successful-call-init)
+  - [KTX2 Key-Value Access](#ktx2-key-value-access)
+  - [Other Metadata](#other-metadata-texture-video-querying-ldrsdr-hdr-upconversion-multiplier-etc)
+  - [Image Level Introspection](#image-level-introspection-ktx2_transcoderget_image_level_info)
+  - [Transcoding Methods](#transcoding-methods)
 
 # Intro
 
