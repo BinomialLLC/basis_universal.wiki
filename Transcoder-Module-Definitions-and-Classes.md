@@ -23,6 +23,8 @@ It's recommend to first study our C API before using the C++ API, which is direc
 - [Pure C API - Transcoding](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding)
 - [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression)
 
+**The KTX2 file parser in the transcoder only supports the formats we support**, i.e. we don't attempt to support generic KTX2 files. See the page [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
+
 Our C++17 code doesn't explicitly use C++ exceptions.
 
 **There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc. We try to keep this API as stable as possible, to avoid breaking external code, our command line tool, or our own wrappers as new codecs and features are added.
@@ -341,10 +343,14 @@ struct ktx2_image_level_info
 ## Construction, Initialization
 
 ```
-ktx2_transcoder::ktx2_transcoder()
+// Object will be constructed in a fully cleared state (i.e. clear() is called)
+ktx2_transcoder::ktx2_transcoder();
+
+// Releases all allocations, sets data KTX2 file data pointer set by init() to nullptr, and clears object.
 void ktx2_transcoder::clear();
 
 // Parses the KTD2 header and DFD. The passed in buffer must remain valid unless clear() is called, or the object is destructed.
+// Returns true if the KTX2 file is valid and contains a supported format.
 bool ktx2_transcoder::init(const void* pData, uint32_t data_size);
 
 // Returns the buffer and size passed into init().
@@ -354,7 +360,7 @@ uint32_t ktx2_transcoder::get_data_size() const;
 
 ## KTX2 File Introspection Methods
 
-The following introspection methods can be used after `init()` is successfully called:
+The following methods can be used after `init()` is successfully called:
 
 ```
 // Returns the parsed KTX2 header. 
