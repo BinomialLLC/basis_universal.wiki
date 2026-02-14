@@ -27,7 +27,7 @@ All common constants, types, and flags referenced below are defined in
 
 These API's are essentially C-style wrappers to the C++ API's [`basis_compress2()` compression helper functions](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), defined in `encoder/basisu_comp.h`. Also see the remarks before this function.
 
-Also see [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details), which has low level information about each of the codecs supported by the system and how they are written to KTX2 files.
+Also see [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details), which has low level information about each of the supported codecs and how they are written to KTX2 files.
 
 *Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's.*
 
