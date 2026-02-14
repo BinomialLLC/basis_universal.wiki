@@ -27,7 +27,7 @@ It's recommend to first study our C API before using the C++ API, which is direc
 
 Our C++17 code doesn't explicitly use C++ exceptions.
 
-**There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc. We try to keep this API as stable as possible, to avoid breaking external code, our command line tool, or our own wrappers as new codecs and features are added.
+**There are sharper edges in this API vs. the C API**, but the tradeoff is direct access to all features, all low-level codec configuration parameters, etc. We try to keep this API as stable as possible, to avoid breaking external code, our command line tool, or our own C FFI wrappers as new codecs and features are added.
 
 # Basis Universal API Architecture
 
