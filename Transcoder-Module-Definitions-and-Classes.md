@@ -117,7 +117,7 @@ enum basis_texture_type
 
 # `enum class basis_tex_format` 
 
-This enum defines all the basis texture formats, or codecs, supported by the library. It directly corresponds to the BTF_ETC1S etc. macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
+This enum defines all the Basis Universal supercompressed (latent-based) texture formats, or codecs, supported by the library. It directly corresponds to the BTF_ETC1S etc. macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
 
 Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h). 
 
