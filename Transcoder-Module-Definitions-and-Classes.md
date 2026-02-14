@@ -297,6 +297,44 @@ enum basisu_decode_flags
 };
 ```
 
+## 
+
+```
+// Information about a single 2D texture "image" in a KTX2 file.
+struct ktx2_image_level_info
+{
+    // The mipmap level index (0=largest), texture array layer index, and cubemap face index of the image.
+    uint32_t m_level_index;
+    uint32_t m_layer_index;
+    uint32_t m_face_index;
+
+    // The image's ACTUAL (or the original source image's) width/height in pixels, which may not be divisible by the block size (4-12 pixels).
+    uint32_t m_orig_width;
+    uint32_t m_orig_height;
+
+    // The image's physical width/height, which will always be divisible by the format's block size (4-12 pixels).
+    uint32_t m_width;
+    uint32_t m_height;
+            
+    // The texture's dimensions in 4x4-12x12 texel blocks.
+    uint32_t m_num_blocks_x;
+    uint32_t m_num_blocks_y;
+
+    // The format's block width/height (4-12).
+    uint32_t m_block_width;
+    uint32_t m_block_height;
+
+    // The total number of blocks
+    uint32_t m_total_blocks;
+
+    // true if the image has alpha data
+    bool m_alpha_flag;
+
+    // true if the image is an I-Frame. Currently, for ETC1S textures, the first frame will always be an I-Frame, and subsequent frames will always be P-Frames.
+    bool m_iframe_flag;
+};
+```
+
 ## KTX2 Transcoding using the `ktx2_transcoder` class
 
 Construction, initialization from an entire .KTX2 file in memory:
@@ -313,7 +351,7 @@ const uint8_t* ktx2_transcoder::get_data() const;
 uint32_t ktx2_transcoder::get_data_size() const;
 ```
 
-The following methods can be used after `init()` is successfully called:
+The following query methods can be used after `init()` is successfully called:
 
 ```
 // Returns the parsed KTX2 header. 
@@ -345,7 +383,7 @@ bool ktx2_transcoder::is_etc1s() const;
 
 // Returns true if UASTC LDR 4x4 (only)
 bool ktx2_transcoder::is_uastc() const;
-		
+        
 // Returns true if HDR
 bool ktx2_transcoder::is_hdr() const;
 
@@ -357,7 +395,7 @@ bool ktx2_transcoder::is_hdr_4x4() const;
 
 // Returns true if ASTC HDR 6x6 or UASTC HDR 6x6i
 bool ktx2_transcoder::is_hdr_6x6() const;
-		
+        
 // Returns true if ASTC LDR 4x4-12x12 (only)
 bool ktx2_transcoder::is_astc_ldr() const;
 
@@ -433,7 +471,7 @@ Other metadata: texture video querying, LDR/SDR->HDR upconversion multiplier usi
 // For ETC1S data, if this returns true you must currently transcode the file from first to last frame, in order, without skipping any frames.
 bool ktx2_transcoder::is_video() const;
 
-// Defaults to 0, only non-zero if the key existed in the source KTX2 file.
+// Defaults to 0, only non-zero if the expected key existed in the source KTX2 file.
 float ktx2_transcoder::get_ldr_hdr_upconversion_nit_multiplier() const;
 ```
 
@@ -451,7 +489,7 @@ bool ktx2_transcoder::start_transcoding();
 
 This method returns detailed information about a specific KTX2 level/level/face. For texture video, the `m_iframe_flag` fields won't be valid until after `start_transcoding()` is called.
 
-```						
+```                     
 bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, uint32_t level_index, uint32_t layer_index, uint32_t face_index) const;
 ```
 
