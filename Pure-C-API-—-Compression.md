@@ -187,7 +187,7 @@ Source images are set on the parameter block before compression. Each image is
 identified by an `image_index` (starting at `0`). The pixel data must already be
 allocated in linear memory via `bu_alloc`. The compressor immediately copies the image data, so it can be freed after either set function is called.
 
-For the LDR codecs, the `bu_comp_params_set_image_rgba32()` API must be used, and for the HDR codecs, the `bu_comp_params_set_image_float_rgba()` must be used. Mixing LDR and HDR images isn't supported and will cause compression to fail. The current C API does not support automatic LDR/SDR->HDR upconversion, but the C++ and Javascript API's do.
+For the LDR codecs, the `bu_comp_params_set_image_rgba32()` API must be used, and for the HDR codecs, the `bu_comp_params_set_image_float_rgba()` must be used. Mixing LDR and HDR images isn't supported and will cause compression to fail. The current C API does not support automatic LDR/SDR->HDR upconversion, but the C++ and JavaScript API's do.
 
 For `BU_COMP_FLAGS_TEXTURE_TYPE_2D` (the default), one source image can be provided per mipmap level, largest mipmap level first. If a single image is provided, mipmaps can be generated automatically by using the `BU_COMP_FLAGS_GEN_MIPS_CLAMP` or `BU_COMP_FLAGS_GEN_MIPS_WRAP` flags. 
 
