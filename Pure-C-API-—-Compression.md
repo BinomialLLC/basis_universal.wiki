@@ -189,7 +189,9 @@ allocated in linear memory via `bu_alloc`. The compressor immediately copies the
 
 For the LDR codecs, the `bu_comp_params_set_image_rgba32()` API must be used, and for the HDR codecs, the `bu_comp_params_set_image_float_rgba()` must be used. The current C API does not support automatic LDR/SDR->HDR upconversion, but the C++ and Javascript API's do.
 
-One source image can be provided per mipmap level, largest mipmap level first. Currently, only plain 2D textures (with either manually specified or automatically generated mipmaps) can be compressed using the C API. The full C++ API supports cubemaps, texture/cubemap arrays, and texture video. Expansions to the C API are planned via additional functions.
+For `BU_COMP_FLAGS_TEXTURE_TYPE_2D` (the default), one source image can be provided per mipmap level, largest mipmap level first. If a single image is provided, mipmaps can be generated automatically by using the `BU_COMP_FLAGS_GEN_MIPS_CLAMP` or `BU_COMP_FLAGS_GEN_MIPS_WRAP` flags. 
+
+For the other texture types (`BU_COMP_FLAGS_TEXTURE_TYPE_2D_ARRAY`, `BU_COMP_FLAGS_TEXTURE_TYPE_CUBEMAP_ARRAY`, or `BU_COMP_FLAGS_TEXTURE_TYPE_VIDEO_FRAMES`), the source images are cubemap faces, texture array layers, or texture video frames. For non-2D textures, the current C API doesn't support also specifying user-specified mipmaps (however the full C++ API does), but it does support automatic mipmap generation.
 
 ### `bu_comp_params_set_image_rgba32()`
 
