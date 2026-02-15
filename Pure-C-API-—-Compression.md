@@ -189,6 +189,8 @@ allocated in linear memory via `bu_alloc`. The compressor immediately copies the
 
 For the LDR codecs, the `bu_comp_params_set_image_rgba32()` API must be used, and for the HDR codecs, the `bu_comp_params_set_image_float_rgba()` must be used. The current C API does not support automatic LDR/SDR->HDR upconversion, but the C++ and Javascript API's do.
 
+One source image can be provided per mipmap level, largest mipmap level first. Currently, only plain 2D textures (with either manually specified or automatically generated mipmaps) can be compressed using the C API. The full C++ API supports cubemaps, texture/cubemap arrays, and texture video. Expansions to the C API are planned via additional functions.
+
 ### `bu_comp_params_set_image_rgba32()`
 
 ```c
@@ -254,7 +256,7 @@ wasm_bool_t bu_compress_texture(
     float    low_level_uastc_rdo_or_dct_quality);
 ```
 
-Compresses the source image(s) previously set on the parameter block.
+Compresses the source image(s) previously set on the parameter block. The parameter block must contain a full mipmap chain, or a single image. This function is a wrapper over `basis_compress2()` in the C++ library.
 
 | Parameter                             | Type       | Description                                                                                           |
 |---------------------------------------|------------|-------------------------------------------------------------------------------------------------------|
