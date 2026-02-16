@@ -263,7 +263,7 @@ The XUASTC->BC7 transcoder supports a faster direct path to BC7 for 4x4, 6x6 and
 
 Default is disabled in both ASTC/XUASTC mode, except for XUASTC when the unified `-quality X` option is used, in which case windowed RDO is automatically enabled unless the `-xyd` option is specified.
 
-- `-xyd`: Disables windowed/bounded RDO (the default is disabled, unless Weight Grid DCT is enabled)
+- `-xyd`: Disables windowed/bounded RDO (the default is disabled, unless Weight Grid DCT is enabled in XUASTC LDR mode at DCT quality levels < 100)
 
 ### Windowed RDO Settings
 
