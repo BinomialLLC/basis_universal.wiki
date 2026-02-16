@@ -40,6 +40,8 @@ You can use any of the [14 ASTC block sizes](https://github.com/BinomialLLC/basi
 
 `basisu -xuastc_arith -xuastc_ldr_8x8 -quality 60 -effort 7 input.png`
 
+See our simple [pixel shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) sample for how to filter block artifacts during sampling, which allows large block sizes (i.e. lower bitrates and lower VRAM consumption) to be much more useable.
+
 - For tangent space RGB normal maps:
 
 `basisu -linear -xuastc_ldr_4x4 -effort 6 -quality 90 input.png`
