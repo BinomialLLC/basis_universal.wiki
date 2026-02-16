@@ -274,7 +274,7 @@ Default is disabled in both ASTC/XUASTC mode, except for XUASTC when the unified
  
 ### Experimental Settings
 
-- `-xuastc_blurring`: Also consider several pre-Gaussian blurred latent candidates of each input block during compression. Very slow, but higher quality. Not well tested and currently experimental. (By not *that* experimental: Our ASTC/UASTC HDR 6x6 encoder uses this technique by default on the very hardest blocks.)
+- `-xuastc_blurring`: Also consider several pre-Gaussian blurred latent candidates of each input block during compression. Very slow, but higher quality. Not well tested and currently experimental. (But not *that* experimental: Our ASTC/UASTC HDR 6x6 encoder uses this technique by default on the very hardest blocks.)
 
 ### Basic Codec Testing
 
