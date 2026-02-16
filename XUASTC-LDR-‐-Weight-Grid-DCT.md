@@ -133,6 +133,8 @@ This logic occurs inside the main block-decoding loop of the Full Zstd profile,
 after reading `mode_byte` and verifying the global `use_dct` flag.
 
 ```pseudo
+const SCALED_WEIGHT_BASE_CODING_SCALE = .5f;
+
 uint32_t get_num_weight_dc_levels(uint32_t weight_ise_range)
 {
     float scaled_weight_coding_scale = SCALED_WEIGHT_BASE_CODING_SCALE;
@@ -505,7 +507,6 @@ Finally, the function adds back the DC mean, clamps the results to the valid deq
 
 ```pseudo
 const DEADZONE_ALPHA = .5f;
-const SCALED_WEIGHT_BASE_CODING_SCALE = .5f;
 
 # q: global DCT q factor [1,100] - read from system header
 # plane_index: [0,1]
