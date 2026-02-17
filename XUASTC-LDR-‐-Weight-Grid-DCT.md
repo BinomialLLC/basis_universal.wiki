@@ -12,6 +12,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 - [Baseline JPEG Quantization Table Sampling](#baseline-jpeg-quantization-table-sampling-for-weight-grid-dct)
 - [Weight Grid Decoding - decode_block_weights](#weight-grid-decoding-decode_block_weights)
 - [2D IDCT](#2d-idct)
+- [Adaptive Quantization: The Relationship Between Weight Grid Precision and Texture Masking](#adaptive-quantization-the-relationship-between-weight-grid-precision-and-texture-masking)
 
 # Intro
 
@@ -735,3 +736,13 @@ class dct2f:
 
             row_out[y] = s
 ```
+
+# Adaptive Quantization: The Relationship Between Weight Grid Precision and Texture Masking
+
+In ASTC, every block must fit into exactly 128 bits (or less). That fixed bit budget creates an inherent structural tradeoff: if a block requires multiple subsets, which in turn require additional endpoint parameters and partition information, fewer bits remain for weight precision. As a block's structural complexity increases, weight quantization necessarily becomes coarser, not as an encoder heuristic, but as a direct consequence of fixed bit allocation.
+
+In our encoder, this dynamic is explicit: we enable additional subsets primarily on high-variance blocks with strong gradients, edges, or multiple distinct regions. Subsets improve structural fidelity, but they increase bit pressure on the weight grid and reduce available weight precision. Importantly, these same high-variance regions also exhibit the strongest perceptual masking in natural imagery. As structural complexity increases and weight precision decreases, perceptual sensitivity to quantization error generally decreases as well. *The format’s weight grid bit-allocation pressure and the image’s masking characteristics tend to move in the same direction.*
+
+The Weight Grid DCT stage further reinforces this alignment: When weight precision is low, fine DCT AC coefficients cannot survive requantization back into ASTC’s discrete weight levels. Increasing DCT quantization strength (via the scaling factors in the `g_scale_quant_steps[]` array) prevents the encoder from preserving detail that either the representation cannot express or that would be perceptually masked. In effect, transform-domain precision is matched to the underlying lattice precision of the weight grid, which is a form of adaptive quantization. *Because lattice precision decreases as structural complexity increases—and structural complexity correlates with masking—the system naturally aligns representational limits with perceptual sensitivity.*
+
+This is not simply “quantize more when there is noise.” It is a coordinated interaction between fixed-bit budgets, representational constraints, and emergent perceptual masking behavior.
