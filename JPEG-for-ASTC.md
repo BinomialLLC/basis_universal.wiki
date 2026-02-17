@@ -187,6 +187,19 @@ While XUASTC avoids DCT ringing, it has its own artifact profile. Edges that ali
 
 XUASTC LDR's weight-grid DCT path is built on one of the most scientifically grounded components in image compression: the JPEG baseline "perceptually lossless" luminance quantization matrix. See [Annex K.1, Table K.1, page 143 of the JPEG standard](https://www.w3.org/Graphics/JPEG/itu-t81.pdf).
 
+```
+16  11  10  16  24  40   51   61
+12  12  14  19  26  58   60   55
+14  13  16  24  40  57   69   56
+14  17  22  29  51  87   80   62
+18  22  37  56  68 109  103   77
+24  35  55  64  81 104  113   92
+49  64  78  87 103 121  120  101
+72  92  95  98 112 100  103   99
+```
+
+(*XUASTC LDR implementation note: The (0, 0) DC DCT coefficient term is quantized and handled separately, and not via this matrix. The DC value in this matrix is modified from 16 to 4 to preserve the very lowest frequency AC coefficients of the largest ASTC block sizes.*)
+
 The 64 values in JPEG's 8×8 luminance quantization table were informed by and derived from controlled psychophysical experiments conducted in the late 1980s and early 1990s. Researchers including [Ahumada and Peterson at NASA Ames Research Center](https://www.researchgate.net/publication/228548918_DCT_quantization_matrices_visually_optimized_for_individual_images) (also see [here](https://ieeexplore.ieee.org/document/305944)), and later [Watson, Yang, Solomon, and Villasenor](https://astronomicaltelescopes.spiedigitallibrary.org/conference-proceedings-of-spie/2657/0000/Visual-thresholds-for-wavelet-quantization-error/10.1117/12.238735.short) (for wavelets), measured human detection thresholds for individual DCT basis functions presented at varying amplitudes against uniform backgrounds. Using forced-choice protocols across multiple observers, they characterized contrast sensitivity across the 2D spatial frequency space of an 8×8 DCT block.
 
 The resulting quantization matrix approximates these measured detection thresholds, encoding a frequency-by-frequency map of human visual sensitivity. While committee tuning, normalization, and integerization were applied for standardization, the table remains fundamentally grounded in experimentally measured perceptual limits rather than purely heuristic distortion weighting.
