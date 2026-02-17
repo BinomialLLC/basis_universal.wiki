@@ -181,7 +181,7 @@ The practical result is that XUASTC LDR achieves competitive compression ratios 
 
 ## Psychovisual Foundations of the Quantization Matrix
 
-XUASTC LDR's weight-grid DCT path is built on one of the most scientifically grounded components in image compression: the JPEG baseline luminance quantization matrix. See [Annex K.1, Table K.1, page 143 of the JPEG standard](https://www.w3.org/Graphics/JPEG/itu-t81.pdf).
+XUASTC LDR's weight-grid DCT path is built on one of the most scientifically grounded components in image compression: the JPEG baseline "perceptually lossless" luminance quantization matrix. See [Annex K.1, Table K.1, page 143 of the JPEG standard](https://www.w3.org/Graphics/JPEG/itu-t81.pdf).
 
 The 64 values in JPEG's 8×8 luminance quantization table were informed by and derived from controlled psychophysical experiments conducted in the late 1980s and early 1990s. Researchers including [Ahumada and Peterson at NASA Ames Research Center](https://www.researchgate.net/publication/228548918_DCT_quantization_matrices_visually_optimized_for_individual_images) (also see [here](https://ieeexplore.ieee.org/document/305944)), and later [Watson, Yang, Solomon, and Villasenor](https://astronomicaltelescopes.spiedigitallibrary.org/conference-proceedings-of-spie/2657/0000/Visual-thresholds-for-wavelet-quantization-error/10.1117/12.238735.short) (for wavelets), measured human detection thresholds for individual DCT basis functions presented at varying amplitudes against uniform backgrounds. Using forced-choice protocols across multiple observers, they characterized contrast sensitivity across the 2D spatial frequency space of an 8×8 DCT block.
 
