@@ -11,7 +11,7 @@ The current compressor and encoder design (originally designed with common textu
 
 XUASTC LDR is an i-frame codec, but at 12x12 it can achieve surprisingly low bitrates (~.25 bpp).
 
-Also see the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example.
+Also see the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example. Note this sample doesn't support all ASTC block sizes yet, but it does support ASTC 4x4 or transcoding any ASTC block size to the other LDR texture format. (We'll be fixing this soon.)
 
 # ETC1S Texture Video
 
