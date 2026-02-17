@@ -61,4 +61,4 @@ The Zstd profile is recommended. The hybrid and arithmetic profiles are likely t
 
 The larger the block size, the faster the transcoding and the lower the overall bitrate. The largest ASTC block sizes (8x6 or beyond) are probably the most useful for Texture Video.
 
-The KTX2 file format supports texture video too, but we haven't made a playback sample for it yet.
+The .ktx2 file format supports texture video too, but we haven't made a playback sample for it yet.
