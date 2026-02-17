@@ -185,7 +185,7 @@ While XUASTC avoids DCT ringing, it has its own artifact profile. Edges that ali
 
 ## Psychovisual Foundations of the Quantization Matrix
 
-XUASTC LDR's weight-grid DCT path is built on one of the most scientifically grounded components in image compression: the JPEG baseline "perceptually lossless" luminance quantization matrix. See [Annex K.1, Table K.1, page 143 of the JPEG standard](https://www.w3.org/Graphics/JPEG/itu-t81.pdf).
+XUASTC LDR's [weight-grid DCT path](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT) is built on one of the most scientifically grounded components in image compression: the JPEG baseline "perceptually lossless" luminance quantization matrix. See [Annex K.1, Table K.1, page 143 of the JPEG standard](https://www.w3.org/Graphics/JPEG/itu-t81.pdf).
 
 ```
 16  11  10  16  24  40   51   61
