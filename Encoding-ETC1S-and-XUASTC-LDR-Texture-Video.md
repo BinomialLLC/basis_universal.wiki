@@ -57,4 +57,6 @@ This example command creates a .basis texture video file of 2864 frames (numbere
 basisu -basis -tex_type video -multifile_printf "pic%04u.png" -multifile_num 2864 -multifile_first 1 -xuastc_ldr_12x12 -quality 60 -effort 9 -debug -resample_factor .5
 ```
 
+The hybrid and arithmetic profiles aren't recommend (likely too slow). 
+
 The KTX2 file format supports texture video too, but we haven't made a playback sample for it yet.
