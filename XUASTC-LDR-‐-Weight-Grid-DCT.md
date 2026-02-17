@@ -15,7 +15,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 - [Adaptive Quantization: The Relationship Between Weight Grid Precision and Texture Masking](#adaptive-quantization-the-relationship-between-weight-grid-precision-and-texture-masking)
 
 # Intro
-This document provides implementation-level specification of the weight-grid DCT system described conceptually in [XUASTC LDR from a JPEG Perspective](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC).
+This document provides implementation-level specification of the Weight Grid DCT system described conceptually in [XUASTC LDR from a JPEG Perspective](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC).
 
 In addition to simple DPCM coding, XUASTC LDR provides an optional transform-based compression mode for ASTC weight grids. This mode applies a lightweight, JPEG-inspired 2D DCT to each ASTC weight grid (for each interpolation plane), enabling significantly higher compression. 
 
