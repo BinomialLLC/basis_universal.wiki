@@ -6,6 +6,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 - [Similarities to JPEG](#similarities-to-jpeg)
 - [Differences from Classical Image Codecs](#differences-from-classical-image-codecs)
 - [Emergent Artifact Avoidance](#emergent-artifact-avoidance)
+- [Psychovisual Foundations of the Quantization Matrix](#psychovisual-foundations-of-the-quantization-matrix)
 - [Relationship to Modern Image Codec Theory](#relationship-to-modern-image-codec-theory)
 - [Comparisons to Older GPU Texture Techniques](#comparisons-to-older-gpu-texture-techniques)
 - [Historical Parallels](#historical-parallels)
