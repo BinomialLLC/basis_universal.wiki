@@ -59,4 +59,6 @@ basisu -basis -tex_type video -multifile_printf "pic%04u.png" -multifile_num 286
 
 The Zstd profile is recommended. The hybrid and arithmetic profiles are likely too slow at useable resolutions. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead). For ASTC usage on large block sizes GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) is likely essential and highly recommended. Considering the complexity and overhead of targeting the other GPU texture formats, XUASTC LDR Texture Video is likely only really useful on ASTC devices. (Which is probably fine - there are billions of them.)
 
+The larger the block size, the faster the transcoding and the lower the overall bitrate. The largest ASTC block sizes (8x6 or beyond) are probably the most useful for Texture Video.
+
 The KTX2 file format supports texture video too, but we haven't made a playback sample for it yet.
