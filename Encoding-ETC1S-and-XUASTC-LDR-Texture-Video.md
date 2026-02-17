@@ -49,7 +49,7 @@ For more info on controlling the ETC1S encoder's quality vs. encoding speed trad
 
 # XUASTC LDR Texture Video
 
-XUASTC LDR looks *substantially* better for video vs. ETC1S, but it's an i-frame only codec (i.e. there are no temporal optimizations at all, not even skip blocks), and transcoding is noticeably slower. We've seen average bitrates go down to ~.25 bpp using the Zstd profile at DCT quality level 60.
+XUASTC LDR looks *substantially* better for video vs. ETC1S, but it's an i-frame only codec (i.e. there are no temporal optimizations at all, not even skip blocks), and transcoding is noticeably slower. XUASTC LDR 10x10-12x12 is capable of surprisingly low bitrates (.25-.4 bpp) on texture video content.
 
 This example command creates a .basis texture video file of 2864 frames (numbered from 1-2864), using XUASTC LDR 12x12 Zstd at DCT quality level 60, effort 9 (highest practical effort), debug output, and resamples each frame to 50%. The resulting .basis file can be played back using our [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example (assuming it's not too large). 
 
