@@ -748,4 +748,6 @@ The Weight Grid DCT stage further reinforces this alignment: When weight precisi
 
 In effect, transform-domain precision is matched to the underlying lattice precision of the weight grid, which is a form of adaptive quantization. *Because lattice precision drops as structural complexity rises—and that complexity tends to coincide with stronger masking—the encoder can quantize AC coefficients more aggressively with less perceptually visible impact.*
 
+This behavior is analogous to variance-based adaptive quantization in modern video codecs, where block QP is increased in high-variance regions to exploit texture masking. Here, reduced weight precision under structural complexity leads to stronger AC quantization in much the same way.
+
 This is not simply “quantize more when there is noise.” It is a coordinated interaction between fixed-bit budgets, representational constraints, and emergent perceptual masking behavior.
