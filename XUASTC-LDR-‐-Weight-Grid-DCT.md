@@ -12,7 +12,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 - [Baseline JPEG Quantization Table Sampling](#baseline-jpeg-quantization-table-sampling-for-weight-grid-dct)
 - [Weight Grid Decoding - decode_block_weights](#weight-grid-decoding-decode_block_weights)
 - [2D IDCT](#2d-idct)
-- [Adaptive Quantization: The Relationship Between Weight Grid Precision and Texture Masking](#adaptive-quantization-the-relationship-between-weight-grid-precision-and-texture-masking)
+- [Note Adaptive Quantization: The Relationship Between Weight Grid Precision and Texture Masking](#note-adaptive-quantization-the-relationship-between-weight-grid-precision-and-texture-masking)
 
 # Intro
 This document provides implementation-level specification of the Weight Grid DCT system described conceptually in [XUASTC LDR from a JPEG Perspective](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC).
@@ -738,7 +738,7 @@ class dct2f:
             row_out[y] = s
 ```
 
-# Adaptive Quantization: The Relationship Between Weight Grid Precision and Texture Masking
+# Note Adaptive Quantization: The Relationship Between Weight Grid Precision and Texture Masking
 
 In ASTC, every block must fit into exactly 128 bits (or less). That fixed bit budget creates an inherent structural tradeoff: if a block requires multiple subsets, which in turn require additional endpoint parameters and partition information, fewer bits remain for weight precision. As a block's structural complexity increases, weight quantization necessarily becomes coarser, not as an encoder heuristic, but as a direct consequence of fixed bit allocation.
 
