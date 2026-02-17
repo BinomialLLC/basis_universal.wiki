@@ -23,6 +23,8 @@ In addition to simple DPCM coding, XUASTC LDR provides an optional transform-bas
 
 Each ASTC block explicitly signals whether it uses DPCM or DCT for its weight data. When DCT is selected, the grid is encoded as a small number of symbols rather than a full set of weights: a single DC value, followed by a run-length–encoded sequence of AC coefficients ordered via a weight grid size specific zigzag pattern. In the full Zstd profile, these symbols are stored in independent Zstd streams and decoded per block as needed.
 
+The JPEG Luminance quantization table below can be found in [JPEG Standard - CCITT Rec. T.81 (9/1992 E), Table K.1](https://www.w3.org/Graphics/JPEG/itu-t81.pdf), page 143.
+
 --- 
 
 # Weight Decoding
