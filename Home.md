@@ -43,7 +43,7 @@ Here are the [Release Notes](Release-Notes).
 - [ETC1S Compression Effort Levels](ETC1S-Compression-Effort-Levels)
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
 - [Transcoder Debugging](Transcoder-Debugging)
-- [Encoding ETC1S and XUASTC LDR Texture Video](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video)
+- [Encoding ETC1S and XUASTC LDR Texture Video](Encoding-ETC1S-and-XUASTC-LDR-Texture-Video)
 
 ## Encoder and Transcoding Pure C API Documentation
 The library and transcoder module is written in C++, but we do support a plain C-API that exposes all key functionality. The C API is [FFI-friendly](https://grokipedia.com/page/Foreign_function_interface) and also designed for WASM use (i.e. when the encoder library or transcoder is compiled as a WASM WASI module). This is the API we use for native Python and in our WASI WASM modules, but it's also callable from any language that supports plain C API's. Also see the [pure C API example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
