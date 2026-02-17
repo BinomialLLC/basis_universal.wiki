@@ -11,6 +11,8 @@ The current compressor and encoder design (originally designed with common textu
 
 XUASTC LDR is an i-frame codec, but at 12x12 it can achieve surprisingly low bitrates (~.25 bpp).
 
+Also see the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example.
+
 # ETC1S Texture Video
 
 ETC1S texture video support was a stretch goal of ours. Videos are significantly more challenging than textures, and supporting them helped us create a better looking system overall, as well as helping us gain experience with video. ETC1S texture video has noticeable block artifacts, but the tradeoff is fast transcode times.
