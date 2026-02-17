@@ -198,7 +198,7 @@ XUASTC LDR's [weight-grid DCT path](https://github.com/BinomialLLC/basis_univers
 72  92  95  98 112 100  103   99
 ```
 
-(*XUASTC LDR implementation note: The (0, 0) DC DCT coefficient term is quantized and handled separately, and not via this matrix. The DC value in this matrix is modified from 16 to 4 to preserve the very lowest frequency AC coefficients of the largest ASTC block sizes.*)
+(*XUASTC LDR implementation note: The (0, 0) DC DCT coefficient term is quantized and handled separately, and not via this matrix. The DC value in this matrix is modified from 16 to 4, so when the matrix is sampled via bilinear filtering the very lowest frequency AC coefficients (of the largest ASTC block sizes) are quantized correctly.*)
 
 The 64 values in JPEG's 8×8 luminance quantization table were informed by and derived from controlled psychophysical experiments conducted in the late 1980s and early 1990s. Researchers including [Ahumada and Peterson at NASA Ames Research Center](https://www.researchgate.net/publication/228548918_DCT_quantization_matrices_visually_optimized_for_individual_images) (also see [here](https://ieeexplore.ieee.org/document/305944)), and later [Watson, Yang, Solomon, and Villasenor](https://astronomicaltelescopes.spiedigitallibrary.org/conference-proceedings-of-spie/2657/0000/Visual-thresholds-for-wavelet-quantization-error/10.1117/12.238735.short) (for wavelets), measured human detection thresholds for individual DCT basis functions presented at varying amplitudes against uniform backgrounds. Using forced-choice protocols across multiple observers, they characterized contrast sensitivity across the 2D spatial frequency space of an 8×8 DCT block.
 
