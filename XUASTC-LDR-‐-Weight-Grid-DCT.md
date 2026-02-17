@@ -422,7 +422,7 @@ struct sample_quant_table_state
     }
 }
 
-# The first entry (0,0) has been modified from the original JPEG table to slightly
+# The first entry (0,0 - DC) has been modified from the original JPEG table value (16) to slightly
 # lower the DC value when sampling via bilinear interpolation, improving low-frequency
 # retention for ASTC grids. Note the DC coefficient is handled specially, and is not 
 # dequantized using this matrix.
