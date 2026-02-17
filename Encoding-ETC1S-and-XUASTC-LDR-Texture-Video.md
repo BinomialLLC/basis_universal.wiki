@@ -1,6 +1,21 @@
-*Note: Texture video works with any Basis Universal codec format, including XUASTC LDR, but only ETC1S has temporal optimizations. This article was written when the library was originally released and is focused on ETC1S.*
+# Table of Contents
+- [Intro](#intro)
+- [ETC1S Texture Video](#etc1s-texture-video)
+- [XUASTC LDR Texture Video](#xuastc-ldr-texture-video)
 
-ETC1S texture video support was a stretch goal of ours. Videos are significantly more challenging than textures, and supporting them helped us create a better looking system overall, as well as helping us gain experience with video. The current system only supports I-frames and P-frames with skip blocks, however it does use global endpoint/selector codebooks across all frames in the texture video sequence. Currently, the first frame is always an I-frame, and all subsequent frames are P-frames, although this current limitation is not imposed by the file format itself, just the API.
+# Intro
+
+Texture Video support works with any LDR/HDR Basis Universal codec format, including XUASTC LDR, but currently only ETC1S has temporal optimizations. Texture Video files are essentially huge texture arrays to the encoder/transcoder. Texture Video files support mipmapping.
+
+The current compressor and encoder design (originally designed with common texture use cases in mind) loads all frames into memory at once, so there are practical limits to the maximum video size in a single .basis/.ktx2 file.
+
+XUASTC LDR is an i-frame codec, but at 12x12 it can achieve surprisingly low bitrates (~.25 bpp).
+
+# ETC1S Texture Video
+
+ETC1S texture video support was a stretch goal of ours. Videos are significantly more challenging than textures, and supporting them helped us create a better looking system overall, as well as helping us gain experience with video. ETC1S texture video has noticeable block artifacts, but the tradeoff is fast transcode times.
+
+The current system only supports I-frames and P-frames with skip blocks, however it does use global endpoint/selector codebooks across all frames in the texture video sequence. Currently, the first frame is always an I-frame, and all subsequent frames are P-frames, although this current limitation is not imposed by the file format itself, just the API.
 
 Mipmapping and alpha channels are also supported in ETC1S texture video mode. Internally, texture video files are treated as 2D texture arrays with an extra layer of compression: skip blocks on P-frames, and I-frames with no skip blocks. The global selector/endpoint codebooks are applied to all video frames.
 
@@ -29,3 +44,15 @@ Be sure to experiment with increasing the endpoint RDO threshold (-endpoint_rdo_
 For video, `-comp_level 1` should result in decent results on most clips. For less banding, level 2 can make a big difference. This is still an active area of development, and quality/encoding perf. will improve over time.
 
 For more info on controlling the ETC1S encoder's quality vs. encoding speed tradeoff, see [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels).
+
+# XUASTC LDR Texture Video
+
+XUASTC LDR looks *substantially* better for video vs. ETC1S, but it's an i-frame only codec (i.e. there are no temporal optimizations at all, not even skip blocks), and transcoding is noticeably slower. We've seen average bitrates go down to ~.25 bpp using the Zstd profile at DCT quality level 60.
+
+This example command creates a .basis texture video file of 2864 frames (numbered from 1-2864), using XUASTC LDR 12x12 Zstd at DCT quality level 60, effort 9 (highest practical effort), debug output, and resamples each frame to 50%. The resulting .basis file can be played back using our [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example (assuming it's not too large). 
+
+```
+basisu -basis -tex_type video -multifile_printf "pic%04u.png" -multifile_num 2864 -multifile_first 1 -xuastc_ldr_12x12 -quality 60 -effort 9 -debug -resample_factor .5
+```
+
+The KTX2 file format supports texture video too, but we haven't made a playback sample for it yet.
