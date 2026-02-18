@@ -58,7 +58,7 @@ Source → Portable latent
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT)
 - Clean rate scaling (block size + quantization)
 - Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads
-- Alternately: Streaming transcode with caching to SSD
+- Alternative: Streaming transcode with caching to SSD
 
 > **Assumption:** Use real signal compression. GPU formats are execution formats, not distribution formats. Install-time transcode to modern SSD's.
 
