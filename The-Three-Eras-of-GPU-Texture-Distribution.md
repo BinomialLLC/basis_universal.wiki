@@ -1,0 +1,69 @@
+## At a Glance
+
+| Era | Ship | Process at Load | Distribution Efficiency at ASTC/BC7 4×4 |
+|-----|------|-----------------|------------------------------------------|
+| 1 | GPU blocks | None | Low: ~8 bpp |
+| 2 | Modified GPU blocks | Decompress | Medium: ~4–7 bpp |
+| 3 | Portable latent | Transcode + SSD Cache | High: ~1.5–3 bpp (0.35–2 bpp at larger latent block sizes) |
+
+---
+
+## Era 1 — Ship GPU Blocks
+
+```
+Source → ASTC / BCn → Ship → GPU
+```
+
+- Distribution format = Execution format
+- Disk size ≈ GPU memory size
+- Optional: LZ, but low savings: ~10%
+- No install-time processing
+
+> **Assumption:** GPU formats are opaque blocks
+
+---
+
+## Era 2 — RDO + LZ
+
+```
+Source → GPU blocks
+       → RDO / clustering
+       → LZ compressor
+       → Decompress → GPU blocks
+```
+
+- Opaque block stream made more compressible
+- General-purpose entropy coding
+- Still tied to GPU block layout
+
+> **Assumption:** Keep GPU blocks, distort them to increase redundancy
+
+---
+
+## Era 3 — Compiled Texture Model
+
+```
+Source → Portable latent
+       → Transform + Quantize
+       → Arithmetic coding
+       → Ship
+       → Install-time / Streaming transcode
+           (parallel on modern 8+ core CPUs)
+       → Cache GPU blocks (NVMe / Gen5 SSD)
+       → GPU
+```
+
+- Distribution format ≠ Execution format
+- GPU blocks treated as derived artifacts
+- Transform-domain parameter modeling
+- Clean rate scaling (block size + quantization)
+
+> **Assumption:** Use real signal compression. GPU formats are execution formats, not distribution formats.
+
+---
+
+## Core Insight
+
+Textures should be treated like compiled shaders:
+
+> **Ship a compact intermediate. Compile locally. Cache the execution format.**
