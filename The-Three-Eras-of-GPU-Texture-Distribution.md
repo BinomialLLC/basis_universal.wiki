@@ -44,7 +44,7 @@ Source → GPU blocks
 
 ```
 Source → Portable latent
-       → DCT Transform + Quantize
+       → Weight Grid DCT Transform + Quantize
        → Arithmetic coding (CABAC-style)
        → Ship
        → Install-time / Streaming transcode
