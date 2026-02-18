@@ -11,9 +11,9 @@ The current compressor and encoder design (originally designed with common textu
 
 All Basis Universal formats support Texture Video (they are just big texture arrays, after all), but only ETC1S and XUASTC LDR have useable (.25-1 bpp) bitrates.
 
-ETC1S is low quality, but does support optimizing the VQ codebooks across all frames and skip blocks. 
+ETC1S is low quality, but does support optimizing the VQ codebooks across all frames and skip blocks. ETC1S transcodes to all other formats quite rapidly.
 
-XUASTC LDR is way higher quality but an i-frame codec (so no skip blocks, no mocomp, etc.), but at 12x12 with the Zstd Profile it can achieve surprisingly low bitrates (~.25 bpp). The downsize is slower transcoding.
+XUASTC LDR is way higher quality but an i-frame codec (so no skip blocks, no mocomp, etc.), but at 12x12 with the Zstd Profile it can achieve surprisingly low bitrates (~.25 bpp). The downsize is slower transcoding. XUASTC LDR transcodes to ASTC the most rapidly, followed by BC7, then the other formats.
 
 See the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example. Note this sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do - just not this sample yet.) It supports ASTC LDR/XUASTC LDR in all 14 block block sizes, or transcoding to any other supported LDR texture format.
 
