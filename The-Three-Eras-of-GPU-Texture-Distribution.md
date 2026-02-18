@@ -3,7 +3,7 @@
 | Era | Ship | Process at Load | Distribution Efficiency at ASTC/BC7 4×4 |
 |-----|------|-----------------|------------------------------------------|
 | 1 | GPU blocks | None | Low: ~8 bpp |
-| 2 | Modified GPU blocks | Decompress | Medium: ~4–7 bpp |
+| 2 | Modified GPU blocks | Decompress | Low-Medium: ~4–7 bpp |
 | 3 | Portable latent | Transcode + SSD Cache | High: ~1.5–3 bpp (0.35–2 bpp at larger latent block sizes) |
 
 ---
