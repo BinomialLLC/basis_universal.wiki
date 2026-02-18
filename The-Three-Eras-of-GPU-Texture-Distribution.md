@@ -32,7 +32,7 @@ Source → GPU blocks
        → Decompress → GPU blocks
 ```
 
-- Opaque block stream made more compressible
+- Opaque block stream made more compressible by crudely distorting content (unstructured distortion)
 - General-purpose entropy coding
 - Still tied to GPU block layout
 
@@ -44,21 +44,21 @@ Source → GPU blocks
 
 ```
 Source → Portable latent
-       → Transform + Quantize
-       → Arithmetic coding
+       → DCT Transform + Quantize
+       → Arithmetic coding (CABAC-style)
        → Ship
        → Install-time / Streaming transcode
            (parallel on modern 8+ core CPUs)
-       → Cache GPU blocks (NVMe / Gen5 SSD)
+       → Cache GPU blocks (NVMe / Gen5 SSD: ~8–14 GB/s)
        → GPU
 ```
 
 - Distribution format ≠ Execution format
 - GPU blocks treated as derived artifacts
-- Transform-domain parameter modeling
+- Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT)
 - Clean rate scaling (block size + quantization)
 
-> **Assumption:** Use real signal compression. GPU formats are execution formats, not distribution formats.
+> **Assumption:** Use real signal compression. GPU formats are execution formats, not distribution formats. Install-time transcode to modern SSD's.
 
 ---
 
