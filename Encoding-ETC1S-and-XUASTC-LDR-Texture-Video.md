@@ -7,11 +7,13 @@
 
 Texture Video support works with any LDR/HDR Basis Universal codec format, including XUASTC LDR, but currently only ETC1S has temporal optimizations. Texture Video files are essentially huge texture arrays to the encoder/transcoder. Texture Video files support mipmapping.
 
-The current compressor and encoder design (originally designed with common texture use cases in mind) loads all frames into memory at once, so there are practical limits to the maximum video size in a single .basis/.ktx2 file. Texture Video isn't a big development focus for us, but we do ensure it works.
+The current compressor and encoder design (originally designed with common texture use cases in mind) loads all frames into memory at once, so there are practical limits to the maximum video size of any single .basis/.ktx2 file. Texture Video isn't a big development focus for us, but we do ensure it works.
 
-XUASTC LDR is an i-frame codec, but at 12x12 with the Zstd Profile it can achieve surprisingly low bitrates (~.25 bpp).
+ETC1S is low quality, but does support optimizing the VQ codebooks across all frames and skip blocks. 
 
-Also see the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example. Note this sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do - just not this sample yet.) It supports ASTC LDR/XUASTC LDR in all 14 block block sizes, or transcoding to any other supported LDR texture format.
+XUASTC LDR is way higher quality but an i-frame codec (so no skip blocks, no mocomp, etc.), but at 12x12 with the Zstd Profile it can achieve surprisingly low bitrates (~.25 bpp).
+
+See the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example. Note this sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do - just not this sample yet.) It supports ASTC LDR/XUASTC LDR in all 14 block block sizes, or transcoding to any other supported LDR texture format.
 
 # ETC1S Texture Video
 
