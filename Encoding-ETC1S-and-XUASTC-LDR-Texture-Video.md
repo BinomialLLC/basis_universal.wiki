@@ -9,9 +9,9 @@ Texture Video support works with any LDR/HDR Basis Universal codec format, inclu
 
 The current compressor and encoder design (originally designed with common texture use cases in mind) loads all frames into memory at once, so there are practical limits to the maximum video size in a single .basis/.ktx2 file. Texture Video isn't a big development focus for us, but we do ensure it works.
 
-XUASTC LDR is an i-frame codec, but at 12x12 it can achieve surprisingly low bitrates (~.25 bpp).
+XUASTC LDR is an i-frame codec, but at 12x12 with the Zstd Profile it can achieve surprisingly low bitrates (~.25 bpp).
 
-Also see the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example. Note this sample doesn't support all ASTC block sizes yet, but it does support ASTC 4x4 or transcoding any ASTC block size to the other LDR texture format. (We'll be fixing this soon.)
+Also see the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example. Note this sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do - just not this sample yet.) It supports ASTC LDR/XUASTC LDR in all 14 block block sizes, or transcoding to any other supported LDR texture format.
 
 # ETC1S Texture Video
 
