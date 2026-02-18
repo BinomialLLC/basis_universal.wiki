@@ -56,7 +56,7 @@ See our simple [pixel shader deblocking](https://github.com/BinomialLLC/basis_un
 
 - XUASTC LDR Texture Video: 
 
-See guide [here](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video)
+See guide [here](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video).
 
 - To unpack .KTX2 to individual .ASTC, .PNG, .DDS, .KTX, etc. files:
 
