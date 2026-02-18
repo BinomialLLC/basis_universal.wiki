@@ -54,6 +54,10 @@ See our simple [pixel shader deblocking](https://github.com/BinomialLLC/basis_un
 
 `basisu -astc_ldr_4x4 -xy -ls_thresh_psnr 5 -ls_thresh_edge_psnr 2.5 input.png`
 
+- XUASTC LDR Texture Video: 
+
+See guide [here](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video)
+
 - To unpack .KTX2 to individual .ASTC, .PNG, .DDS, .KTX, etc. files:
 
 `basisu input.ktx2`
