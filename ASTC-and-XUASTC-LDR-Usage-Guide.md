@@ -56,7 +56,7 @@ See our simple [pixel shader deblocking](https://github.com/BinomialLLC/basis_un
 
 - XUASTC LDR Texture Video: 
 
-In our testing, XUASTC LDR at 12x12, Zstd Profile, quality 60, effort 9 can compress texture video sequences down to ~0.25 bpp. See guide [here](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video).
+In our testing, XUASTC LDR 12x12, Zstd Profile, quality 60, effort 9 can compress texture video sequences down to ~0.25 bpp. See guide [here](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video).
 
 - To unpack .KTX2 to individual .ASTC, .PNG, .DDS, .KTX, etc. files:
 
