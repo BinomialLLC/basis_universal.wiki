@@ -17,7 +17,7 @@ XUASTC LDR is way higher quality but an i-frame codec (so no skip blocks, no moc
 
 See the [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) basic WebGL example. Note this sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do - just not this sample yet.) It supports ASTC LDR/XUASTC LDR in all 14 block block sizes, or transcoding to any other supported LDR texture format.
 
-<img width="1503" height="774" alt="image" src="https://github.com/user-attachments/assets/5ce07016-57f4-4616-9717-7f150e587d9b" />
+<img width="902" height="464" alt="image" src="https://github.com/user-attachments/assets/d7f05a1f-eceb-4477-af9d-563c79c62531" />
 
 # ETC1S Texture Video
 
