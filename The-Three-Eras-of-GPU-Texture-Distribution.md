@@ -34,7 +34,7 @@ Source → GPU blocks
 
 - Opaque block stream made more compressible by crudely distorting content (unstructured distortion)
 - General-purpose entropy coding
-- Still tied to GPU block layout
+- Still tied to GPU block layout, not portable
 
 > **Assumption:** Keep GPU blocks, distort them to increase redundancy
 
