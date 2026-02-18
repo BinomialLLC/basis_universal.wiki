@@ -56,6 +56,7 @@ Source → Portable latent
        → GPU
 ```
 
+- Introduced in Basis Universal v2.0 with [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR)
 - Distribution format ≠ Execution format. Signal → Texture IR → GPU blocks.
 - GPU blocks treated as derived artifacts
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT)
