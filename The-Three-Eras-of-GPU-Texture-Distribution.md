@@ -53,7 +53,7 @@ Source → Portable latent
        → GPU
 ```
 
-- Distribution format ≠ Execution format
+- Distribution format ≠ Execution format. Texture IR → GPU blocks.
 - GPU blocks treated as derived artifacts
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT)
 - Clean rate scaling (block size + quantization)
