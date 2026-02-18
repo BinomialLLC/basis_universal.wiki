@@ -1,6 +1,6 @@
 ## At a Glance
 
-| Era | Ship | Process at Load | Distribution Efficiency at ASTC/BC7 4×4 |
+| Era | Ship | Process at Load | Distribution Efficiency at ASTC 4×4/BC7 |
 |-----|------|-----------------|------------------------------------------|
 | 1 | Raw GPU blocks | None | Low: ~8 bpp |
 | 2 | Distorted GPU blocks | LZ Decompress | Low-Medium: ~4–7 bpp |
