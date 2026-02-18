@@ -76,4 +76,4 @@ Textures should be treated like compiled shaders:
 
 XUASTC LDR covers ASTC (and BC7 with transcoding/bc7f), and we doubt many (if any) developers will consider writing their own system. The sheer complexity of ASTC itself is a big barrier.
 
-However, latent domain BC7 with DCT seems inevitable. Who will do it first?
+*However, latent domain BC7 with DCT seems inevitable. Who will do it first?*
