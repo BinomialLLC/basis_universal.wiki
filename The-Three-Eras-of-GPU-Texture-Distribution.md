@@ -36,7 +36,7 @@ Source → GPU blocks
 - General-purpose entropy coding
 - Still tied to GPU block layout, not portable
 - Huge downloads: 100's of gigabytes and growing
-- Gen 5 SSD throughput now much higher than LZ performance, slowing down loading unless many threads are used
+- Gen 5 SSD throughput now much higher than LZ performance, slowing loading unless many threads are used
 
 > **Assumption:** Keep GPU blocks, distort them to increase redundancy
 
