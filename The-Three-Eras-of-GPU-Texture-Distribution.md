@@ -35,6 +35,8 @@ Source → GPU blocks
 - Opaque block stream made more compressible by crudely distorting content (unstructured distortion)
 - General-purpose entropy coding
 - Still tied to GPU block layout, not portable
+- Huge downloads: 100's of gigabytes and growing
+- Gen 5 SSD's throughput now much higher than LZ performance, slowing down loading unless many threads are used
 
 > **Assumption:** Keep GPU blocks, distort them to increase redundancy
 
