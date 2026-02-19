@@ -31,7 +31,7 @@ Then, to compress the first 200 frames to a .basis file (.KTX2 works too):
 
 `basisu -basis -comp_level 2 -tex_type video -multifile_printf "pic%04u.png" -multifile_num 200 -multifile_first 1 -max_selectors 16128 -max_endpoints 16128 -endpoint_rdo_thresh 1.05 -selector_rdo_thresh 1.05`
 
-The `-resample_factor .5` option is useful for resampling every frame to a lower resolution (such as half size) for testing.
+The `-resample_factor .5` option, which resamples each input frame to half size, can be useful for testing.
 
 Texture video stresses the encoder beyond its typical use, so some extra configuration is recommended. For texture video use `-comp_level 2` or 3. The default is 1, which isn't quite good enough for texture video. Higher comp_level's result in reduced ETC1S artifacts. Level 5 is extremely slow, so unless you have a very powerful machine, levels 1-4 are recommended. For nearly maximum achievable ETC1S mode quality with the current format and encoder (completely ignoring encoding speed!), use:
 
@@ -56,8 +56,10 @@ XUASTC LDR looks *substantially* better for video compared to ETC1S, but it's an
 This example command creates a .basis texture video file of 2864 frames (numbered from 1-2864), using XUASTC LDR 12x12 Zstd at DCT quality level 60, effort 9 (highest practical effort), debug output, and resamples each frame to 50%. The resulting .basis file can be played back using our [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example (assuming it's not too large). 
 
 ```
-basisu -basis -tex_type video -multifile_printf "pic%04u.png" -multifile_num 2864 -multifile_first 1 -xuastc_ldr_12x12 -quality 60 -effort 9 -debug -resample_factor .5
+basisu -basis -tex_type video -multifile_printf "pic%04u.png" -multifile_num 2864 -multifile_first 1 -xuastc_ldr_12x12 -quality 60 -effort 9 -debug
 ```
+
+The `-resample_factor .5` option, which resamples each input frame to half size, can be useful for testing.
 
 The Zstd profile is recommended. The hybrid and arithmetic profiles are likely too slow at usable resolutions. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead, but this can be disabled using the `cDecodeFlagsNoDeblockFiltering` transcoder decode flag). For ASTC usage on large block sizes, GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) may be useful. 
 
