@@ -17,11 +17,13 @@ The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl
 
 # XUASTC LDR Examples
 
+Screenshots resampled to fit the wiki.
+
 ## 12x12 block size
 <img width="902" height="464" alt="image" src="https://github.com/user-attachments/assets/d7f05a1f-eceb-4477-af9d-563c79c62531" />
 
 ## 4x4 block size
-<img width="1516" height="705" alt="image" src="https://github.com/user-attachments/assets/7a820ec4-e66a-4a4f-bcf4-9680c59674e6" />
+<img width="902" height="419" alt="image" src="https://github.com/user-attachments/assets/fbfde4f4-ca8e-4d6b-bff3-1592108f66b5" />
 
 # ETC1S Texture Video
 
