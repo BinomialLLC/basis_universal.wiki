@@ -5,15 +5,15 @@
 
 # Intro
 
-Texture Video support works with any LDR/HDR Basis Universal codec format, including XUASTC LDR, but currently only ETC1S has temporal optimizations. Texture Video files are essentially huge texture arrays to the encoder/transcoder. Texture Video files support mipmapping or alpha channels. Only ETC1S and XUASTC LDR have useable (.25-1 bpp) bitrates.
+Texture Video support works with any LDR/HDR Basis Universal codec format, including XUASTC LDR, but currently only ETC1S has temporal optimizations. Texture Video files are essentially huge texture arrays to the encoder/transcoder. Texture Video files support mipmapping or alpha channels. Only ETC1S and XUASTC LDR have useable (0.25-1 bpp) bitrates.
 
 The current compressor and encoder was originally designed with typical 2D or cubemap texture use cases in mind, so it loads all frames into memory at once. There are practical limits to the maximum video size of any single .basis/.ktx2 file. Texture Video isn't a big development focus for us, but we do ensure it works.
 
-ETC1S is low quality, but does support optimizing the VQ codebooks across all frames and skip blocks. ETC1S transcodes to all other formats quite rapidly.
+ETC1S is low quality, but does support optimizing the VQ codebooks across all frames and skip blocks. ETC1S transcodes to all other formats quite rapidly. The average bitrate is ~.5 bpp.
 
-XUASTC LDR is way higher quality, but only supports I-frames (so no skip blocks, no mocomp, etc.), but at 12x12 with the Zstd Profile it can achieve surprisingly low bitrates (~.25 bpp). The tradeoff vs. ETC1S is slower transcoding. XUASTC LDR transcodes to ASTC the most rapidly, followed by BC7, then the other formats. XUASTC LDR is surprisingly temporally stable for a GPU texture codec.
+XUASTC LDR is way higher quality but only supports I-frames (so no skip blocks, no mocomp, etc.). At 12x12 with the Zstd Profile it can achieve surprisingly low average bitrates (~0.25 bpp). The tradeoff vs. ETC1S is slower transcoding. XUASTC LDR transcodes to ASTC the most rapidly, followed by BC7, then the other formats. XUASTC LDR is surprisingly temporally stable for a GPU texture codec.
 
-The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example can be used to view .basis Texture Video files, as long as they fit into available WASM memory. Note this sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do support HDR texture video, just not this sample yet.) It supports ETC1S, and ASTC LDR/XUASTC LDR in all 14 block block sizes, along with the other LDR codec formats.
+The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example can be used to view .basis Texture Video files, as long as they fit into available WASM memory. This sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do support HDR texture video, just not this sample yet.) It supports ETC1S, and ASTC LDR/XUASTC LDR in all 14 block block sizes, along with the other LDR codec formats.
 
 <img width="902" height="464" alt="image" src="https://github.com/user-attachments/assets/d7f05a1f-eceb-4477-af9d-563c79c62531" />
 
