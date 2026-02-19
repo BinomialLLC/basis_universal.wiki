@@ -477,7 +477,7 @@ uint32_t ktx2_transcoder::get_block_height() const;
 uint32_t ktx2_transcoder::get_has_alpha() const;
 ```
 
-## Khronos [DFD](https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.html#_the_khronos_data_format_descriptor_overview) introspection related methods, valid to call after a successful call `init()`:
+## Khronos [DFD](https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.html#_the_khronos_data_format_descriptor_overview) introspection related methods, valid to call after a successful call to `init()`:
 
 ```
 // Returns the entire Data Format Descriptor (DFD) from the KTX2 file. 
