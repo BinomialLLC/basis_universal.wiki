@@ -5,23 +5,23 @@
 
 # Intro
 
-Texture Video support works with any LDR/HDR Basis Universal codec format, including XUASTC LDR, but currently only ETC1S has temporal optimizations. Texture Video files are essentially huge texture arrays to the encoder/transcoder. Texture Video files support mipmapping or alpha channels. Only ETC1S and XUASTC LDR have useable (0.25-1 bpp) bitrates.
+Texture Video support works with any LDR/HDR Basis Universal codec format, including XUASTC LDR, but currently only ETC1S has temporal optimizations. Texture Video files are essentially huge texture arrays to the encoder/transcoder. Texture Video files support mipmapping or alpha channels. Only ETC1S and XUASTC LDR have usable (0.25-1 bpp) bitrates.
 
-The current compressor and encoder was originally designed with typical 2D or cubemap texture use cases in mind, so it loads all frames into memory at once. There are practical limits to the maximum video size of any single .basis/.ktx2 file. Texture Video isn't a big development focus for us, but we do ensure it works.
+The current compressor and encoder was originally designed with typical 2D or cubemap texture use cases in mind, so it loads all frames into memory at once. There are practical limits to the maximum video size of a single .basis/.ktx2 file. Texture Video isn't a big development focus for us, but we do ensure it works.
 
-ETC1S is low quality, but does support optimizing the VQ codebooks across all frames and skip blocks. ETC1S transcodes to all other formats quite rapidly. The average bitrate is ~.5 bpp.
+ETC1S is low quality, but it does support optimizing the VQ codebooks across all frames and skip blocks. ETC1S transcodes to all other formats quite rapidly. The average bitrate is ~.5 bpp.
 
-XUASTC LDR is way higher quality but only supports I-frames (so no skip blocks, no mocomp, etc.). At 12x12 with the Zstd Profile it can achieve surprisingly low average bitrates (~0.25 bpp). The tradeoff vs. ETC1S is slower transcoding. XUASTC LDR transcodes to ASTC the most rapidly, followed by BC7, then the other formats. XUASTC LDR is surprisingly temporally stable for a GPU texture codec.
+XUASTC LDR is way higher quality but only supports I-frames (so no skip blocks, no mocomp, etc.). At 12x12 with the Zstd profile it can achieve surprisingly low average bitrates (~0.25 bpp). The tradeoff vs. ETC1S is slower transcoding. XUASTC LDR transcodes to ASTC the most rapidly, followed by BC7, then the other formats. XUASTC LDR is surprisingly temporally stable for a GPU texture codec.
 
-The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example can be used to view .basis Texture Video files, as long as they fit into available WASM memory. This sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do support HDR texture video, just not this sample yet.) It supports ETC1S, and ASTC LDR/XUASTC LDR in all 14 block block sizes, along with the other LDR codec formats.
+The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example can be used to view .basis Texture Video files, as long as they fit into available WASM memory. This sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do support HDR texture video, just not this sample yet.) It supports ETC1S, and ASTC LDR/XUASTC LDR in all 14 block sizes, along with the other LDR codec formats.
 
 <img width="902" height="464" alt="image" src="https://github.com/user-attachments/assets/d7f05a1f-eceb-4477-af9d-563c79c62531" />
 
 # ETC1S Texture Video
 
-ETC1S texture video support was a stretch goal of ours. Video is significantly more challenging than textures. Supporting this use case helped us create a better looking system overall, as well as helping us gain experience with video. ETC1S texture video has noticeable block artifacts, but the tradeoff is fast transcode times. In Texture Video mode ETC1S supports [Conditional Replenishment](https://en.wikipedia.org/wiki/MPEG-1) (CR, or "skip blocks"), which can reduce the bitrate of some videos (highly dependent on how dynamic the content is) by over 50%. 
+ETC1S texture video support was a stretch goal of ours. Video is significantly more challenging than textures. Supporting this use case helped us create a better-looking system overall, as well as helping us gain experience with video. ETC1S texture video has noticeable block artifacts, but the tradeoff is fast transcode times. In Texture Video mode ETC1S supports [Conditional Replenishment](https://en.wikipedia.org/wiki/MPEG-1) (CR, or "skip blocks"), which can reduce the bitrate of some videos (highly dependent on how dynamic the content is) by over 50%. 
 
-The current system only supports I-frames and basic P-frames with skip blocks, however it does use global endpoint/selector codebooks across all frames in the texture video sequence. Currently, the first frame is always an I-frame, and all subsequent frames are P-frames, although this limitation is not imposed by the file format itself, just the encoder. (We plan on removing this limitation by allowing the developer to specify a periodic I-frame interval rate for seeking.)
+The current system only supports I-frames and basic P-frames with skip blocks; however, it does use global endpoint/selector codebooks across all frames in the texture video sequence. Currently, the first frame is always an I-frame, and all subsequent frames are P-frames, although this limitation is not imposed by the file format itself, just the encoder. (We plan on removing this limitation by allowing the developer to specify a periodic I-frame interval rate for seeking.)
 
 To compress small video sequences, using tools like ffmpeg or VirtualDub, first uncompress the video frames to multiple individual .PNG files:
 
@@ -39,11 +39,11 @@ Texture video stresses the encoder beyond its typical use, so some extra configu
 
 For texture video use `-comp_level 2` or 3. The default is 1, which isn't quite good enough for texture video. Higher comp_level's result in reduced ETC1S artifacts. Level 5 is extremely slow, so unless you have a very powerful machine, levels 1-4 are recommended. `-no_selector_rdo -no_endpoint_rdo` are optional. Using these options hurts rate-distortion performance, but they increase quality. An alternative is to use `-selector_rdo_thresh X` and `-endpoint_rdo_thresh X`, with X ranging from [1,2] (higher=lower quality/better compression - see the tool's help text).
 
-For ETC1S video encoding, the more cores and memory your machine has, the better. (Generating globally optimized codebooks across 100's or 1000's of frames is expensive.) BasisU is intended for smaller videos of a few dozen seconds or so. On a powerful enough machine you should be able to encode up to a few thousand 720P frames using a single set of codebooks.
+For ETC1S video encoding, the more cores and memory your machine has, the better. (Generating globally optimized codebooks across 100s or 1,000s of frames is expensive.) BasisU is intended for smaller videos of a few dozen seconds or so. On a powerful enough machine you should be able to encode up to a few thousand 720p frames using a single set of codebooks.
 
 The .basis file will contain multiple ETC1S image frames (or slices) in a large 2D texture array, all using the same global codebooks. You can retrieve each frame using the .basis transcoder's "image" API. In texture video mode, ETC1S image frames *must* be requested from the transcoder in sequence from first to last, and random access is only allowed to I-frames (and currently only the very first frame is an I-frame).
 
-Be sure to experiment with increasing the endpoint RDO threshold (`-endpoint_rdo_thresh X`). This setting controls how aggressively the compressor's backend will combine together nearby blocks so they use the same block endpoint codebook vectors, for better coding efficiency. The default setting is a modest 1.5, which means the backend is allowed to increase the overall error by 1.5x while searching for merge candidates. The higher this setting, the better the compression, with the tradeoff of more block artifacts. Settings up to ~2.25 can work well, and make the codec stronger. `-endpoint_rdo_thresh 1.75` is a good setting on many textures.
+Be sure to experiment with increasing the endpoint RDO threshold (`-endpoint_rdo_thresh X`). This setting controls how aggressively the compressor's backend will combine together nearby blocks so they use the same block endpoint codebook vectors, for better coding efficiency. The default setting is a modest 1.5, which means the backend is allowed to increase the overall error by 1.5x while searching for merge candidates. The higher this setting, the better the compression, with the tradeoff of more block artifacts. Settings up to ~2.25 can work well and make the codec stronger. `-endpoint_rdo_thresh 1.75` is a good setting on many textures.
 
 For more info on controlling the ETC1S encoder's quality vs. encoding speed tradeoff, see [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels).
 
@@ -51,7 +51,7 @@ Note the default ETC1S->BC7 transcoder includes an adaptive chroma filter, which
 
 # XUASTC LDR Texture Video
 
-XUASTC LDR looks *substantially* better for video vs. ETC1S, but it's an i-frame only codec (i.e. there are no temporal optimizations at all, not even skip blocks), and transcoding is noticeably slower. XUASTC LDR 10x10-12x12 is capable of surprisingly low bitrates (.25-.4 bpp) on texture video content.
+XUASTC LDR looks *substantially* better for video vs. ETC1S, but it's an I-frame only codec (i.e. there are no temporal optimizations at all, not even skip blocks), and transcoding is noticeably slower. XUASTC LDR 10x10-12x12 is capable of surprisingly low bitrates (0.25-0.4 bpp) on texture video content.
 
 This example command creates a .basis texture video file of 2864 frames (numbered from 1-2864), using XUASTC LDR 12x12 Zstd at DCT quality level 60, effort 9 (highest practical effort), debug output, and resamples each frame to 50%. The resulting .basis file can be played back using our [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example (assuming it's not too large). 
 
@@ -59,7 +59,7 @@ This example command creates a .basis texture video file of 2864 frames (numbere
 basisu -basis -tex_type video -multifile_printf "pic%04u.png" -multifile_num 2864 -multifile_first 1 -xuastc_ldr_12x12 -quality 60 -effort 9 -debug -resample_factor .5
 ```
 
-The Zstd profile is recommended. The hybrid and arithmetic profiles are likely too slow at useable resolutions. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead). For ASTC usage on large block sizes GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) is likely essential and highly recommended. Considering the complexity and overhead of targeting the other GPU texture formats, XUASTC LDR Texture Video is likely only really useful on ASTC devices. (Which is probably fine - there are billions of them.)
+The Zstd profile is recommended. The hybrid and arithmetic profiles are likely too slow at usable resolutions. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead). For ASTC usage on large block sizes, GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) is likely essential and highly recommended. Considering the complexity and overhead of targeting other GPU texture formats, XUASTC LDR Texture Video is likely only really useful on ASTC devices. (Which is probably fine - there are billions of them.)
 
 The larger the block size, the faster the transcoding and the lower the overall bitrate. The largest ASTC block sizes (8x6 or beyond) are probably the most useful for Texture Video.
 
