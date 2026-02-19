@@ -17,10 +17,10 @@ The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl
 
 # XUASTC LDR Examples
 
-12x12 block size:  
+## 12x12 block size
 <img width="902" height="464" alt="image" src="https://github.com/user-attachments/assets/d7f05a1f-eceb-4477-af9d-563c79c62531" />
 
-4x4 block size:  
+## 4x4 block size
 <img width="1516" height="705" alt="image" src="https://github.com/user-attachments/assets/7a820ec4-e66a-4a4f-bcf4-9680c59674e6" />
 
 # ETC1S Texture Video
