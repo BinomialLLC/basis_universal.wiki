@@ -51,7 +51,7 @@ Note the default ETC1S->BC7 transcoder includes an adaptive chroma filter, which
 
 # XUASTC LDR Texture Video
 
-XUASTC LDR looks *substantially* better for video compare to ETC1S, but it's an I-frame only codec (i.e. there are no temporal optimizations at all, not even skip blocks), and transcoding is noticeably slower. XUASTC LDR 10x10-12x12 is capable of surprisingly low bitrates (0.25-0.4 bpp) on texture video content.
+XUASTC LDR looks *substantially* better for video compared to ETC1S, but it's an I-frame only codec (i.e. there are no temporal optimizations at all, not even skip blocks), and transcoding is noticeably slower. XUASTC LDR 10x10-12x12 is capable of surprisingly low bitrates (0.25-0.4 bpp) on texture video content.
 
 This example command creates a .basis texture video file of 2864 frames (numbered from 1-2864), using XUASTC LDR 12x12 Zstd at DCT quality level 60, effort 9 (highest practical effort), debug output, and resamples each frame to 50%. The resulting .basis file can be played back using our [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example (assuming it's not too large). 
 
