@@ -33,7 +33,7 @@ Then, to compress the first 200 frames to a .basis file (.KTX2 works too):
 
 The `-resample_factor .5` option is useful for resampling every frame to a lower resolution (such as half size) for testing.
 
-Texture video stresses the encoder beyond its typical use, so some extra configuration is recommended. For nearly maximum possible achievable ETC1S mode quality with the current format and encoder (completely ignoring encoding speed!), use:
+Texture video stresses the encoder beyond its typical use, so some extra configuration is recommended. For nearly maximum achievable ETC1S mode quality with the current format and encoder (completely ignoring encoding speed!), use:
 
 `-comp_level 5 -max_endpoints 16128 -max_selectors 16128 -no_selector_rdo -no_endpoint_rdo`
 
