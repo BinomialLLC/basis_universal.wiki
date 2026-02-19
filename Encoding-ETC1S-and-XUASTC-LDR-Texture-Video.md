@@ -11,7 +11,7 @@ The current compressor and encoder were originally designed with typical 2D or c
 
 ETC1S is low quality, but it does support optimizing the VQ codebooks across all frames and skip blocks. ETC1S transcodes to all other formats quite rapidly. The average bitrate is ~0.4-0.5 bpp.
 
-XUASTC LDR is way higher quality but only supports I-frames (so no skip blocks, no mocomp, etc.). At 12x12 with the Zstd profile it can achieve surprisingly low average bitrates (~0.25 bpp). The tradeoff vs. ETC1S is slower transcoding. XUASTC LDR transcodes to ASTC the most rapidly, followed by BC7, then the other formats. XUASTC LDR is surprisingly temporally stable for a GPU texture codec.
+XUASTC LDR is way higher quality but only supports I-frames (so no skip blocks, no mocomp, etc.). At 12x12 with the Zstd profile it can achieve surprisingly low average bitrates (~0.25-.35 bpp). The tradeoff vs. ETC1S is slower transcoding. XUASTC LDR transcodes to ASTC the most rapidly, followed by BC7, then the other formats. XUASTC LDR is surprisingly temporally stable for a GPU texture codec.
 
 The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example can be used to view .basis Texture Video files, as long as they fit into available WASM memory. This sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do support HDR texture video, just not this sample yet.) It supports ETC1S, ASTC LDR/XUASTC LDR in all 14 block sizes, along with the other LDR codec formats.
 
