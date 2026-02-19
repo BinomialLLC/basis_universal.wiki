@@ -1,5 +1,6 @@
 # Table of Contents
 - [Intro](#intro)
+- [XUASTC LDR Examples](#xuastc-ldr-examples)
 - [ETC1S Texture Video](#etc1s-texture-video)
 - [XUASTC LDR Texture Video](#xuastc-ldr-texture-video)
 
