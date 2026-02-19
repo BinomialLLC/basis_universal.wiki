@@ -63,7 +63,7 @@ The `-resample_factor .5` option, which resamples each input frame to half size,
 
 The Zstd profile is recommended. The arithmetic profile is likely too slow at usable resolutions for real-time decoding without using threads to decode multiple frames in parallel. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead, but this can be disabled using the `cDecodeFlagsNoDeblockFiltering` transcoder decode flag). For ASTC usage on large block sizes, GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) may be useful. 
 
-Considering the complexity and overhead of targeting other GPU texture formats, XUASTC LDR Texture Video may only be really useful on ASTC devices. (Which is probably fine - there are billions of them.)
+Considering the complexity and overhead of targeting other GPU texture formats, real-time (not decoded and cached) XUASTC LDR Texture Video may only be really useful on ASTC devices. (Which is probably fine - there are billions of them.)
 
 The larger the block size, the faster the transcoding and the lower the overall bitrate. The largest ASTC block sizes (8x6 or beyond) are probably the most useful for Texture Video.
 
