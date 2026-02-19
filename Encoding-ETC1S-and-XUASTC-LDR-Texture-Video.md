@@ -19,7 +19,7 @@ The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl
 
 # ETC1S Texture Video
 
-ETC1S texture video support was a stretch goal of ours. Video is significantly more challenging than textures, and supporting them helped us create a better looking system overall, as well as helping us gain experience with video. ETC1S texture video has noticeable block artifacts, but the tradeoff is fast transcode times. In Texture Video mode ETC1S supports [Conditional Replenishment](https://en.wikipedia.org/wiki/MPEG-1) (CR, or "skip blocks"), which can reduce the bitrate of some videos (highly dependent on how dynamic the content is) by over 50%. 
+ETC1S texture video support was a stretch goal of ours. Video is significantly more challenging than textures. Supporting this use case helped us create a better looking system overall, as well as helping us gain experience with video. ETC1S texture video has noticeable block artifacts, but the tradeoff is fast transcode times. In Texture Video mode ETC1S supports [Conditional Replenishment](https://en.wikipedia.org/wiki/MPEG-1) (CR, or "skip blocks"), which can reduce the bitrate of some videos (highly dependent on how dynamic the content is) by over 50%. 
 
 The current system only supports I-frames and basic P-frames with skip blocks, however it does use global endpoint/selector codebooks across all frames in the texture video sequence. Currently, the first frame is always an I-frame, and all subsequent frames are P-frames, although this current limitation is not imposed by the file format itself, just the encoder. (We plan on removing this limitation by allowing the developer to specify an periodic I-frame interview for seeking.)
 
