@@ -69,4 +69,4 @@ The .ktx2 file format supports texture video too, but we haven't made a playback
 
 # Future Directions
 
-We could easily add simple temporal optimizations to XUASTC LDR. Skip blocks would be very easy to add. Reusing block configs/endpoints from the previous frame, or DPCM coding vs. endpoints on the previous frame would be very easy.
+We could easily add simple temporal optimizations to XUASTC LDR. Skip blocks would be very easy to add. Reusing block configs/endpoints from the previous frame, or DPCM coding vs. endpoints on the previous frame would be very easy. We could likely cut bitrates approximately in half with minimal changes.
