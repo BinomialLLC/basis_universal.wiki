@@ -59,7 +59,7 @@ This example command creates a .basis texture video file of 2864 frames (numbere
 basisu -basis -tex_type video -multifile_printf "pic%04u.png" -multifile_num 2864 -multifile_first 1 -xuastc_ldr_12x12 -quality 60 -effort 9 -debug -resample_factor .5
 ```
 
-The Zstd profile is recommended. The hybrid and arithmetic profiles are likely too slow at usable resolutions. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead). For ASTC usage on large block sizes, GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) may be useful. 
+The Zstd profile is recommended. The hybrid and arithmetic profiles are likely too slow at usable resolutions. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead, but this can be disabled using the `cDecodeFlagsNoDeblockFiltering` transcoder decode flag). For ASTC usage on large block sizes, GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) may be useful. 
 
 Considering the complexity and overhead of targeting other GPU texture formats, XUASTC LDR Texture Video may only be really useful on ASTC devices. (Which is probably fine - there are billions of them.)
 
