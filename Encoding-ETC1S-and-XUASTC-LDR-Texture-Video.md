@@ -9,11 +9,11 @@ Texture Video support works with any LDR/HDR Basis Universal codec format, inclu
 
 The current compressor and encoder were originally designed with typical 2D or cubemap texture use cases in mind, so it loads all frames into memory at once. There are practical limits to the maximum video size of a single .basis/.ktx2 file. Texture Video isn't a big development focus for us, but we do ensure it works.
 
-ETC1S is low quality, but it does support optimizing the VQ codebooks across all frames and skip blocks. ETC1S transcodes to all other formats quite rapidly. The average bitrate is ~0.5 bpp.
+ETC1S is low quality, but it does support optimizing the VQ codebooks across all frames and skip blocks. ETC1S transcodes to all other formats quite rapidly. The average bitrate is ~0.4-0.5 bpp.
 
 XUASTC LDR is way higher quality but only supports I-frames (so no skip blocks, no mocomp, etc.). At 12x12 with the Zstd profile it can achieve surprisingly low average bitrates (~0.25 bpp). The tradeoff vs. ETC1S is slower transcoding. XUASTC LDR transcodes to ASTC the most rapidly, followed by BC7, then the other formats. XUASTC LDR is surprisingly temporally stable for a GPU texture codec.
 
-The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example can be used to view .basis Texture Video files, as long as they fit into available WASM memory. This sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do support HDR texture video, just not this sample yet.) It supports ETC1S, and ASTC LDR/XUASTC LDR in all 14 block sizes, along with the other LDR codec formats.
+The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example can be used to view .basis Texture Video files, as long as they fit into available WASM memory. This sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do support HDR texture video, just not this sample yet.) It supports ETC1S, ASTC LDR/XUASTC LDR in all 14 block sizes, along with the other LDR codec formats.
 
 <img width="902" height="464" alt="image" src="https://github.com/user-attachments/assets/d7f05a1f-eceb-4477-af9d-563c79c62531" />
 
@@ -33,11 +33,11 @@ Then, to compress the first 200 frames to a .basis file (.KTX2 works too):
 
 The `-resample_factor .5` option is useful for resampling every frame to a lower resolution (such as half size) for testing.
 
-Texture video stresses the encoder beyond its typical use, so some extra configuration is recommended. For nearly maximum achievable ETC1S mode quality with the current format and encoder (completely ignoring encoding speed!), use:
+Texture video stresses the encoder beyond its typical use, so some extra configuration is recommended. For texture video use `-comp_level 2` or 3. The default is 1, which isn't quite good enough for texture video. Higher comp_level's result in reduced ETC1S artifacts. Level 5 is extremely slow, so unless you have a very powerful machine, levels 1-4 are recommended. For nearly maximum achievable ETC1S mode quality with the current format and encoder (completely ignoring encoding speed!), use:
 
 `-comp_level 5 -max_endpoints 16128 -max_selectors 16128 -no_selector_rdo -no_endpoint_rdo`
 
-For texture video use `-comp_level 2` or 3. The default is 1, which isn't quite good enough for texture video. Higher comp_level's result in reduced ETC1S artifacts. Level 5 is extremely slow, so unless you have a very powerful machine, levels 1-4 are recommended. `-no_selector_rdo -no_endpoint_rdo` are optional. Using these options hurts rate-distortion performance, but they increase quality. An alternative is to use `-selector_rdo_thresh X` and `-endpoint_rdo_thresh X`, with X ranging from [1,2] (higher=lower quality/better compression - see the tool's help text).
+The `-no_selector_rdo -no_endpoint_rdo` parameters are optional. Using these options hurts rate-distortion performance, but they increase quality. An alternative is to use `-selector_rdo_thresh X` and `-endpoint_rdo_thresh X`, with X ranging from [1,2] (higher=lower quality/better compression - see the tool's help text).
 
 For ETC1S video encoding, the more cores and memory your machine has, the better. (Generating globally optimized codebooks across 100s or 1,000s of frames is expensive.) BasisU is intended for smaller videos of a few dozen seconds or so. On a powerful enough machine you should be able to encode up to a few thousand 720p frames using a single set of codebooks.
 
