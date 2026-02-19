@@ -47,7 +47,7 @@ Be sure to experiment with increasing the endpoint RDO threshold (`-endpoint_rdo
 
 For more info on controlling the ETC1S encoder's quality vs. encoding speed tradeoff, see [ETC1S Compression Effort Levels](https://github.com/BinomialLLC/basis_universal/wiki/ETC1S-Compression-Effort-Levels).
 
-Note the default ETC1S->BC7 transcoder includes an adaptive chroma filter, which greatly reduces block artifacts on highly saturated blocks. This does result in slower transcoding to specifically BC7, so it can be disabled using the `cDecodeFlagsNoETC1SChromaFiltering` transcoder decode flag.
+Note the default ETC1S->BC7 transcoder includes an adaptive chroma filter, which greatly reduces block artifacts on highly saturated blocks. This results in slower transcoding to specifically BC7, so it can be disabled using the `cDecodeFlagsNoETC1SChromaFiltering` transcoder decode flag.
 
 # XUASTC LDR Texture Video
 
