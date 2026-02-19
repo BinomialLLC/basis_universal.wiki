@@ -20,10 +20,10 @@ The [videotest](https://github.com/BinomialLLC/basis_universal/tree/master/webgl
 
 Screenshots resampled to fit the wiki.
 
-## 12x12 block size
+### 12x12 block size (ignore the "block size: 4" debug text: that's the transcode target's (BC7) block size)
 <img width="902" height="464" alt="image" src="https://github.com/user-attachments/assets/d7f05a1f-eceb-4477-af9d-563c79c62531" />
 
-## 4x4 block size
+### 4x4 block size
 <img width="902" height="419" alt="image" src="https://github.com/user-attachments/assets/fbfde4f4-ca8e-4d6b-bff3-1592108f66b5" />
 
 # ETC1S Texture Video
