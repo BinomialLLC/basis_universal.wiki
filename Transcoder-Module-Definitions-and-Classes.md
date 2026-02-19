@@ -554,7 +554,7 @@ bool ktx2_transcoder::get_image_level_info(ktx2_image_level_info& level_info, ui
 
 ### `ktx2_transcoder::start_transcoding()`
 
-start_transcoding() MUST be called before calling transcode_image_level(). This method decompresses the ETC1S global endpoint/selector codebooks, which is not free, so try to avoid calling it excessively.
+`start_transcoding()` MUST be called before calling `transcode_image_level()`. This method decompresses the ETC1S global endpoint/selector codebooks, which is not free, so try to avoid calling it excessively.
 
 ```
 bool ktx2_transcoder::start_transcoding();
