@@ -1,5 +1,8 @@
 ## Release Notes
 
+### 2/29/2026: KTX2 compatibility work
+- We've begun modifying the encoder and transcoder to be compatible with [KTX-Software](https://github.com/KhronosGroup/KTX-Software). This primarily impacts UASTC HDR 6x6i files. They've made some minor changes to the header and the supercompression structs used for seeking (but not the codec format itself, which remains unchanged). We will be keeping compatibility with all of our older written KTX2 files, and standard files. We'll be releasing these changes in the v2.1 release near end of Feb. 2026.
+
 ### 2/19/2026: Bug fix to v1.6 transcoder initialization (already fixed in repo/v2.0)
 
 - In transcoder/basisu_transcoder.cpp, function `basisu_transcoder_init()`, there is a call to `astc_helpers::init_tables(false)` (line ~2044). This should be `true`, or transcoding UASTC HDR 6x6i could fail accessing an empty ASTC rank table, if the transcoder module is compiled and used alone without the encoder present. (The encoder does call `astc_helpers::init_tables(true)`, which hid the problem.) Alternatively, you can call `astc_helpers::init_tables(true)` after initializing the transcoder. (We intended this fix to be backported to the v1.6 repo while it was live, but it somehow got lost in the rush to v2.0.) This issue was fixed in the initial v2.0 release. (Thanks to Khronos for the report.)
