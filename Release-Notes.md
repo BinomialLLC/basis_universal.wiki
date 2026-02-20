@@ -1,7 +1,7 @@
 ## Release Notes
 
 ### 2/19/2026: KTX2 compatibility work
-- We've begun modifying the encoder and transcoder to be compatible with [KTX-Software](https://github.com/KhronosGroup/KTX-Software). This primarily impacts UASTC HDR 6x6i files. They've made some minor changes to the header and the supercompression structs used for seeking (but not the codec format itself, which remains unchanged). We will be keeping compatibility with all of our older written KTX2 files, and standard files. We'll be releasing these changes in the v2.1 release near end of Feb. 2026.
+- We've begun modifying the encoder and transcoder to be compatible with [KTX-Software](https://github.com/KhronosGroup/KTX-Software). This primarily impacts UASTC HDR 6x6i and XUASTC LDR files. They've made some minor changes to the header and the supercompression structs used for seeking (but not the codec format itself, which remains unchanged). We will be keeping full backwards compatibility with all of our older written KTX2 files, and the standard files. We'll be releasing these changes in the v2.1 release near the end of Feb. 2026.
 
 ### 2/19/2026: Bug fix to v1.6 transcoder initialization (already fixed in repo/v2.0)
 
