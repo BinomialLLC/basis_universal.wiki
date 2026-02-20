@@ -31,6 +31,7 @@
 - Added a pure C API to the encoder/transcoder libraries, see `example_capi`. The pure C API is used for WASM WASI modules and Python support (note the C API is completely independent of Python).
 - Zstd library updated to latest version
 - Checked in before v2.0 release, in Nov. 2025: Added LDR/HDR compression fuzzing, by feeding random synthetic test signals into all compressors (in addition to our transcoder fuzzing). Fixed a rare 1-bit overflow edge case in the ETC1S encoder's error function (that wouldn't cause any hard errors or failures - just slightly lower PSNR). Fixed an overflow issue in the ASTC HDR 6x6/UASTC HDR 6x6 intermediate encoder.
+- See above: Bug fix to v1.6 transcoder initialization in `basisu_transcoder_init()`
 
 ### 10/17/2025 - upcoming release note
 - The next major update (scheduled in early 2026) will likely be making a slight quality improvement to the UASTC 6x6 HDR transcoder (specifically, a minor fix to how 2x2 weight grids, used when lambda is higher than 0, are upsampled to 4x4). We're going to rev the UASTC 6x6 HDR file format, but keep backwards compatibility with files compressed with older versions of the transcoder library.
