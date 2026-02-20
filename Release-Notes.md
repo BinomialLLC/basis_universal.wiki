@@ -2,7 +2,7 @@
 
 ### 2/19/2026: Bug fix to v1.6 transcoder initialization (already fixed in repo/v2.0)
 
-- In transcoder/basisu_transcoder.cpp, function `basisu_transcoder_init()`, there is a call to `astc_helpers::init_tables(false)`. This should be true, or transcoding UASTC HDR 6x6i could fail accessing an ASTC rank table, if the transcoder module is compiled and used alone without the encoder present. (The encoder does call `astc_helpers::init_tables(true)`.) Alternatively, you can call `astc_helpers::init_tables(true)` after initializing the transcoder. This issue was fixed in the initial v2.0 release.
+- In transcoder/basisu_transcoder.cpp, function `basisu_transcoder_init()`, there is a call to `astc_helpers::init_tables(false)`. This should be true, or transcoding UASTC HDR 6x6i could fail accessing an ASTC rank table, if the transcoder module is compiled and used alone without the encoder present. (The encoder does call `astc_helpers::init_tables(true)`.) Alternatively, you can call `astc_helpers::init_tables(true)` after initializing the transcoder. This issue was fixed in the initial v2.0 release. (Thanks to Khronos for the report.)
 
 ### 2/10/2026: Added [Shader deblocking OpenGL sample](https://github.com/BinomialLLC/basis_universal/blob/master/shader_deblocking/README.md)
 
