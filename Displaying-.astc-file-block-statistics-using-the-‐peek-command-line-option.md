@@ -7,8 +7,6 @@ We have some enhancements to this option coming in the v2.1 release. Examples be
 `-peek` command output on the .astc file:
 
 ```
-DEBUG or _DEBUG defined
-NDEBUG is NOT defined
 Basis Universal LDR/HDR GPU Texture Supercompression System v2.00.0 (x64)
 Copyright (C) 2019-2026 Binomial LLC, All rights reserved
 
