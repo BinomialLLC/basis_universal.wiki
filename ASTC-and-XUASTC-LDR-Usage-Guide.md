@@ -160,7 +160,7 @@ The codec's basic knobs, what they impact, and the distortion type:
 
 | Knob            | Affects           | Distortion Type |
 |-----------------|-------------------|-----------------|
-| Block size      | Bitrate (major), GPU memory size, transcode speed, block artifacts, Quality ceiling | Structural      |
+| Block size      | Bitrate (major), VRAM size, transcode speed, block artifacts, Quality ceiling | Structural      |
 | DCT quality     | Bitrate (heavily), Spectral energy   | Structured, Perceptual |
 | Windowed RDO    | Bitrate (minor), Bit reuse         | Unstructured, Blocky |
 | Entropy profile | Encoding density, Transcode speed | None            |
