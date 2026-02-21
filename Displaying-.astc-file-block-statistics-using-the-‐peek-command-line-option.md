@@ -1,4 +1,4 @@
-The `basisu` command line tool has a new option, `-peek`, which opens any standard ARM LDR/HDR [.ASTC texture file](https://github.com/ARM-software/astc-encoder/blob/main/Docs/FileFormat.md), unpacks each block, and computes a bunch of statistics about the exact ASTC configurations the blocks used. It also unpacks the texture data to .png and .exr files.
+The `basisu` command line tool has a new option, `-peek`, which opens any standard ARM LDR/HDR [.ASTC texture file](https://github.com/ARM-software/astc-encoder/blob/main/Docs/FileFormat.md), unpacks each block, and computes a bunch of statistics about the exact ASTC configurations the blocks used. It also unpacks the texture data to .png and .exr files. We used this during development.
 
 We have some enhancements to this option coming in the v2.1 release. Examples below.
 
