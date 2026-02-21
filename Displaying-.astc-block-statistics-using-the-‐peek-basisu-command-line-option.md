@@ -1,4 +1,4 @@
-The `basisu` command line tool has a new option, `-peek`, which opens any standard ARM .ASTC texture file, unpacks each block, and computes a bunch of statistics about the exact ASTC configurations the blocks used.
+The `basisu` command line tool has a new option, `-peek`, which opens any standard ARM LDR/HDR .ASTC texture file, unpacks each block, and computes a bunch of statistics about the exact ASTC configurations the blocks used. It also unpacks the texture data to .png and .exr files.
 
 We have some enhancements to this option coming in the v2.1 release. Examples below.
 
@@ -99,9 +99,6 @@ Total unique ASTC configurations: 3
   1. Used 23960 67.95% times: Solid LDR: false HDR: false, Grid: 4x4, Dual Plane: false, CCS: 0, NumParts: 1, CEMS: 11 0 0 0, WeightISERange: 8, EndpointISERange: 19
   2. Used 3886 11.02% times: Solid LDR: false HDR: false, Grid: 4x4, Dual Plane: false, CCS: 0, NumParts: 2, CEMS: 11 11 0 0, WeightISERange: 2, EndpointISERange: 12
 Success
-
-C:\dev\bu_2_13\basis_universal\bin\basisuD.exe (process 19196) exited with code 0 (0x0).
-Press any key to close this window . . .
 ```
 
 # XUASTC LDR 6x6 Example
