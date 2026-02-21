@@ -164,7 +164,7 @@ The codec's basic knobs, what they impact, and the distortion type:
 | DCT quality     | Bitrate (heavily), spectral energy   | Structured, perceptual |
 | Windowed RDO    | Bitrate (minor), bit reuse         | Unstructured, blocky |
 | Entropy profile | Encoding density, transcode speed | None            |
-| Effort          | Search depth, encode speed | Quality ceiling |
+| Effort          | Search depth, encode speed | Quality ceiling, ringing resistance |
 
 The rate vs. distortion tradeoff can be controlled via two primary features, beyond changing the block size:
 
