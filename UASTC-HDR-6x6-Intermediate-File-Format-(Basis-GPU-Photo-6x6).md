@@ -1,6 +1,6 @@
 _Note: This is a preliminary and in-progress specification, and is subject to change._
 
-# UASTC HDR 6x6i (Intermediate) Specification v1.1
+# UASTC HDR 6x6i (Intermediate) Specification v1.2
 Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted under the [Apache 2.0 LICENSE](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE). Also see our [NOTICE file](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE). If you modify the Basis Universal source code, specifications, or wiki documents and redistribute the files, you must cause any modified files to carry prominent notices stating that you changed the files (see Apache 2.0 §4(b)).
 
 # Intro
@@ -45,7 +45,7 @@ The number of unpacked ASTC HDR 6x6 blocks in the file will be `floor((width + 5
 
 # High-Level Block Commands
 
-Immediately following the header are the block commands describing the ASTC HDR 6x6 blocks. There can be, at most, one block command per ASTC HDR 6x6 block, but in practice there will be less due to runs of repeated blocks. The blocks are decoded in simple 2D raster order, starting from the top-left ASTC block and ending at the bottom-right ASTC block. Each row of blocks is decoded in left-to-right order.
+Immediately following the header are the block commands describing the ASTC HDR 6x6 blocks. There can be, at most, one block command per ASTC HDR 6x6 block, but in practice there will be fewer due to runs of repeated blocks. The blocks are decoded in simple 2D raster order, starting from the top-left ASTC block and ending at the bottom-right ASTC block. Each row of blocks is decoded in left-to-right order.
 
 There must be at least one command, and the total number of blocks output by all commands must not exceed and must match the number of unpacked ASTC HDR 6x6 blocks, as computed from the header's width and height using the equation above.
 
@@ -1281,7 +1281,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
                 uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
                 requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
 
-                copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
+                copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk, header_prefix);
 
                 status = astc_helpers::pack_astc_block(phys_blk, decomp_blk);
                 if (!status)
