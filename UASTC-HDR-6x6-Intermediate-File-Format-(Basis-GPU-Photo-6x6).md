@@ -90,11 +90,11 @@ Immediately following the block configuration is the Endpoint Mode [0,4], which 
 
 Importantly, **the ISE encoded values (for both endpoints and weights) stored in the compressed stream for internal "logical" blocks don't always match the ISE encoded endpoints the decompressor must output for physical (standard) ASTC blocks**. The ASTC specification places various limitations on which ISE encoded endpoint/weight grid ranges are valid to use, which are sometimes suboptimal for the purposes of rate-distortion optimization. In these cases, the ISE values must be requantized to the nearest representable quantized ISE values. Additionally, some block configurations store a smaller weight grid than is codable using standard ASTC. In these cases, the weight grid is upsampled.
 
-- For endpoint modes [0,1] (use left or upper): The left or upper logical (or coded) endpoint values are reused in the current block. The ISE encoded weight grid samples are decoded, potentially requantized, and potentially upsampled.
+- For endpoint modes [1,2] (use left or upper): The left or upper logical (or coded) endpoint values are reused in the current block. The ISE encoded weight grid samples are decoded, potentially requantized, and potentially upsampled.
 
-- For endpoint modes [2,3] (use left or upper delta): 5-bit codes, representing [DPCM deltas](https://en.wikipedia.org/wiki/Differential_pulse-code_modulation) ranging between [-16,15], will be applied to the referenced block's logical (or coded) endpoint values. (Note the endpoint values are ISE coded, so the actual ISE values may not be in a monotonic order depending on the range. Lookup tables can be used to compensate.) These delta codes are immediately followed by the ISE encoded weight grid samples. The final ISE encoded endpoints may need to be requantized, and the weight grid may need to be requantized and/or upsampled.
+- For endpoint modes [3,4] (use left or upper delta): 5-bit codes, representing [DPCM deltas](https://en.wikipedia.org/wiki/Differential_pulse-code_modulation) ranging between [-16,15], will be applied to the referenced block's logical (or coded) endpoint values. (Note the endpoint values are ISE coded, so the actual ISE values may not be in a monotonic order depending on the range. Lookup tables can be used to compensate.) These delta codes are immediately followed by the ISE encoded weight grid samples. The final ISE encoded endpoints may need to be requantized, and the weight grid may need to be requantized and/or upsampled.
 
-- For endpoint mode 4 (raw), both the endpoints and weight grid values are stored using ISE coding. These values may need to be requantized and potentially upsampled.
+- For endpoint mode 0 (raw), both the endpoints and weight grid values are stored using ISE coding. These values may need to be requantized and potentially upsampled.
 
 ## Final marker
 
@@ -458,7 +458,7 @@ inline uint32_t bitwise_decoder::decode_vlc(uint32_t chunk_bits)
     return v;
 }
 
-bool is_in_bounds(int v, int l, int h)
+bool in_bounds(int v, int l, int h)
 {
     return (v >= l) && (v < h);
 }
@@ -506,7 +506,7 @@ void astc_helpers::compute_upsample_weights(
 }
 
 // Copy weights, possibly upsampling to 4x4 and requantizing if the grid size is 2x2.
-void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const uint8_t* transcode_weights, astc_helpers::log_astc_block& decomp_blk)
+void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const uint8_t* transcode_weights, astc_helpers::log_astc_block& decomp_blk, uint32_t header_prefix)
 {
     assert(decomp_blk.m_weight_ise_range >= astc_helpers::BISE_2_LEVELS);
     assert(decomp_blk.m_weight_ise_range <= astc_helpers::BISE_32_LEVELS);
@@ -549,7 +549,6 @@ void copy_weight_grid(bool dual_plane, uint32_t grid_x, uint32_t grid_y, const u
                         else // assumes 0xABCE
                         {
                           // This is the code to use for files emitted by Basis Universal v2.0 (header prefix 0xABCE).
-                          // To support both versions, check the prefix and modify the behavior here.
                           total_weight += dequant_weight[transcode_weights[(sample.m_src_x + xo) + (sample.m_src_y + yo) * grid_x]] * sample.m_weights[yo][xo];
                         }
                     } // x
@@ -873,7 +872,8 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
     if (!decoder.init(comp_data.data(), comp_data.size_u32()))
         return false;
 
-    if (decoder.get_bits(16) != 0xABCD)
+    uint32_t header_prefix = decoder.get_bits(16);
+    if ((header_prefix != 0xABCD) && (header_prefix != 0xABCE))
         return false;
 
     width = decoder.get_bits(16);
@@ -1025,7 +1025,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
             uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
             requantize_astc_weights(total_grid_weights, log_blk.m_weights, log_blk.m_weight_ise_range, transcode_weights, decomp_blk.m_weight_ise_range);
 
-            copy_weight_grid(log_blk.m_dual_plane, log_blk.m_grid_width, log_blk.m_grid_height, transcode_weights, decomp_blk);
+            copy_weight_grid(log_blk.m_dual_plane, log_blk.m_grid_width, log_blk.m_grid_height, transcode_weights, decomp_blk, header_prefix);
 
             status = astc_helpers::pack_astc_block(phys_blk, decomp_blk);
             if (!status)
@@ -1106,7 +1106,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
                 uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
                 requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
 
-                copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
+                copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk, header_prefix);
 
                 status = astc_helpers::pack_astc_block(phys_blk, decomp_blk);
                 if (!status)
@@ -1201,7 +1201,7 @@ static bool decode_file(const uint8_vec& comp_data, vector2D<astc_helpers::astc_
                 uint8_t transcode_weights[MAX_BLOCK_W * MAX_BLOCK_H * 2];
                 requantize_astc_weights(total_grid_weights, log_blk.m_weights, bmd.m_weight_ise_range, transcode_weights, bmd.m_transcode_weight_ise_range);
 
-                copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk);
+                copy_weight_grid(bmd.m_dp, bmd.m_grid_x, bmd.m_grid_y, transcode_weights, decomp_blk, header_prefix);
 
                 status = astc_helpers::pack_astc_block(phys_blk, decomp_blk);
                 if (!status)
