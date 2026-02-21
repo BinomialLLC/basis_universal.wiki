@@ -9,6 +9,8 @@ Table of Contents
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Modes](#available-supercompression-modes)
+  - [XUASTC](#xuastc-mode)
+  - [RDO ASTC](#rdo-astc-mode)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
 - [WebGL KTX2 Encoding/Transcoding Testbed Specific Notes](#webgl-ktx2-encodingtranscoding-testbed-specific-notes)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
