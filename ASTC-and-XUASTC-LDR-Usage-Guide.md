@@ -151,7 +151,7 @@ This codec ignores the unified DCT quality setting (`-quality X`).
 
 In ASTC mode the transcoder always uses pixel-wise recompression using the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders), i.e. direct BC7 transcoding is not currently supported.
 
-Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding profiles, not ASTC RDO+LZ which was a much lower priority. (Standard ASTC LDR mode strongly piggybacks our XUASTC LDR encoder.)
+Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding profiles, not ASTC RDO+LZ which was a lower priority. (Standard ASTC LDR mode strongly piggybacks our XUASTC LDR encoder.)
 
 Rate vs. Distortion Control
 ---------------------------
