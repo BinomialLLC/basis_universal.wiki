@@ -34,7 +34,7 @@ Here are the [Release Notes](Release-Notes).
 - [UASTC LDR 4x4 Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-implementation-details)
 - [ASTC HDR 6x6 and UASTC HDR 6x6i Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
 
-## References, Notes
+## References, Notes, Articles
 
 - [Project Policies](https://github.com/BinomialLLC/basis_universal/wiki/Project-Policies:-PR's,-compiler-warnings,-release-cadence,-etc.)
 - [How to Use and Configure the Transcoder](How-to-Use-and-Configure-the-Transcoder)
