@@ -174,7 +174,7 @@ The block size and the Weight Grid DCT quality setting are the primary quality v
 
 Weight Grid DCT shapes distortion in the frequency domain (like JPEG), making pixel-wise 
 error metrics (PSNR, MSE, RMSE) unreliable (also like JPEG). Perceptual metrics like 
-[SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2) are recommended for quality evaluation.
+[SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2) or [PSNR-HVSM](https://pypi.org/project/psnr-hvsm/) are recommended for quality evaluation.
 
 ### Bounded/Windowed RDO
 
