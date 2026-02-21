@@ -461,7 +461,7 @@ The [1,100] quality level values are roughly libjpeg-ish, because quite similar 
 
 - The encoder is paranoid:
   - It currently always validates the candidate XUASTC solutions before the profile's backend compressor creates the final bitstream.
-  - Packed (standard) physical ASTC blocks are decoded and validated using three separate physical block decoders at compression time: Our generic decoder, our XUASTC LDR-only decoder, and an open source 3rd party decoder from the Android testing framework. Mismatches (which should never happen unless there's a regression) immediately cause the compressor to fail with an error.
+  - Packed (standard) physical ASTC blocks are decoded and validated using three separate physical block decoders at compression time: Our generic decoder, our XUASTC LDR-only decoder, and an open source 3rd party decoder from the Android testing framework. Mismatches (which should never happen unless there's a regression) immediately cause the compressor to fail with an error. These ASTC block decoders and our block encoders were fuzzed vs. ARM's reference decoder in [astcenc](https://github.com/ARM-software/astc-encoder).
 - Compressed XUASTC LDR streams have a small marker at the end of the compressed mipmap to detect decode desyncs. Markers at the beginning of each stream are used to ensure correctness before decoding the entire stream.
 - The encoder is fuzzed with artificially generated test inputs. All three entropy profiles of the transcoder, and the physical block ASTC decoder, have also been fuzzed.
 
