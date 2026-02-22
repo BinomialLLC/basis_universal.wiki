@@ -20,7 +20,7 @@ Source → ASTC / BCn → Ship → GPU
 - Format or vendor specific tools, each with their own quirks and bugs
 - Large downloads, no install-time processing
 
-> **Assumption:** GPU formats are opaque blocks
+> **Assumption:** GPU formats are opaque blocks, "impossible" to compress further
 
 ---
 
