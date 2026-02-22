@@ -17,7 +17,7 @@ behavior documented in this specification.
 
 The end result: ASTC decoding is unfortunately not quite bit-exact in all cases for alpha, depending on decode profile and whether sRGB conversion is enabled. This further complicates decoder fuzz testing and deciding when a decode is "correct" or not.
 
-# Block Decoders
+# Physical Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
 Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware.
