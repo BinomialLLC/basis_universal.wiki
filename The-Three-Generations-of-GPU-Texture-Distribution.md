@@ -42,8 +42,7 @@ Source → GPU blocks
 - Still tied to GPU block layout, not portable.
 - No, or minimal, psychovisual optimization.
 - Huge downloads: 100's of gigabytes and growing (*unsustainable*).
-- Gen 5 SSD throughput now much higher than LZ performance, slowing loading unless many threads are used.
-- Increasingly misaligned with hardware trends: SSD throughput now exceeds LZ decode speed, and network bandwidth is the dominant bottleneck.
+- Increasingly misaligned with hardware trends: Gen 4/5 SSD throughput now exceeds LZ decode speed, and network bandwidth is the dominant bottleneck.
 
 > **Assumption:** Keep GPU blocks, distort them to increase redundancy; most still assuming no more compression is possible
 
