@@ -22,7 +22,7 @@ We have also iterated through all ASTC configurations our LDR/HDR encoders use, 
 Solid decoder. Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We use a variant of this decoder for verification vs. our decoder internally. We fuzzed this vs. ARM's decoder.
 
 - Google: [astc-codec](https://github.com/google/astc-codec)  
-Not recommended: has a couple of known decoding issues (see its github Issues), extremely slow in debug, and archived. Early on we used this for verification purposes, but it was too slow and as the issues piled up we had to move on to `tcuAstcUtils.cpp`.
+Has a couple of known decoding issues (see its github Issues), slow in debug, and archived. Early on we used this for verification purposes, but as the issues piled up we had to move on to `tcuAstcUtils.cpp`.
 
 - Mesa: [texcompress_astc.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/util/texcompress_astc.cpp)  
 We haven't tried it yet, but it looks promising.
