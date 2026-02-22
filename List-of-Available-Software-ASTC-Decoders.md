@@ -1,5 +1,7 @@
 We've been trying to track down all the available open source software (CPU) ASTC decoders in the wild, to use for testing and verification purposes. 
 
+Note the ASTC specification is so complex that it's possible while fuzzing to create random blocks that one decoder will accept that another will not.
+
 # Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
