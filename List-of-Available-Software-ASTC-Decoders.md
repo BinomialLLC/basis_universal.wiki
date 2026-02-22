@@ -4,7 +4,16 @@ We've been trying to track down all the available open-source software CPU ASTC 
 
 The ASTC specification is complex enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. This problem is serious enough that we decided to not implement [LZ match-injection style RDO ASTC encoding](https://github.com/richgel999/bc7enc_rdo) for ASTC, because the resulting bitwise-distorted blocks may not be reliably decoded by all GPU hardware decoders. (By comparison, this is not a problem with BC1-BC7.) The end result: *you can't safely bit-distort ASTC blocks to create LZ matches because different decoders might reject the resulting blocks.* (If you're only targeting a single vendor's GPU, perhaps you can safely do so, but if they change their decoder in the future, who knows.)
 
-The Khronos ASTC specification is so dense that it's barely enough for implementors to use to create robust decoders (let alone encoders). For example, there is a [known issue with 8-bit alpha decoding in ASTC](https://github.com/ARM-software/astc-encoder/issues/447), because the spec is too vague/incomplete. Also see a newer version of the spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt), or read ["Inconsistent decode formats"](https://themaister.net/blog/2021/08/29/compressed-gpu-texture-formats-a-review-and-compute-shader-decoders-part-3-3/).
+The Khronos ASTC specification is so dense that it's barely enough for implementors to use to create robust decoders (let alone encoders). For example, there is a [known issue with 8-bit alpha decoding in ASTC](https://github.com/ARM-software/astc-encoder/issues/447), because the spec is too vague/incomplete. Also see ["Inconsistent decode formats"](https://themaister.net/blog/2021/08/29/compressed-gpu-texture-formats-a-review-and-compute-shader-decoders-part-3-3/).
+
+From a newer version of the ASTC spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt):
+
+```
+NOTE: There are a number of implementations in the wild which have
+small inaccuracies in the decoded result.
+Future hardware should be bit-exact, so software should rely on the
+behavior documented in this specification.
+```
 
 The end result: ASTC decoding is unfortunately not quite bit-exact in all cases for alpha, depending on decode profile and whether sRGB conversion is enabled. This further complicates decoder fuzz testing and deciding when a decode is "correct" or not.
 
