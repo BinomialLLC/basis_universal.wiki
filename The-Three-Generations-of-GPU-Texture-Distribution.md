@@ -60,7 +60,7 @@ Source → Portable latent
 - Introduced in Basis Universal (ETC1S, UASTC). v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR).
 - Distribution format ≠ Execution format. Signal → Texture IR → GPU blocks.
 - GPU blocks treated as derived artifacts
-- Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT)
+- Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT). Psychovisual optimization.
 - Clean rate scaling (block size + quantization)
 - Download time reduced to 1/3 to 1/2 size vs. Gen 2 (or less)
 - Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads (or much faster with compute decoders or hardware decoders)
