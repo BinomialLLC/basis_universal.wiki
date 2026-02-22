@@ -1,32 +1,32 @@
-We've been trying to track down all the available open source software (CPU) ASTC decoders in the wild, to use for testing and verification purposes. 
+We've been trying to track down all the available open-source software CPU ASTC decoders in the wild, to use for testing and verification purposes. 
 
-There are also several known ASTC compute shader decoders, but it's unknown to us how correct/reliable they are. (Given their driver exposure, we're leery.)
+There are also several known ASTC compute shader decoders, but it's unknown to us how correct or reliable they are. (Given their exposure to driver variability, and after hearing some horror stories over the years, we’re wary.)
 
-Note the ASTC specification is so complex that it's possible while fuzzing to create random blocks that one decoder will accept that another will not.
+Note that the ASTC specification is complex enough that, when fuzzing, it’s possible to generate random blocks that one decoder accepts and another rejects.
 
 # Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
-Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder is always correct vs. actual hardware.
+Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware.
 
 - Binomial: [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
 `basisu_astc_helpers.h` is a single header file library for unpacking logical and physical ASTC LDR/HDR blocks to texels, packing logical blocks to physical blocks, unpacking physical blocks to logical blocks, BISE quantization helpers, etc. Fuzzed vs. ARM's.
 
-- Android's "drawElements Quality Program Tester Core": [tcuAstcUtils.cpp](https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)  
+- Android's "drawElements Quality Program Tester Core": [tcuAstcUtil.cpp](https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)  
 Solid decoder. Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We use a variant of this decoder for verification vs. our decoder internally. We fuzzed this vs. ARM's decoder.
 
 - Google: [astc-codec](https://github.com/google/astc-codec)  
-Not recommended: has a couple known decoding issues (see its github Issues), extremely slow in debug, and archived. For a while we used this for verification purposes, but it was too slow and as the issues piled up we had to move on to `tcuAstcUtils.cpp`.
+Not recommended: has a couple of known decoding issues (see its github Issues), extremely slow in debug, and archived. For a while we used this for verification purposes, but it was too slow and as the issues piled up we had to move on to `tcuAstcUtils.cpp`.
 
 - Mesa: [texcompress_astc.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/util/texcompress_astc.cpp)  
-We haven't tried it yet, but it looks interesting.
+We haven't tried it yet, but it looks promising.
 
 - [oastc](https://github.com/philiptaylor/oastc)  
 Mesa used this as a base, so Mesa's is likely the latest version.
 
 # Logical to physical ASTC block packers
 
-The opposite functionality (taking a logical ASTC block description and packing a standard ASTC physical block from that) are useful while writing your own encoders or transcoders:
+The opposite functionality (taking a logical ASTC block description and packing a standard ASTC physical block from it) are useful while writing your own encoders or transcoders:
 
 - Binomial: [astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
 Includes a logical to physical block packer for LDR/HDR.
