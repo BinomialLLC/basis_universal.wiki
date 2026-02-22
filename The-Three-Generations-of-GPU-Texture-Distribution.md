@@ -117,4 +117,4 @@ At large scale, Gen 2 becomes increasingly difficult to sustain.
 
 XUASTC LDR covers ASTC (and BC7 with latent to latent transcoding or bc7f), and we doubt many (if any) developers will consider writing their own system for all 14 block sizes. The sheer complexity of ASTC itself is a big barrier.
 
-However, latent domain BC7 with DCT seems inevitable now. Who will do it first? BC7 has weight grids, too. (It's essentially a stripped-down ASTC.)
+However, latent domain BC7 with DCT is likely inevitable now. (Who will do "XBC7" first?) BC7 has weight grids, too. It's essentially a stripped-down ASTC. 
