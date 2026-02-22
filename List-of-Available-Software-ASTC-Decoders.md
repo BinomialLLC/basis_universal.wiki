@@ -4,7 +4,7 @@ Note that the ASTC specification is complex enough that, when fuzzing, it’s po
 
 The Khronos ASTC specification is in our opinion so dense and opaque that it's barely enough for implementors to use to create robust decoders. 
 
-Note there is a [known issue with 8-bit alpha decoding in ASTC](https://github.com/ARM-software/astc-encoder/issues/447) because the spec wasn't complete or clear enough.
+Note there is a [known issue with 8-bit alpha decoding in ASTC](https://github.com/ARM-software/astc-encoder/issues/447) because the spec is too vague/incomplete.
 
 # Block Decoders
 
