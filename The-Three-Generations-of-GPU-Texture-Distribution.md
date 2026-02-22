@@ -90,6 +90,14 @@ Textures should be treated like compiled shaders:
 - Gen 2: Entropy over block parameters.
 - Gen 3: Transform modeling of parameter fields.
 
+Paradigm transition:
+
+| Era   | Mental Model                   | What’s Being Compressed      |
+|-------|--------------------------------|------------------------------|
+| Gen 1 | GPU blocks are final           | Fixed opaque blocks          |
+| Gen 2 | GPU blocks are noisy data      | Block parameters             |
+| Gen 3 | Textures are signals           | Structured latent fields     |
+
 ---
 
 ## What We Expect
