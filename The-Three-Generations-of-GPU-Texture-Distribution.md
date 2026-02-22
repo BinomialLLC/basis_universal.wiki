@@ -19,6 +19,7 @@ Source → ASTC / BCn → Ship → GPU
 - Optional: LZ, but low savings: ~10%
 - Format or vendor specific tools, each with their own quirks and bugs
 - Large downloads, no install-time processing
+- ASTC, due to its complexity, has been stuck here until Basis Universal v2.0 released (XUASTC LDR)
 
 > **Assumption:** GPU formats are opaque blocks, "impossible" to compress further
 
