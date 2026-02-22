@@ -15,4 +15,6 @@ Not recommended: has a couple known decoding issues, extremely slow in debug, al
 
 - Mesa: [texcompress_astc.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/util/texcompress_astc.cpp)
 
-- oastc (Mesa used this as a base): [https://github.com/philiptaylor/oastc]
+- [oastc](https://github.com/philiptaylor/oastc)  
+Mesa used this as a base
+
