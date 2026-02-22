@@ -73,7 +73,7 @@ Source → Portable latent
 - Alternatives: Streaming transcode with caching to SSD. Compute shader transcoders. Hardware transcoders.
 - Aligned with hardware trends: ultra-fast SSDs and CPUs with dozens of cores that otherwise sit idle during download/install.
 
-> **Assumption:** Compress and distribute textures as real signals, not opaque distorted blocks. Apply modern psychovisual methods. GPU formats are execution formats, not distribution formats. Streaming or install-time transcode to modern SSD's.
+> **Assumption:** Compress and distribute textures as real signals, not opaque distorted blocks. Apply modern psychovisual methods. GPU formats are execution formats, not distribution formats. Streaming or install-time transcode to modern SSDs.
 
 ---
 
