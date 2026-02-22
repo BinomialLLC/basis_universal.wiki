@@ -2,7 +2,7 @@ We've been trying to track down all the available open-source software CPU ASTC 
 
 There are also several known ASTC compute shader decoders, but it's unknown to us how correct or reliable they are. (Given their exposure to driver variability, and after hearing some horror stories over the years, we’re wary.)
 
-Note that the ASTC specification is complex enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. The Khronos ASTC specification is in our opinion so dense and opaque that it's barely enough for implementors to use to create robust decoders.
+Note that the ASTC specification is complex enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. The Khronos ASTC specification is in our opinion so dense and opaque that it's barely enough for implementors to use to create robust decoders. (At least without having to fall back to studying someone else's decoder implementation. Who knows how correct that decoder is vs. the various hardware implementations?)
 
 # Block Decoders
 
