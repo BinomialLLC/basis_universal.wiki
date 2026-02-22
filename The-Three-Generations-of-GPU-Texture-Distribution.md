@@ -24,7 +24,7 @@ Source → ASTC / BCn → Ship → GPU
 
 ---
 
-## Gen 2 — RDO + LZ or clusterization
+## Gen 2 — RDO + LZ or Clusterization
 
 ```
 Source → GPU blocks
