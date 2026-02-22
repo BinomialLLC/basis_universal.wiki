@@ -1,20 +1,33 @@
-I've been trying to track down all the available software (CPU) ASTC decoders in the wild, to use for testing and verification purposes.
+I've been trying to track down all the available open source software (CPU) ASTC decoders in the wild, to use for testing and verification purposes. 
+
+# Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
-Also includes their encoder.
+Also includes their encoder, so it's a big library.
 
 - Binomial: [astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
-`astc_helpers.h` is a single header file library, but for integration into basisu it pulls in our headers.
+`astc_helpers.h` is a single header file library, but for integration into basisu it pulls in our headers (which could be easily fixed).
 Fuzzed vs. ARM's.
 
 - Android: "drawElements Quality Program Tester Core" [tcuAstcUtils.cpp]  (https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)
-Solid decoder. Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We use a variant of this decoder for verification vs. our decoder internally.
+Solid decoder. 
+
+Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We use a variant of this decoder for verification vs. our decoder internally. We fuzzed this vs. ARM's decoder.
 
 - Google: [astc-codec](https://github.com/google/astc-codec)  
-Not recommended: has a couple known decoding issues, extremely slow in debug, also archived. For a while we used this for verification purposes, but it was too slow and as the issues piled up we had to move on to `tcuAstcUtils.cpp`.
+Not recommended: has a couple known decoding issues (see its github Issues), extremely slow in debug, and archived. For a while we used this for verification purposes, but it was too slow and as the issues piled up we had to move on to `tcuAstcUtils.cpp`.
 
-- Mesa: [texcompress_astc.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/util/texcompress_astc.cpp)
+- Mesa: [texcompress_astc.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/util/texcompress_astc.cpp)  
+We haven't tried it yet, but it looks interesting.
 
 - [oastc](https://github.com/philiptaylor/oastc)  
 Mesa used this as a base
+
+# Logical to physical ASTC block packers
+
+- Binomial: [astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
+Includes a logical to physical block packer for LDR/HDR.
+
+- Intel: [ispc_texcomp](https://github.com/GameTechDev/ISPCTextureCompressor)  
+Their ASTC encoder includes a working ASTC logical to physical block packer. Note this encoder is archived, and in our analysis has several serious quality issues - but it does work.
 
