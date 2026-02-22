@@ -43,7 +43,7 @@ Source → GPU blocks
 - Huge downloads: 100's of gigabytes and growing (*unsustainable*)
 - Gen 5 SSD throughput now much higher than LZ performance, slowing loading unless many threads are used
 
-> **Assumption:** Keep GPU blocks, distort them to increase redundancy
+> **Assumption:** Keep GPU blocks, distort them to increase redundancy; most still assuming no more compression is possible
 
 ---
 
