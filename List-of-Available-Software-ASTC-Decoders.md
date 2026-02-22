@@ -10,8 +10,7 @@ Note the ASTC specification is so complex that it's possible while fuzzing to cr
 Also includes their encoder, so it's a big library.
 
 - Binomial: [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
-`basisu_astc_helpers.h` is a single header file library, but for integration into basisu it pulls in our headers (which could be easily fixed).
-Fuzzed vs. ARM's.
+`basisu_astc_helpers.h` is a single header file library for unpacking logical and physical ASTC LDR/HDR blocks to texels, packing logical blocks to physical blocks, unpacking physical blocks to logical blocks, BISE quantization helpers, etc. Fuzzed vs. ARM's.
 
 - Android's "drawElements Quality Program Tester Core": [tcuAstcUtils.cpp](https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)  
 Solid decoder. Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We use a variant of this decoder for verification vs. our decoder internally. We fuzzed this vs. ARM's decoder.
