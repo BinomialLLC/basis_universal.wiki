@@ -28,7 +28,7 @@ We haven't tried it yet, but it looks promising.
 - [oastc](https://github.com/philiptaylor/oastc)  
 Mesa used this as a base, so Mesa's is likely the latest version.
 
-# Logical to physical ASTC block packers
+# Logical to Physical ASTC Block Packers
 
 The opposite functionality (taking a logical ASTC block description and packing a standard ASTC physical block from it) are useful while writing your own encoders or transcoders:
 
