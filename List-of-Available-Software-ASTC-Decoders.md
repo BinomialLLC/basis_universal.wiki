@@ -7,8 +7,8 @@ Note the ASTC specification is so complex that it's possible while fuzzing to cr
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
 Also includes their encoder, so it's a big library.
 
-- Binomial: [astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
-`astc_helpers.h` is a single header file library, but for integration into basisu it pulls in our headers (which could be easily fixed).
+- Binomial: [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
+`basisu_astc_helpers.h` is a single header file library, but for integration into basisu it pulls in our headers (which could be easily fixed).
 Fuzzed vs. ARM's.
 
 - Android: "drawElements Quality Program Tester Core" [tcuAstcUtils.cpp]  (https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)
