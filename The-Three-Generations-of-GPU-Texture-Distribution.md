@@ -1,6 +1,6 @@
 ## At a Glance
 
-| Era | Ship | Process at Load | Distribution Efficiency at ASTC 4×4/BC7 |
+| Gen | Ship | Process at Load | Distribution Efficiency at ASTC 4×4/BC7 |
 |-----|------|-----------------|------------------------------------------|
 | 1 | Raw GPU blocks | None | Low: ~8 bpp |
 | 2 | Distorted GPU blocks | LZ Decompress | Low-Medium: ~4–7 bpp |
@@ -8,7 +8,7 @@
 
 ---
 
-## Era 1 — Ship GPU Blocks
+## Gen 1 — Ship GPU Blocks
 
 ```
 Source → ASTC / BCn → Ship → GPU
@@ -23,7 +23,7 @@ Source → ASTC / BCn → Ship → GPU
 
 ---
 
-## Era 2 — RDO + LZ
+## Gen 2 — RDO + LZ
 
 ```
 Source → GPU blocks
@@ -43,7 +43,7 @@ Source → GPU blocks
 
 ---
 
-## Era 3 — Compiled Texture Model
+## Gen 3 — Compiled Texture Model
 
 ```
 Source → Portable latent
@@ -61,7 +61,7 @@ Source → Portable latent
 - GPU blocks treated as derived artifacts
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT)
 - Clean rate scaling (block size + quantization)
-- Download time reduced to 1/3 to 1/2 size vs. Era 2 (or less)
+- Download time reduced to 1/3 to 1/2 size vs. Gen 2 (or less)
 - Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads (or much faster with compute decoders or hardware decoders)
 - Alternative: Streaming transcode with caching to SSD
 
