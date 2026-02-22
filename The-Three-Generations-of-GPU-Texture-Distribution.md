@@ -55,7 +55,7 @@ Source → Portable latent
        → Weight Grid DCT Transform + Quantize
        → Arithmetic coding (CABAC-style)
        → Ship
-       → Install-time / Streaming transcode
+       → Install-time / Streaming transcode / Deblocking
            (parallel on modern 8+ core CPUs)
        → Cache GPU blocks (NVMe / Gen5 SSD: ~8–14 GB/s)
        → GPU
