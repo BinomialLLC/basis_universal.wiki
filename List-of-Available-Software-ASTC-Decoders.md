@@ -1,6 +1,6 @@
 We've been trying to track down all the available open source software (CPU) ASTC decoders in the wild, to use for testing and verification purposes. 
 
-There are also several known ASTC compute shader decoders, but it's unknown to us how correct/reliable they are.
+There are also several known ASTC compute shader decoders, but it's unknown to us how correct/reliable they are. (Given their driver exposure, we're leery.)
 
 Note the ASTC specification is so complex that it's possible while fuzzing to create random blocks that one decoder will accept that another will not.
 
