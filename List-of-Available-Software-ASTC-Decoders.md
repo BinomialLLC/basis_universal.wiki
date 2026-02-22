@@ -49,3 +49,4 @@ Includes a logical to physical block packer for LDR/HDR.
 - Intel: [ispc_texcomp](https://github.com/GameTechDev/ISPCTextureCompressor)  
 Their ASTC encoder includes a working ASTC logical to physical block packer. Note this encoder is archived, and in our analysis has several serious quality issues - but it does work.
 
+See function `pack_block()` [here](https://github.com/GameTechDev/ISPCTextureCompressor/blob/master/ispc_texcomp/ispc_texcomp_astc.cpp#L374).
