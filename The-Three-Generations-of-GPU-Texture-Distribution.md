@@ -28,7 +28,7 @@ Source → ASTC / BCn → Ship → GPU
 ```
 Source → GPU blocks
        → RDO / clustering
-       → LZ compressor
+       → LZ compressor / CRN transcode
        → Decompress → GPU blocks
 ```
 
