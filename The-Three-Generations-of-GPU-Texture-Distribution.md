@@ -33,7 +33,7 @@ Source → GPU blocks
        → Decompress → GPU blocks
 ```
 
-- [crunch](https://github.com/BinomialLLC/crunch) library introduced both .CRN (VQ clustering+entropy coding of the BC1-5 latent) and RDO+LZ ([bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo))
+- [crunch](https://github.com/BinomialLLC/crunch) library introduced both .CRN (VQ clustering+entropy coding of the BC1-5 latent) and RDO+LZ. Later: [bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo).
 - Opaque block stream made more compressible by crudely distorting content (unstructured distortion: GPU block structure reuse)
 - General-purpose entropy coding (RDO+LZ) or custom entropy coding (CRN) 
 - Still tied to GPU block layout, not portable
