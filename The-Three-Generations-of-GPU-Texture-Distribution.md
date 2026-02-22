@@ -93,7 +93,7 @@ Textures should be treated like compiled shaders:
 | Gen 2 | GPU blocks are noisy data | RDO + entropy coding, clusterization        | Distorted block byte streams                |
 | Gen 3 | GPU textures are signals  | Transform coding + psychovisual modeling    | Structured latent parameter fields          |
 
-Basis Universal is a Gen 3 system living in a mostly Gen 1/2 world.
+In early 2026 Basis Universal is a Gen 3 system living in a mostly Gen 1/2 world.
 
 ---
 
