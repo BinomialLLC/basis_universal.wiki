@@ -33,7 +33,7 @@ Source → GPU blocks
 ```
 
 - [crunch](https://github.com/BinomialLLC/crunch) library introduced both .CRN (VQ clustering+entropy coding of the BC1-5 latent) and RDO+LZ
-- Opaque block stream made more compressible by crudely distorting content (unstructured distortion)
+- Opaque block stream made more compressible by crudely distorting content (unstructured distortion: GPU block structure reuse)
 - General-purpose entropy coding
 - Still tied to GPU block layout, not portable
 - Huge downloads: 100's of gigabytes and growing
