@@ -43,6 +43,7 @@ Source → GPU blocks
 - No, or minimal, psychovisual optimization.
 - Huge downloads: 100's of gigabytes and growing (*unsustainable*).
 - Gen 5 SSD throughput now much higher than LZ performance, slowing loading unless many threads are used.
+- This paradigm is becoming obsolete due to hardware trends, and the network is the real bottleneck.
 
 > **Assumption:** Keep GPU blocks, distort them to increase redundancy; most still assuming no more compression is possible
 
