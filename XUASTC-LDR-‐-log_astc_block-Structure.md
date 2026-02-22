@@ -9,6 +9,8 @@ At a high level, `log_astc_block` parses or holds the decoded components extract
 
 This spec covers only this structure, its members, and directly associated constants/enums. Refer to the full [Khronos ASTC specification](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.html#ASTC) for broader format details. This spec is structured with constants/limits first, followed by enums, then the structure with field descriptions.
 
+Also see [List of Available Software ASTC Decoders](List-of-Available-Software-ASTC-Decoders), which has a section on known ASTC spec issues, and links to two logical to physical ASTC block packers.
+
 ## Constants and Limits
 These define bounds and limits for the logical block, ensuring valid configurations during decoding/packing. They control grid sizes, partitions, weights, endpoints, and ISE ranges, preventing overflows or invalid states.
 
