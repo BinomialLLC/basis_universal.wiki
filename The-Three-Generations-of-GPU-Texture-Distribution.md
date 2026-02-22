@@ -34,9 +34,10 @@ Source → GPU blocks
 
 - [crunch](https://github.com/BinomialLLC/crunch) library introduced both .CRN (VQ clustering+entropy coding of the BC1-5 latent) and RDO+LZ
 - Opaque block stream made more compressible by crudely distorting content (unstructured distortion: GPU block structure reuse)
-- General-purpose entropy coding
+- General-purpose entropy coding (RDO+LZ) or custom entropy coding (CRN) 
 - Still tied to GPU block layout, not portable
-- Huge downloads: 100's of gigabytes and growing
+- No, or minimal, psychovisual optimization
+- Huge downloads: 100's of gigabytes and growing (*unsustainable*)
 - Gen 5 SSD throughput now much higher than LZ performance, slowing loading unless many threads are used
 
 > **Assumption:** Keep GPU blocks, distort them to increase redundancy
