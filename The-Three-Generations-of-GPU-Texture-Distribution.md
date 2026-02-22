@@ -21,7 +21,7 @@ Source → ASTC / BCn → Ship → GPU
 - Large downloads, no install-time processing.
 - ASTC, due to its complexity, has been stuck here until Basis Universal v2.0 released (XUASTC LDR).
 
-> **Assumption:** GPU formats are opaque blocks, "impossible" to compress further
+> **Assumption:** GPU formats are opaque blocks, must assume it's "impossible" to compress further
 
 ---
 
