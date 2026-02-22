@@ -1,6 +1,6 @@
 ## At a Glance
 
-| Gen | Ship | Process at Load | Distribution Efficiency at BC7/ASTC 4×4 |
+| Gen | Ship | Process at Load | Effective Shipped bpp relative to BC7 |
 |-----|------|-----------------|------------------------------------------|
 | 1 | Raw GPU blocks | None | Low: ~8 bpp |
 | 2 | Distorted GPU blocks | LZ Decompress or CRN transcode | Low-Medium: ~4–7 bpp |
