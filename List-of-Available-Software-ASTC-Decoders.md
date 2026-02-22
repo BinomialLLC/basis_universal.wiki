@@ -1,4 +1,4 @@
-I've been trying to track down all the available open source software (CPU) ASTC decoders in the wild, to use for testing and verification purposes. 
+We've been trying to track down all the available open source software (CPU) ASTC decoders in the wild, to use for testing and verification purposes. 
 
 # Block Decoders
 
