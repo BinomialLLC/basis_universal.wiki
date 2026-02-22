@@ -63,7 +63,7 @@ Source → Portable latent
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT). Psychovisual optimization.
 - Clean rate scaling (block size + quantization)
 - Download time reduced to 1/3 to 1/2 size vs. Gen 2 (or less)
-- Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads (or much faster with compute decoders or hardware decoders)
+- Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads (or much faster with compute/hardware decoders)
 - Alternatives: Streaming transcode with caching to SSD. Compute shader transcoders. Hardware transcoders.
 
 > **Assumption:** Compress and distribute textures as real signals, not opaque distorted blocks. GPU formats are execution formats, not distribution formats. Install-time transcode to modern SSD's.
