@@ -14,7 +14,7 @@
 Source → ASTC / BCn → Ship → GPU
 ```
 
-- Distribution format = Execution format
+- Dark Ages: Distribution format = Execution format
 - Disk size ≈ GPU memory size
 - Optional: LZ, but low savings: ~10%
 - Format or vendor specific tools, each with their own quirks and bugs
@@ -33,7 +33,7 @@ Source → GPU blocks
        → Decompress → GPU blocks
 ```
 
-- [crunch](https://github.com/BinomialLLC/crunch) library introduced both .CRN (VQ clustering+entropy coding of the BC1-5 latent) and RDO+LZ. Later: [bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo).
+- Dec. 2011: [crunch](https://code.google.com/archive/p/crunch/) (now [here](https://github.com/BinomialLLC/crunch)) library introduced both .CRN (VQ clustering+entropy coding of the BC1-5 latent) and RDO+LZ. Later: [bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo).
 - Opaque block stream made more compressible by crudely distorting content (unstructured distortion: GPU block structure reuse)
 - General-purpose entropy coding (RDO+LZ) or custom entropy coding (CRN) 
 - Still tied to GPU block layout, not portable
