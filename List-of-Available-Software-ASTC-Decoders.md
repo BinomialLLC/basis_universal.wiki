@@ -4,7 +4,7 @@ We've been trying to track down all the available open-source software CPU ASTC 
 
 The ASTC specification is complex enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. 
 
-The Khronos ASTC specification is in our opinion so dense and opaque that it's barely enough for implementors to use to create robust decoders. For example, there is a [known issue with 8-bit alpha decoding in ASTC](https://github.com/ARM-software/astc-encoder/issues/447), because the spec is too vague/incomplete. Also see a newer version of the spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt). 
+The Khronos ASTC specification is so dense that it's barely enough for implementors to use to create robust decoders (let alone encoders). For example, there is a [known issue with 8-bit alpha decoding in ASTC](https://github.com/ARM-software/astc-encoder/issues/447), because the spec is too vague/incomplete. Also see a newer version of the spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt). 
 
 The end result: ASTC decoding is unfortunately not quite bit-exact in all cases for alpha, depending on decode profile and whether sRGB conversion is enabled. This further complicates decoder fuzz testing.
 
