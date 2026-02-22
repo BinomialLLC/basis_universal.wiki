@@ -19,6 +19,7 @@ In hindsight, this alignment seems obvious. But the insight only becomes visible
 
 * [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide#all-astcxuastc-related-command-line-options)
 * [JPEG for ASTC (or what XUASTC LDR is, from a JPEG perspective)](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC)
+* [The Three Generations of GPU Texture Distribution](The-Three-Generations-of-GPU-Texture-Distribution)
 * [XUASTC LDR - Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0)
 * [XUASTC LDR - Arithmetic Profile](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Arithmetic-Profile)
 * [XUASTC LDR - Endpoint Conversion for DPCM Prediction](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction)
