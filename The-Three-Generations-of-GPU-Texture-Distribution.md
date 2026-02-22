@@ -17,7 +17,8 @@ Source → ASTC / BCn → Ship → GPU
 - Distribution format = Execution format
 - Disk size ≈ GPU memory size
 - Optional: LZ, but low savings: ~10%
-- No install-time processing
+- Format or vendor specific tools, each with their own quirks and bugs
+- Large downloads, no install-time processing
 
 > **Assumption:** GPU formats are opaque blocks
 
