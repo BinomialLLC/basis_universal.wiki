@@ -69,7 +69,7 @@ Source → Portable latent
 - Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads (or much faster with compute/hardware decoders)
 - Alternatives: Streaming transcode with caching to SSD. Compute shader transcoders. Hardware transcoders.
 
-> **Assumption:** Compress and distribute textures as real signals, not opaque distorted blocks. GPU formats are execution formats, not distribution formats. Install-time transcode to modern SSD's.
+> **Assumption:** Compress and distribute textures as real signals, not opaque distorted blocks. Apply modern psychovisual methods. GPU formats are execution formats, not distribution formats. Install-time transcode to modern SSD's.
 
 ---
 
