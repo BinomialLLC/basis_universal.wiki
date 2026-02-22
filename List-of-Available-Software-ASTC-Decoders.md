@@ -44,7 +44,7 @@ Mesa used this as a base, so Mesa's is likely the latest version.
 The opposite functionality (taking a logical ASTC block description and packing a standard ASTC physical block from it) are useful while writing your own encoders or transcoders:
 
 - Binomial: [astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
-Includes a logical to physical block packer for LDR/HDR.
+Includes a logical to physical block packer for LDR/HDR. See function `pack_astc_block()`.
 
 - Intel: [ispc_texcomp](https://github.com/GameTechDev/ISPCTextureCompressor)  
 Their ASTC encoder includes a working ASTC logical to physical block packer. Note this encoder is archived, and in our analysis has several serious quality issues - but it does work.
