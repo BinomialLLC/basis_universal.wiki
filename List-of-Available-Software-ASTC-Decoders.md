@@ -37,7 +37,7 @@ LDR only. Has a couple of known decoding issues (see its github Issues), slow in
 We haven't tried it yet, but it looks promising.
 
 - [oastc](https://github.com/philiptaylor/oastc)  
-Mesa used this as a base, so Mesa's is likely the latest version.
+LDR only. Mesa used this as a base, so Mesa's is likely the latest version.
 
 # Logical to Physical ASTC Block Packers
 
