@@ -97,6 +97,22 @@ In early 2026 Basis Universal is a Gen 3 system living in a mostly Gen 1/2 world
 
 ---
 
+## When Gen 3 Matters
+
+| Texture Payload | Gen 2 Download | Gen 3 Download | Impact        |
+|-----------------|---------------|----------------|---------------|
+| 2 GB            | ~1.5 GB       | ~500 MB        | Modest        |
+| 20 GB           | ~12 GB        | ~4 GB          | Significant   |
+| 100 GB          | ~60 GB        | ~20 GB         | Critical      |
+| Planetary scale | Petabytes/yr  | ~1/3 PB/yr     | Infrastructure-level |
+
+The larger the texture payload, the more Gen 3 matters.
+
+For small projects, any generation is viable.
+At large scale, Gen 2 becomes increasingly difficult to sustain.
+
+---
+
 ## What We Expect
 
 XUASTC LDR covers ASTC (and BC7 with latent to latent transcoding or bc7f), and we doubt many (if any) developers will consider writing their own system for all 14 block sizes. The sheer complexity of ASTC itself is a big barrier.
