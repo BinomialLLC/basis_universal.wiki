@@ -1,5 +1,7 @@
 We've been trying to track down all the available open source software (CPU) ASTC decoders in the wild, to use for testing and verification purposes. 
 
+There are also several known ASTC compute shader decoders, but it's unknown to us how correct/reliable they are.
+
 Note the ASTC specification is so complex that it's possible while fuzzing to create random blocks that one decoder will accept that another will not.
 
 # Block Decoders
@@ -21,9 +23,11 @@ Not recommended: has a couple known decoding issues (see its github Issues), ext
 We haven't tried it yet, but it looks interesting.
 
 - [oastc](https://github.com/philiptaylor/oastc)  
-Mesa used this as a base
+Mesa used this as a base, so Mesa's is likely the latest version.
 
 # Logical to physical ASTC block packers
+
+The opposite functionality (taking a logical ASTC block description and packing a standard ASTC physical block from that) are useful while writing your own encoders or transcoders:
 
 - Binomial: [astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
 Includes a logical to physical block packer for LDR/HDR.
