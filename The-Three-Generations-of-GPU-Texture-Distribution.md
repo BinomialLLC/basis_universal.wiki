@@ -61,7 +61,7 @@ Source → Portable latent
        → GPU
 ```
 
-- 2019: Basis Universal ETC1S, UASTC LDR/HDR, formalizes portable texture intermediates.
+- 2019: Basis Universal ETC1S, UASTC LDR/HDR, formalizes portable texture intermediates. Standardized by Khronos.
 - 2026: Basis Universal v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR).
 - Distribution format ≠ Execution format. Signal → Texture IR → GPU blocks.
 - GPU blocks treated as derived artifacts.
