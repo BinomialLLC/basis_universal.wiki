@@ -11,10 +11,8 @@ Also includes their encoder, so it's a big library.
 `basisu_astc_helpers.h` is a single header file library, but for integration into basisu it pulls in our headers (which could be easily fixed).
 Fuzzed vs. ARM's.
 
-- Android: "drawElements Quality Program Tester Core" [tcuAstcUtils.cpp]  (https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)
-Solid decoder. 
-
-Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We use a variant of this decoder for verification vs. our decoder internally. We fuzzed this vs. ARM's decoder.
+- Android: "drawElements Quality Program Tester Core" [tcuAstcUtils.cpp](https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)  
+Solid decoder. Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We use a variant of this decoder for verification vs. our decoder internally. We fuzzed this vs. ARM's decoder.
 
 - Google: [astc-codec](https://github.com/google/astc-codec)  
 Not recommended: has a couple known decoding issues (see its github Issues), extremely slow in debug, and archived. For a while we used this for verification purposes, but it was too slow and as the issues piled up we had to move on to `tcuAstcUtils.cpp`.
