@@ -14,12 +14,12 @@
 Source → ASTC / BCn → Ship → GPU
 ```
 
-- 1998-1999 (S3TC/DXT1): Dark Ages: Distribution format = Execution format
-- Disk size ≈ GPU memory size
-- Optional: LZ, but low savings: ~10%
-- Format or vendor specific tools, each with their own quirks and bugs
-- Large downloads, no install-time processing
-- ASTC, due to its complexity, has been stuck here until Basis Universal v2.0 released (XUASTC LDR)
+- 1998-1999 (S3TC/DXT1): Dark Ages: Distribution format = Execution format.
+- Disk size ≈ GPU memory size.
+- Optional: LZ, but low savings: ~10%.
+- Format or vendor specific tools, each with their own quirks and bugs.
+- Large downloads, no install-time processing.
+- ASTC, due to its complexity, has been stuck here until Basis Universal v2.0 released (XUASTC LDR).
 
 > **Assumption:** GPU formats are opaque blocks, "impossible" to compress further
 
@@ -35,14 +35,14 @@ Source → GPU blocks
 ```
 
 - Dec. 2011: [crunch](https://code.google.com/archive/p/crunch/) (now [here](https://github.com/BinomialLLC/crunch)) library introduced both .CRN (VQ clustering+entropy coding of the BC1-5 latent) and RDO+LZ. Later: [bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo).
-- crunch library deployed at planetary scale
-- Opaque block stream made more compressible by crudely distorting content (unstructured distortion: GPU block structure reuse)
-- GPU block latent compression introduced (CRN for specifically BC1-5)
-- General-purpose entropy coding (RDO+LZ) or custom entropy coding (CRN) 
-- Still tied to GPU block layout, not portable
-- No, or minimal, psychovisual optimization
-- Huge downloads: 100's of gigabytes and growing (*unsustainable*)
-- Gen 5 SSD throughput now much higher than LZ performance, slowing loading unless many threads are used
+- crunch library deployed at planetary scale.
+- Opaque block stream made more compressible by crudely distorting content (unstructured distortion: GPU block structure reuse).
+- GPU block latent compression introduced (CRN for specifically BC1-5).
+- General-purpose entropy coding (RDO+LZ) or custom entropy coding (CRN).
+- Still tied to GPU block layout, not portable.
+- No, or minimal, psychovisual optimization.
+- Huge downloads: 100's of gigabytes and growing (*unsustainable*).
+- Gen 5 SSD throughput now much higher than LZ performance, slowing loading unless many threads are used.
 
 > **Assumption:** Keep GPU blocks, distort them to increase redundancy; most still assuming no more compression is possible
 
@@ -64,11 +64,11 @@ Source → Portable latent
 - 2019: Basis Universal ETC1S, UASTC LDR/HDR. 
 - 2026: Basis Universal v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR).
 - Distribution format ≠ Execution format. Signal → Texture IR → GPU blocks.
-- GPU blocks treated as derived artifacts
+- GPU blocks treated as derived artifacts.
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT). Psychovisual optimization.
-- Clean rate scaling (block size + quantization)
-- Download time reduced to 1/3 to 1/2 size vs. Gen 2 (or less)
-- Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads (or much faster with compute/hardware decoders)
+- Clean rate scaling (block size + quantization).
+- Download time reduced to 1/3 to 1/2 size vs. Gen 2 (or less).
+- Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads (or much faster with compute/hardware decoders).
 - Alternatives: Streaming transcode with caching to SSD. Compute shader transcoders. Hardware transcoders.
 
 > **Assumption:** Compress and distribute textures as real signals, not opaque distorted blocks. Apply modern psychovisual methods. GPU formats are execution formats, not distribution formats. Install-time transcode to modern SSD's.
