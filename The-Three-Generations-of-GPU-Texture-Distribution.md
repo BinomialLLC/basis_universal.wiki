@@ -14,7 +14,7 @@
 Source → ASTC / BCn → Ship → GPU
 ```
 
-- Dark Ages: Distribution format = Execution format
+- 1998-1999 (S3TC/DXT1): Dark Ages: Distribution format = Execution format
 - Disk size ≈ GPU memory size
 - Optional: LZ, but low savings: ~10%
 - Format or vendor specific tools, each with their own quirks and bugs
@@ -60,7 +60,8 @@ Source → Portable latent
        → GPU
 ```
 
-- Introduced in Basis Universal (ETC1S, UASTC). v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR).
+- 2019: Basis Universal ETC1S, UASTC. 
+- 2026: Basis Universal v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR).
 - Distribution format ≠ Execution format. Signal → Texture IR → GPU blocks.
 - GPU blocks treated as derived artifacts
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT). Psychovisual optimization.
