@@ -69,7 +69,7 @@ Source → Portable latent
 - Clean rate scaling (block size + quantization).
 - CPU or GPU deblocking introduced (GPU texture compression-aware shading)
 - Download time reduced to 1/3 to 1/2 size vs. Gen 2 (or less).
-- Install-time transcode to GPU blocks cached on SSD at ~1 gigatexel/sec. with 8 threads (or much faster with compute/hardware decoders).
+- Install-time transcode to GPU blocks cached on SSD (~1 gigatexel/sec. with 8 threads, or much faster with compute/hardware decoders).
 - Alternatives: Streaming transcode with caching to SSD. Compute shader transcoders. Hardware transcoders.
 
 > **Assumption:** Compress and distribute textures as real signals, not opaque distorted blocks. Apply modern psychovisual methods. GPU formats are execution formats, not distribution formats. Install-time transcode to modern SSD's.
