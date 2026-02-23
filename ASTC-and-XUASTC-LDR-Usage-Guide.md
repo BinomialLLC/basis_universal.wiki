@@ -237,9 +237,11 @@ The transcoder module ensures that the correct decode profile is used when it mu
 
 ### `decode_unorm8` Decode Mode Extension: Recommended (but with Caveats)
 
+Our encoder optimizes for 8-bit (upper 8 bits) precision during candidate evaluation. This is the correct result for sRGB sampling (our default) and for linear sampling with the `decode_unorm8` extension. If we instead optimized for full 16-bit linear precision, and the developer or engine decodes using sRGB sampling or enables `decode_unorm8`, both of which only use the upper 8 bits, we would be introducing more error into the bits that actually matter. The 8-bit optimization is the safer default because it minimizes error for the most common decode paths, and in our simulations the quality loss on the 16-bit linear path without the extension is under .05 dB for typical weight precisions (essentially noise).
+
 This impacts the linear decode profile only (not sRGB), when not using the `decode_unorm8` extension: While decoding ASTC LDR blocks, we only utilize the upper 8 bits of the decoded (final interpolated) 16-bit channel values while computing weighted SSE or PSNR. The encoder assumes you will be using the ASTC [`VK_EXT_astc_decode_mode` Decode Mode extension - Vulkan](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_astc_decode_mode.html) (or [`GL_EXT_texture_compression_astc_decode_mode` - OpenGL](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt)) to limit the decompressed ASTC LDR precision to UNORM8. This extension increases GPU texture cache utilization efficiency. Our encoders currently only have visibility into the upper 8 bits of the decoded results. 
 
-If the extension is unavailable, the encoder's quality estimates may differ very slightly from the GPU's actual decoded output, but the actual impact is minimal to essentially none. The increased error is essentially noise vs. all the other lossy ASTC encoding distortions. Based on our simulations, for the most common weight precisions (4-16 levels), it's under .05 dB.
+Unfortunately, as far as we know, not all ASTC devices actually support this extension. If the extension is unavailable, the encoder's quality estimates may differ very slightly from the GPU's actual decoded output, but the actual impact is minimal to essentially none. The increased error is essentially noise vs. all the other lossy ASTC encoding distortions.
 
 See the ASTC spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt): 
 
@@ -250,8 +252,6 @@ and _A_ channels are used as the final result.
 ```
 
 This doesn't apply to the sRGB profile (our default setting), which on GPUs only converts the upper 8 bits of the decoded output from sRGB to linear.
-
-Unfortunately, as far as we know, not all ASTC devices actually support this extension. Also, if we supported optimizing for 16-bit decoding using the linear ASTC profile, and the developer or engine mistakenly (or purposely) decodes the results using sRGB sampling (which only uses the upper 8 bits) or enables `decode_unorm8`, we would be introducing slightly more error vs. our current encoder.
 
 Making matters even more confusing (to both us and developers): **There is a known ARM Errata related to this extension:** ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using unorm8 decode mode".
 
