@@ -253,7 +253,7 @@ Unfortunately, as far as we know, not all ASTC devices actually support this ext
 
 Making matters even more confusing (to both us and developers): **There is a known ARM Errata related to this extension:** ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using unorm8 decode mode".
 
-This is actually a very tricky problem and we're still determining what's best to do and recommend overall. Currently, all ASTC LDR decoders in our repo follow the [latest ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt).
+This is actually a very tricky problem and we're still determining what's best to do and recommend overall. Currently, all ASTC LDR decoders in our repo follow the [latest ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt). There seems to be no action we can take that is correct across all deployed hardware, so following the spec seems the best thing for us to do long term.
 
 ---
 
