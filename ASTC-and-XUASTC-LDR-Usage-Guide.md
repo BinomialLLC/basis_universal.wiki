@@ -217,7 +217,7 @@ WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
 Important Notes about ASTC Decode Profiles and Decode Mode Extensions
 ---------------------------------------------------------------------
 
-*Importantly, exactly how you sample the ASTC texture at run-time on the GPU, which decode mode extension you use, or which ASTC decode profile you use to unpack ASTC blocks using software decoders matters if you want maximum quality.* This is unfortunately true for all ASTC encoders, not just ours. In our opinions this is a subtle weakness of the ASTC design and specification which makes using it in practice more brittle than it should be (but that ship has sailed).
+*Importantly, exactly how you sample the ASTC texture at run-time on the GPU, which decode mode extension you use on the GPU, or which ASTC decode profile you use to unpack ASTC blocks using software decoders, or how you configure our ASTC/XUASTC encoder (linear vs. sRGB) matters if you want maximum quality.* This is unfortunately true for all ASTC encoders, not just ours. In our opinions this is a subtle weakness of the ASTC design and specification which makes using it in practice more brittle than it should be (but that ship has sailed).
 
 ### `decode_unorm8` Decode Mode Extension: Recommended
 
