@@ -54,11 +54,11 @@ for each component c in {R, G, B, A}:
     else if decode_mode == decode_unorm8:
         output[c] = C >> 8
     else if decode_mode == decode_float16:
+        // Per ASTC specification:
+        // If C == 65535, the final result is 1.0 (0x3C00).
         if C == 65535:
             output[c] = 1.0  // 0x3C00 in FP16
         else:
-            // Per ASTC specification:
-            // If C == 65535, the final result is 1.0 (0x3C00).
             // Otherwise, take the infinite-precision result of dividing C by 65536,
             // and convert that value to a 16-bit floating-point number (FP16) using
             // round-to-zero rounding semantics.
