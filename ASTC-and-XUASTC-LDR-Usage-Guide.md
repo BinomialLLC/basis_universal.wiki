@@ -84,7 +84,7 @@ XUASTC is a [psychovisual](https://grokipedia.com/page/Image_compression#lossy-c
 
 Adaptive deblocking is supported, and enabled by default, on the larger block sizes (beyond 8x6) when transcoding to other LDR formats or images. Adaptive deblocking can be either fully disabled, or enabled on all block sizes, using [transcoder flags](#transcoder-decode-flags). For extra performance, solid color and one subset XUASTC blocks are by default transcoded directly to BC7 blocks at 4x4, 6x6, and 8x6 block sizes, which can also be disabled using transcoder flags for a slight gain in overall PSNR. Additionally, transcoder flags can enable slightly higher quality but slower non-analytical transcoding to BC7.
 
-When adaptive deblocking is used, each mipmap level is decompressed into memory temporarily, deblocked, and then packed to the output format using real-time encoders such as bc7f, etc1f, etc. If this temporary memory consumption isn't acceptable, you can disable automatic deblocking completely using a transcoder flag. (It's possible to stream the deblocking pass into a pipeline to minimize the memory consumption, at greater complexity, but our next focus are simple shader-based deblocking approaches.)
+When adaptive deblocking is used, each mipmap level is decompressed into memory temporarily, deblocked, and then packed to the output format using real-time encoders such as bc7f, etc1f, etc. If this temporary memory consumption isn't acceptable, you can disable automatic deblocking completely using a transcoder flag. (It's possible to stream the deblocking pass into a pipeline to minimize the memory consumption, at greater complexity, but our next focus is [pixel shader-based deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking).)
 
 Typically, `basisu` command line tool options directly correspond to individual C/C++ library compressor setting member variables, or JavaScript/Python API parameters.
 
@@ -124,7 +124,7 @@ Available Supercompression Modes
 
 The system supports two primary forms of lossy supercompression (i.e. compression applied beyond standard ASTC itself): **perceptually/spectrally shaped or structured distortion (Weight Grid DCT, which is essentially a port of JPEG's key machinery into ASTC, with the union of the two methods being [surprisingly ringing artifact resilient](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC/#emergent-artifact-resistance))**, and **perceptually unstructured distortion (windowed/bounded RDO via nearby ASTC config/endpoint reuse)**. Windowed RDO results in relatively minor compression gains, while Weight Grid DCT (XUASTC only) can result in enormous compression gains. Weight Grid DCT errors are not random; they map to visually less-noticeable spectral energy.
 
-The system also supports completely lossless supercompression of ASTC/XUASTC data when neither Weight Grid DCT or windowed RDO are enabled.
+The system also supports completely lossless supercompression of ASTC/XUASTC data when neither Weight Grid DCT nor windowed RDO are enabled.
 
 ### XUASTC Mode
 
@@ -199,7 +199,7 @@ Other features can also impact the rate vs. distortion tradeoff in a relatively 
 
 - `-xs`, `-xp`: Disables 2/3 subset usage and dual plane usage during encoding. The primary intention of these options is to speed up direct XUASTC->BC7 transcoding (which only supports solid blocks or 1-subset ASTC configurations), but they also impact the overall rate-distortion behavior of each codec.
 
-- `-effort X`: Lower effort levels correspond to less of the XUASTC latent space to be utilized, which results in less overall bits used to encode each block. Conversely, higher effort levels allow more of the latent space to be explored, resulting in more overall bits per block.
+- `-effort X`: Lower effort levels correspond to less of the XUASTC latent space to be utilized, which results in fewer overall bits used to encode each block. Conversely, higher effort levels allow more of the latent space to be explored, resulting in more overall bits per block.
 
 ---
 
@@ -481,7 +481,7 @@ This section documents low-level encoder behavior, tradeoffs, and intentional de
 ## About the various primary system "knobs":
 
 - The block size is the overall "VRAM size vs. detail preservation/fuzziness/blockiness/bitrate range/transcoding speed" knob. It sets the bitrate ceiling.
-- The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors transcode faster due to less non-zero AC coefficients, which also results in faster IDCTs.  
+- The Weight Grid DCT `-quality` factor is the "spectral distortion knob", and is fairly block size independent. Lower quality factors transcode faster due to fewer non-zero AC coefficients, which also results in faster IDCTs.  
 The [1,100] quality level values are roughly libjpeg-ish, because quite similar math is used internally to create coefficient quantization matrices (excluding ASTC specific changes because we DCT normalized weight values quantized to various weight BISE levels, not 8-bit pixels). Levels beyond 90 are very high quality, levels below ~20 are very low quality, and levels between 50-90 are likely the sweet spot.
 - The Profile (Zstd, arithmetic, or hybrid) is the "bitrate/transcoding speed" knob. Output quality is independent of profile (it only impacts entropy coding efficiency).
 - The `-effort` level impacts compression speed by trading off maximum achievable quality, ringing prevention, and overall sharpness.
@@ -518,7 +518,7 @@ The [1,100] quality level values are roughly libjpeg-ish, because quite similar 
 ## Transcoding & Performance
 
 - The larger the block size, the faster transcoding goes: fewer symbols, less XUASTC metadata, fewer weight grids, fewer endpoints etc.
-- Transcoding performance can radically differ on modern mobile CPUs vs. modern x64 desktop CPUs. Our optimization priorities have been plain WASM (non-SIMD) and mobile CPU's first, followed by desktop CPU's.
+- Transcoding performance can radically differ on modern mobile CPUs vs. modern x64 desktop CPUs. Our optimization priorities have been plain WASM (non-SIMD) and mobile CPUs first, followed by desktop CPUs.
 - All transcoders are thread safe at the .KTX2/.basis file format level, i.e. you can transcode different textures in parallel. Different XUASTC LDR mipmaps can be transcoded in parallel too (once loaded there is no mutable shared state to transcode XUASTC LDR mipmaps). We'll be documenting this more and shipping a sample in the future.
 
 ## Determinism & Threading
@@ -528,5 +528,5 @@ The [1,100] quality level values are roughly libjpeg-ish, because quite similar 
 ## Future Improvements
 
 - The XUASTC LDR encoder is a conservative design. 10-15% compression gains are possible with more work on joint optimization, smarter bitstream compression, smarter choosing between DPCM vs. DCT, etc. without changing the format.
-- The block encoder won't consider L or L/A CEMs unless R=G=B. Also, alpha CEM's will always be used if any texel in the block has A<255, which isn't always optimal but simplified the encoder. Similarly, many of the search heuristics used to speed up compression can be improved.
+- The block encoder won't consider L or L/A CEMs unless R=G=B. Also, alpha CEMs will always be used if any texel in the block has A<255, which isn't always optimal but simplified the encoder. Similarly, many of the search heuristics used to speed up compression can be improved.
 - RDO ASTC could be greatly improved by adding more aggressive searching/reuse, but it's not been the priority. An RDO ASTC codec that uses preprocessing techniques (already popular in the BC1-BC7 world), by splitting the ASTC bitstream into multiple independent sections, is also possible.
