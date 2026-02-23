@@ -48,7 +48,7 @@ for each component c in {R, G, B, A}:
     if srgb_mode:
         // decode mode is ignored in sRGB operation mode
         if c in {R, G, B}:
-            output[c] = srgb_eotf(C >> 8)   // GPU applies sRGB to linear
+            output[c] = srgb_eotf(C >> 8)    // Apply sRGB EOTF (sRGB to linear conversion) to UNORM8 value (top 8 bits of C).
         else:
             output[c] = C >> 8               // alpha: direct 8-bit output
     else if decode_mode == decode_unorm8:
