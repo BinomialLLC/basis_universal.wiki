@@ -251,6 +251,8 @@ We highly recommend you use the `decode_unorm8` extension when sampling ASTC tex
 
 Unfortunately, not all ASTC devices actually support this extension, as far as we know. Also, if we supported optimizing for 16-bit decoding using the linear ASTC profile, and the developer or engine mistakenly (or purposely) decodes the results using sRGB sampling (which only uses the upper 8 bits) or enables `decode_unorm8`, we would be introducing slightly more error vs. our current encoder. (This is actually a very tricky problem.)
 
+Note there is a known ARM Errata related to this extension: ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using unorm8 decode mode".
+
 ---
 
 All ASTC/XUASTC Related Command Line Options
