@@ -87,7 +87,7 @@ We haven't tried it yet, but it looks promising.
 - [oastc](https://github.com/philiptaylor/oastc)  
 LDR only. Mesa used this as a base, so Mesa's is likely the latest version.
 
-- [FasTC](https://github.com/GammaUNC/FasTC/blob/master/ASTCEncoder/src/Decompressor.cpp)
+- [FasTC](https://github.com/GammaUNC/FasTC/blob/master/ASTCEncoder/src/Decompressor.cpp)  
 LDR only, only 16-bit output. We haven't tried it yet.
 
 # Logical to Physical ASTC Block Packers
