@@ -217,6 +217,8 @@ WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
 Important Notes about ASTC Decode Profiles and Decode Mode Extensions
 ---------------------------------------------------------------------
 
+Note: The [ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt) uses the phrase "Operation Mode" instead of "Decode Profiles".
+
 *Importantly, exactly how you sample the ASTC texture at run-time on the GPU, which decode mode extension you use on the GPU, or which ASTC decode profile you use to unpack ASTC blocks using software decoders, or how you configure our ASTC/XUASTC encoder (linear vs. sRGB) matters if you want maximum quality.* This is unfortunately true for all ASTC encoders, not just ours. In our opinion this is a subtle weakness of the ASTC design and specification which makes using it in practice more brittle than it should be (but that ship has sailed).
 
 ### Linear vs. sRGB ASTC Decode Profile
@@ -247,7 +249,7 @@ This doesn't apply to the sRGB profile (our default setting), which only uses th
 
 We highly recommend you use the `decode_unorm8` extension when sampling ASTC textures on APIs/devices which support it (such as on Arm Mali devices). This also increases GPU texture cache utilization efficiency.
 
-In practice, it's hard to determine ahead of time which APIs and devices actually support this extension. Also, if we supported optimizing for 16-bit decoding using the linear ASTC profile, and the user mistakenly (or purposely) decodes the results using sRGB sampling (which only uses the upper 8 bits), we would be introducing slightly more error vs. our current encoder. (This is actually a very tricky problem.)
+Unfortunately, not all ASTC devices actually support this extension, as far as we know. Also, if we supported optimizing for 16-bit decoding using the linear ASTC profile, and the developer or engine mistakenly (or purposely) decodes the results using sRGB sampling (which only uses the upper 8 bits) or enables `decode_unorm8`, we would be introducing slightly more error vs. our current encoder. (This is actually a very tricky problem.)
 
 ---
 
