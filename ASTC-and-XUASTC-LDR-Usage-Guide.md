@@ -217,7 +217,7 @@ WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
 Important Notes about ASTC Decode Profiles and Decode Mode Extensions
 ---------------------------------------------------------------------
 
-Note: The [ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt) uses the phrase "Operation Mode" instead of "Decode Profiles", which is used here.
+Note: The [ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt) uses the phrase "Operation Mode" instead of "Decode Profiles", which is used here. Also see our page [ASTC Decoding: Software Decoders, Spec Issues, and ARM Errata](https://github.com/BinomialLLC/basis_universal/wiki/List-of-Available-Software-ASTC-Decoders).
 
 *Importantly, exactly how you sample the ASTC texture at run-time on the GPU, which decode mode extension you use on the GPU, or which ASTC decode profile you use to unpack ASTC blocks using software decoders, or how you configure our ASTC/XUASTC encoder (linear vs. sRGB) matters if you want maximum quality.* This is unfortunately true for all ASTC encoders, not just ours. In our opinion this is a subtle weakness of the ASTC design and specification which makes using it in practice more brittle than it should be (but that ship has sailed).
 
