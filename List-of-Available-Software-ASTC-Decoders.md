@@ -24,6 +24,38 @@ unorm8 decode mode".
 
 <img width="1102" height="1223" alt="image" src="https://github.com/user-attachments/assets/bbb39d7d-3d12-44ec-80e4-a02e102a153d" />
 
+# How We Interpret the Latest ASTC Spec
+
+*The entire "Weight Application" section should just be pseudocode.* Something like:
+
+```
+for each component c in {R, G, B, A}:
+    C0 = endpoint0[c]  // 8-bit
+    C1 = endpoint1[c]  // 8-bit
+    
+    if srgb_mode:
+        C0_16 = (C0 << 8) | 0x80
+        C1_16 = (C1 << 8) | 0x80
+    else:
+        C0_16 = (C0 << 8) | C0
+        C1_16 = (C1 << 8) | C1
+    
+    C = (C0_16 * (64 - weight) + C1_16 * weight + 32) >> 6
+    
+    if srgb_mode:
+        if c != A:
+            output[c] = srgb_eotf(C >> 8)
+        else:
+            output[c] = C >> 8
+    else if decode_unorm8:
+        output[c] = C >> 8
+    else if decode_float16:
+        if C == 65535:
+            output[c] = 0x3C00
+        else:
+            output[c] = float_to_fp16_rtz(C / 65536.0)
+```
+
 # Physical Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
