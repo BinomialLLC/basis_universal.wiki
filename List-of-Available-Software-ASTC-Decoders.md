@@ -17,8 +17,12 @@ behavior documented in this specification.
 
 The end result: ASTC decoding is unfortunately not quite bit-exact in all cases for alpha, depending on decode profile and whether sRGB conversion is enabled. This further complicates decoder fuzz testing and deciding when a decode is "correct" or not.
 
-Also see ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using
+# ARM Errata
+
+See ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using
 unorm8 decode mode".
+
+<img width="1102" height="1223" alt="image" src="https://github.com/user-attachments/assets/bbb39d7d-3d12-44ec-80e4-a02e102a153d" />
 
 # Physical Block Decoders
 
