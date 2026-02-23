@@ -288,11 +288,13 @@ Currently, if a mipmap level has less than 64 blocks it always uses the arithmet
 
 ### Linear vs. sRGB ASTC Decode Profile
 
-Ideally, this parameter should exactly match how the developer will decode or sample the ASTC texture data on the GPU. If you use sRGB to linear sampling on the texture use `-ts` (the default), otherwise you probably should use `-tl`. These parameters *only* impact how candidate ASTC LDR blocks are decompressed for weighted SSE or PSNR calculations. (See above for more info.)
+Ideally, this parameter should exactly match how the developer will decode or sample the ASTC texture data on the GPU. If you use sRGB to linear sampling on the texture use `-ts` (the default), otherwise you probably should use `-tl`. These parameters *only* impact how candidate ASTC LDR blocks are decompressed for weighted SSE or PSNR calculations. ([See above](#important-notes-about-astc-decode-profiles-and-decode-mode-extensions) for more technical info.)
 
 - `-ts`: Use LDR sRGB ASTC decoding profile - the default. Inverse of `-tl`. Same as `-srgb`.
 
 - `-tl`: Use LDR Linear ASTC decoding profile (same as `-linear`). Inverse of `-ts`.
+
+These options only change how the encoder evaluates candidates, which transfer function value is written to the KTX2's DFD, and which decode profile value (a single bit) is written into each mipmap's XUASTC LDR header.
 
 ### Latent Space Constraints Settings
 
