@@ -72,7 +72,7 @@ for each component c in {R, G, B, A}:
 ## Physical Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
-Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware.
+Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware and the latest ASTC spec.
 
 - Binomial: [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
 `basisu_astc_helpers.h` is a single header file library for unpacking logical and physical ASTC LDR/HDR blocks to texels, packing logical blocks to physical blocks, unpacking physical blocks to logical blocks, BISE quantization helpers, etc. Fuzzed vs. ARM's (as of early 2025). We follow this [ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt) for unorm8 linear and sRGB decoding.
