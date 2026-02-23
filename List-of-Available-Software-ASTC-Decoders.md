@@ -41,7 +41,7 @@ for each component c in {R, G, B, A}:
         C0 = (C0 << 8) | C0  // note: this is the ARM Errata 3922301 if decode_unorm8 is active; ARM uses "| 0x80" instead
         C1 = (C1 << 8) | C1
     
-    // Interpolation (weight is 0-64, from weight unquantization)
+    // Interpolation (weight is 0-64, from weight unquantization and weight infill)
     C = floor( (C0 * (64 - weight) + C1 * weight + 32) / 64 )
     
     // Output depends on operation mode and decode mode
