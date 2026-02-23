@@ -48,11 +48,11 @@ for each component c in {R, G, B, A}:
     if srgb_mode:
         // decode mode is ignored in sRGB operation mode
         if c in {R, G, B}:
-            output[c] = srgb_eotf(C >> 8)    // Apply sRGB EOTF (sRGB to linear conversion) to UNORM8 value (top 8 bits of C).
+            output[c] = srgb_eotf(C >> 8)    // RGB only: Apply sRGB EOTF (sRGB to linear conversion) to UNORM8 value (top 8 bits of C).
         else:
-            output[c] = C >> 8               // alpha: direct 8-bit output
+            output[c] = C >> 8               // Alpha: final result is the top 8 bits of C
     else if decode_mode == decode_unorm8:
-        output[c] = C >> 8
+        output[c] = C >> 8 // all components: final result is the top 8 bits of C
     else if decode_mode == decode_float16:
         // Per ASTC specification:
         // If C == 65535, the final result is 1.0 (0x3C00).
