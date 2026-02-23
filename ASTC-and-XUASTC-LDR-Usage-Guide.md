@@ -221,7 +221,7 @@ Important Notes about ASTC Decode Profiles and Decode Mode Extensions
 
 ### Linear vs. sRGB ASTC Decode Profile
 
-The ASTC/XUASTC encoder supports two ASTC decode profiles: sRGB (the default) vs. Linear. These correspond to the `-ts` and `-tl` options in the command line tool (see below).
+The ASTC/XUASTC encoder supports two ASTC decode profiles: sRGB (the default) vs. Linear. These correspond to the `-ts` and `-tl` options in the command line tool (see below). These options directly correspond to the ASTC LDR specification's sRGB vs. linear decode profiles.
 
 **For maximum decoded quality, it's important that the linear vs. sRGB setting specified at encode time exactly matches how the texture will be sampled by the GPU at run-time.** For example in OpenGL, if you create a 4x4 LDR texture using the `GL_COMPRESSED_RGBA_ASTC_4x4_KHR` internal format, you should encode with `-tl` (linear) so the encoder's decoding matches how the GPU will be sampling it, and if you use `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` (which converts the texture sample from sRGB to linear upon sampling) you should encode with `-ts` (sRGB).
 
