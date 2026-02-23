@@ -13,6 +13,7 @@ Table of Contents
   - [RDO ASTC](#rdo-astc-mode)
 - [Rate vs. Distortion Control](#rate-vs-distortion-control)
 - [WebGL KTX2 Encoding/Transcoding Testbed Specific Notes](#webgl-ktx2-encodingtranscoding-testbed-specific-notes)
+- [Important Notes About ASTC Decode Profiles and Decode Mode Extensions](#important-notes-about-astc-decode-profiles-and-decode-mode-extensions)
 - [All ASTC/XUASTC Related Command Line Options](#all-astcxuastc-related-command-line-options)
 - [C++ Encoder API Parameters](#c-encoder-parameters)
 - [Transcoder Decode Flags](#transcoder-decode-flags)
@@ -31,7 +32,7 @@ See the project's [README](https://github.com/BinomialLLC/basis_universal/) for 
 
 `basisu -xuastc_ldr_4x4 input.png`
 
-Importantly, this example assumes the ASTC LDR texture will be sampled by the GPU using the sRGB decode profile (i.e. in OpenGL you'll be using the `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` internal format). **If you use linear sampling (`GL_COMPRESSED_RGBA_ASTC_4x4_KHR` in OpenGL) instead, use `-linear` or `-tl`.** Due to how ASTC decoding works on GPU's, the encoder must know how you'll be sampling it to maximize quality. (See the notes below for more info.)
+Importantly, this example assumes the ASTC LDR texture will be sampled by the GPU using the sRGB decode profile (i.e. in OpenGL you'll be using the `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` internal format). **If you use linear sampling (`GL_COMPRESSED_RGBA_ASTC_4x4_KHR` in OpenGL) instead, use `-linear` or `-tl`.** Due to how ASTC decoding works on GPU's, the encoder must know how you'll be sampling it to maximize quality. (See the [notes below](#important-notes-about-astc-decode-profiles-and-decode-mode-extensions) for more info.)
 
 - For high-quality photographic content:
 
