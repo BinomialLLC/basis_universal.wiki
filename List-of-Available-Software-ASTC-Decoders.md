@@ -1,8 +1,10 @@
+# ASTC Decoding: Software Decoders, Spec Issues, and ARM Errata
+
 We've been trying to track down all the available open-source software CPU ASTC decoders in the wild, to use for testing and verification purposes. There are also several known ASTC compute shader decoders, but it's unknown to us how correct or reliable they are. (Given their exposure to driver and shader compiler variability, we’re wary.)
 
 There are also known hardware decoding bugs with ASTC decoding.
 
-# ASTC Spec Complexity and Known Issues
+## ASTC Spec Complexity and Known Issues
 
 The ASTC specification is complex enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. This problem is serious enough that we decided to not implement [LZ match-injection style RDO ASTC encoding](https://github.com/richgel999/bc7enc_rdo) for ASTC, because the resulting bitwise-distorted blocks may not be reliably decoded by all GPU hardware decoders. (By comparison, this is not a problem with BC1-BC7.) The end result: *you can't safely bit-distort ASTC blocks to create LZ matches because different decoders might reject the resulting blocks.* (If you're only targeting a single vendor's GPU, perhaps you can safely do so, but if they change their decoder in the future, who knows.)
 
@@ -19,7 +21,7 @@ behavior documented in this specification.
 
 The end result: ASTC decoding is unfortunately not quite bit-exact in all cases for alpha, depending on decode profile and whether sRGB conversion is enabled. This further complicates decoder fuzz testing and deciding when a decode is "correct" or not.
 
-# ARM Errata
+## ARM Errata
 
 See ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using
 unorm8 decode mode".
@@ -67,7 +69,7 @@ for each component c in {R, G, B, A}:
             output[c] = round_to_zero_fp16(C / 65536.0)
 ```
 
-# Physical Block Decoders
+## Physical Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
 Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware.
@@ -92,7 +94,7 @@ LDR only. Mesa used this as a base, so Mesa's is likely the latest version.
 - [FasTC](https://github.com/GammaUNC/FasTC/blob/master/ASTCEncoder/src/Decompressor.cpp)  
 LDR only, only 16-bit per channel output (no srgb/unorm8). We haven't tried it yet.
 
-# Logical to Physical ASTC Block Packers
+## Logical to Physical ASTC Block Packers
 
 The opposite functionality (taking a logical ASTC block description and packing a standard ASTC physical block from it) are useful while writing your own encoders or transcoders:
 
