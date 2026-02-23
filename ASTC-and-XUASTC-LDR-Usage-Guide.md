@@ -245,7 +245,7 @@ then the top 8 bits of the interpolation result for the _R_, _G_, _B_
 and _A_ channels are used as the final result.
 ```
 
-This doesn't apply to the sRGB profile (our default setting), which only converts the upper 8 bits of the decoded output on GPUs from sRGB to linear.
+This doesn't apply to the sRGB profile (our default setting), which on GPUs only converts the upper 8 bits of the decoded output from sRGB to linear.
 
 We recommend using the `decode_unorm8` extension when sampling ASTC textures on APIs/devices which support it (such as on Arm Mali devices), to more closely match how our encoder decodes blocks. (This also increases GPU texture cache utilization efficiency.)
 
