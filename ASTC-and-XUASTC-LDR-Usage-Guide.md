@@ -227,7 +227,7 @@ The ASTC/XUASTC encoder supports two ASTC decode profiles: sRGB (the default) vs
 
 **For maximum decoded quality, it's important that the linear vs. sRGB setting specified at encode time exactly matches how the texture will be sampled by the GPU at run-time.** For example in OpenGL, if you create a 4x4 LDR texture using the `GL_COMPRESSED_RGBA_ASTC_4x4_KHR` internal format, you should encode with `-tl` (linear) so the encoder's decoding matches how the GPU will be sampling it, and if you use `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` (which converts the texture sample from sRGB to linear upon sampling) you should encode with `-ts` (sRGB).
 
-More technical detail on why this matters: The encoder's internal distortion estimates and error metrics themselves are purely plain channel weighted SSE/MSE (i.e. independent of linear vs. sRGB), but the decode profile impacts how the encoder's analysis-by-synthesis (AbS) stages decompress candidate ASTC blocks to texels before computing SSE/PSNR errors. 
+More technical detail on why this matters: The encoder's internal distortion estimates and error metrics themselves are purely plain channel weighted SSE/MSE (i.e. independent of linear vs. sRGB), but the decode profile impacts how the encoder's analysis-by-synthesis (AbS) stages decompress candidate ASTC blocks to texels before computing SSE/PSNR distortion metrics.
 
 The decode profile will also impact how the ASTC/XUASTC blocks will be unpacked to plain 32bpp RGBA texels if they have to be transcoded to another LDR format. This setting is stored in the KTX2 file's DFD, and XUASTC stores the exact linear vs. sRGB profile setting used by the encoder into each stream header to always ensure correct software transcoding/decoding.
 
