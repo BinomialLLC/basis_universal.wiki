@@ -257,6 +257,8 @@ This is actually a very tricky problem and we're still determining what's best t
 
 **To avoid these issues: Use sRGB sampling (which is our command line tool's default, and also the KTX2 WebGL testbed's default) when you can.** The sRGB decode path is simpler, uses only the upper 8 bits on all hardware, is unaffected by the `decode_unorm8` extension and errata, is the correct choice for color/albedo textures in a linear lighting pipeline, and is also correct in an sRGB image/photo display pipeline (because you want filtering to occur in linear light).
 
+For linear sampling (normal maps etc.), it's hard to recommend using the `decode_unorm8` extension because so many devices don't implement it correctly.
+
 ---
 
 All ASTC/XUASTC Related Command Line Options
