@@ -233,7 +233,7 @@ The transcoder module ensures that the correct decode profile is used when it mu
 
 ### `decode_unorm8` Decode Mode Extension: Recommended
 
-Linear profile only: While decoding ASTC LDR blocks, we only utilize the upper 8-bits of the decoded (final interpolated) 16-bit channel values while computing weighted SSE or PSNR. The encoder assumes you will be using the ASTC [Decode Mode extensions - Vulkan](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_astc_decode_mode.html) (or [here - OpenGL](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt)) to limit the decompressed ASTC LDR precision to UNORM8. Our encoders currently only have visibility into the upper 8-bits of the decoded results. If the extension is unavailable, the encoder's quality estimates may differ slightly from the GPU's actual decoded output, but the visual impact should be minimal (if any in practice).
+Linear profile only: While decoding ASTC LDR blocks, we only utilize the upper 8 bits of the decoded (final interpolated) 16-bit channel values while computing weighted SSE or PSNR. The encoder assumes you will be using the ASTC [Decode Mode extensions - Vulkan](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_astc_decode_mode.html) (or [here - OpenGL](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt)) to limit the decompressed ASTC LDR precision to UNORM8. Our encoders currently only have visibility into the upper 8 bits of the decoded results. If the extension is unavailable, the encoder's quality estimates may differ very slightly from the GPU's actual decoded output, but the visual impact should be minimal (if any in practice).
 
 See the ASTC spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt): 
 
@@ -243,9 +243,11 @@ then the top 8 bits of the interpolation result for the _R_, _G_, _B_
 and _A_ channels are used as the final result.
 ```
 
-This doesn't apply to the sRGB profile (our default setting), which only uses the upper 8-bits of the decoded output on GPUs. 
+This doesn't apply to the sRGB profile (our default setting), which only uses the upper 8 bits of the decoded output on GPUs. 
 
 We highly recommend you use the `decode_unorm8` extension when sampling ASTC textures on APIs/devices which support it (such as on Arm Mali devices). This also increases GPU texture cache utilization efficiency.
+
+In practice, it's hard to determine ahead of time which APIs and devices actually support this extension. Also, if we supported optimizing for 16-bit decoding using the linear ASTC profile, and the user mistakenly (or purposely) decodes the results using sRGB sampling (which only uses the upper 8 bits), we would be introducing slightly more error vs. our current encoder. (This is actually a very tricky problem.)
 
 ---
 
