@@ -217,7 +217,7 @@ WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
 Important Notes about ASTC Decode Profiles and Decode Mode Extensions
 ---------------------------------------------------------------------
 
-*Importantly, exactly how you sample the ASTC texture at run-time on the GPU, which decode mode extension you use, or which ASTC decode profile you use to unpack ASTC blocks using software decoders matters if you want maximum quality.* (This is true for all ASTC encoders, not just ours.)
+*Importantly, exactly how you sample the ASTC texture at run-time on the GPU, which decode mode extension you use, or which ASTC decode profile you use to unpack ASTC blocks using software decoders matters if you want maximum quality.* This is unfortunately true for all ASTC encoders, not just ours. In our opinions this is a subtle weakness of the ASTC design and specification which makes using it in practice more brittle than it should be (but that ship has sailed).
 
 ### `decode_unorm8` Decode Mode Extension: Recommended
 
@@ -231,15 +231,19 @@ then the top 8 bits of the interpolation result for the _R_, _G_, _B_
 and _A_ channels are used as the final result.
 ```
 
-This doesn't apply to the sRGB profile (our default setting), which only uses the upper 8-bits of the decoded output. Because of this, we highly recommend you use the `decode_unorm8` extension when sampling ASTC textures on API's/devices which support it. (This also increases GPU texture cache utilization efficiency.)
+This doesn't apply to the sRGB profile (our default setting), which only uses the upper 8-bits of the decoded output on GPU's. 
+
+We highly recommend you use the `decode_unorm8` extension when sampling ASTC textures on API's/devices which support it (such as on Arm Mali devices). This also increases GPU texture cache utilization efficiency.
 
 ### Linear vs. sRGB ASTC Decode Profile
 
 The ASTC/XUASTC encoder supports two ASTC decode profiles: sRGB (the default) vs. Linear. These correspond to the `-ts` and `-tl` options in the command line tool (see below).
 
-For maximum decoded quality, it's important that the linear vs. sRGB setting you choose at encode time exactly matches how you will be sampling the texture at run-time. For example in OpenGL, if you create a 4x4 LDR texture using the `GL_COMPRESSED_RGBA_ASTC_4x4_KHR` internal format, you should encode with `-tl` (linear), and if you use `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` (which converts the texture sample to linear light upon sampling) you should encode with `-ts` (sRGB).
+For maximum decoded quality, it's important that the linear vs. sRGB setting you choose at encode time exactly matches how you will be sampling the texture at run-time. For example in OpenGL, if you create a 4x4 LDR texture using the `GL_COMPRESSED_RGBA_ASTC_4x4_KHR` internal format, you should encode with `-tl` (linear) so the encoder's decoding matches how the GPU will be sampling it, and if you use `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` (which converts the texture sample from sRGB to linear upon sampling) you should encode with `-ts` (sRGB).
 
-The encoder's internal distortion estimates and error metrics themselves are purely plain SSE/MSE (i.e. independent of linear vs. sRGB), but the decode profile impacts how the encoder's analysis-by-synthesis (AbS) stages decompress candidate ASTC blocks to texels before computing SSE/PSNR errors. These options will also impact how the ASTC/XUASTC blocks will be unpacked to plain texels if they have to be transcoded to another LDR format. This setting is stored in the KTX2 file's DFD, and XUASTC also stores the exact linear vs. sRGB profile setting used by the encoder into each mipmap's header (to always ensure correct transcoding). 
+More technical info why: The encoder's internal distortion estimates and error metrics themselves are purely plain SSE/MSE (i.e. independent of linear vs. sRGB), but the decode profile impacts how the encoder's analysis-by-synthesis (AbS) stages decompress candidate ASTC blocks to texels before computing SSE/PSNR errors. 
+
+The decode profile will also impact how the ASTC/XUASTC blocks will be unpacked to plain 32bpp RGBA texels if they have to be transcoded to another LDR format. This setting is stored in the KTX2 file's DFD, and XUASTC also stores the exact linear vs. sRGB profile setting used by the encoder into each mipmap's header to always ensure correct transcoding. 
 
 The transcoder module ensures that the correct decode profile is used when it must decode ASTC/XUASTC blocks to plain texels for transcoding purposes, but we can't control how the developer will sample the texture with the GPU.
 
