@@ -221,7 +221,7 @@ Important Notes about ASTC Decode Profiles and Decode Mode Extensions
 
 ### `decode_unorm8` Decode Mode Extension: Recommended
 
-Linear profile only: While decoding ASTC LDR blocks, we only utilize the upper 8-bits of the decoded 16-bit values while computing weighted SSE's or PSNR's. The encoder assumes you will be using the ASTC [Decode Mode extensions - Vulkan](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_astc_decode_mode.html) (or [here - OpenGL](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt)) to limit the decompressed ASTC LDR precision to UNORM8. Our encoders currently only have visibility into the upper 8-bits of the decoded results.
+Linear profile only: While decoding ASTC LDR blocks, we only utilize the upper 8-bits of the decoded (final interpolated) 16-bit channel values while computing weighted SSE's or PSNR's. The encoder assumes you will be using the ASTC [Decode Mode extensions - Vulkan](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_astc_decode_mode.html) (or [here - OpenGL](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt)) to limit the decompressed ASTC LDR precision to UNORM8. Our encoders currently only have visibility into the upper 8-bits of the decoded results.
 
 See the ASTC spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt): 
 
