@@ -233,7 +233,7 @@ The decode profile will also impact how the ASTC/XUASTC blocks will be unpacked 
 
 The transcoder module ensures that the correct decode profile is used when it must decode ASTC/XUASTC blocks to plain texels for transcoding purposes, but we can't control how the developer will sample the texture with the GPU.
 
-### `decode_unorm8` Decode Mode Extension: Recommended
+### `decode_unorm8` Decode Mode Extension: Recommended (but with Caveats)
 
 Linear profile only: While decoding ASTC LDR blocks, we only utilize the upper 8 bits of the decoded (final interpolated) 16-bit channel values while computing weighted SSE or PSNR. The encoder assumes you will be using the ASTC [`VK_EXT_astc_decode_mode` Decode Mode extensions - Vulkan](https://docs.vulkan.org/refpages/latest/refpages/source/VK_EXT_astc_decode_mode.html) (or [`GL_EXT_texture_compression_astc_decode_mode` - OpenGL](https://github.com/KhronosGroup/OpenGL-Registry/blob/main/extensions/EXT/EXT_texture_compression_astc_decode_mode.txt)) to limit the decompressed ASTC LDR precision to UNORM8. Our encoders currently only have visibility into the upper 8 bits of the decoded results. If the extension is unavailable, the encoder's quality estimates may differ very slightly from the GPU's actual decoded output, but the visual impact should be minimal (if any in practice).
 
@@ -245,13 +245,15 @@ then the top 8 bits of the interpolation result for the _R_, _G_, _B_
 and _A_ channels are used as the final result.
 ```
 
-This doesn't apply to the sRGB profile (our default setting), which only uses the upper 8 bits of the decoded output on GPUs. 
+This doesn't apply to the sRGB profile (our default setting), which only converts the upper 8 bits of the decoded output on GPUs from sRGB to linear.
 
-We highly recommend you use the `decode_unorm8` extension when sampling ASTC textures on APIs/devices which support it (such as on Arm Mali devices). This also increases GPU texture cache utilization efficiency.
+We recommend using the `decode_unorm8` extension when sampling ASTC textures on APIs/devices which support it (such as on Arm Mali devices), to more closely match how our encoder decodes blocks. (This also increases GPU texture cache utilization efficiency.)
 
-Unfortunately, not all ASTC devices actually support this extension, as far as we know. Also, if we supported optimizing for 16-bit decoding using the linear ASTC profile, and the developer or engine mistakenly (or purposely) decodes the results using sRGB sampling (which only uses the upper 8 bits) or enables `decode_unorm8`, we would be introducing slightly more error vs. our current encoder. (This is actually a very tricky problem.)
+Unfortunately, as far as we know, not all ASTC devices actually support this extension. Also, if we supported optimizing for 16-bit decoding using the linear ASTC profile, and the developer or engine mistakenly (or purposely) decodes the results using sRGB sampling (which only uses the upper 8 bits) or enables `decode_unorm8`, we would be introducing slightly more error vs. our current encoder.
 
-Note there is a known ARM Errata related to this extension: ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using unorm8 decode mode".
+Making the problem even more tricky: There is a known ARM Errata related to this extension: ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using unorm8 decode mode".
+
+This is actually a very tricky problem and we're still determining what's best to do and recommend overall. Currently, all ASTC LDR decoders in our repo follow the [latest ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt).
 
 ---
 
