@@ -32,6 +32,8 @@ See the project's [README](https://github.com/BinomialLLC/basis_universal/) for 
 
 `basisu -xuastc_ldr_4x4 input.png`
 
+Use `-astc_ldr_4x4` if you want plain (standard) ASTC texture data.
+
 Importantly, this example assumes the ASTC LDR texture will be sampled by the GPU using the sRGB decode profile (i.e. in OpenGL you'll be using the `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` internal format). **If you use linear sampling (`GL_COMPRESSED_RGBA_ASTC_4x4_KHR` in OpenGL) instead, add `-linear` or `-tl`.** Due to how ASTC decoding works on GPUs, the encoder must know how you'll be sampling it to maximize quality. See the [notes below](#important-notes-about-astc-decode-profiles-and-decode-mode-extensions) for more details.
 
 - For high-quality photographic content:
