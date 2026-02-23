@@ -32,7 +32,7 @@ See the project's [README](https://github.com/BinomialLLC/basis_universal/) for 
 
 `basisu -xuastc_ldr_4x4 input.png`
 
-Importantly, this example assumes the ASTC LDR texture will be sampled by the GPU using the sRGB decode profile (i.e. in OpenGL you'll be using the `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` internal format). **If you use linear sampling (`GL_COMPRESSED_RGBA_ASTC_4x4_KHR` in OpenGL) instead, use `-linear` or `-tl`.** Due to how ASTC decoding works on GPU's, the encoder must know how you'll be sampling it to maximize quality. See the [notes below](#important-notes-about-astc-decode-profiles-and-decode-mode-extensions) for more details.
+Importantly, this example assumes the ASTC LDR texture will be sampled by the GPU using the sRGB decode profile (i.e. in OpenGL you'll be using the `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` internal format). **If you use linear sampling (`GL_COMPRESSED_RGBA_ASTC_4x4_KHR` in OpenGL) instead, add `-linear` or `-tl`.** Due to how ASTC decoding works on GPUs, the encoder must know how you'll be sampling it to maximize quality. See the [notes below](#important-notes-about-astc-decode-profiles-and-decode-mode-extensions) for more details.
 
 - For high-quality photographic content:
 
@@ -208,7 +208,7 @@ WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
 
 - In **ASTC mode**, **Windowed RDO is enabled by default** in the testbed. *This is the opposite of the basisu command-line tool and C++ API defaults.* You can disable it by unchecking “Bounded/windowed RDO lossy supercompression.”
 
-- In **XUASTC mode**, when the “Use unified quality/effort options” is checked, Windowed RDO is enabled whenever the quality factor is < 100, otherwise it's always disabled with the quality factor is 100 (i.e. the "Bounded/windowed RDO lossy supercompression" checkbox is **ignored**).
+- In **XUASTC mode**, when the “Use unified quality/effort options” is checked, Windowed RDO is enabled whenever the quality factor is < 100, otherwise it's always disabled when the quality factor is 100 (i.e. the "Bounded/windowed RDO lossy supercompression" checkbox is **ignored**).
 
 **To manually control Windowed RDO in XUASTC mode, uncheck the unified option and toggle Windowed RDO explicitly.** We plan to simplify and better align these defaults in a future update.
 
@@ -217,7 +217,7 @@ WebGL KTX2 Encoding/Transcoding Testbed Specific Notes
 Important Notes about ASTC Decode Profiles and Decode Mode Extensions
 ---------------------------------------------------------------------
 
-*Importantly, exactly how you sample the ASTC texture at run-time on the GPU, which decode mode extension you use on the GPU, or which ASTC decode profile you use to unpack ASTC blocks using software decoders, or how you configure our ASTC/XUASTC encoder (linear vs. sRGB) matters if you want maximum quality.* This is unfortunately true for all ASTC encoders, not just ours. In our opinions this is a subtle weakness of the ASTC design and specification which makes using it in practice more brittle than it should be (but that ship has sailed).
+*Importantly, exactly how you sample the ASTC texture at run-time on the GPU, which decode mode extension you use on the GPU, or which ASTC decode profile you use to unpack ASTC blocks using software decoders, or how you configure our ASTC/XUASTC encoder (linear vs. sRGB) matters if you want maximum quality.* This is unfortunately true for all ASTC encoders, not just ours. In our opinion this is a subtle weakness of the ASTC design and specification which makes using it in practice more brittle than it should be (but that ship has sailed).
 
 ### `decode_unorm8` Decode Mode Extension: Recommended
 
@@ -231,7 +231,7 @@ then the top 8 bits of the interpolation result for the _R_, _G_, _B_
 and _A_ channels are used as the final result.
 ```
 
-This doesn't apply to the sRGB profile (our default setting), which only uses the upper 8-bits of the decoded output on GPU's. 
+This doesn't apply to the sRGB profile (our default setting), which only uses the upper 8-bits of the decoded output on GPUs. 
 
 We highly recommend you use the `decode_unorm8` extension when sampling ASTC textures on API's/devices which support it (such as on Arm Mali devices). This also increases GPU texture cache utilization efficiency.
 
@@ -241,7 +241,7 @@ The ASTC/XUASTC encoder supports two ASTC decode profiles: sRGB (the default) vs
 
 For maximum decoded quality, it's important that the linear vs. sRGB setting you choose at encode time exactly matches how you will be sampling the texture at run-time. For example in OpenGL, if you create a 4x4 LDR texture using the `GL_COMPRESSED_RGBA_ASTC_4x4_KHR` internal format, you should encode with `-tl` (linear) so the encoder's decoding matches how the GPU will be sampling it, and if you use `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_4x4_KHR` (which converts the texture sample from sRGB to linear upon sampling) you should encode with `-ts` (sRGB).
 
-More technical info why: The encoder's internal distortion estimates and error metrics themselves are purely plain SSE/MSE (i.e. independent of linear vs. sRGB), but the decode profile impacts how the encoder's analysis-by-synthesis (AbS) stages decompress candidate ASTC blocks to texels before computing SSE/PSNR errors. 
+More technical detail on why this matters: The encoder's internal distortion estimates and error metrics themselves are purely plain SSE/MSE (i.e. independent of linear vs. sRGB), but the decode profile impacts how the encoder's analysis-by-synthesis (AbS) stages decompress candidate ASTC blocks to texels before computing SSE/PSNR errors. 
 
 The decode profile will also impact how the ASTC/XUASTC blocks will be unpacked to plain 32bpp RGBA texels if they have to be transcoded to another LDR format. This setting is stored in the KTX2 file's DFD, and XUASTC also stores the exact linear vs. sRGB profile setting used by the encoder into each mipmap's header to always ensure correct transcoding. 
 
