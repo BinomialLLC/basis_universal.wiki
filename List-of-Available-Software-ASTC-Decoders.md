@@ -1,5 +1,7 @@
 We've been trying to track down all the available open-source software CPU ASTC decoders in the wild, to use for testing and verification purposes. There are also several known ASTC compute shader decoders, but it's unknown to us how correct or reliable they are. (Given their exposure to driver and shader compiler variability, we’re wary.)
 
+There are also known hardware decoding bugs with ASTC decoding.
+
 # ASTC Spec Complexity and Known Issues
 
 The ASTC specification is complex enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. This problem is serious enough that we decided to not implement [LZ match-injection style RDO ASTC encoding](https://github.com/richgel999/bc7enc_rdo) for ASTC, because the resulting bitwise-distorted blocks may not be reliably decoded by all GPU hardware decoders. (By comparison, this is not a problem with BC1-BC7.) The end result: *you can't safely bit-distort ASTC blocks to create LZ matches because different decoders might reject the resulting blocks.* (If you're only targeting a single vendor's GPU, perhaps you can safely do so, but if they change their decoder in the future, who knows.)
