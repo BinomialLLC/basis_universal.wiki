@@ -30,30 +30,34 @@ unorm8 decode mode".
 
 ```
 for each component c in {R, G, B, A}:
-    C0 = endpoint0[c]  // 8-bit
-    C1 = endpoint1[c]  // 8-bit
+    C0 = endpoint0[c]  // 8-bit, 0-255
+    C1 = endpoint1[c]  // 8-bit, 0-255
     
+    // 16-bit expansion (all 4 components, same expansion)
     if srgb_mode:
-        C0_16 = (C0 << 8) | 0x80
-        C1_16 = (C1 << 8) | 0x80
+        C0 = (C0 << 8) | 0x80
+        C1 = (C1 << 8) | 0x80
     else:
-        C0_16 = (C0 << 8) | C0
-        C1_16 = (C1 << 8) | C1
+        C0 = (C0 << 8) | C0  // note: this is the ARM Errata 3922301 if decode_unorm8 is active; ARM uses "| 0x80" instead
+        C1 = (C1 << 8) | C1
     
-    C = (C0_16 * (64 - weight) + C1_16 * weight + 32) >> 6
+    // Interpolation (weight is 0-64, from weight unquantization)
+    C = floor( (C0 * (64 - weight) + C1 * weight + 32) / 64 )
     
+    // Output depends on operation mode and decode mode
     if srgb_mode:
-        if c != A:
-            output[c] = srgb_eotf(C >> 8)
+        // decode mode is ignored in sRGB operation mode
+        if c in {R, G, B}:
+            output[c] = srgb_eotf(C >> 8)   // GPU applies sRGB to linear
         else:
-            output[c] = C >> 8
-    else if decode_unorm8:
+            output[c] = C >> 8               // alpha: direct 8-bit output
+    else if decode_mode == decode_unorm8:
         output[c] = C >> 8
-    else if decode_float16:
+    else if decode_mode == decode_float16:
         if C == 65535:
-            output[c] = 0x3C00
+            output[c] = 1.0  // 0x3C00 in FP16
         else:
-            output[c] = float_to_fp16_rtz(C / 65536.0)
+            output[c] = round_to_zero_fp16(C / 65536.0)
 ```
 
 # Physical Block Decoders
