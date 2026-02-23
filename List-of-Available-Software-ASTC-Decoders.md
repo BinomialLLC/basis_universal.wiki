@@ -17,6 +17,8 @@ behavior documented in this specification.
 
 The end result: ASTC decoding is unfortunately not quite bit-exact in all cases for alpha, depending on decode profile and whether sRGB conversion is enabled. This further complicates decoder fuzz testing and deciding when a decode is "correct" or not.
 
+Also see ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502).
+
 # Physical Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
