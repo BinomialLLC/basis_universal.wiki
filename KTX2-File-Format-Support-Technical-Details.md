@@ -129,7 +129,7 @@ UASTC HDR 4x4 data may be supercompressed with Zstd.
 
 ## 4. ASTC HDR 6x6
 
-The `vk_format` field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK`, and the DFD color model must be:
+The `vk_format` field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK` (see above), and the DFD color model must be:
 
 `
 uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
