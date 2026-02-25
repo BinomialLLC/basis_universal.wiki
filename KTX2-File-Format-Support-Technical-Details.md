@@ -323,6 +323,10 @@ The key `KTXwriter` will be set to the string `Basis Universal 2.10`. The format
 
 The `ldrHDRUpconversionNitMultiplier` key indicates the HDR texture was automatically upconverted to HDR from an SDR/LDR asset (i.e. by converting it to linear light by undoing the sRGB transfer function and then multiplying the normalized linear [0.0, 1.0] intensity value by typically 80-100 nits). The value will be a decimal number stored as ASCII characters, typically 100 nits unless changed by the user during compression time.
 
+This value can be used to convert RGB values from sampled upconverted HDR textures back to a normalized [0,1] range. 
+
+This scaling is done because our ASTC HDR 6x6/UASTC HDR 6x6i compressor converts the input to the ICtCp colorspace with the expectation that the input is in linear absolute light (nits).
+
 ### HDR Upconversion sRGB to Linear Flag
 
 The `LDRUpconversionSRGBToLinear` key indicates whether the input LDR/SDR asset was converted from sRGB to linear light during upconversion. The value written will always be "1", or the key won't be written at all.
