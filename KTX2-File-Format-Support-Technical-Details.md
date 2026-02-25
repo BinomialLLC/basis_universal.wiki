@@ -21,6 +21,7 @@
   - [HDR Upconversion Nit Multiplier](#hdr-upconversion-nit-multiplier)
   - [HDR Upconversion sRGB to Linear Flag](#hdr-upconversion-srgb-to-linear-flag)
 - [Using the basisu command line tool to dump basic KTX2 header info](#using-the-basisu-command-line-tool-to-dump-basic-ktx2-header-info)
+- [Using the KTX Command Line Tool to Validate KTX2 Files](#using-the-ktx-command-line-tool-to-validate-ktx2-files)
 
 # Useful External References
 
