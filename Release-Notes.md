@@ -1,5 +1,24 @@
 ## Release Notes
 
+### 2/24/2026: v2.1 release: KTX-Software (KTX2 file format) compatibility changes for UASTC HDR 4x4, UASTC HDR 6x6i, and XUASTC LDR formats
+
+This update impacts the UASTC HDR 4x4, UASTC HDR 6x6i, and XUASTC LDR formats. New KTX2 files in these specific formats written using basisu v2.1 can't be loaded using v2.0, however we've kept backwards compatibility with all of our previously written KTX2 files in v2.1. The v2.1 transcoder/introspection API's transparently supports the KTX2 headers and supercompressed data written by v1.6 and v2.0. This is part of our effort to be compatible with Khronos's KTX2 specification.
+
+- KTX-Software's "info" command validates all of our codecs now. Note we had to make some fixes for "extract" to work, see the [PR in their repo here](https://github.com/KhronosGroup/KTX-Software/issues/1134). (Working is ongoing to make extract work with ASTC HDR and our HDR formats.)
+- Our KTX2 DFD "bytesPlane0" fields should match KTX-Software's now. (We don't read these fields, but other software might.)
+- We're now using new KTX2 supercompression ID values:
+
+```
+KTX2_SS_UASTC_HDR_6x6I = 4, // UASTC HDR 6x6i (picked by Khronos, in KTX-Software as of 2/19/2026)
+KTX2_SS_XUASTC_LDR = 5 // XUASTC LDR 4x4-12x12 (not in KTX-Software yet as of 2/19/2026)
+```
+
+- UASTC HDR 6x6i/ASTC HDR 6x6 encoder now accepts a 'm_write_basisu_1_6_compatible_files' parameter, which defaults to true.
+- bc6hf encoder's smooth block path (`assign_weights_simple_4()`) updated to handle inputs with texels close to MAX_HALF_FLOAT. Found via more fuzz testing.
+- Adding command line options to basisu tool so it can write either v2.0 or v1.6 compatible UASTC HDR 6x6i files: `-hdr_6x6i_16_compatibility` and `-hdr_6x6i_20_compatibility`. The default is now v1.6 for compatibility with KTX-Software, which is still using v1.6 (a snapshot around Nov./Dec. of last year).
+- Updating WebGL KTX2 testbed to v2.1 so for ASTC formats it automatically switches between sRGB or linear internal formats for the created texture. After sampling from sRGB textures it by default converts from linear back to sRGB for display in the pixel shader.
+- Compressor now always writes the "KTXmapRange" key-value field to the output KTX2 file. This is a 8 byte structure with two floats (scale and offset) which a pixel shader can use to recover the original range of the input .EXR/.HDR file. It defaults to scale=1, offset=0, but scale will be non-zero if our .EXR/.HDR loader had to scale down the input RGB values so they can be represented as half floats.
+
 ### 2/19/2026: KTX2 compatibility work
 - We've begun modifying the encoder and transcoder to be compatible with [KTX-Software](https://github.com/KhronosGroup/KTX-Software). This primarily impacts UASTC HDR 6x6i and XUASTC LDR files. They've made some minor changes to the header and the supercompression structs used for seeking (but not the codec format itself, which remains unchanged). We will be keeping full backwards compatibility with all of our older written KTX2 files, and the standard files. We'll be releasing these changes in the v2.1 release near the end of Feb. 2026.
 
