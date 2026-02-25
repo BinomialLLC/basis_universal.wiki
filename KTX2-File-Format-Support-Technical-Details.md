@@ -17,6 +17,7 @@
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
 - [Key Value Fields](#key-value-fields)
   - [HDR Range (KTX_map_range)](#hdr-range-ktx_map_range)
+  - [Compressor Version](#compressor-version)
 - [Using the basisu command line tool to dump basic KTX2 header info](#using-the-basisu-command-line-tool-to-dump-basic-ktx2-header-info)
 
 # Useful External References
