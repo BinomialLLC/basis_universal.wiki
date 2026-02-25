@@ -295,7 +295,7 @@ Our other formats don't support alpha channels.
 
 ## HDR Range (`ktx_map_range`)
 
-For HDR files we always write the `KTXmapRange` structure, which can be used by a pixel shader to reconstruct the actual float range used in the original source .EXR/.HDR file:
+For HDR files we always write the `KTXmapRange` structure, which can be used by a pixel shader to reconstruct the actual float range used in the original source .EXR/.HDR/.DDS file(s):
 
 ```
 // always little endian
