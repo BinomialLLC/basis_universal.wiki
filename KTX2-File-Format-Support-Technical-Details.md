@@ -171,7 +171,7 @@ Note: UASTC HDR 6x6i is the "Codec". Each mipmap level has a small header or mar
 ## 6. ASTC LDR 4x4-12x12
 ASTC LDR data may be supercompressed with Zstd.
 
-The `vk_format` field in the header must be between [`KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK`, `KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK`]. 
+The `vk_format` field in the header must be between [`KTX2_FORMAT_ASTC_4x4_UNORM_BLOCK`, `KTX2_FORMAT_ASTC_12x12_SRGB_BLOCK`] (this range includes the linear and sRGB variants). During compression when computing candidate distortions, our encoder will configure its ASTC decoder to be compatible with this `vk_format` (sRGB or linear).
 
 The DFD's model color field must be:
 
