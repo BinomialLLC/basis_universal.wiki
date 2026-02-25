@@ -306,7 +306,7 @@ struct ktx_map_range
 };
 ```
 
-This information is necessary because our compressor will automatically rescale input .EXR/.HDR files that use extreme dynamic ranges beyond values representable using ASTC HDR (which is slightly less than MAX_HALF):
+This information is necessary because our compressor will automatically rescale input HDR images that use extreme dynamic ranges beyond values representable using ASTC HDR (which is slightly less than MAX_HALF):
 
 ```
 // If the input has values higher than this, they need to be linearly scaled so all values are between [0,ASTC_HDR_MAX_VAL], and the linear scaling inverted in the shader.
