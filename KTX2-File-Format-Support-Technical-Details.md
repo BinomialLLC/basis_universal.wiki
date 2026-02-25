@@ -313,7 +313,7 @@ This information is necessary because our compressor will automatically rescale 
 const float ASTC_HDR_MAX_VAL = 65216.0f; // actually MAX_QLOG12_VAL
 ```
 
-The compressor prints a warning (currently to stdout) when this rescaling occurs. Note rescaling only occurs on images where any texels have values larger than `ASTC_HDR_MAX_VAL`.
+The compressor prints a warning (currently to stdout) when this rescaling occurs. Note rescaling only ever occurs on images where any texels have RGB channel values larger than `ASTC_HDR_MAX_VAL`.
 
 ## Compressor Version
 
