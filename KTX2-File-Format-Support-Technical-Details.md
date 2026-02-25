@@ -83,7 +83,7 @@ uint32_t KTX2_SS_XUASTC_LDR = 5 // XUASTC LDR 4x4-12x12
 
 Basis Universal doesn't currently support supercompression ID 3 (Deflate).
 
-The transcoder supports 2D or cubemap textures, with or without mipmaps. Array textures of any type (2D/cubemap, with or without mipmaps) are supported. 3D textures are not supported (i.e. the header's `pixel_depth` must be 0). Cubemaps must have square dimensions.
+The transcoder supports 2D or cubemap textures, with or without mipmaps. Array textures of any type (2D/cubemap/texture video, with or without mipmaps) are supported. 3D textures are not supported (i.e. the header's `pixel_depth` must be 0). Cubemaps must have square dimensions.
 
 ---
 
