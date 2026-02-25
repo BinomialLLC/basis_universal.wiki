@@ -302,7 +302,7 @@ The compressor prints a warning (currently to stdout) when this rescaling occurs
 
 ## Compressor Version
 
-The key `KTXwriter` will be set to the string `Basis Universal 2.00`.
+The key `KTXwriter` will be set to the string `Basis Universal 2.10`.
 
 ## HDR Upconversion Nit Multiplier
 
