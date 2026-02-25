@@ -280,7 +280,7 @@ Important note about the REC 2020/BT2100 flag: The ASTC HDR 6x6 and UASTC HDR 6x
 
 For ETC1S: The texture is assumed to have alpha if the DFD's length is 60 bytes (2 samples), otherwise it's assumed to be RGB only.
 
-For UASTC LDR 4x4, ASTC LDR 4x4-12x12, or XUASTC LDR 4x4-12x12, the DFD's `channelType` field (at uint32_t offset 7 relative to the beginning of the DFD or the initial DFD `totalSize` field, bit offset 24, 4-bits length) is interpreted to determine if the texture has alpha:
+For UASTC LDR 4x4, ASTC LDR 4x4-12x12, or XUASTC LDR 4x4-12x12, the DFD's `channelType` field (at `uint32_t` offset 7 relative to the beginning of the DFD or the initial DFD `totalSize` field, bit offset 24, 4-bits length) is interpreted to determine if the texture has alpha:
 
 ```
 uint32_t KTX2_DF_CHANNEL_UASTC_RGBA = 3U;
