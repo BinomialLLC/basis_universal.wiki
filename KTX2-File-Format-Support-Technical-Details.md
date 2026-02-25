@@ -111,6 +111,8 @@ UASTC LDR 4x4 textures may have an alpha channel. Here's the [UASTC LDR 4x4 spec
 
 UASTC LDR 4x4 data may be supercompressed with Zstd.
 
+UASTC LDR 4x4 has no supercompressed global data.
+
 ## 3. UASTC HDR 4x4
 
 The `vk_format` field must be `KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK`, and the DFD color model must be:
