@@ -1,4 +1,4 @@
-*This document is up to date as of Basis Universal v2.1. There is also the [previous v2.0 version](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details-for-basisu-v2.0).
+*This document is up to date as of Basis Universal v2.1. There is also the [previous v2.0 version](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details-for-basisu-v2.0).*
 
 # Table of Contents
 
