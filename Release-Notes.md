@@ -13,7 +13,7 @@ KTX2_SS_UASTC_HDR_6x6I = 4, // UASTC HDR 6x6i (picked by Khronos, in KTX-Softwar
 KTX2_SS_XUASTC_LDR = 5 // XUASTC LDR 4x4-12x12 (not in KTX-Software yet as of 2/19/2026)
 ```
 
-- UASTC HDR 6x6i/ASTC HDR 6x6 encoder now accepts a 'm_write_basisu_1_6_compatible_files' parameter, which defaults to true.
+- UASTC HDR 6x6i/ASTC HDR 6x6 encoder now accepts a `m_write_basisu_1_6_compatible_files` parameter, which defaults to true.
 - bc6hf encoder's smooth block path (`assign_weights_simple_4()`) updated to handle inputs with texels close to MAX_HALF_FLOAT. Found via more fuzz testing.
 - Adding command line options to basisu tool so it can write either v2.0 or v1.6 compatible UASTC HDR 6x6i files: `-hdr_6x6i_16_compatibility` and `-hdr_6x6i_20_compatibility`. The default is now v1.6 for compatibility with KTX-Software, which is still using v1.6 (a snapshot around Nov./Dec. of last year).
 - Updating WebGL KTX2 testbed to v2.1 so for ASTC formats it automatically switches between sRGB or linear internal formats for the created texture. After sampling from sRGB textures it by default converts from linear back to sRGB for display in the pixel shader.
