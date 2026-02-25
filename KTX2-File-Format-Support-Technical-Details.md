@@ -40,7 +40,7 @@ To see exactly how the compressor creates the output KTX2 file's DFD, see [encod
 In the KTX2 header, the `vk_format` field must be `KTX2_UNDEFINED` (0), or one of these values:
 
 ```
-// vk_format's basisu v2.0 supports:
+// vk_format's basisu v2.0/v2.1 supports:
 
 // ASTC HDR 4x4 (also see the DFD, or Data Format Descriptor, as our usage is constrained for fast transcoding to BC6H) - this is used for UASTC HDR 4x4
 uint32_t KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK = 1000066000;
@@ -78,6 +78,8 @@ uint32_t KTX2_SS_ZSTANDARD = 2; // data is Zstd compressed
 uint32_t KTX2_SS_UASTC_HDR_6x6I = 4, // UASTC HDR 6x6i
 uint32_t KTX2_SS_XUASTC_LDR = 5 // XUASTC LDR 4x4-12x12
 ```
+
+Basis Universal doesn't currently support supercompression ID 3 (Deflate).
 
 The transcoder supports 2D or cubemap textures, with or without mipmaps. Array textures of any type (2D/cubemap, with or without mipmaps) are supported. 3D textures are not supported (i.e. the header's `pixel_depth` must be 0). Cubemaps must have square dimensions.
 
@@ -209,7 +211,7 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 uint32_t KTX2_KDF_DF_MODEL_XUASTC_LDR_INTERMEDIATE = 169; // 0xA9
 `
 
-The XUASTC/ASTC block dimensions are written into the DFD.
+The standard ASTC/XUASTC block dimensions are written into the DFD.
 
 The supercompression type must be `KTX2_SS_XUASTC_LDR` (5).
 
@@ -368,4 +370,73 @@ Num blocks: 160x160, Total blocks: 25600
 Alpha flag: false, I-frame flag: false
 
 Success
+```
+
+# Using the KTX command line tool to validate KTX2 files
+
+This tool was built from the [KTX-Software repo](https://github.com/KhronosGroup/KTX-Software) as of 2/24/2026. Here's an example on a UASTC HDR 6x6i file generated using Basis Universal v2.1:
+
+```
+C:\dev\ktx2_2\KTX-Software-main\build\Debug>ktx info c:\dev\bu_2_13\basis_universal\bin\uastc_hdr_6x6i\Desk.ktx2
+Validation successful
+
+Header
+
+identifier: «KTX 20»\r\n\x1A\n
+vkFormat: VK_FORMAT_UNDEFINED
+typeSize: 1
+pixelWidth: 644
+pixelHeight: 874
+pixelDepth: 0
+layerCount: 0
+faceCount: 1
+levelCount: 1
+supercompressionScheme: KTX_SS_UASTC_HDR_6x6_INTERMEDIATE
+dataFormatDescriptor.byteOffset: 0x68
+dataFormatDescriptor.byteLength: 44
+keyValueData.byteOffset: 0x94
+keyValueData.byteLength: 60
+supercompressionGlobalData.byteOffset: 0xd0
+supercompressionGlobalData.byteLength: 12
+
+Level Index
+
+Level0.byteOffset: 0xdc
+Level0.byteLength: 205424
+Level0.uncompressedByteLength: 0
+
+Data Format Descriptor
+
+DFD total bytes: 44
+Vendor ID: KHR_DF_VENDORID_KHRONOS
+Descriptor type: KHR_DF_KHR_DESCRIPTORTYPE_BASICFORMAT
+Version: KHR_DF_VERSIONNUMBER_1_3
+Descriptor block size: 40
+Flags: 0x0 (KHR_DF_FLAG_ALPHA_STRAIGHT)
+Transfer: KHR_DF_TRANSFER_LINEAR
+Primaries: KHR_DF_PRIMARIES_BT709
+Model: KHR_DF_MODEL_UASTC_HDR_6x6
+Dimensions: 6, 6, 1, 1
+Plane bytes: 16, 0, 0, 0, 0, 0, 0, 0
+Sample 0:
+    Qualifiers: 0x80 (KHR_DF_SAMPLE_DATATYPE_FLOAT)
+    Channel Type: 0x0 (KHR_DF_CHANNEL_UASTC_HDR_6x6_RGB)
+    Length: 128 bits Offset: 0
+    Position: 0, 0, 0, 0
+    Lower: 0x00000000
+    Upper: 0x3f800000
+
+Key/Value Data
+
+KTXmapRange:
+    scale: 1.000000
+    offset: 0.000000
+KTXwriter: Basis Universal 2.10
+
+UASTC HDR6X6 Intermediate Supercompression Global Data
+
+
+rgbSliceByteLength: 205424
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
 ```
