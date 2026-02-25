@@ -19,6 +19,7 @@
   - [HDR Range (KTX_map_range)](#hdr-range-ktx_map_range)
   - [Compressor Version](#compressor-version)
   - [HDR Upconversion Nit Multiplier](#hdr-upconversion-nit-multiplier)
+  - [HDR Upconversion sRGB to Linear Flag](#hdr-upconversion-srgb-to-linear-flag)
 - [Using the basisu command line tool to dump basic KTX2 header info](#using-the-basisu-command-line-tool-to-dump-basic-ktx2-header-info)
 
 # Useful External References
