@@ -325,7 +325,7 @@ The `ldrHDRUpconversionNitMultiplier` key indicates the HDR texture was automati
 
 The value is written as an ASCII decimal number, typically "100" unless changed by the user at compression time. This maps SDR white to a physically meaningful absolute luminance level.
 
-This value can be used in a shader to convert sampled HDR values back to a normalized [0,1] linear range by dividing by the multiplier.
+This value can be used in a shader to convert sampled HDR values back to a normalized [0,1] linear range by dividing by the multiplier. The resulting normalized value can then be converted from linear to sRGB, as needed.
 
 This scaling is required because the ASTC HDR 6x6 / UASTC HDR 6x6i compressor converts input data to ICtCp and expects the input to be in linear absolute luminance (nits), not normalized relative intensity.
 
