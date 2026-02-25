@@ -272,6 +272,8 @@ enum ktx2_df_color_primaries
 };
 ```
 
+Important note about the REC 2020/BT2100 flag: The ASTC HDR 6x6 and UASTC HDR 6x6i's encoder uses different formulas to convert the input HDR linear RGB pixels to ICtCp/Delta E ITP space if the input is known to be REC 2020/BT 2100 vs. the default REC 709. It's important this flag is set correctly, otherwise the encoder will be internally computing distortions in the wrong color space.
+
 ---
 
 # DFD - Alpha Channel Determination 
