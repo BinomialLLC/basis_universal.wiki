@@ -4,7 +4,7 @@
 
 This update impacts the UASTC HDR 4x4, UASTC HDR 6x6i, and XUASTC LDR formats. New UASTC HDR 6x6i and XUASTC LDR KTX2 files written using basisu v2.1 can't be loaded using v2.0, however we've kept full backwards compatibility with all of our previously written KTX2 files in v2.1. The v2.1 transcoder/introspection API's transparently supports the KTX2 headers and supercompressed data written by v1.6 and v2.0. This is part of our effort to be compatible with Khronos's KTX2 specification.
 
-- Updated our wiki reference page [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details)
+- Updated our wiki reference page [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
 - KTX-Software's "info" command validates all of our new codecs now, except for XUASTC LDR (which is expected as KTX-Software is using basisu v1.6). Note we had to make some fixes for "extract" to work, see the [PR in their repo here](https://github.com/KhronosGroup/KTX-Software/issues/1134). (Work is ongoing to make extract work with ASTC HDR and our HDR formats.)
 - Our KTX2 DFD `bytesPlane0` fields should match KTX-Software's now. (We don't read these fields, but other software might.)
 - We're now using new KTX2 supercompression ID values:
