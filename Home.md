@@ -27,6 +27,7 @@ Here are the [Release Notes](Release-Notes).
 - [XUASTC LDR Specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR)
 - [UASTC HDR 4x4 Texture Specification](UASTC-HDR-4x4-Texture-Specification)
 - [UASTC HDR 6x6 Intermediate Texture Specification](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6))
+- [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details) - Documents how we utilize the KTX2 file format (header ID's, DFD info, key-value fields etc.)
 
 ## Codec Specific Articles
 
@@ -76,7 +77,6 @@ The higher level Python API's are not stable yet (we are new to Python), but the
 - [Python Examples](https://github.com/BinomialLLC/basis_universal/tree/master/python)
 
 ## File Format Related References
-- [KTX2 File Format Support Technical Details](KTX2-File-Format-Support-Technical-Details) - Documents how we utilize the KTX2 file format (header ID's, DFD info, key-value fields etc.)
 - [.basis File Format Overview](.basis-file-format-overview)
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
 
