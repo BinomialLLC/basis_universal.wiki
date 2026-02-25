@@ -115,7 +115,7 @@ UASTC LDR 4x4 has no supercompressed global data.
 
 ## 3. UASTC HDR 4x4
 
-The `vk_format` field must be `KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK`, and the DFD color model must be:
+The `vk_format` field must be `KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK` (see above), and the DFD color model must be:
 
 `
 uint32_t KTX2_KDF_DF_MODEL_UASTC_HDR_4X4 = 167; // 0xA7
