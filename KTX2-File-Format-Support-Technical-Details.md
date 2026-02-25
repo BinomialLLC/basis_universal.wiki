@@ -127,6 +127,8 @@ UASTC HDR 4x4 textures do not support alpha channels. ASTC HDR 4x4 does, but the
 
 UASTC HDR 4x4 data may be supercompressed with Zstd.
 
+UASTC HDR 4x4 has no supercompressed global data.
+
 ## 4. ASTC HDR 6x6
 
 The `vk_format` field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK` (see above), and the DFD color model must be:
@@ -138,6 +140,8 @@ uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format to plain texels. If the ASTC HDR 6x6 block data has alpha, it will be decoded correctly but the alpha data may be ignored depending on the output transcode format. (BC6H doesn't support alpha.)
 
 ASTC HDR 6x6 data may be supercompressed with Zstd. 
+
+ASTC HDR 6x6 has no supercompressed global data.
 
 ## 5. UASTC HDR 6x6i (intermediate)
 
@@ -184,6 +188,8 @@ The transcoder uses a fully compliant ASTC LDR decoder whenever it has to decode
 ASTC LDR 4x4-12x12 may have an alpha channel.
 
 ASTC LDR 4x4-12x12 data may be supercompressed with Zstd.
+
+ASTC LDR 4x4-12x12 has no supercompressed global data.
 
 ## 7. XUASTC LDR 4x4-12x12
 
