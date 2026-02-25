@@ -176,6 +176,15 @@ struct ktx2_slice_offset_len_desc_std
 };
 ```
 
+Here's how to compute the index to use within this array, given the mipmap `level_index`, the array `layer_index`, and the cubemap `face_index`:
+
+```
+const uint32_t image_index =
+	(level_index * basisu::maximum<uint32_t>(m_header.m_layer_count, 1) * m_header.m_face_count) +
+	layer_index * m_header.m_face_count +
+	face_index;
+```
+
 The block dimension fields in the DFD must be set to 6x6.
 
 UASTC HDR 6x6i doesn't support alpha channels. Here's the [UASTC HDR 6x6i spec](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6)).
