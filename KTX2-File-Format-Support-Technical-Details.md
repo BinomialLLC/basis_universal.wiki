@@ -16,6 +16,7 @@
 - [DFD - REC 2020/BT2100 Color Gamut Determination](#dfd---rec-2020bt2100-color-gamut-determination)
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
 - [Key Value Fields](#key-value-fields)
+  - [HDR Range](#hdr-range-ktx_map_range)
 - [Using the basisu command line tool to dump basic KTX2 header info](#using-the-basisu-command-line-tool-to-dump-basic-ktx2-header-info)
 
 # Useful External References
