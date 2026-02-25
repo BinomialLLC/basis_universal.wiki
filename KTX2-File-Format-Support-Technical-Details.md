@@ -93,6 +93,8 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 uint32_t KTX2_KDF_DF_MODEL_ETC1S = 163; // 0xA3
 `
 
+The block dimension fields in the DFD must be set to 4x4.
+
 ETC1S textures may have an alpha channel (see below).
 
 The supercompression type must be `KTX2_SS_BASISLZ`.
@@ -107,6 +109,8 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 uint32_t KTX2_KDF_DF_MODEL_UASTC_LDR_4X4 = 166; // 0xA6
 `
 
+The block dimension fields in the DFD must be set to 4x4.
+
 UASTC LDR 4x4 textures may have an alpha channel. Here's the [UASTC LDR 4x4 spec](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-Texture-Specification). Internally UASTC LDR 4x4 uses a conservative union of both the ASTC LDR 4x4 and BC7 latents, but the block packing is simplified to free up space for hint values to accelerate transcoding to other formats. 
 
 UASTC LDR 4x4 data may be supercompressed with Zstd.
@@ -120,6 +124,8 @@ The `vk_format` field must be `KTX2_FORMAT_ASTC_4x4_SFLOAT_BLOCK` (see above), a
 `
 uint32_t KTX2_KDF_DF_MODEL_UASTC_HDR_4X4 = 167; // 0xA7
 `
+
+The block dimension fields in the DFD must be set to 4x4.
 
 UASTC HDR 4x4 data is 100% standard ASTC HDR 4x4 data, but constrained for fast transcoding to BC6H (unsigned variant only - ASTC HDR is unsigned). The [UASTC HDR 4x4 spec](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-4x4-Texture-Specification-v1.1) describes the exact configurations supported. The texture data is standard ASTC HDR, but it cannot utilize configurations that are not supported by the UASTC HDR 4x4 spec, otherwise fast latent to latent transcoding from ASTC HDR to BC6H wouldn't be practical.
 
@@ -136,6 +142,8 @@ The `vk_format` field must be `KTX2_FORMAT_ASTC_6x6_SFLOAT_BLOCK` (see above), a
 `
 uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 `
+
+The block dimension fields in the DFD must be set to 6x6.
 
 The transcoder uses a fully compliant ASTC HDR decoder whenever it has to decode this format to plain texels. If the ASTC HDR 6x6 block data has alpha, it will be decoded correctly but the alpha data may be ignored depending on the output transcode format. (BC6H doesn't support alpha.)
 
@@ -164,6 +172,8 @@ struct ktx2_slice_offset_len_desc_std
 };
 ```
 
+The block dimension fields in the DFD must be set to 6x6.
+
 UASTC HDR 6x6i doesn't support alpha channels. Here's the [UASTC HDR 6x6i spec](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Intermediate-File-Format-(Basis-GPU-Photo-6x6)).
 
 Note: UASTC HDR 6x6i is the "Codec". Each mipmap level has a small header or marker which defines the exact "version" (or variant, or semantic contract) used by that mipmap level. Each mipmap level may in theory use a different version. In practice, they'll very likely all use the same version. The version field allows Binomial to signal to the transcoder exactly which semantics should be used during transcoding. Binomial will always keep transcoder compatibility with all versions whenever possible. Currently there are 2 stream versions (those written by v1.6, and later by v2.0).
@@ -179,7 +189,7 @@ The DFD's model color field must be:
 uint32_t KTX2_KDF_DF_MODEL_ASTC = 162; // 0xA2
 ```
 
-The block size fields in the DFD must be set correctly and match the `vk_format` field. 
+The block dimension fields in the DFD must be set correctly and match the `vk_format` field. 
 
 The UNORM `vk_format`'s will be emitted if the encoder was in linear mode, otherwise sRGB. This field slightly modifies how ASTC LDR blocks will be decoded by the transcoder (see the ASTC LDR specification).
 
