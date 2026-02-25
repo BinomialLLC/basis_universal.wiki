@@ -1,4 +1,4 @@
-*This is up to date as of the Basis Universal v2.1 release.*
+*This document is up to date as of Basis Universal v2.1.*
 
 # Table of Contents
 
