@@ -1,4 +1,4 @@
-*Note: This document was written for our v2.0 release. Our v2.1 release updated UASTC HDR 6x6i and XUASTC LDR to be compatible with Khronos KTX-Software. It's kept here for reference.*
+*Note: This document was written for our v2.0 release. Our v2.1 release updated UASTC HDR 6x6i and XUASTC LDR to be compatible with Khronos KTX-Software. The latest version of this document is [here](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details). It's kept here for reference.*
 
 # Table of Contents
 
