@@ -2,8 +2,8 @@
 
 # Table of Contents
 
-- [Useful External References](#useful-external-references)
 - [Intro](#intro)
+- [Useful External References](#useful-external-references)
 - [Basis Universal Formats](#basis-universal-formats)
   - [1. ETC1S](#1-etc1s)
   - [2. UASTC LDR 4x4](#2-uastc-ldr-4x4)
@@ -22,14 +22,6 @@
   - [HDR Upconversion sRGB to Linear Flag](#hdr-upconversion-srgb-to-linear-flag)
 - [Using the basisu command line tool to dump basic KTX2 header info](#using-the-basisu-command-line-tool-to-dump-basic-ktx2-header-info)
 - [Using the KTX command line tool to validate KTX2 files](#using-the-ktx-command-line-tool-to-validate-ktx2-files)
-
-# Useful External References
-
-- [KTX-Software](https://github.com/KhronosGroup/KTX-Software)
-- [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf)
-- [Khronos KTX2 File Format Specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html)
-- [Vulkan Buffer and Image Formats](https://docs.vulkan.org/spec/latest/chapters/formats.html)
-- [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) or [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
 
 # Intro
 
@@ -86,6 +78,14 @@ Basis Universal doesn't currently support supercompression ID 3 (Deflate).
 The transcoder supports 2D or cubemap textures, with or without mipmaps. Array textures of any type (2D/cubemap/texture video, with or without mipmaps) are supported. 3D textures are not supported (i.e. the header's `pixel_depth` must be 0). Cubemaps must have square dimensions.
 
 ---
+
+# Useful External References
+
+- [KTX-Software](https://github.com/KhronosGroup/KTX-Software)
+- [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf)
+- [Khronos KTX2 File Format Specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html)
+- [Vulkan Buffer and Image Formats](https://docs.vulkan.org/spec/latest/chapters/formats.html)
+- [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) or [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
 
 # Basis Universal Formats
 
