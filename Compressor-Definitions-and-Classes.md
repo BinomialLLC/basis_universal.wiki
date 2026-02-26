@@ -87,7 +87,7 @@ A value of -1 for `quality` or `effort` results in not changing the specified pa
 
 Note the interpretation of the default setting for quality is codec dependent. For example, for ETC1S it causes the `m_quality_level` member variable to be set to -1, which causes the codec to use manually specified codebook sizes. For other formats it results in no DCT, or no RDO, etc.
 
-These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
+These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec specific configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
 
 - `basist::basis_texture_type m_tex_type` member variable
 
