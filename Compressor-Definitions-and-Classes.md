@@ -22,3 +22,8 @@ This function will also initialize the transcoder by calling `basist::basisu_tra
 
 This function is mutexed with `std::lock_guard` and `std::mutex`.
 
+# `struct basis_compressor_params`
+
+# `class basis_compressor`
+
+
