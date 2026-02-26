@@ -105,9 +105,7 @@ In HDR mode this member variable is ignored and the LINEAR transfer function is 
 
 The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
-- `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). *Note this parameter defaults to `false` unless set the developer.* 
-
-It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
+- `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
 
 ---
 
