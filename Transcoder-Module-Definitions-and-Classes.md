@@ -4,7 +4,7 @@ This documentation is up to date as of Basis Universal v2.0.
 - [Intro](#intro)
 - [Basis Universal API Architecture](#basis-universal-api-architecture)
 - [Transcoder Global Initialization](#transcoder-global-initialization)
-- [Low-Level Transcoder Debugger](#low-level-transcoder-debugging)
+- [Low-Level Transcoder Debugging](#low-level-transcoder-debugging)
 - [`enum basis_texture_type`](#enum-basis_texture_type)
 - [`enum class basis_tex_format`](#enum-class-basis_tex_format)
 - [`basis_tex_format` helper functions](#basis_tex_format-helper-functions)
