@@ -16,6 +16,8 @@ The compression library, located in the [encoder](https://github.com/BinomialLLC
 
 The JavaScript emscripten wrapper functions, and the C API (which is used by WASM WASI modules and Python), is layered on top of this C++ API.
 
+Compression functionality lives in the `basisu` namespace, and transcoder functionality lives in the `basist` namespace. The transcoder module also has some low-level functionality in the `basisu` namespace.
+
 # Compressor Global Initialization
 
 **The function `basisu::basisu_encoder_init()` in `encoder/basisu_enc.h` MUST be called before using any other functions or classes inside the compression library or the transcoder module (`transcoder/basisu_transcoder.cpp`). It must be allowed to complete and return before calling anything else inside the library or the transcoder module.**
@@ -24,11 +26,32 @@ This function will also initialize the transcoder by calling `basist::basisu_tra
 
 This function is globally mutexed (with `std::mutex`).
 
+# Global macros
+
+These macros, located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), define the library's version:
+
+```
+#define BASISU_LIB_VERSION 210
+#define BASISU_LIB_VERSION_STRING "2.10"
+```
+
 # `struct basis_compressor_params`
 
-This structure holds all the parameters the compressor and each codec uses. This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
+This structure holds all the parameters the compressor and each codec uses. It's located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
+
+This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
+
+## `basis_compressor_params::clear()`
+
+Resets all member variables to their initial (construction time) state.
+
+## `basis_compressor_params::set_format_mode(basist::basis_tex_format m)`
+
+This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC LDR 4x4-12x12, etc. It's the preferred say of setting the desired codec. The default is the library's original format, ETC1S.
+
+`basis_tex_format` is documented [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-class-basis_tex_format).
 
 # `class basis_compressor`
 
-This class compresses one or more source images (specified via filenames or directly as 32-bpp RGBA or float images in memory) to a .basis or .KTX2 file.
+This class compresses one or more source images (specified via filenames or directly as 32-bpp RGBA or float images in memory) to a .basis or .KTX2 file. It's located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
 
