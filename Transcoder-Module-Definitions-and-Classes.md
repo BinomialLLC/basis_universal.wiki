@@ -4,6 +4,7 @@ This documentation is up to date as of Basis Universal v2.0.
 - [Intro](#intro)
 - [Basis Universal API Architecture](#basis-universal-api-architecture)
 - [Transcoder Global Initialization](#transcoder-global-initialization)
+- [Low-Level Transcoder Debugger](#low-level-transcoder-debugging)
 - [`enum basis_texture_type`](#enum-basis_texture_type)
 - [`enum class basis_tex_format`](#enum-class-basis_tex_format)
 - [`basis_tex_format` helper functions](#basis_tex_format-helper-functions)
@@ -97,7 +98,7 @@ Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis
 void basisu_transcoder_init();
 ```
 
-# Low-Level Transcoding Debugging
+# Low-Level Transcoder Debugging
 
 Set `BASISU_FORCE_DEVEL_MESSAGES` to 1 in transcoder/basisu.h. This enables the transcoder's verbose debug messages printed to stdout.
 
