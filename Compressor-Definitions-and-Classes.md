@@ -7,6 +7,8 @@ This documentation is up to date as of Basis Universal v2.1.
 
 - [Intro](#intro)
 - [Compressor Global Initialization](#compressor-global-initialization)
+- [`struct basis_compressor_params`](#struct-basis_compressor_params)
+- [`class basis_compressor`](#class-basis_compressor)
 
 # Intro
 
