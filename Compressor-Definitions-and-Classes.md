@@ -81,7 +81,7 @@ This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC 
 - `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
 - `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
 
-These methods call `set_format_mode()` to set the desired codec format, then optionally set the unified effort [0,10] or quality [0,100] level parameters specific to that codec. They return `true` on success.
+These methods call `set_format_mode()` to set the desired codec format, then optionally set the unified effort [0,10] or quality [1,100] level parameters specific to that codec. They return `true` on success. (Note the quality level can also be set to 0 via this API, which is essentially the same as 1, but it's recommended to only use quality levels [1,100].)
 
 A value of -1 for `quality` or `effort` results in not changing the specified parameter, unless `set_defaults` is true. If `effort` and/or `quality` are -1 and `set_defaults` is true, the default (construction-time) effort and/or quality level parameters set. 
 
