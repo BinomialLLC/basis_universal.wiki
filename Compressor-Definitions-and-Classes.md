@@ -10,6 +10,8 @@ This documentation is up to date as of Basis Universal v2.1.
 - [`struct basis_compressor_params`](#struct-basis_compressor_params)
 - [`class basis_compressor`](#class-basis_compressor)
 
+---
+
 # Intro
 
 The compression library, located in the [encoder](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) subdirectory, defines the types and classes needed to compress .KTX2 or .basis files, given one or more LDR/SDR or HDR images. This document describes the key classes and types needed to directly call the C++ compressor, bypassing the higher level (and less capable) [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression). The tradeoff: the C++ API has sharper edges, and is more difficult to use because of all the codecs and file formats we've added to the system over time while also keeping backwards API compatibility.
@@ -17,6 +19,8 @@ The compression library, located in the [encoder](https://github.com/BinomialLLC
 The JavaScript emscripten wrapper functions, and the C API (which is used by WASM WASI modules and Python), is layered on top of this C++ API.
 
 Compression functionality lives in the `basisu` namespace, and transcoder functionality lives in the `basist` namespace. The transcoder module also has some low-level functionality in the `basisu` namespace.
+
+---
 
 # Compressor Global Initialization
 
@@ -26,6 +30,8 @@ This function will also initialize the transcoder by calling `basist::basisu_tra
 
 This function is globally mutexed (with `std::mutex`).
 
+---
+
 # Global macros
 
 These macros, located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), define the library's version:
@@ -34,6 +40,8 @@ These macros, located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/
 #define BASISU_LIB_VERSION 210
 #define BASISU_LIB_VERSION_STRING "2.10"
 ```
+
+---
 
 # `struct basis_compressor_params`
 
@@ -50,6 +58,8 @@ Resets all member variables to their initial (construction time) state.
 This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC LDR 4x4-12x12, etc. It's the preferred say of setting the desired codec. The default is the library's original format, ETC1S.
 
 `basis_tex_format` is documented [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-class-basis_tex_format).
+
+---
 
 # `class basis_compressor`
 
