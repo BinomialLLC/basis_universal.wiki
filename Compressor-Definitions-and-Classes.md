@@ -58,6 +58,16 @@ This structure holds all the parameters the compressor and each codec uses. It's
 
 This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
 
+**Importantly, the `m_pJob_pool` member variable (defined in [`encoder/basisu_enc.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_enc.h) MUST be set to a pointer to an initialized `job_pool` object, like this:**
+
+```
+// num_total_threads is the number of TOTAL threads in the pool, so 1=no extra threads, 2=1 extra thread etc.
+job_pool compressor_jpool(num_total_threads); 
+comp_params.m_pJob_pool = &compressor_jpool;
+```
+
+The compressor will distribute parallel tasks to the supplied custom job pool object.
+
 - `clear()`
 
 Resets all member variables to their initial (construction time) state.
@@ -133,9 +143,17 @@ The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srg
 
 - 'm_multithreading' `bool` member variable
 
+If `true`, the codec will use multiple threads.
+
 - `m_compute_stats` and `m_print_stats` `bool` member variables
 
+These member variables control codec statistic computation and display.
+
 - `m_read_source_images` `bool` member variable
+
+If `true`, input image files (in any of the supported image file or .DDS format) will be read using filenames in the `m_source_filenames` and `m_source_alpha_filenames` arrays. 
+
+Otherwise, the inputs are assumed to be directly in the `m_source_images`, `m_source_images_hdr`, `m_source_mipmap_images`, and `m_source_mipmap_images_hdr` arrays.
 
 - `basisu::vector<std::string> m_source_filenames` and `basisu::vector<std::string> m_source_alpha_filenames` member variables
 
@@ -149,9 +167,15 @@ If `true` each source image will be flipped on the Y axis, which is useful for A
 
 - `m_status_output` `bool` member variable
 
+If true, codec status output will be printed to stdout.
+
 - `m_debug` `bool` member variable
 
+If true, low-level codec debug information will be printed to stdout.
+
 - `m_debug_images` `bool` member variable
+
+If true, low-level codec specific debug images will be written to disk, typically as .PNG or .EXR files. (This slows compression.)
 
 - `m_write_output_basis_or_ktx2_files` `bool` member variable
 
@@ -165,7 +189,11 @@ If `m_force_alpha` is `true`, it's assumed the input always has alpha. It defaul
 
 - `uint8_t m_swizzle[4]` member variable
 
+This array allows the developer to swizzle the input channels before compression. It defaults to (0,1,2,3). 
+
 - `m_renormalize` `bool` member variable
+
+Treats the input LDR image as a tangent space normal map. If `true` the input texels of all input images will be renormalized to approximately unit length. See the `image::renormalize_normal_map()` method for details on exactly how this is done.
 
 - Mipmap generation: Controlled by the `m_mip_gen` `bool` member variable
 
@@ -177,12 +205,26 @@ bool_param<false> m_mip_gen;
 param<float> m_mip_scale;
 std::string m_mip_filter;
 bool_param<false> m_mip_srgb;
-bool_param<true> m_mip_premultiplied; // not currently supported
+bool_param<true> m_mip_premultiplied; // not currently supported, but you can filter the mipmaps yourself and pass them in as .DDS or into member variables
 bool_param<false> m_mip_renormalize; 
 bool_param<true> m_mip_wrapping;
 bool_param<true> m_mip_fast;
 param<int> m_mip_smallest_dimension;
 ```
+
+- `basist::ktx2_supercompression m_ktx2_uastc_supercompression` member variable
+
+Sets the type of KTX2 supercompression to apply for those codecs which support it: UASTC LDR 4x4, UASTC HDR 4x4, ASTC HDR 6x6, and ASTC LDR 4x4-12x12. 
+
+Set to `basist::KTX2_SS_ZSTANDARD` or `basist::KTX2_SS_NONE` (the default).
+
+- `basist::ktx2_transcoder::key_value_vec m_ktx2_key_values` member variable
+
+This member variable allows the developer to insert custom key-value entries into the output KTX2 file.
+
+- `param<int> m_ktx2_zstd_supercompression_level` member variable
+
+Sets the KTX2 Zstd supercompression level. The default Zstd level is 6. (See the Zstd documentation for more information.)
 
 ---
 
