@@ -56,18 +56,18 @@ This structure holds all the parameters the compressor and each codec uses. It's
 
 This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
 
-### `basis_compressor_params::clear()`
+### `clear()`
 
 Resets all member variables to their initial (construction time) state.
 
-### `basis_compressor_params::set_format_mode(basist::basis_tex_format m)`
+### `set_format_mode(basist::basis_tex_format m)`
 
 This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC LDR 4x4-12x12, etc. It's the preferred say of setting the desired codec. The default is the library's original format, ETC1S.
 
 `basis_tex_format` is documented [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-class-basis_tex_format).
 
-### `bool basis_compressor_params::set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
-### `bool basis_compressor_params::set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
+### `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
+### `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
 
 These methods call `set_format_mode()` to set the desired codec format, then optionally set the unified effort [0,10] or quality [0,100] level parameters specific to that codec. They return `true` on success.
 
@@ -77,7 +77,7 @@ Note the interpretation of the default setting for quality is codec dependent. F
 
 These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
 
-### `void basis_compressor_params::set_srgb_options(bool srgb_flag)`
+### `void set_srgb_options(bool srgb_flag)`
 
 This method sets three key member variables related to sRGB vs. linear sampling as a group:
 
@@ -106,6 +106,14 @@ In HDR mode this member variable is ignored and the LINEAR transfer function is 
 The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
 - `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
+
+### `m_check_for_alpha` and `m_force_alpha` `bool` member variables
+
+These parameters control how the compressor decides if the input image(s) have alpha channels or not. For ETC1S, if the input is determined (or force) to have alpha, the output will contain alpha slices.
+
+If `m_check_for_alpha` is `true`, the alpha channels of each source image are checked for any values < 255, and if so the input is assumed to have alpha.
+
+If `m_force_alpha` is `true`, it's assumed the input always has alpha. It defaults to `false`.
 
 ---
 
