@@ -87,6 +87,44 @@ The transcoder supports 2D or cubemap textures, with or without mipmaps. Array t
 - [Vulkan Buffer and Image Formats](https://docs.vulkan.org/spec/latest/chapters/formats.html)
 - [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) or [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
 
+# Official Khronos KTX-Software Codec Support
+
+[KTX-Software](https://github.com/KhronosGroup/KTX-Software) supports the following supercompressed codecs:
+
+BasisU Codec Name    | KTX-Software Name
+---------------------|-----------------------
+ETC1S | "basis-lz"
+UASTC HDR 4x4 | "uastc" or "uastc-ldr-4x4"
+UASTC HDR 4x4 | "uastc-hdr-4x4" 
+UASTC HDR 6x6i | "uastc-hdr-6x6i"
+
+Our non-supercompressed ASTC formats, such as ASTC LDR 4x4-12x12 and ASTC HDR 6x6, are also supported for extraction by `ktx`, although as of 2/26/2026 extracting plain ASTC HDR 6x6 isn't supported yet (but extracting ASTC LDR is supported).
+
+See the `ktx` tool's `create` command help text:
+
+```
+>ktx create --help
+
+...
+
+      --encode <codec>          Encode the created KTX file. Case insensitive.
+                                Possible options are: basis-lz | uastc | uastc-ldr-4x4 |
+                                uastc-hdr-4x4 | uastc-hdr-6x6i
+```
+
+The `ktx` tool's `info` command can also validate our files in these formats. 
+
+Our XUASTC LDR supercompressed format is not yet standardized yet, as of late Feb. 2026.
+
+Example `ktx` command lines for UASTC HDR 4x4 and UASTC HDR 6x6i:
+
+```
+ktx create --format R16G16B16_SFLOAT --generate-mipmap --zstd 2 --encode uastc-hdr-4x4 desk.exr 1.ktx2
+ktx create --format R16G16B16_SFLOAT --generate-mipmap --encode uastc-hdr-6x6i desk.exr 2.ktx2
+```
+
+For LDR sRGB images using the `ktx` tool, be sure to use `--format R8G8B8_SRGB`, not the `UNORM` variants which cause a linear->sRGB conversion before compression (which in 8-bit loses a lot of quality).
+
 # Basis Universal Formats
 
 ## 1. ETC1S
