@@ -75,6 +75,24 @@ Note the interpretation of the default setting for quality is codec dependent. F
 
 These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
 
+### `void basis_compressor_params::set_srgb_options(bool srgb_flag)`
+
+This method sets three key compressor parameter related to sRGB vs. linear sampling:
+
+```
+m_perceptual = srgb_flag;
+m_mip_srgb = srgb_flag;
+m_ktx2_and_basis_srgb_transfer_function = srgb_flag;
+```
+
+`m_perceptual` is interpreted in a codec specific manner. It should be set to `true` if the input is photographed or sRGB content (like a typical image or albedo map), or `false` if the input is not photographic (linear, such as a normal map) content. This defaults to `true`.
+
+`m_ktx2_and_basis_srgb_transfer_function` controls the transfer function value written into the DFD of generated .KTX2 files. It defaults to `true`. It most likely should match `m_perceptual`, but this member variable allows the developer to control this setting individually.
+
+`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). *Note this parameter defaults to `false` unless set the developer.* 
+
+It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
+
 ---
 
 ## `class basis_compressor`
