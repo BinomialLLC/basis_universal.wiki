@@ -95,7 +95,7 @@ The transcoder supports 2D or cubemap textures, with or without mipmaps. Array t
 BasisU Codec Name    | KTX-Software Name
 ---------------------|-----------------------
 ETC1S | "basis-lz"
-UASTC HDR 4x4 | "uastc" or "uastc-ldr-4x4"
+UASTC LDR 4x4 | "uastc" or "uastc-ldr-4x4"
 UASTC HDR 4x4 | "uastc-hdr-4x4" 
 UASTC HDR 6x6i | "uastc-hdr-6x6i"
 
