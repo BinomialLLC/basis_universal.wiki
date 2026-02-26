@@ -100,7 +100,9 @@ void basisu_transcoder_init();
 
 # Low-Level Transcoder Debugging
 
-Set `BASISU_FORCE_DEVEL_MESSAGES` to 1 in transcoder/basisu.h. This enables the transcoder's verbose debug messages printed to stdout.
+`basisu::enable_debug_printf(bool enabled)` globally enables debug printing to stdout. This impacts the compressor, too.
+
+You can set the macro `BASISU_FORCE_DEVEL_MESSAGES` to 1 in `transcoder/basisu.h` to enable the transcoder's verbose debug messages printed to stdout. This also enables debug printing.
 
 # `enum basis_texture_type`
 
