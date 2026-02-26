@@ -60,6 +60,7 @@ The library and transcoder module is written in C++, but we do support a plain C
 The C++ API offers direct access to all compressor functionality in the encoder library and the single .cpp source file transcoder module.
 
 - [Transcoder Module Definitions and Classes](Transcoder-Module-Definitions-and-Classes)
+- [Compressor Definitions and Classes](Compressor-Definitions-and-Classes)
 
 ## Python Support
 
