@@ -62,7 +62,13 @@ This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC 
 ## `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
 ## `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
 
-These methods call `set_format_mode()` to set the codec, then optionally set the unified effort [0,10] or quality [0,100] levels. A value of -1 for `quality` or `effort` results in not changing the specified parameter, unless `set_defaults` is true. If `effort` and/or `quality` are -1 and `set_defaults` is true, the default effort or quality level is set.
+These methods call `set_format_mode()` to set the codec, then optionally set the unified effort [0,10] or quality [0,100] levels. 
+
+A value of -1 for `quality` or `effort` results in not changing the specified parameter, unless `set_defaults` is true. If `effort` and/or `quality` are -1 and `set_defaults` is true, the default (construction-time) effort and/or quality level parameters set. 
+
+Note the interpretation of the default setting for quality is codec dependent. For example, for ETC1S it causes the `m_quality_level` member variable to be set to -1, which causes the codec to use manually specified codebook sizes. For other formats it results in no DCT, or no RDO, etc.
+
+These methods are the recommended way to set the quality and effort levels, however there are lower level methods available to set "lambda" directly (which can be useful in HDR, as it's tricky to compute a lambda useable across a wide range of HDR content).
 
 ---
 
