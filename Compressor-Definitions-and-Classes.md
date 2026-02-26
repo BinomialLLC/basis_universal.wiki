@@ -22,7 +22,7 @@ The JavaScript emscripten wrapper functions, and the C API (which is used by WAS
 
 This function will also initialize the transcoder by calling `basist::basisu_transcoder_init();`.
 
-This function is mutexed with `std::lock_guard` and `std::mutex`.
+This function is globally mutexed (with `std::mutex`).
 
 # `struct basis_compressor_params`
 
