@@ -79,7 +79,7 @@ These methods are the recommended way to set the codec quality and effort levels
 
 ### `void basis_compressor_params::set_srgb_options(bool srgb_flag)`
 
-This method sets three key compressor parameter related to sRGB vs. linear sampling:
+This method sets three key member variables related to sRGB vs. linear sampling as a group:
 
 ```
 m_perceptual = srgb_flag;
@@ -87,21 +87,23 @@ m_mip_srgb = srgb_flag;
 m_ktx2_and_basis_srgb_transfer_function = srgb_flag;
 ```
 
-- `m_perceptual` is interpreted in a codec specific manner. It should be set to `true` if the input is photographing or sRGB content (like a typical image or albedo map), or `false` if the input is not photographic (linear light, such as a normal map) content. This defaults to `true`.
+This is the recommended way to tell the compressor that the input is sRGB (photographic) or linear content.
+
+- `m_perceptual` is interpreted in a codec specific manner. It should be set to `true` if the input is photographic or sRGB content (like a typical image or albedo map), or `false` if the input is not photographic (linear light, such as a normal map) content. This setting defaults to `true`.
 
 `m_perceptual` is used to control sRGB vs. linear resampling when the `m_resample_factor` is not 0.
 
-ETC1S will use a simple perceptual colorspace metric if `m_perceptual` is true.
+ETC1S will use a simple perceptual colorspace error metric if `m_perceptual` is true. For ETC1S, which setting is best to use may need some experimentation for content which isn't a typical photo or albedo map.
 
-Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, always internally use plain linear SSE/MSE/PSNR metrics.
+Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, always internally use plain linear SSE/MSE/PSNR metrics, ignoring this setting.
 
-For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set to (2,3,1), otherwise they are set to (1,1,1). If `m_perceptual` is `true`, it is possible to manipulate the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` member variables to the desired RG weights (B is always 1). (The channel weights for this codec aren't currently exposed in a more convenient way.)
+For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set to (2,3,1), otherwise they are set to (1,1,1). If `m_perceptual` is `true`, it is possible to customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` member variables to the desired RG weights (B is always 1.0).
 
-- `m_ktx2_and_basis_srgb_transfer_function` controls the transfer function value written into the DFD of generated .KTX2 files. It defaults to `true`. It most likely should match `m_perceptual`, but this member variable allows the developer to control this setting individually. 
+- `m_ktx2_and_basis_srgb_transfer_function` controls the transfer function value written into the DFD of the generated .KTX2 file. It defaults to `true`. It most likely should match `m_perceptual`.
 
-In HDR mode it'll be ignored and the LINEAR transfer function is always written to the DFD. A warning message will be printed if `m_ktx2_and_basis_srgb_transfer_function` is `true` in HDR mode.
+In HDR mode this member variable is ignored and the LINEAR transfer function is always written to the KTX2's DFD. A warning message will be printed if `m_ktx2_and_basis_srgb_transfer_function` is `true` in HDR mode.
 
-The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB), and it's important to match this setting against how the ASTC texture will be decoded by the GPU.
+The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
 - `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). *Note this parameter defaults to `false` unless set the developer.* 
 
