@@ -56,7 +56,7 @@ These macros, located in [`encoder/basisu_comp.h`](https://github.com/BinomialLL
 
 This structure holds all the parameters the compressor and each codec uses. It's located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
 
-This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
+This structure is directly manipulated by the command line tool ([basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp)) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
 
 **Importantly, the `m_pJob_pool` member variable (defined in [`encoder/basisu_enc.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_enc.h) MUST be set to a pointer to an initialized `job_pool` object, like this:**
 
