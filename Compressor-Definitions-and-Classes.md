@@ -109,7 +109,9 @@ param<float> m_resample_factor;
 
 - `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` member variables
 
-This legacy member variables control which codec the format uses. It's highly recommended to call `set_format_mode()` instead of directly manipulating these member variables, which takes care of setting them correctly for you. They are for backwards API compatibility with older code.
+These legacy member variables control which codec the format uses. *It's highly recommended to call `set_format_mode()` instead of directly manipulating these member variables, which takes care of setting them correctly for you.* 
+
+They exist for backwards API compatibility with older code, which manipulates them directly.
 
 - `m_use_opencl` `bool` member variable
 
