@@ -23,6 +23,8 @@ The JavaScript emscripten wrapper functions, and the C API (which is used by WAS
 
 Compression functionality lives in the `basisu` namespace, and transcoder functionality lives in the `basist` namespace. The transcoder module also has some low-level functionality in the `basisu` namespace.
 
+Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Classes) reference.
+
 ---
 
 # Compressor Global Initialization
@@ -56,18 +58,18 @@ This structure holds all the parameters the compressor and each codec uses. It's
 
 This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
 
-### `clear()`
+- `clear()`
 
 Resets all member variables to their initial (construction time) state.
 
-### `set_format_mode(basist::basis_tex_format m)`
+- `set_format_mode(basist::basis_tex_format m)`
 
 This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC LDR 4x4-12x12, etc. It's the preferred say of setting the desired codec. The default is the library's original format, ETC1S.
 
 `basis_tex_format` is documented [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-class-basis_tex_format).
 
-### `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
-### `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
+- `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
+- `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
 
 These methods call `set_format_mode()` to set the desired codec format, then optionally set the unified effort [0,10] or quality [0,100] level parameters specific to that codec. They return `true` on success.
 
@@ -77,13 +79,27 @@ Note the interpretation of the default setting for quality is codec dependent. F
 
 These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
 
-### `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` member variables
+- `basist::basis_texture_type m_tex_type` member variable
+
+- Resampling related parameters
+
+```
+param<int> m_resample_width;
+param<int> m_resample_height;
+param<float> m_resample_factor;
+```
+
+- `int m_quality_level` member variable
+
+- `uint32_t m_etc1s_max_endpoint_clusters` and `uint32_t m_etc1s_max_selector_clusters` member variables
+
+- `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` member variables
 
 This legacy member variables control which codec the format uses. It's highly recommended to call `set_format_mode()` instead of directly manipulating these member variables, which takes care of setting them correctly for you. They are for backwards API compatibility with older code.
 
-### `m_use_opencl` `bool` member variable
+- `m_use_opencl` `bool` member variable
 
-### `void set_srgb_options(bool srgb_flag)`
+- `void set_srgb_options(bool srgb_flag)`
 
 This method sets three key member variables related to sRGB vs. linear sampling as a group:
 
@@ -95,7 +111,7 @@ m_ktx2_and_basis_srgb_transfer_function = srgb_flag;
 
 This is the recommended way to tell the compressor that the input is sRGB (photographic) or linear content.
 
-- `m_perceptual` is interpreted in a codec specific manner. It should be set to `true` if the input is photographic or sRGB content (like a typical image or albedo map), or `false` if the input is not photographic (linear light, such as a normal map) content. This setting defaults to `true`.
+`m_perceptual` is interpreted in a codec specific manner. It should be set to `true` if the input is photographic or sRGB content (like a typical image or albedo map), or `false` if the input is not photographic (linear light, such as a normal map) content. This setting defaults to `true`.
 
 `m_perceptual` is used to control sRGB vs. linear resampling when the `m_resample_factor` is not 0.
 
@@ -105,45 +121,68 @@ Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, a
 
 For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set to (2,3,1), otherwise they are set to (1,1,1). If `m_perceptual` is `true`, it is possible to customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` member variables to the desired RG weights (B is always 1.0).
 
-- `m_ktx2_and_basis_srgb_transfer_function` controls the transfer function value written into the DFD of the generated .KTX2 file. It defaults to `true`. It most likely should match `m_perceptual`.
+`m_ktx2_and_basis_srgb_transfer_function` controls the transfer function value written into the DFD of the generated .KTX2 file. It defaults to `true`. It most likely should match `m_perceptual`.
 
 In HDR mode this member variable is ignored and the LINEAR transfer function is always written to the KTX2's DFD. A warning message will be printed if `m_ktx2_and_basis_srgb_transfer_function` is `true` in HDR mode.
 
 The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
-- `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
+`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
 
+- `std::string m_out_filename` member variable
 
-### `std::string m_out_filename` member variable
+- 'm_multithreading' `bool` member variable
 
+- `m_compute_stats` and `m_print_stats` `bool` member variables
 
-### 'm_multithreading' `bool` member variable
+- `m_read_source_images` `bool` member variable
 
-### `m_compute_stats` and `m_print_stats` `bool` member variables
+- `basisu::vector<std::string> m_source_filenames` and `basisu::vector<std::string> m_source_alpha_filenames` member variables
 
-### `m_read_source_images` `bool` member variable
+- `basisu::vector<image> m_source_images` and `basisu::vector<imagef> m_source_images_hdr` member variables
 
-### `m_y_flip` `bool` member variable
+- `basisu::vector< basisu::vector<image> > m_source_mipmap_images` and `basisu::vector< basisu::vector<imagef> > m_source_mipmap_images_hdr` member variables
+
+- `m_y_flip` `bool` member variable
 
 If `true` each source image will be flipped on the Y axis, which is useful for API's such as WebGL/OpenGL.
 
-### `m_status_output` `bool` member variable
+- `m_status_output` `bool` member variable
 
+- `m_debug` `bool` member variable
 
-### `m_debug` `bool` member variable
+- `m_debug_images` `bool` member variable
 
-### `m_debug_images` `bool` member variable
+- `m_write_output_basis_or_ktx2_files` `bool` member variable
 
-### `m_write_output_basis_or_ktx2_files` `bool` member variable
-
-
-### `m_check_for_alpha` and `m_force_alpha` `bool` member variables
+- `m_check_for_alpha` and `m_force_alpha` `bool` member variables
 
 These parameters control how the compressor decides if the input image(s) have alpha channels or not. For ETC1S, if the input is determined (or force) to have alpha, the output will contain alpha slices.
 
 If `m_check_for_alpha` is `true`, the alpha channels of each source image are checked for any values < 255, and if so the input is assumed to have alpha.
 
 If `m_force_alpha` is `true`, it's assumed the input always has alpha. It defaults to `false`.
+
+- `uint8_t m_swizzle[4]` member variable
+
+- `m_renormalize` `bool` member variable
+
+- Mipmap generation: Controlled by the `m_mip_gen` `bool` member variable
+
+The following parameters control the automatic mipmap generator:
+
+```
+// mipmap generation parameters
+bool_param<false> m_mip_gen;
+param<float> m_mip_scale;
+std::string m_mip_filter;
+bool_param<false> m_mip_srgb;
+bool_param<true> m_mip_premultiplied; // not currently supported
+bool_param<false> m_mip_renormalize; 
+bool_param<true> m_mip_wrapping;
+bool_param<true> m_mip_fast;
+param<int> m_mip_smallest_dimension;
+```
 
 ---
 
