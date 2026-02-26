@@ -66,7 +66,7 @@ job_pool compressor_jpool(num_total_threads);
 comp_params.m_pJob_pool = &compressor_jpool;
 ```
 
-The compressor will distribute parallel tasks to the supplied custom job pool object.
+The compressor will distribute parallel tasks to the supplied custom job pool object, if multithreading (controlled by the `m_multithreading` member variable, which defaults to `true`) is enabled.
 
 - `clear()`
 
