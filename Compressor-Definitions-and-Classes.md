@@ -77,6 +77,12 @@ Note the interpretation of the default setting for quality is codec dependent. F
 
 These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
 
+### `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` member variables
+
+This legacy member variables control which codec the format uses. It's highly recommended to call `set_format_mode()` instead of directly manipulating these member variables, which takes care of setting them correctly for you. They are for backwards API compatibility with older code.
+
+### `m_use_opencl` `bool` member variable
+
 ### `void set_srgb_options(bool srgb_flag)`
 
 This method sets three key member variables related to sRGB vs. linear sampling as a group:
@@ -107,6 +113,10 @@ The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srg
 
 - `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
 
+
+### `std::string m_out_filename` member variable
+
+
 ### 'm_multithreading' `bool` member variable
 
 ### `m_compute_stats` and `m_print_stats` `bool` member variables
@@ -115,7 +125,7 @@ The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srg
 
 ### `m_y_flip` `bool` member variable
 
-If true each source image will be flipped on the Y axis.
+If `true` each source image will be flipped on the Y axis, which is useful for API's such as WebGL/OpenGL.
 
 ### `m_status_output` `bool` member variable
 
