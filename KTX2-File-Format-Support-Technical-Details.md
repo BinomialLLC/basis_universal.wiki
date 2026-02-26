@@ -113,7 +113,7 @@ See the `ktx` tool's `create` command help text:
                                 uastc-hdr-4x4 | uastc-hdr-6x6i
 ```
 
-The `ktx` tool's `info` command can also validate our files in these formats. 
+The `ktx` tool's `info` command can also validate our files.
 
 Our XUASTC LDR supercompressed format is not yet standardized yet, as of late Feb. 2026.
 
