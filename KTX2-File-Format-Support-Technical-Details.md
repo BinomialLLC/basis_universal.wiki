@@ -4,6 +4,7 @@
 
 - [Intro](#intro)
 - [Useful External References](#useful-external-references)
+- [Official Khronos KTX Software Codec Support](#official-khronos-ktx-software-codec-support)
 - [Basis Universal Formats](#basis-universal-formats)
   - [1. ETC1S](#1-etc1s)
   - [2. UASTC LDR 4x4](#2-uastc-ldr-4x4)
