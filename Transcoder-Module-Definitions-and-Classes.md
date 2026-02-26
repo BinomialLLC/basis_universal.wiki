@@ -97,6 +97,10 @@ Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis
 void basisu_transcoder_init();
 ```
 
+# Low-Level Transcoding Debugging
+
+Set `BASISU_FORCE_DEVEL_MESSAGES` to 1 in transcoder/basisu.h. This enables the transcoder's verbose debug messages printed to stdout.
+
 # `enum basis_texture_type`
 
 Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h). This enum defines the basic texture types supported by the library: 2D, 2D array, cubemaps, texture video frames, etc. Note volumes are defined here, but we don't support 3D volume textures.
