@@ -29,7 +29,7 @@ Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Class
 
 # Compressor Global Initialization
 
-**The function `basisu::basisu_encoder_init()` in `encoder/basisu_enc.h` MUST be called before using any other functions or classes inside the compression library or the transcoder module (`transcoder/basisu_transcoder.cpp`). It must be allowed to complete and return before calling anything else inside the library or the transcoder module.**
+**The function `basisu::basisu_encoder_init()` in [`encoder/basisu_enc.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_enc.h) MUST be called before using any other functions or classes inside the compression library or the transcoder module (`transcoder/basisu_transcoder.cpp`). It must be allowed to complete and return before calling anything else inside the library or the transcoder module.**
 
 This function will also initialize the transcoder by calling `basist::basisu_transcoder_init();`.
 
@@ -43,7 +43,7 @@ This function is globally mutexed (with `std::mutex`).
 
 ## Global macros
 
-These macros, located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), define the library's version:
+These macros, located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), define the library's version:
 
 ```
 #define BASISU_LIB_VERSION 210
@@ -54,7 +54,7 @@ These macros, located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/
 
 ## `struct basis_compressor_params`
 
-This structure holds all the parameters the compressor and each codec uses. It's located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
+This structure holds all the parameters the compressor and each codec uses. It's located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
 
 This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
 
@@ -230,5 +230,5 @@ Sets the KTX2 Zstd supercompression level. The default Zstd level is 6. (See the
 
 ## `class basis_compressor`
 
-This class compresses one or more source images (specified via filenames or directly as 32-bpp RGBA or float images in memory) to a .basis or .KTX2 file. It's located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
+This class compresses one or more source images (specified via filenames or directly as 32-bpp RGBA or float images in memory) to a .basis or .KTX2 file. It's located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
 
