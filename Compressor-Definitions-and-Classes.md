@@ -5,6 +5,8 @@ This documentation is up to date as of Basis Universal v2.1.
 
 # Table of Contents 
 
+The compression library, located in the [encoder](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) subdirectory, defines the classes needed to compress .KTX2 or .basis files, given one or more LDR/SDR or HDR images. This document describes the key classes and types needed to directly call the C++ compressor, bypassing the higher level [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression).
+
 # Intro
 
 # Compressor Global Initialization
