@@ -32,7 +32,11 @@ This function is globally mutexed (with `std::mutex`).
 
 ---
 
-# Global macros
+# Compressor Library Functionality
+
+---
+
+## Global macros
 
 These macros, located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), define the library's version:
 
@@ -43,24 +47,24 @@ These macros, located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/
 
 ---
 
-# `struct basis_compressor_params`
+## `struct basis_compressor_params`
 
 This structure holds all the parameters the compressor and each codec uses. It's located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
 
 This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp) while parsing the command line. There's usually a 1:1 correspondence between command line parameters and members of this structure.
 
-## `basis_compressor_params::clear()`
+### `basis_compressor_params::clear()`
 
 Resets all member variables to their initial (construction time) state.
 
-## `basis_compressor_params::set_format_mode(basist::basis_tex_format m)`
+### `basis_compressor_params::set_format_mode(basist::basis_tex_format m)`
 
 This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC LDR 4x4-12x12, etc. It's the preferred say of setting the desired codec. The default is the library's original format, ETC1S.
 
 `basis_tex_format` is documented [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-class-basis_tex_format).
 
-## `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
-## `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
+### `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
+### `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
 
 These methods call `set_format_mode()` to set the codec, then optionally set the unified effort [0,10] or quality [0,100] levels. 
 
@@ -72,7 +76,7 @@ These methods are the recommended way to set the quality and effort levels, howe
 
 ---
 
-# `class basis_compressor`
+## `class basis_compressor`
 
 This class compresses one or more source images (specified via filenames or directly as 32-bpp RGBA or float images in memory) to a .basis or .KTX2 file. It's located in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
 
