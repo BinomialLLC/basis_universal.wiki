@@ -126,6 +126,8 @@ ktx create --format R16G16B16_SFLOAT --generate-mipmap --encode uastc-hdr-6x6i d
 
 For LDR sRGB images using the `ktx` tool, be sure to use `--format R8G8B8_SRGB`, not the `UNORM` variants which cause a linear->sRGB conversion before compression (which in 8-bit loses a lot of quality).
 
+Note if you want to build KTX-Software under Windows with Visual Studio/MSVC using `cmake` to create the .SLN, we had to pass in `-D KTX_FEATURE_TOOLS=ON` to `cmake` to get the command line tools (like `ktx`) to build. (Otherwise the command line tools won't be in the generated solution.)
+
 # Basis Universal Formats
 
 ## 1. ETC1S
