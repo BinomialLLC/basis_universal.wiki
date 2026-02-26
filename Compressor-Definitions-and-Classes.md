@@ -107,6 +107,26 @@ The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srg
 
 - `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
 
+### 'm_multithreading' `bool` member variable
+
+### `m_compute_stats` and `m_print_stats` `bool` member variables
+
+### `m_read_source_images` `bool` member variable
+
+### `m_y_flip` `bool` member variable
+
+If true each source image will be flipped on the Y axis.
+
+### `m_status_output` `bool` member variable
+
+
+### `m_debug` `bool` member variable
+
+### `m_debug_images` `bool` member variable
+
+### `m_write_output_basis_or_ktx2_files` `bool` member variable
+
+
 ### `m_check_for_alpha` and `m_force_alpha` `bool` member variables
 
 These parameters control how the compressor decides if the input image(s) have alpha channels or not. For ETC1S, if the input is determined (or force) to have alpha, the output will contain alpha slices.
