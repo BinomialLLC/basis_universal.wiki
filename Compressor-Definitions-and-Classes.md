@@ -105,6 +105,8 @@ param<float> m_resample_factor;
 
 - `int m_quality_level` member variable
 
+Defaults to -1.
+
 It's recommended to use the method `set_format_mode_and_quality_effort()` (see above) to set the codec quality level, instead of directly manipulating this member variable.
 
 The `m_quality_level` member variable allows the developer to directly set the ETC1S or XUASTC LDR quality levels.
@@ -112,8 +114,6 @@ The `m_quality_level` member variable allows the developer to directly set the E
 For ETC1S: it ranges from [1,255] or [`BASISU_QUALITY_MIN`, `BASISU_QUALITY_MAX`]. (Note 0 is also a valid ETC1S quality level setting, but for all practical purposes it's the same as 1.) If `m_quality` is -1, manual codebook sizes (controlled by the `m_etc1s_max_endpoint_clusters` and `m_etc1s_max_selector_clusters` member variables, which both default to 512,512) will be used instead.
 
 For XUASTC LDR, it ranges from [1,100]. (Note 0 is also a valid setting, but it'll be the same quality as 1.) If `m_quality` is -1, Weight Grid DCT will be disabled, otherwise it'll be enabled if `m_xuastc_ldr_use_dct` is also enabled.
-
-Defaults to -1.
 
 - `uint32_t m_etc1s_max_endpoint_clusters` and `uint32_t m_etc1s_max_selector_clusters` member variables
 
