@@ -17,7 +17,7 @@ This documentation is up to date as of Basis Universal v2.1.
 
 The compression library, located in the [encoder](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) subdirectory, defines the types and classes needed to compress .KTX2 or .basis files, given one or more LDR/SDR or HDR images. This document describes the key classes and types needed to directly call the C++ compressor, bypassing the higher level (and less capable) [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression). The tradeoff: the C++ API has sharper edges, and is more difficult to use because of all the codecs and file formats we've added to the system over time while also keeping backwards API compatibility.
 
-Originally, when Basis Universal was released, the compressor wasn't a library but a command line tool with some internal classes (which also happened to be directly callable by others). Over time it's evolved into a command line tool and a separate C++ encoder library, but we've kept backwards API compatibility as much as possible.
+Originally, when Basis Universal was released, the compressor wasn't a library but a command line tool with some internal classes (which also happened to be directly callable by others). Over time the compressor has evolved into a separate C++ encoder library (with a C API), but we've kept backwards API compatibility with existing C++ code as much as possible.
 
 The JavaScript emscripten wrapper functions, and the C API (which is used by WASM WASI modules and Python), is layered on top of this C++ API.
 
