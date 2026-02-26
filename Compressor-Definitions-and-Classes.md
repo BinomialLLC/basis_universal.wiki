@@ -26,6 +26,9 @@ This function is mutexed with `std::lock_guard` and `std::mutex`.
 
 # `struct basis_compressor_params`
 
+This structure holds all the parameters the compressor and each codec uses. This structure is directly manipulated by the command line tool [basisu_tool.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/basisu_tool.cpp).
+
 # `class basis_compressor`
 
+This class compresses one or more source images (specified via filenames or directly as 32-bpp RGBA or float images in memory) to a .basis or .KTX2 file.
 
