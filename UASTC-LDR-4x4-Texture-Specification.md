@@ -12,7 +12,7 @@ The UASTC block format has hint bits to accelerate transcoding to various textur
 
 This document shows how each mode is laid out in a 128-bit UASTC block at the bit level. Bits are written starting from the beginning of the block (at the first byte's LSB) working "down" towards bit 128. The mode field is always first and is stored at bit 0 in the block (bit 0 of byte 0).
 
-Quality-wise, the Basis Universal reference UASTC encoder is stronger than Intel's ispc_texcomp ASTC encoder:
+Quality-wise, the Basis Universal reference UASTC LDR 4x4 encoder is stronger than Intel's ispc_texcomp ASTC encoder (a bit shocking as ispc_texcomp has access to many more ASTC configurations than UASTC):
 
 ![Benchmark](uastc_quality_graph2.png "UASTC Quality Benchmark")
 
