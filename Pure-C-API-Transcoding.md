@@ -31,7 +31,7 @@ and uncompressed pixel formats (RGBA32, half-float, RGB 9E5, etc.).
 The transcoder library (or module) does not depend on the encoder, i.e. it's a fully stand-alone library. However the encoder depends on the transcoder internally.
 
 All common constants, types, and flags referenced below are defined in
-[Pure C API — Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) page (or see [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)).
+[Pure C API — Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions) page (or see [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)).
 
 These API's are essentially C-style wrappers to the C++ transcoder class `basist::ktx2_transcoder`, defined in [`transcoder/basisu_transcoder.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
@@ -799,5 +799,5 @@ bt_free(ktx2_ofs);
 
 ## See Also
 
-- [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions) — Common definitions
-- [`basisu_wasm_api.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) — Encoder / compressor API
+- [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions) — Common definitions
+- [`basisu_wasm_api.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression) — Encoder / compressor API
