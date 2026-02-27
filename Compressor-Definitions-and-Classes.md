@@ -126,7 +126,7 @@ For XUASTC LDR, it ranges from [1,100]. (Note 0 is also a valid setting, but it'
 
 - `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` member variables
 
-These legacy member variables control which codec the format uses. *It's highly recommended to call `set_format_mode()` instead of directly manipulating these member variables, which takes care of setting them correctly for you.* 
+These legacy member variables control which codec the format uses. *It's highly recommended to call `set_format_mode()` (or `set_format_mode_and_quality_effort()`, etc.) instead of directly manipulating these member variables, which takes care of setting them correctly for you.* 
 
 They exist for backwards API compatibility with older code, which manipulates them directly.
 
