@@ -26,9 +26,9 @@ Originally, Basis Universal was simply a command line tool (`bin/basisu.exe`) wi
 Over time, as new functionality and codecs were added, we split the encoder into a [library of its own](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) and introduced a simple API. The command line tool, C API, and the emscripten JavaScript wrappers internally use this API.
 
 It's recommend to first study our C API before using the C++ API, which is directly layered above the lower level C++ API:
-- [Pure C API - Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions)
-- [Pure C API - Transcoding](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding)
-- [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression)
+- [Pure C API - Common Definitions](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions)
+- [Pure C API - Transcoding](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Transcoding)
+- [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression)
 
 **The KTX2 file parser in the transcoder module only supports the specific codecs supported by our compression library**, i.e. we don't attempt to support generic KTX2 files using any texture format. See the page [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
 
@@ -132,7 +132,7 @@ enum basis_texture_type
 
 # `enum class basis_tex_format` 
 
-This enum defines all the Basis Universal supercompressed (latent-based) texture formats, or codecs, supported by the library. It directly corresponds to the BTF_ETC1S etc. macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
+This enum defines all the Basis Universal supercompressed (latent-based) texture formats, or codecs, supported by the library. It directly corresponds to the BTF_ETC1S etc. macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions).
 
 Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h). 
 
@@ -196,7 +196,7 @@ These functions return basic information about each `basis_tex_format` format (o
 
 Defined in [transcoder/basisu_file_headers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_file_headers.h) or [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
-These functions directly correspond to the `bt_basis_tex_format_get_block_width()` etc. helpers in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Transcoding).
+These functions directly correspond to the `bt_basis_tex_format_get_block_width()` etc. helpers in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Transcoding).
 
 
 ```
@@ -214,7 +214,7 @@ bool basis_tex_format_is_ldr(basis_tex_format fmt);
 
 # enum class `transcoder_texture_format`
 
-This enum defines all the target texture or pixel formats supported by the transcoder. They directly correspond to the `TF_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
+This enum defines all the target texture or pixel formats supported by the transcoder. They directly correspond to the `TF_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions).
 
 Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
@@ -317,7 +317,7 @@ enum class transcoder_texture_format
 
 # Transcode Decode Flags
 
-These flags allow the developer to fine tune the transcoder's behavior. They directly correspond to the `DECODE_FLAGS_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions). 
+These flags allow the developer to fine tune the transcoder's behavior. They directly correspond to the `DECODE_FLAGS_*` macros in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions). 
 
 Defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h).
 
