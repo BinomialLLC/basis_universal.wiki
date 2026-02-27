@@ -140,7 +140,7 @@ The primary controllable rate-distortion tradeoff available in XUASTC mode is We
 
 In XUASTC mode if the unified `-quality X` option is used, windowed RDO mode is automatically enabled at quality levels below 100, unless the `-xyd` command line parameter is specified which disables it. 
 
-The XUASTC transcoder, at specific block sizes 4x4, 6x6 and 8x6, supports faster direct to BC7 transcoding on solid color and single subset blocks: Direct transcoding here means the ASTC's block parameters (or "latent") can be directly and rapidly converted to BC7's block parameters without texel-wise recompression. In cases where direct transcoding can't be done or isn't supported, it falls back to the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders). Other real-time encoders are used for ETC1 (etc1f, also fully analytical), BC1-5, PVRTC1 etc.
+The XUASTC transcoder, at specific block sizes 4x4, 6x6 and 8x6, supports faster direct to BC7 transcoding on solid color and single subset blocks: Direct transcoding here means the ASTC's block parameters (or "latent") can be directly and rapidly converted to BC7's block parameters without texel-wise recompression. In cases where direct transcoding can't be done or isn't supported, it falls back to the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders). Other real-time encoders are used for ETC1 (etc1f, also fully analytical), BC1-5, PVRTC1 etc.
 
 ### RDO ASTC Mode
 
@@ -154,7 +154,7 @@ In ASTC mode, by default windowed RDO is disabled unless the `-xy` command line 
 
 This codec ignores the unified DCT quality setting (`-quality X`).
 
-In ASTC mode the transcoder always uses pixel-wise recompression using the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-%E2%80%90-Analytical-Real%E2%80%90Time-Encoders), i.e. direct BC7 transcoding is not currently supported.
+In ASTC mode the transcoder always uses pixel-wise recompression using the [bc7f analytical real-time encoder](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders), i.e. direct BC7 transcoding is not currently supported.
 
 Note the current primary development focus is XUASTC LDR and Weight Grid DCT followed by entropy coding profiles, not ASTC RDO+LZ which was a lower priority. (Standard ASTC LDR mode strongly piggybacks our XUASTC LDR encoder.)
 
@@ -347,7 +347,7 @@ Default is disabled in both ASTC/XUASTC mode, except for XUASTC when the unified
 C++ Encoder Parameters
 ----------------------
 
-Also see our [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) reference, which is a simple wrapper on top of the (harder to use, but more powerful) C++ API.
+Also see our [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression) reference, which is a simple wrapper on top of the (harder to use, but more powerful) C++ API.
 
 The following `struct basis_compressor_params` members in [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h) directly control ASTC/XUASTC specific options:
 
