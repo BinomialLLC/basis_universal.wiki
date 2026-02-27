@@ -88,7 +88,7 @@ This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC 
 
 These methods call `set_format_mode()` to set the desired codec format, then optionally set the unified effort [0,10] or quality [1,100] level parameters specific to that codec. They return `true` on success. (Note the quality level can also be set to 0 via this API, which is essentially the same as 1, but it's recommended to only use quality levels [1,100].)
 
-A value of -1 for `quality` or `effort` results in not changing the specified parameter, unless `set_defaults` is true. If `effort` and/or `quality` are -1 and `set_defaults` is true, the default (construction-time) effort and/or quality level parameters set. 
+A value of -1 for `quality` or `effort` results in not changing the specified parameter, unless `set_defaults` is `true`. If `effort` and/or `quality` are -1 and `set_defaults` is `true`, the default (construction-time) effort and/or quality level parameters set. 
 
 Note the interpretation of the default setting for quality is codec dependent. For example, for ETC1S it causes the `m_quality_level` member variable to be set to -1, which causes the codec to use manually specified codebook sizes. For other formats it results in no DCT, or no RDO, etc.
 
@@ -152,7 +152,7 @@ This is the recommended way to tell the compressor that the input is sRGB (photo
 
 `m_perceptual` is used to control sRGB vs. linear resampling when the `m_resample_factor` is not 0.
 
-ETC1S will use a simple perceptual colorspace error metric if `m_perceptual` is true. For ETC1S, which setting is best to use may need some experimentation for content which isn't a typical photo or albedo map.
+ETC1S will use a simple perceptual colorspace error metric if `m_perceptual` is `true`. For ETC1S, which setting is best to use may need some experimentation for content which isn't a typical photo or albedo map.
 
 Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, always internally use plain linear SSE/MSE/PSNR metrics, ignoring this setting.
 
@@ -186,7 +186,7 @@ Otherwise, the inputs are assumed to be directly in the `m_source_images`, `m_so
 
 - `basisu::vector<std::string> m_source_filenames` and `basisu::vector<std::string> m_source_alpha_filenames` member variables
 
-The input filenames to process. `m_read_source_images` must be true to read images from files.
+The input filenames to process. `m_read_source_images` must be `true` to read images from files.
 
 - `basisu::vector<image> m_source_images` and `basisu::vector<imagef> m_source_images_hdr` member variables
 
@@ -202,15 +202,15 @@ If `true` each source image will be flipped on the Y axis, which is useful for A
 
 - `m_status_output` `bool` member variable
 
-If true, codec status output will be printed to stdout.
+If `true`, codec status output will be printed to stdout.
 
 - `m_debug` `bool` member variable
 
-If true, low-level codec debug information will be printed to stdout.
+If `true`, low-level codec debug information will be printed to stdout.
 
 - `m_debug_images` `bool` member variable
 
-If true, low-level codec specific debug images will be written to disk, typically as .PNG or .EXR files. (This slows compression.)
+If `true`, low-level codec specific debug images will be written to disk, typically as .PNG or .EXR files. (This slows compression.)
 
 - `m_write_output_basis_or_ktx2_files` `bool` member variable. The default is `false`.
 
@@ -314,4 +314,4 @@ Returns a reference to a `uint8_t` dynamic array containing the output .basis fi
 
 - `const uint8_vec& get_output_ktx2_file()`
 
-Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 file data, which is valid if `process()` succeeds and KTX2 output file generation was enabled by setting the `m_create_ktx2_file` parameter to true.
+Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 file data, which is valid if `process()` succeeds and KTX2 output file generation was enabled by setting the `m_create_ktx2_file` parameter to `true`.
