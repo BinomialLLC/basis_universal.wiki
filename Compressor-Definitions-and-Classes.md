@@ -6,6 +6,7 @@ This documentation is up to date as of Basis Universal v2.1.
 # Table of Contents 
 
 - [Intro](#intro)
+- [Debug Output](#debug-output)
 - [Compressor Global Initialization](#compressor-global-initialization)
 - [Compressor Library Functionality](#compressor-library-functionality)
   - [`struct basis_compressor_params`](#struct-basis_compressor_params)
