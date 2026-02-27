@@ -9,7 +9,7 @@ The arithmetic/range coding profile supports two modes:
 - **Full arithmetic**: Block metadata, endpoint data, and weight data are arithmetic coded (Zstd is not used at all).
 - **Hybrid arithmetic/Zstd**: All weight data is coded with Zstd (just like the full Zstd profile) for faster transcoding. All other data is encoded the same way as full arithmetic mode.
 
-[Said-style arithmetic/range coding](https://github.com/richgel999/FastAC) (paper [here](https://arxiv.org/abs/2302.00819)) is used by the arithmetic/range profile due to its flexibility, excellent documentation, optional optimizations, the availability of a fully independent implementation (FastAC), and its ability to efficiently support hundreds of contexts. The full low-level entropy decoder is fully described in detail [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding).
+[Said-style arithmetic/range coding](https://github.com/richgel999/FastAC) (paper [here](https://arxiv.org/abs/2302.00819)) is used by the arithmetic/range profile due to its flexibility, excellent documentation, optional optimizations, the availability of a fully independent implementation (FastAC), and its ability to efficiently support hundreds of contexts. The full low-level entropy decoder is fully described in detail [here](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Range-Coding).
 
 The range coder supports binary and multi-alphabet symbols with adaptive context modeling, unsigned integers using [Truncated Binary Encoding](https://en.wikipedia.org/wiki/Truncated_binary_encoding), and plain bits or unsigned integers of various bit lengths.
 
@@ -97,7 +97,7 @@ struct xuastc_ldr_arith_header
 
 # System Header (Both Profiles)
 
-The following small System Header is always present at the beginning of the arithmetic coded section. It's coded using raw bits (using [`arith_dec::get_bits()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#decode-multiple-bits-get_bits-num_bits-from-1-to-max_put_bits_len20) (i.e. *through the arithmetic/range coder*, not directly as individual bits):
+The following small System Header is always present at the beginning of the arithmetic coded section. It's coded using raw bits (using [`arith_dec::get_bits()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Range-Coding#decode-multiple-bits-get_bits-num_bits-from-1-to-max_put_bits_len20) (i.e. *through the arithmetic/range coder*, not directly as individual bits):
 
 | Field                 | Bits         |
 | --------------------- | ------------ |
@@ -114,7 +114,7 @@ This header is interpreted in the same way as the Zstd profile's [System Header]
 
 `DCT Q` is only present if `Use DCT` is 1. Once divided by 2.0, the resulting Q value must be [1.0,100.0].
 
-The number of [logical ASTC blocks](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure) to be decoded below is computed as `floor((actual_width+block_width-1)/block_width)` and `floor((actual_height+block_height-1)/block_height)`.
+The number of [logical ASTC blocks](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-log_astc_block-Structure) to be decoded below is computed as `floor((actual_width+block_width-1)/block_width)` and `floor((actual_height+block_height-1)/block_height)`.
 
 ---
 
@@ -122,9 +122,9 @@ The number of [logical ASTC blocks](https://github.com/BinomialLLC/basis_univers
 
 The following sections reference these other references or resources:
 
-* [XUASTC LDR Arithmetic/Range Decoding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding)
+* [XUASTC LDR Arithmetic/Range Decoding](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Range-Coding)
 * The [`astc_helpers` namespace](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h), directly based off the ASTC specification
-* The [`log_astc_block` structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-log_astc_block-Structure), also directly based off the ASTC specification
+* The [`log_astc_block` structure](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-log_astc_block-Structure), also directly based off the ASTC specification
 * The [Reuse XY Delta Table](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#appendix-3-reuse-xy-delta-table).
 
 ---
@@ -258,7 +258,7 @@ const DCT_MAX_ARITH_COEFF_MAG = 255;
 
 ## Constants and Arithmetic Decoding Models
 
-The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
+The following [arithmetic models](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Range-Coding#binary-model-arith_bit_model) must be initialized before decoding.
 
 ```
 // Declare models used during decompression
@@ -984,7 +984,7 @@ local function decode_full_astc_config()
 
 This function reconstructs the color endpoint values for the current logical ASTC block after its configuration has been established (trial mode, endpoint ISE range, partition count, and actual CEM). It first decodes a flag selecting either direct endpoint coding or endpoint DPCM. In the direct path, it decodes each endpoint value for each partition from the appropriate arithmetic model for the current endpoint ISE range. In the DPCM path, it selects a predictor block using a decoded reuse-delta index, verifies the predictor is in-bounds and not a solid-color block, and (when the active CEM supports it) decodes per-partition blue-contraction usage using context derived from neighboring blocks. 
 
-The predictor’s endpoints are then converted across CEM domains using [`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Endpoint-Conversion-for-DPCM-Prediction), and per-endpoint deltas are decoded and applied in the rank domain with modular wrapping before converting back to ISE values via the dequantization tables. Finally, when supported, the function updates the predictor state to record whether the decoded endpoints use blue contraction, which is used to condition subsequent context modeling.
+The predictor’s endpoints are then converted across CEM domains using [`convert_endpoints_across_cems()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Endpoint-Conversion-for-DPCM-Prediction), and per-endpoint deltas are decoded and applied in the rank domain with modular wrapping before converting back to ISE values via the dequantization tables. Finally, when supported, the function updates the predictor state to record whether the decoded endpoints use blue contraction, which is used to condition subsequent context modeling.
 
 ```pseudo
 local function decode_endpoints_for_block()
@@ -1120,7 +1120,7 @@ local function decode_endpoints_for_block()
 
 ## decode_weights_for_block() function
 
-`decode_weights_for_block()` reconstructs the block’s weight grid after the block configuration and endpoints are known. It determines the number of weight planes (one for single-plane blocks, two for dual-plane blocks) and the total number of weights from the block’s grid dimensions, then—if the global `use_dct` flag is set—decodes a per-block `block_used_dct` decision using context derived from neighboring blocks. If DCT is selected, the decoder reads a DC symbol using the appropriate mean model (chosen by the number of DC levels for the current weight ISE range), then decodes a sequence of run-length/coefficients in zigzag order until an end-of-block symbol is reached; these symbols are passed to [`grid_dct.decode_block_weights()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-%E2%80%90-Weight-Grid-DCT) to perform the IDCT reconstruction of the weight grid for each plane. 
+`decode_weights_for_block()` reconstructs the block’s weight grid after the block configuration and endpoints are known. It determines the number of weight planes (one for single-plane blocks, two for dual-plane blocks) and the total number of weights from the block’s grid dimensions, then—if the global `use_dct` flag is set—decodes a per-block `block_used_dct` decision using context derived from neighboring blocks. If DCT is selected, the decoder reads a DC symbol using the appropriate mean model (chosen by the number of DC levels for the current weight ISE range), then decodes a sequence of run-length/coefficients in zigzag order until an end-of-block symbol is reached; these symbols are passed to [`grid_dct.decode_block_weights()`](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Weight-Grid-DCT) to perform the IDCT reconstruction of the weight grid for each plane. 
 
 If DCT is not used, the decoder performs weight DPCM: it decodes per-weight residuals from the arithmetic model for the current weight ISE range, accumulates them modulo the number of weight levels, and maps the resulting ranks back to ISE values using the ASTC dequantization tables. The function stores the final weights into `log_blk.m_weights` and updates predictor state to reflect whether DCT was used, ensuring consistent context modeling for subsequent blocks.
 
