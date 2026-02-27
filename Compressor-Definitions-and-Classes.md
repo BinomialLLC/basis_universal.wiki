@@ -190,7 +190,7 @@ The output filename. `m_write_output_basis_or_ktx2_files` must be set to `true` 
 
 - 'm_multithreading' `bool` member variable
 
-If `true`, the codec will use multiple threads.
+If `true`, the ETC1S codec will use multiple threads. The other codecs always distribute their work into the passed in job pool as tasks (see above). The job pool always has at least one thread (the calling thread). The job pool object can be configured to use only a single thread, or multiple threads.
 
 - `m_compute_stats` and `m_print_stats` `bool` member variables
 
