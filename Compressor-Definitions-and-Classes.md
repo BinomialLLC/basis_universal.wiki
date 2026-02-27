@@ -264,6 +264,8 @@ Sets the KTX2 Zstd supercompression level. The default Zstd level is 6. (See the
 
 This class compresses one or more source images (specified via filenames or directly as 32-bpp RGBA or float images in memory) to a .basis or .KTX2 file. It's located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
 
+Here are the primary methods used for compression:
+
 - `bool init(const basis_compressor_params &params)`
 
 Initializes the compressor with the specified parameter structure. Returns `true` on success, or `false` on failure.
@@ -297,8 +299,8 @@ enum error_code
 
 - `const uint8_vec &get_output_basis_file()`
 
-Returns a reference to `uint8_t` array containing the output .basis file, which is always valid if `process()` succeeds.
+Returns a reference to a `uint8_t` dynamic array containing the output .basis file data, which is always valid if `process()` succeeds.
 
 - `const uint8_vec& get_output_ktx2_file()`
 
-Returns a reference to `uint8_t` array containing the output .KTX2 file, which is valid if `process()` succeeds and KTX2 output generation was enabled by setting the `m_create_ktx2_file` parameter to true.
+Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 file data, which is valid if `process()` succeeds and KTX2 output file generation was enabled by setting the `m_create_ktx2_file` parameter to true.
