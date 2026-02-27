@@ -61,6 +61,7 @@ The C++ API offers direct access to all compressor functionality in the encoder 
 
 - [Transcoder Module Definitions and Classes](Transcoder-Module-Definitions-and-Classes)
 - [Compressor Definitions and Classes](Compressor-Definitions-and-Classes)
+- [Transcoder Internals: Analytical Real-time Encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders) - These internal real-time GPU texture block encoders are available for use by developers for advanced use cases
 
 ## Python Support
 
@@ -81,8 +82,7 @@ The higher level Python API's are not stable yet (we are new to Python), but the
 - [.basis File Format Overview](.basis-file-format-overview)
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
 
-## Encoder and Transcoder Library Internals
+## Misc. Documents
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
-- [Transcoder Internals: Analytical Real-time Encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders) - These internal real-time GPU texture block encoders are available for use by developers for advanced use cases
 - [How to benchmark or directly call the UASTC LDR 4x4 functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 
