@@ -177,9 +177,15 @@ Otherwise, the inputs are assumed to be directly in the `m_source_images`, `m_so
 
 - `basisu::vector<std::string> m_source_filenames` and `basisu::vector<std::string> m_source_alpha_filenames` member variables
 
+The input filenames to process. `m_read_source_images` must be true to read images from files.
+
 - `basisu::vector<image> m_source_images` and `basisu::vector<imagef> m_source_images_hdr` member variables
 
+The source images to process. Note the compressor only accepts all-LDR or all-HDR input images (i.e. you can't mix LDR and HDR inputs).
+
 - `basisu::vector< basisu::vector<image> > m_source_mipmap_images` and `basisu::vector< basisu::vector<imagef> > m_source_mipmap_images_hdr` member variables
+
+The optional source mipmaps to process. These member variables allow the developer to bypass the automatic mipmap generator.
 
 - `m_y_flip` `bool` member variable
 
@@ -231,6 +237,10 @@ bool_param<true> m_mip_wrapping;
 bool_param<true> m_mip_fast;
 param<int> m_mip_smallest_dimension;
 ```
+
+If `m_mip_gen` is `true` the automatic mipmap generator is enabled, and the other "mip" related settings control its behavior. It defaults to `false`.
+
+`m_mip_smallest_dimension` defaults to 1 texel.
 
 - `basist::ktx2_supercompression m_ktx2_uastc_supercompression` member variable
 
