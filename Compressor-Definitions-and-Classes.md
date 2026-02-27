@@ -12,6 +12,7 @@ This documentation is up to date as of Basis Universal v2.1.
   - [`struct basis_compressor_params`](#struct-basis_compressor_params)
     - [`basis_compressor_params` methods and member variables](#basis_compressor_params-methods-and-member-variables)
   - [`class basis_compressor`](#class-basis_compressor)
+- [See Also](#see-also)
 
 ---
 
@@ -326,3 +327,7 @@ Returns a reference to a `uint8_t` dynamic array containing the output .basis fi
 - `const uint8_vec& get_output_ktx2_file()`
 
 Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 file data, which is valid if `process()` succeeds and KTX2 output file generation was enabled by setting the `m_create_ktx2_file` parameter to `true`.
+
+# See Also
+
+- [Transcoder Module Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes)
