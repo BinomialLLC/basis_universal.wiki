@@ -52,9 +52,9 @@ Here are the [Release Notes](Release-Notes).
 ## Encoder and Transcoding Pure C API Documentation
 The library and transcoder module is written in C++, but we do support a plain C-API that exposes all key functionality. The C API is [FFI-friendly](https://grokipedia.com/page/Foreign_function_interface) and also designed for WASM use (i.e. when the encoder library or transcoder is compiled as a WASM WASI module). This is the API we use for native Python and in our WASI WASM modules, but it's also callable from any language that supports plain C API's. Also see the [pure C API example](https://github.com/BinomialLLC/basis_universal/tree/master/example_capi).
 
-- [C API: Common Definitions](Pure-C-API-%E2%80%94-Common-Definitions)
-- [C API: Compression](Pure-C-API-%E2%80%94-Compression)
-- [C API: Transcoding](Pure-C-API-%E2%80%94-Transcoding)
+- [C API: Common Definitions](Pure-C-API-Common-Definitions)
+- [C API: Compression](Pure-C-API-Compression)
+- [C API: Transcoding](Pure-C-API-Transcoding)
 
 ## C++ API Documentation
 The C++ API offers direct access to all compressor functionality in the encoder library and the single .cpp source file transcoder module.
