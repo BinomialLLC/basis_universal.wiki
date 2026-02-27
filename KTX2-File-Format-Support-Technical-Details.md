@@ -294,7 +294,7 @@ uint32_t KTX2_KHR_DF_TRANSFER_SRGB = 2;
 
 The C++ compressor API has numerous low-level settings (in `struct basis_compressor_params`) controlling compression and KTX2 file format generation. If the `m_astc_hdr_6x6_options.m_rec2020_bt2100_color_gamut` `bool` flag was set to true, the DFD's color primary field will be set to BC2020 (4). This is done even if the output format isn't ASTC HDR 6x6 or UASTC HDR 6x6i. (We'll be improving how this is handled in the future.)
 
-This corresponds to the `cFlagREC2020` in the simplified C++ API `basis_compress()`, or the `BU_COMP_FLAGS_REC2020` compressor flag in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Common-Definitions).
+This corresponds to the `cFlagREC2020` in the simplified C++ API `basis_compress()`, or the `BU_COMP_FLAGS_REC2020` compressor flag in the [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions).
 
 ```
 enum ktx2_df_color_primaries
