@@ -95,6 +95,8 @@ These methods are the recommended way to set the codec quality and effort levels
 
 - `basist::basis_texture_type m_tex_type` member variable
 
+Sets the texture type: 2D, 2D texture array, cubemap array, or texture video frames. See the documentation of this enum [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-basis_texture_type).
+
 - Resampling related parameters
 
 ```
