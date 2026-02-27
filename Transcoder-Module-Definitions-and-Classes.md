@@ -609,4 +609,4 @@ bool ktx2_transcoder::transcode_image_level(
 
 # See Also
 
-- [Transcoder Module Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes)
+- [Compressor Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Compressor-Definitions-and-Classes)
