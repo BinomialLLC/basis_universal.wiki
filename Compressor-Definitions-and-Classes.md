@@ -160,6 +160,8 @@ In both cases, for LDR/SDR inputs, the `m_perceptual` member variable will contr
 
 - `int m_quality_level` member variable
 
+This member variable was previously named `m_etc1s_quality_level`. It was renamed because it's no longer ETC1S specific.
+
 The `m_quality_level` member variable allows the developer to directly set the ETC1S or XUASTC LDR quality levels. It defaults to -1. It's recommended to use the method `set_format_mode_and_quality_effort()` (see above) to set the codec quality level, instead of directly manipulating this member variable.
 
 ETC1S: this parameter ranges from [1,255] or [`BASISU_QUALITY_MIN`, `BASISU_QUALITY_MAX`]. (Note 0 is also a valid ETC1S quality level setting, but for all practical purposes it's the same as 1.) If `m_quality` is -1, manually set codebook sizes (controlled by the `m_etc1s_max_endpoint_clusters` and `m_etc1s_max_selector_clusters` member variables, which both default to 512, 512) will be used instead.
