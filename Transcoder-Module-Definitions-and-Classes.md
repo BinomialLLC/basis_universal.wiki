@@ -18,6 +18,7 @@ This documentation is up to date as of Basis Universal v2.1.
   - [Other Metadata](#other-metadata-texture-video-querying-ldrsdr-hdr-upconversion-multiplier-etc)
   - [Image Level Introspection](#image-level-introspection-ktx2_transcoderget_image_level_info)
   - [Transcoding Methods](#transcoding-methods)
+- [See Also](#see-also)
 
 # Intro
 
@@ -605,3 +606,7 @@ bool ktx2_transcoder::transcode_image_level(
 | `pState `                               | `ktx2_transcoder_state *` | Thread-local state, or nullptr to use the default internal state (single-threaded).  |
 
 **Returns:** True on success, false on failure.
+
+# See Also
+
+- [Transcoder Module Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes)
