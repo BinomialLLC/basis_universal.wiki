@@ -17,7 +17,7 @@ This documentation is up to date as of Basis Universal v2.1.
 
 # Intro
 
-The compression library, located in the [encoder](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) subdirectory, defines the types and classes needed to compress .KTX2 or .basis files, given one or more LDR/SDR or HDR images. This document describes the key classes and types needed to directly call the C++ compressor, bypassing the higher level (but less capable) [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression). The tradeoff: the C++ API has sharper edges, and is a bit more tricky to use correctly because of all the codecs and file formats we've added to the system over time while also preventing older code from breaking.
+The compression library, located in the [encoder](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) subdirectory, defines the types and classes needed to compress .KTX2 or .basis files, given one or more LDR/SDR or HDR images. This document describes the key classes and types needed to directly call the C++ compressor, bypassing the higher level (but less capable) [C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression). The tradeoff: the C++ API has sharper edges, and is a bit more tricky to use correctly because of all the codecs and file formats we've added to the system over time while also preventing older code from breaking.
 
 Originally, when Basis Universal was released, the compressor wasn't a library but a command line tool with some internal classes (which also happened to be directly callable by others). Over time the compressor has evolved into a separate C++ encoder library (with a C API), but we've kept backwards API compatibility with existing C++ code as much as possible.
 
@@ -25,7 +25,7 @@ The JavaScript emscripten wrapper functions, and the C API (which is used by WAS
 
 Compression functionality lives in the `basisu` namespace, and transcoder functionality lives in the `basist` namespace. The transcoder module also has some low-level functionality in the `basisu` namespace.
 
-Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Classes) reference. The [compression C API](Pure-C-API-%E2%80%94-Compression) may also be a useful reference, as it's layered directly on top of this C++ API.
+Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Classes) reference. The [compression C API](Pure-C-API-Compression) may also be a useful reference, as it's layered directly on top of this C++ API.
 
 ---
 
