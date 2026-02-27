@@ -16,7 +16,7 @@ Quality-wise, the Basis Universal reference UASTC LDR 4x4 encoder is stronger th
 
 ![Benchmark](uastc_quality_graph2.png "UASTC Quality Benchmark")
 
-This is avg. RGBA (not RGB) PSNR across 34 RGB/RGBA test textures. Settings: UASTC encoder "slower" balanced profile, ispc_texcomp "astc_alpha_slow" profile, and for near-opt. BC7 we are using our commercial SIMD BC7 compressor (BC7E) in its "slow" profile (very similar to ispc_texcomp's BC7 "slower" profile).
+This is avg. RGBA (not RGB) PSNR across 34 RGB/RGBA test textures. Settings: UASTC encoder "slower" balanced profile, ispc_texcomp "astc_alpha_slow" profile, and for near-opt. BC7 we are using our SIMD BC7 compressor ([BC7E](https://github.com/richgel999/bc7enc_rdo)) in its "slow" profile (very similar to ispc_texcomp's BC7 "slower" profile).
 
 Potential Future Additions
 --------------------------
