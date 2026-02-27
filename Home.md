@@ -46,7 +46,7 @@ Here are the [Release Notes](Release-Notes).
 - [ETC1S Encoder Speed](ETC1S-Encoder-Speed)
 - [Transcoder Debugging](Transcoder-Debugging)
 - [Encoding ETC1S and XUASTC LDR Texture Video](Encoding-ETC1S-and-XUASTC-LDR-Texture-Video)
-- [Displaying .astc file block statistics using the `-peek` command line option](Displaying-.astc-file-block-statistics-using-the-%E2%80%90peek-command-line-option)
+- [Displaying .astc file block statistics using the `-peek` command line option](Displaying-.astc-file-block-statistics-using-the-peek-command-line-option)
 - [List of Available Software ASTC Decoders](List-of-Available-Software-ASTC-Decoders)
 
 ## Encoder and Transcoding Pure C API Documentation
