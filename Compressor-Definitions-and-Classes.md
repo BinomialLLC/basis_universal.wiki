@@ -28,6 +28,14 @@ Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Class
 
 ---
 
+# Debug Output
+
+The function `basisu::enable_debug_printf(bool enabled)`, defined in [`transcoder/basisu.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu.h), globally enables or disabled debug printing to stdout. You can then set the `m_debug` compressor parameter to `true` (see below) to see verbose debug output.
+
+Enabling debug output can be very useful for verifying that you've properly initialized the compressor and each codec as expected. This corresponds to the command line tool's `-debug` parameter.
+
+---
+
 # Compressor Global Initialization
 
 **The function `basisu::basisu_encoder_init()` in [`encoder/basisu_enc.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_enc.h) MUST be called before using any other functions or classes inside the compression library or the transcoder module (`transcoder/basisu_transcoder.cpp`). It must be allowed to complete and return before calling anything else inside the library or the transcoder module.**
