@@ -106,48 +106,6 @@ Note the interpretation of the default setting for quality is codec dependent. F
 
 These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec specific configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
 
-- `basist::basis_texture_type m_tex_type` member variable
-
-Sets the texture type: 2D, 2D texture array, cubemap array, or texture video frames. See the documentation of this enum [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-basis_texture_type).
-
-- Resampling related parameters
-
-```
-param<int> m_resample_width;
-param<int> m_resample_height;
-param<float> m_resample_factor;
-```
-
-If `m_resample_width` and `m_resample_height` are both > 0, the input images will be resampled to the specified dimensions in texels. If `m_resample_factor` is not 0.0, the input images will be resampled by the specified scaling factor using a box filter. 
-
-In both cases, for LDR/SDR inputs, the `m_perceptual` member variable will control whether or not sRGB to linear conversion will be done before filtering.
-
-- `int m_quality_level` member variable
-
-Defaults to -1.
-
-It's recommended to use the method `set_format_mode_and_quality_effort()` (see above) to set the codec quality level, instead of directly manipulating this member variable.
-
-The `m_quality_level` member variable allows the developer to directly set the ETC1S or XUASTC LDR quality levels.
-
-For ETC1S: it ranges from [1,255] or [`BASISU_QUALITY_MIN`, `BASISU_QUALITY_MAX`]. (Note 0 is also a valid ETC1S quality level setting, but for all practical purposes it's the same as 1.) If `m_quality` is -1, manual codebook sizes (controlled by the `m_etc1s_max_endpoint_clusters` and `m_etc1s_max_selector_clusters` member variables, which both default to 512,512) will be used instead.
-
-For XUASTC LDR, it ranges from [1,100]. (Note 0 is also a valid setting, but it'll be the same quality as 1.) If `m_quality` is -1, Weight Grid DCT will be disabled, otherwise it'll be enabled if `m_xuastc_ldr_use_dct` is also enabled.
-
-- `uint32_t m_etc1s_max_endpoint_clusters` and `uint32_t m_etc1s_max_selector_clusters` member variables
-
-- `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` member variables
-
-These legacy member variables control which codec the format uses. *It's highly recommended to call `set_format_mode()` (or `set_format_mode_and_quality_effort()`, etc.) instead of directly manipulating these member variables, which takes care of setting them correctly for you.* 
-
-They exist for backwards API compatibility with older code, which manipulates them directly.
-
-- `m_use_opencl` `bool` member variable
-
-Enables OpenCL usage in ETC1S mode. 
-
-OpenCL usage is only available if the `BASISU_SUPPORT_OPENCL` macro was set to 1 at compile time, and if a OpenCL v1.2 driver is available.
-
 - `void set_srgb_options(bool srgb_flag)`
 
 This method sets three key member variables related to sRGB vs. linear sampling as a group:
@@ -179,6 +137,50 @@ In HDR mode this member variable is ignored and the LINEAR transfer function is 
 The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
 `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
+
+- `basist::basis_texture_type m_tex_type` member variable
+
+Sets the texture type: 2D, 2D texture array, cubemap array, or texture video frames. See the documentation of this enum [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-basis_texture_type).
+
+This setting impacts the number of source images expected by the compressor. For example, cubemaps require a multiple of 6 images (one for each face), etc.
+
+- Resampling related parameters
+
+These settings control how the input images are resampled prior to compression. By default there is no resampling.
+
+```
+param<int> m_resample_width;
+param<int> m_resample_height;
+param<float> m_resample_factor;
+```
+
+If `m_resample_width` and `m_resample_height` are both > 0, the input images will be resampled to the specified dimensions in texels. If `m_resample_factor` is not 0.0, the input images will be resampled by the specified scaling factor using a box filter. 
+
+In both cases, for LDR/SDR inputs, the `m_perceptual` member variable will control whether or not sRGB to linear conversion will be applied before filtering, and linear to sRGB conversion after filtering.
+
+- `int m_quality_level` member variable
+
+The `m_quality_level` member variable allows the developer to directly set the ETC1S or XUASTC LDR quality levels. It defaults to -1. It's recommended to use the method `set_format_mode_and_quality_effort()` (see above) to set the codec quality level, instead of directly manipulating this member variable.
+
+ETC1S: this parameter ranges from [1,255] or [`BASISU_QUALITY_MIN`, `BASISU_QUALITY_MAX`]. (Note 0 is also a valid ETC1S quality level setting, but for all practical purposes it's the same as 1.) If `m_quality` is -1, manually set codebook sizes (controlled by the `m_etc1s_max_endpoint_clusters` and `m_etc1s_max_selector_clusters` member variables, which both default to 512, 512) will be used instead.
+
+XUASTC LDR: this parameter, which controls the Weight Grid DCT's quantization table, ranges from [1,100]. (Note 0 is also a valid setting, but it'll be the same quality as 1.) If `m_quality` is -1, Weight Grid DCT will be disabled, otherwise it'll be enabled if `m_xuastc_ldr_use_dct` is also enabled. This parameter is a libjpeg-style DCT quality setting, where values 90 or above are very high quality, values 75 or higher are average quality, and lower values are progressively worse quality. Values below ~30 (depending on the content and XUASTC LDR block size) may be unusable without some sort of deblocking.
+
+- `uint32_t m_etc1s_max_endpoint_clusters` and `uint32_t m_etc1s_max_selector_clusters` member variables
+
+ETC1S: These settings directly control the codebook sizes. They are only used when `m_quality_level` is set to -1. The larger the codebook sizes, the higher the overall quality, but the higher the bitrate. Larger codebooks also take longer to unpack before transcoding.
+
+- `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` member variables
+
+These legacy member variables control which codec the format uses. *It's highly recommended to call `set_format_mode()` (or `set_format_mode_and_quality_effort()`, etc.) instead of directly manipulating these member variables, which takes care of setting them correctly for you.* 
+
+They exist for backwards API compatibility with older code, which manipulates them directly.
+
+- `m_use_opencl` `bool` member variable
+
+Enables OpenCL usage in ETC1S mode. 
+
+OpenCL usage is only available if the `BASISU_SUPPORT_OPENCL` macro was set to 1 at compile time, and if a OpenCL v1.2 driver is available.
 
 - `std::string m_out_filename` member variable
 
