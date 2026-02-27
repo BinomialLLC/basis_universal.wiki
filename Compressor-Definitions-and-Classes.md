@@ -158,6 +158,8 @@ m_mip_srgb = srgb_flag;
 m_ktx2_and_basis_srgb_transfer_function = srgb_flag;
 ```
 
+Note: `m_ktx2_and_basis_srgb_transfer_function` used to be named `m_ktx2_srgb_transfer_func` in previous (pre-v2.0) library versions. We changed the default setting to `true` to match `m_perceptual`, so we renamed the method.
+
 This is the recommended way to tell the compressor that the input is sRGB (photographic) or linear content.
 
 `m_perceptual` is interpreted in a codec specific manner. It should be set to `true` if the input is photographic or sRGB content (like a typical image or albedo map), or `false` if the input is not photographic (linear light, such as a normal map) content. This setting defaults to `true`.
@@ -176,7 +178,7 @@ In HDR mode this member variable is ignored and the LINEAR transfer function is 
 
 The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
-`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists).
+`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
 
 - `std::string m_out_filename` member variable
 
