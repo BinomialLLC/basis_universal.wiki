@@ -25,7 +25,7 @@ The JavaScript emscripten wrapper functions, and the C API (which is used by WAS
 
 Compression functionality lives in the `basisu` namespace, and transcoder functionality lives in the `basist` namespace. The transcoder module also has some low-level functionality in the `basisu` namespace.
 
-Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Classes) reference. The [compression C API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-%E2%80%94-Compression) may also be a useful reference, as it's layered directly on top of this C++ API.
+Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Classes) reference. The [compression C API](Pure-C-API-%E2%80%94-Compression) may also be a useful reference, as it's layered directly on top of this C++ API.
 
 ---
 
