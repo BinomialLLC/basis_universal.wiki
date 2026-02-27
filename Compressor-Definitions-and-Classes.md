@@ -105,6 +105,10 @@ param<int> m_resample_height;
 param<float> m_resample_factor;
 ```
 
+If `m_resample_width` and `m_resample_height` are both > 0, the input images will be resampled to the specified dimensions in texels. If `m_resample_factor` is not 0.0, the input images will be resampled by the specified scaling factor using a box filter. 
+
+In both cases, for LDR/SDR inputs, the `m_perceptual` member variable will control whether or not sRGB to linear conversion will be done before filtering.
+
 - `int m_quality_level` member variable
 
 Defaults to -1.
@@ -163,6 +167,8 @@ The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srg
 
 - `std::string m_out_filename` member variable
 
+The output filename. `m_write_output_basis_or_ktx2_files` must be set to `true` to have the compressor write output files to disk.
+
 - 'm_multithreading' `bool` member variable
 
 If `true`, the codec will use multiple threads.
@@ -205,7 +211,11 @@ If true, low-level codec debug information will be printed to stdout.
 
 If true, low-level codec specific debug images will be written to disk, typically as .PNG or .EXR files. (This slows compression.)
 
-- `m_write_output_basis_or_ktx2_files` `bool` member variable
+- `m_write_output_basis_or_ktx2_files` `bool` member variable. The default is `false`.
+
+The output filename is controlled by `m_out_filename`.
+
+If `true` an output file will be written to disk. 
 
 - `m_check_for_alpha` and `m_force_alpha` `bool` member variables
 
