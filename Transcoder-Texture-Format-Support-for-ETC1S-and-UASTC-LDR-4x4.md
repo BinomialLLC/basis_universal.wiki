@@ -1,6 +1,6 @@
 ### GPU texture format support details
 
-*Note: This content was written before the ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 texture formats were added to the system. These other formats are significantly higher quality than ETC1S/UASTC LDR 4x4.*
+*Note: This content was written before the ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codec formats were added to the system. These other formats are significantly higher quality than ETC1S/UASTC LDR 4x4.*
 
 Here's a [table](https://github.com/BinomialLLC/basis_universal/wiki/OpenGL-texture-format-enums-table) showing the supported compressed texture formats and their corresponding OpenGL texture formats.
 
