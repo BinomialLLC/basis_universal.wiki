@@ -720,7 +720,7 @@ These parameters control how LDR/SDR input images are converted to HDR when comp
 
 #### `bool_param<true> m_ldr_hdr_upconversion_srgb_to_linear`
 
-If `true` (the default), LDR images (such as PNG) will be converted to normalized [0,1] linear light via a sRGB→linear conversion, or absolute luminance (nits/cd/m²), and then processed as HDR. If `false`, LDR images are assumed to already be in linear light (i.e. they don't use the sRGB transfer function).
+If `true` (the default), LDR images (such as PNG) will be converted from sRGB to linear light via the sRGB→linear transfer function. If `false`, LDR images are assumed to already be in linear light (i.e. they don't use the sRGB transfer function). After this step, `m_ldr_hdr_upconversion_nit_multiplier` and `m_ldr_hdr_upconversion_black_bias` are applied, and the result is then processed as HDR.
 
 ---
 
