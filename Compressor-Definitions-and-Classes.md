@@ -701,7 +701,7 @@ Experimental blurring option. Not recommended, very slow. Defaults to `false`.
 
 #### Lossy Supercompression PSNR Threshold Parameters
 
-These `param<float>` variables control the XUASTC lossy supercompression quality thresholds:
+These `param<float>` variables control the XUASTC lossy supercompression (also known as windowed or bounded RDO) quality thresholds:
 
 ```
 param<float> m_ls_min_psnr;                // default 35.0
