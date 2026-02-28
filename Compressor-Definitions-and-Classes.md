@@ -52,7 +52,7 @@ Compression functionality lives in the `basisu` namespace, and transcoder functi
 
 Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Classes) reference. The [compression C API](Pure-C-API-Compression) may also be a useful reference, as it's layered directly on top of this C++ API.
 
-The compression library also includes numerous other useful features, such as a number of fast real-time [analytical GPU texture block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders).
+The transcoder module also includes numerous other useful features, such as a number of fast real-time [analytical GPU texture block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders).
 
 ---
 
