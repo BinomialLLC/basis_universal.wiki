@@ -587,7 +587,11 @@ Pointer to an ETC1S global codebook object. Defaults to `nullptr`.
 
 #### `uint32_t m_pack_uastc_ldr_4x4_flags`
 
-UASTC LDR 4x4 packing/quality flags. Defaults to `cPackUASTCLevelDefault`.
+UASTC LDR 4x4 packing/quality flags. Defaults to `cPackUASTCLevelDefault` (`2`). See [UASTC LDR 4x4 Packing Level Flags (`cPackUASTC*`)](#uastc-ldr-4x4-packing-level-flags-cpackuastc) for all available values.
+
+The lowest nibble (masked by `cPackUASTCLevelMask`, `0xF`) selects the effort/quality level (`cPackUASTCLevelFastest` through `cPackUASTCLevelVerySlow`). The remaining bits are optional flags that can be logically OR'd together with the level, for example: `cPackUASTCLevelSlower | cPackUASTCFavorBC7Error`.
+
+It's recommended to use `set_format_mode_and_effort()` or `set_format_mode_and_quality_effort()` to set the effort level rather than manipulating this member variable directly. If you need to set additional flags beyond the effort level, you can OR them in afterward.
 
 ---
 
