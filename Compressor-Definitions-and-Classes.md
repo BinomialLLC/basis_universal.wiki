@@ -37,6 +37,7 @@ This documentation is based off Basis Universal v2.10.
   - [ASTC LDR 4x4-12x12](#astc-ldr-4x4-12x12)
   - [XUASTC LDR 4x4-12x12](#xuastc-ldr-4x4-12x12)
   - [ETC1S Texture Video](#etc1s-texture-video)
+  - [XUASTC LDR Texture Video](#xuastc-ldr-texture-video)
 - [See Also](#see-also)
 
 ---
@@ -1601,7 +1602,7 @@ static bool encode_xuastc_ldr_texture_video()
     params.m_compute_stats = true;
 
     // Set the texture type to video frames, which causes the compressor to treat the
-    // images as a texture video sequence (using skip blocks).
+    // images as a texture video sequence.
     params.m_tex_type = basist::basis_texture_type::cBASISTexTypeVideoFrames;
 
     // Write a .basis file to disk.
