@@ -1002,7 +1002,7 @@ enum error_code
   cECFailedValidating,
   cECFailedEncodeUASTC,
   cECFailedFrontEnd,
-  cECFailedFontendExtract,
+  cECFailedFrontendExtract,
   cECFailedBackend,
   cECFailedCreateBasisFile,
   cECFailedWritingOutput,
