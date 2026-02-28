@@ -613,6 +613,8 @@ RDO dictionary size. Defaults to `BASISU_RDO_UASTC_DICT_SIZE_DEFAULT`, range [`B
 
 Advanced UASTC LDR 4x4 RDO tuning parameters (`param<float>`). They control how aggressively RDO optimizes smooth blocks and how much quality degradation is allowed. They default to their respective `UASTC_RDO_DEFAULT_*` constants.
 
+Smooth areas of a texture are less resilient to distortion than detailed/noisy areas because of the texture masking effect — the human visual system readily perceives artifacts in smooth gradients but tends to mask them in complex regions. The smooth block parameters (`m_rdo_uastc_ldr_4x4_max_smooth_block_error_scale` and `m_rdo_uastc_ldr_4x4_smooth_block_max_std_dev`) exist to protect these perceptually sensitive areas from excessive RDO degradation.
+
 ---
 
 #### `bool_param<true> m_rdo_uastc_ldr_4x4_favor_simpler_modes_in_rdo_mode`
