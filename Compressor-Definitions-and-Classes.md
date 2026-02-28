@@ -1184,7 +1184,7 @@ static bool encode_uastc_hdr_4x4()
     basis_compressor_params params;
 
     // Set the format to UASTC HDR 4x4 using the recommended unified method.
-    // Quality [1,100], unified effort [0,10].
+    // Unified quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_4x4, 100, 8);
 
     // This sets the low-level UASTC HDR 4x4 codec quality level directly
@@ -1227,6 +1227,8 @@ static bool encode_uastc_hdr_4x4()
 }
 ```
 
+---
+
 ## ASTC HDR 6x6
 
 This example compresses an HDR image to an ASTC HDR 6x6 .KTX2 file using the C++ API directly.
@@ -1249,7 +1251,7 @@ static bool encode_astc_hdr_6x6()
     basis_compressor_params params;
 
     // Set the format to ASTC HDR 6x6 using the recommended unified method.
-    // Quality [1,100], unified effort [0,10].
+    // Unified quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cASTC_HDR_6x6, 100, 8);
 
     // Input is sRGB.
