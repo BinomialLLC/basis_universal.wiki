@@ -1,5 +1,7 @@
 This documentation is based off Basis Universal v2.1.
 
+# Intro
+
 See **Header:** [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)
 
 This header provides shared type definitions, macros, and constants used by both the
@@ -10,6 +12,8 @@ Beware: The ID order used by various API's for the 14 ASTC block sizes is not st
 *Note: These API's aren't just for WASM WASI module usage, they are also available for calling the native library via plain C API's.*
 
 ---
+
+# Definitions
 
 ## Export Macro
 
