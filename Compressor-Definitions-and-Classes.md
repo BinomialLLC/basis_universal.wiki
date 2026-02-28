@@ -462,7 +462,7 @@ For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set t
 
 In HDR mode this member variable is ignored and the LINEAR transfer function is always written to the KTX2's DFD. A warning message will be printed if `m_ktx2_and_basis_srgb_transfer_function` is `true` in HDR mode.
 
-The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
+The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.** The transcoder also uses this value — either from the KTX2 DFD or from the XUASTC per-mipmap header (which this setting controls) — to ensure consistent decode behavior at transcode time.
 
 </details>
 
@@ -871,7 +871,7 @@ Sets the KTX2 Zstd supercompression level. The default Zstd level is 6. (See the
 
 Controls the transfer function value written into the DFD of the generated .KTX2 file (and also used for .basis files). Defaults to `true` (sRGB transfer function). Set to `false` for linear transfer function.
 
-This also controls the XUASTC LDR ASTC decode profile (linear vs. sRGB) in the simulated decoder block. For XUASTC LDR, it's also still used when generating .basis files vs. .KTX2.
+For ASTC LDR and XUASTC LDR, this setting also controls which ASTC decode profile (sRGB vs. linear) is used when unpacking ASTC block data to texels during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
 See [`set_srgb_options()`](#set_srgb_optionsbool-srgb_flag) for the recommended way to set this along with related parameters.
 
