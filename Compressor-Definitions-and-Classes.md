@@ -766,7 +766,7 @@ The source images to process. Note the compressor only accepts all-LDR or all-HD
 
 The optional source mipmaps to process. These member variables allow the developer to bypass the automatic mipmap generator.
 
-Stores mipmaps starting from level 1 (level 0 is still in `m_source_images`). If `m_source_mipmap_images` isn't empty, automatic mipmap generation is skipped. Its size **must** equal `m_source_images.size()` or the compressor returns an error. The compressor applies the user-provided swizzling (in `m_swizzle`) to these images.
+Stores mipmaps starting from level 1 (level 0 is still in `m_source_images`). If `m_source_mipmap_images` (or `m_source_mipmap_images_hdr` for HDR inputs) isn't empty, automatic mipmap generation is skipped. Its size **must** equal `m_source_images.size()` (or `m_source_images_hdr.size()`) or the compressor returns an error. The compressor applies the user-provided swizzling (in `m_swizzle`) to these images.
 
 ---
 
@@ -810,6 +810,8 @@ param<int> m_mip_smallest_dimension;
 If `m_mip_gen` is `true` the automatic mipmap generator is enabled, and the other "mip" related settings control its behavior. It defaults to `false`.
 
 `m_mip_scale` defaults to `1.0`. `m_mip_filter` defaults to `"kaiser"`. `m_mip_smallest_dimension` defaults to 1 texel.
+
+Available `m_mip_filter` names: `"box"`, `"tent"`, `"bell"`, `"b-spline"`, `"mitchell"`, `"blackman"`, `"lanczos3"`, `"lanczos4"`, `"lanczos6"`, `"lanczos12"`, `"kaiser"`, `"gaussian"`, `"catmullrom"`, `"quadratic_interp"`, `"quadratic_approx"`, `"quadratic_mix"`.
 
 ---
 
