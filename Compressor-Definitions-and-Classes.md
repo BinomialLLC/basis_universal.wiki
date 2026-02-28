@@ -223,7 +223,7 @@ job_pool compressor_jpool(num_total_threads);
 comp_params.m_pJob_pool = &compressor_jpool;
 ```
 
-The compressor will distribute parallel tasks to the supplied custom job pool object, if multithreading (controlled by the `m_multithreading` member variable, which defaults to `true`) is enabled.
+The compressor will distribute parallel tasks to the supplied job pool object. Most codecs will utilize threading if the job pool has more than one thread, regardless of the `m_multithreading` flag. The `m_multithreading` member variable (which defaults to `true`) is currently only checked by the ETC1S codec. To fully disable multithreading across all codecs, create the job pool with 1 thread and set `m_multithreading` to `false`.
 
 ---
 
@@ -925,9 +925,9 @@ The flags to use while transcoding if `m_validate_output_data` is `true`.
 
 #### `m_multithreading` (`bool_param<true>`, default: `true`)
 
-If `true`, the ETC1S codec will use multiple threads. The other codecs always distribute their work into the passed in job pool as tasks (see above). The job pool always has at least one thread (the calling thread). The job pool object can be configured to use only a single thread, or multiple threads.
+If `true`, the ETC1S codec will use multiple threads. The other codecs always distribute their work into the job pool as tasks regardless of this flag — they will utilize threading if the job pool has more than one thread. The job pool always has at least one thread (the calling thread).
 
-Note: currently, some compressors (like ASTC/XUASTC LDR) will utilize threading anyway if the job pool has more than one thread. The recommended way to control threading is to initialize the job pool to the desired number of threads **and** set `m_multithreading` accordingly. To fully disable multithreading, create the job pool with 1 thread (the calling thread only) and set `m_multithreading` to `false`.
+The recommended way to control threading is to initialize the job pool to the desired number of threads **and** set `m_multithreading` accordingly. To fully disable multithreading, create the job pool with 1 thread (the calling thread only) and set `m_multithreading` to `false`.
 
 ---
 
