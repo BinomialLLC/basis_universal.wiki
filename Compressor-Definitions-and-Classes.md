@@ -36,6 +36,7 @@ This documentation is based off Basis Universal v2.10.
   - [UASTC HDR 6x6i](#uastc-hdr-6x6i)
   - [ASTC LDR 4x4-12x12](#astc-ldr-4x4-12x12)
   - [XUASTC LDR 4x4-12x12](#xuastc-ldr-4x4-12x12)
+  - [ETC1S Texture Video](#etc1s-texture-video)
 - [See Also](#see-also)
 
 ---
@@ -1467,6 +1468,75 @@ static bool encode_xuastc_ldr_6x6()
 
     // Enable automatic mipmap generation.
     params.m_mip_gen = true;
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## ETC1S Texture Video
+
+This example compresses a sequence of LDR frames to an ETC1S .basis texture video file. The resulting file can be viewed using the `webgl/video_test` WebGL sample.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+// View the resulting texture video .basis file using the webgl/video_test WebGL sample.
+static bool encode_etc1s_texture_video()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t NUM_FRAMES = 50;
+    const uint32_t W = 384, H = 256;
+
+    basis_compressor_params params;
+
+    // Set the format to ETC1S using the recommended unified method.
+    // Quality [1,255], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cETC1S, 75, 3);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Create the frames to compress.
+    for (uint32_t frame_index = 0; frame_index < NUM_FRAMES; frame_index++)
+    {
+        image img(W, H);
+        img.debug_text(frame_index, 20, 1, 1, g_white_color, &g_black_color, false, fmt_string("Frame {}", frame_index).c_str());
+        params.m_source_images.push_back(img);
+    }
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Set the texture type to video frames, which causes the compressor to treat the
+    // images as a texture video sequence (using skip blocks).
+    params.m_tex_type = basist::basis_texture_type::cBASISTexTypeVideoFrames;
+
+    // Write a .basis file to disk.
+    // (.KTX2 supports texture video too, but our current texture video WebGL sample only supports .basis.)
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_etc1s_texture_video.basis";
 
     // Create a job pool. A job pool MUST always be created, even if threading is disabled.
     // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
