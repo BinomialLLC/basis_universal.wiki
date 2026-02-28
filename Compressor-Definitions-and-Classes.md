@@ -752,6 +752,10 @@ Optional sRGB-space bias applied during LDR→HDR upconversion. Should be betwee
 
 If `true`, input image files (in any of the supported image file or .DDS format) will be read using filenames in the `m_source_filenames` and `m_source_alpha_filenames` arrays. 
 
+For .DDS source files: mipmapped or plain 2D textures are supported (but not cubemaps). Only uncompressed 32-bit RGBA/BGRA, half float RGBA, or float RGBA .DDS files are supported.
+
+For .EXR source files: the TinyEXR library is used to read .EXR images. This small library does not support all .EXR compression methods. For unsupported images, you can use a tool like ImageMagick to convert them to uncompressed .EXR.
+
 Otherwise, the inputs are assumed to be directly in the `m_source_images`, `m_source_images_hdr`, `m_source_mipmap_images`, and `m_source_mipmap_images_hdr` arrays.
 
 ---
@@ -803,7 +807,7 @@ The following parameters control the automatic mipmap generator:
 ```
 // mipmap generation parameters
 bool_param<false> m_mip_gen;
-param<float> m_mip_scale; // scales the filter kernel: <1.0 sharpens, >1.0 blurs. Slightly sharpening (e.g. 0.75) can be useful for textures.
+param<float> m_mip_scale; // scales the filter kernel: <1.0 sharpens, >1.0 blurs. Slightly sharpening (e.g. ~0.9) can be useful for textures.
 std::string m_mip_filter;
 bool_param<false> m_mip_srgb; // if true, LDR images are converted sRGB→linear before filtering, then back to sRGB. Recommended to use set_srgb_options() instead.
 bool_param<true> m_mip_premultiplied; // not currently supported, but you can filter the mipmaps yourself and pass them in as .DDS or into member variables
