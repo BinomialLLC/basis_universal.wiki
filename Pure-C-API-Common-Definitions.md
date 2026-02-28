@@ -1,4 +1,4 @@
-This documentation is up to date as of Basis Universal v2.0.
+This documentation is based off Basis Universal v2.1.
 
 See **Header:** [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api_common.h)
 
