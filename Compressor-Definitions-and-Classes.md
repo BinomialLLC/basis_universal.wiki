@@ -28,6 +28,14 @@ This documentation is based off Basis Universal v2.1.
     - [Member Variables — Debug, Status & Validation](#member-variables--debug-status--validation)
     - [Member Variables — Miscellaneous](#member-variables--miscellaneous)
   - [`class basis_compressor`](#class-basis_compressor)
+- [Examples](#examples)
+  - [ETC1S](#etc1s-1)
+  - [UASTC LDR 4x4](#uastc-ldr-4x4)
+  - [UASTC HDR 4x4](#uastc-hdr-4x4)
+  - [ASTC HDR 6x6](#astc-hdr-6x6)
+  - [UASTC HDR 6x6i](#uastc-hdr-6x6i)
+  - [ASTC LDR 4x4-12x12](#astc-ldr-4x4-12x12)
+  - [XUASTC LDR 4x4-12x12](#xuastc-ldr-4x4-12x12)
 - [See Also](#see-also)
 
 ---
@@ -1023,6 +1031,460 @@ Returns a reference to a `uint8_t` dynamic array containing the output .basis fi
 ### `const uint8_vec& get_output_ktx2_file()`
 
 Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 file data, which is valid if `process()` succeeds and KTX2 output file generation was enabled by setting the `m_create_ktx2_file` parameter to `true`.
+
+---
+
+# Examples
+
+## ETC1S
+
+This example compresses an LDR image to an ETC1S .KTX2 file using the C++ API directly.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+static bool encode_etc1s()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t W = 256, H = 256;
+
+    image img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? 255 : 0);
+
+    basis_compressor_params params;
+
+    // Set the format to ETC1S using the recommended unified method.
+    // Quality [1,255], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cETC1S, 75, 3);
+
+    // Use perceptual colorspace error metrics.
+    params.set_srgb_options(true);
+
+    // Provide the LDR source image.
+    params.m_source_images.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_etc1s.ktx2";
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## UASTC LDR 4x4
+
+This example compresses an LDR image to a UASTC LDR 4x4 .KTX2 file using the C++ API directly.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+static bool encode_uastc_ldr_4x4()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t W = 256, H = 256;
+
+    image img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? 255 : 0);
+
+    basis_compressor_params params;
+
+    // Set the format to UASTC LDR 4x4 using the recommended unified method.
+    // Unified quality [1,100], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_LDR_4x4, 75, 3);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Provide the LDR source image.
+    params.m_source_images.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_uastc_ldr_4x4.ktx2";
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## UASTC HDR 4x4
+
+This example compresses an HDR image to a UASTC HDR 4x4 .KTX2 file using the C++ API directly.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+static bool encode_uastc_hdr_4x4()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t W = 256, H = 256;
+
+    imagef img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? basist::ASTC_HDR_MAX_VAL : 1000.0f);
+
+    basis_compressor_params params;
+
+    // Set the format to UASTC HDR 4x4 using the recommended unified method.
+    // Quality [1,100], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_4x4, 100, 8);
+
+    // This sets the low-level UASTC HDR 4x4 codec quality level directly
+    // (overriding set_format_mode_and_quality_effort()'s unified effort level set previously).
+    //params.m_uastc_hdr_4x4_options.set_quality_level(3);
+
+    // Use perceptual channel weights (2,3,1) for RGB error metrics instead of uniform (1,1,1).
+    params.set_srgb_options(true);
+
+    // Provide the HDR source image.
+    params.m_source_images_hdr.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_uastc_hdr_4x4.ktx2";
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+## ASTC HDR 6x6
+
+This example compresses an HDR image to an ASTC HDR 6x6 .KTX2 file using the C++ API directly.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+static bool encode_astc_hdr_6x6()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t W = 256, H = 256;
+
+    imagef img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? basist::ASTC_HDR_MAX_VAL : 1000.0f);
+
+    basis_compressor_params params;
+
+    // Set the format to ASTC HDR 6x6 using the recommended unified method.
+    // Quality [1,100], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cASTC_HDR_6x6, 100, 8);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Provide the HDR source image.
+    params.m_source_images_hdr.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_astc_hdr_6x6.ktx2";
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## UASTC HDR 6x6i
+
+This example compresses an HDR image to a UASTC HDR 6x6 intermediate .KTX2 file using the C++ API directly.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+static bool encode_uastc_hdr_6x6i()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t W = 256, H = 256;
+
+    imagef img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? basist::ASTC_HDR_MAX_VAL : 1000.0f);
+
+    basis_compressor_params params;
+
+    // Set the format to UASTC HDR 6x6i using the recommended unified method.
+    // Unified quality [1,100], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_6x6_INTERMEDIATE, 75, 8);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Provide the HDR source image.
+    params.m_source_images_hdr.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_uastc_hdr_6x6i.ktx2";
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## ASTC LDR 4x4-12x12
+
+This example compresses an LDR image to an ASTC LDR 6x6 .KTX2 file (with Zstd supercompression and automatic mipmap generation) using the C++ API directly. Any of the standard ASTC block sizes from 4x4 to 12x12 can be used by changing the `basis_tex_format` value.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+static bool encode_astc_ldr_6x6()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t W = 256, H = 256;
+
+    image img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? 255 : 0);
+
+    basis_compressor_params params;
+
+    // Set the format to ASTC LDR 6x6 using the recommended unified method.
+    // Unified quality [1,100], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cASTC_LDR_6x6, 75, 3);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Provide the LDR source image.
+    params.m_source_images.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_astc_ldr_6x6.ktx2";
+
+    // Enable Zstd supercompression.
+    params.m_ktx2_uastc_supercompression = basist::KTX2_SS_ZSTANDARD;
+
+    // Enable automatic mipmap generation.
+    params.m_mip_gen = true;
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## XUASTC LDR 4x4-12x12
+
+This example compresses an LDR image to a XUASTC LDR 6x6 .KTX2 file (with automatic mipmap generation) using the C++ API directly. Any of the standard ASTC block sizes from 4x4 to 12x12 can be used by changing the `basis_tex_format` value.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+static bool encode_xuastc_ldr_6x6()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t W = 256, H = 256;
+
+    image img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? 255 : 0);
+
+    basis_compressor_params params;
+
+    // Set the format to XUASTC LDR 6x6 using the recommended unified method.
+    // Unified quality [1,100], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cXUASTC_LDR_6x6, 75, 3);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Provide the LDR source image.
+    params.m_source_images.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_xuastc_ldr_6x6.ktx2";
+
+    // Enable automatic mipmap generation.
+    params.m_mip_gen = true;
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
 
 ---
 
