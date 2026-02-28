@@ -718,7 +718,7 @@ Experimental blurring option. Not recommended, very slow. Defaults to `false`.
 These `param<float>` variables control the XUASTC lossy supercompression (also known as windowed or bounded RDO) quality thresholds:
 
 ```
-param<float> m_ls_min_psnr;                // default 35.0
+param<float> m_ls_min_psnr;                 // default 35.0
 param<float> m_ls_min_alpha_psnr;           // default 38.0
 param<float> m_ls_thresh_psnr;              // default 1.5
 param<float> m_ls_thresh_alpha_psnr;        // default 0.75
