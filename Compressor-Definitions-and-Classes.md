@@ -9,8 +9,24 @@ This documentation is up to date as of Basis Universal v2.1.
 - [Debug Output](#debug-output)
 - [Compressor Global Initialization](#compressor-global-initialization)
 - [Compressor Library Functionality](#compressor-library-functionality)
+  - [Global Macros](#global-macros)
+  - [Constants](#constants)
+  - [Parameter Helper Types](#parameter-helper-types)
   - [`struct basis_compressor_params`](#struct-basis_compressor_params)
-    - [`basis_compressor_params` methods and member variables](#basis_compressor_params-methods-and-member-variables)
+    - [Quick Reference](#quick-reference)
+    - [Methods](#methods)
+    - [Member Variables — Codec Format & Quality](#member-variables--codec-format--quality)
+    - [Member Variables — ETC1S Specific](#member-variables--etc1s-specific)
+    - [Member Variables — UASTC LDR 4x4 Specific](#member-variables--uastc-ldr-4x4-specific)
+    - [Member Variables — UASTC HDR / ASTC HDR Specific](#member-variables--uastc-hdr--astc-hdr-specific)
+    - [Member Variables — XUASTC / ASTC LDR Specific](#member-variables--xuastc--astc-ldr-specific)
+    - [Member Variables — LDR→HDR Upconversion](#member-variables--ldrhdr-upconversion)
+    - [Member Variables — Input Sources](#member-variables--input-sources)
+    - [Member Variables — Resampling](#member-variables--resampling)
+    - [Member Variables — Mipmap Generation](#member-variables--mipmap-generation)
+    - [Member Variables — Output & KTX2](#member-variables--output--ktx2)
+    - [Member Variables — Debug, Status & Validation](#member-variables--debug-status--validation)
+    - [Member Variables — Miscellaneous](#member-variables--miscellaneous)
   - [`class basis_compressor`](#class-basis_compressor)
 - [See Also](#see-also)
 
@@ -54,7 +70,7 @@ This function is globally mutexed (with `std::mutex`).
 
 ---
 
-## Global macros
+## Global Macros
 
 These macros, located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), define the library's version:
 
@@ -62,6 +78,134 @@ These macros, located in [`encoder/basisu_comp.h`](https://github.com/BinomialLL
 #define BASISU_LIB_VERSION 210
 #define BASISU_LIB_VERSION_STRING "2.10"
 ```
+
+---
+
+## Constants
+
+The following constants, referenced throughout the `basis_compressor_params` documentation, define default values, ranges, and limits used by the compressor. They are located in various encoder headers.
+
+### General
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `BASISU_MAX_SUPPORTED_TEXTURE_DIMENSION` | `16384` | Maximum supported texture dimension in texels |
+| `BASISU_MAX_IMAGE_DIMENSION` | `16384` | Maximum image dimension in texels |
+| `BASISU_MAX_SLICES` | `0xFFFFFF` | Maximum number of slices |
+
+### ETC1S
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `BASISU_QUALITY_MIN` | `1` | Minimum ETC1S quality level (note: 0 is also technically valid but nearly identical to 1) |
+| `BASISU_QUALITY_MAX` | `255` | Maximum ETC1S quality level |
+| `BASISU_DEFAULT_QUALITY` | `128` | Default ETC1S quality level |
+| `BASISU_DEFAULT_ETC1S_COMPRESSION_LEVEL` | `2` | Default ETC1S compression effort level (library default is 2, command line default is 1) |
+| `BASISU_MAX_ETC1S_COMPRESSION_LEVEL` | `6` | Maximum ETC1S compression effort level |
+| `BASISU_MAX_ENDPOINT_CLUSTERS` | `16128` | Maximum endpoint codebook size (`basisu_frontend::cMaxEndpointClusters`) |
+| `BASISU_MAX_SELECTOR_CLUSTERS` | `16128` | Maximum selector codebook size (`basisu_frontend::cMaxSelectorClusters`) |
+| `BASISU_DEFAULT_ENDPOINT_RDO_THRESH` | `1.5` | Default endpoint RDO threshold (allows block color distance to increase by 1.5 while searching for an alternative nearby endpoint) |
+| `BASISU_DEFAULT_SELECTOR_RDO_THRESH` | `1.25` | Default selector RDO threshold (allows block color distance to increase by 1.25 while searching the selector history buffer) |
+| `BASISU_DEFAULT_HYBRID_SEL_CB_QUALITY_THRESH` | `2.0` | Default hybrid selector codebook quality threshold |
+
+### XUASTC LDR
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `BASISU_XUASTC_QUALITY_MIN` | `1` | Minimum XUASTC LDR quality level (in `basisu` namespace) |
+| `BASISU_XUASTC_QUALITY_MAX` | `100` | Maximum XUASTC LDR quality level (in `basisu` namespace) |
+| `astc_ldr::EFFORT_LEVEL_DEF` | `3` | Default XUASTC LDR effort level (in `basisu::astc_ldr` namespace) |
+| `astc_ldr::EFFORT_LEVEL_MIN` | `0` | Minimum XUASTC LDR effort level (in `basisu::astc_ldr` namespace) |
+| `astc_ldr::EFFORT_LEVEL_MAX` | `10` | Maximum XUASTC LDR effort level (in `basisu::astc_ldr` namespace) |
+
+### UASTC LDR 4x4 RDO
+
+These constants are defined in [`encoder/basisu_uastc_enc.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_uastc_enc.h), in the `basisu` namespace.
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `BASISU_RDO_UASTC_DICT_SIZE_DEFAULT` | `4096` | Default RDO dictionary size |
+| `BASISU_RDO_UASTC_DICT_SIZE_MIN` | `64` | Minimum RDO dictionary size |
+| `BASISU_RDO_UASTC_DICT_SIZE_MAX` | `65536` | Maximum RDO dictionary size |
+| `UASTC_RDO_DEFAULT_SMOOTH_BLOCK_MAX_ERROR_SCALE` | `10.0` | Default smooth block max error scale. The encoder boosts the error of smooth blocks to suppress distortion on smooth areas; larger values protect smooth blocks more. Set to 1.0 to disable. |
+| `UASTC_RDO_DEFAULT_MAX_SMOOTH_BLOCK_STD_DEV` | `18.0` | Default smooth block max std deviation. The encoder computes a smoothness factor [0,1] per block by dividing the block's max component variance by this value (then clamping). Larger values protect more blocks. |
+| `UASTC_RDO_DEFAULT_MAX_ALLOWED_RMS_INCREASE_RATIO` | `10.0` | Default max allowed RMS increase ratio. How much a block's RMS error may increase before a trial is rejected. |
+| `UASTC_RDO_DEFAULT_SKIP_BLOCK_RMS_THRESH` | `8.0` | Default skip block RMS threshold. Blocks with this much RMS error or more are completely skipped by the RDO encoder. |
+
+### UASTC LDR 4x4 Packing Level Flags (`cPackUASTC*`)
+
+These flags are defined in [`encoder/basisu_uastc_enc.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_uastc_enc.h), in the `basisu` namespace. They are passed via `m_pack_uastc_ldr_4x4_flags`. The level values occupy the low 4 bits (`cPackUASTCLevelMask = 0xF`) and can be OR'd with the optional flags.
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `cPackUASTCLevelFastest` | `0` | Lowest quality, ~1x speed. 5 modes. No BC1 hints. Avg. 43.45 dB |
+| `cPackUASTCLevelFaster` | `1` | ~3x slower than fastest. 9 modes. Avg. 46.49 dB |
+| `cPackUASTCLevelDefault` | `2` | ~5.5x slower than fastest. 14 modes. Avg. 47.47 dB |
+| `cPackUASTCLevelSlower` | `3` | ~14.5x slower than fastest. All 18 modes. Avg. 48.01 dB |
+| `cPackUASTCLevelVerySlow` | `4` | ~200x slower than fastest. Best quality. Avg. 48.24 dB |
+| `cPackUASTCLevelMask` | `0xF` | Mask for the level bits |
+| `cPackUASTCFavorUASTCError` | `8` | Favor lowest UASTC error over BC7 |
+| `cPackUASTCFavorBC7Error` | `16` | Favor lowest BC7 error over UASTC |
+| `cPackUASTCETC1FasterHints` | `64` | Use faster ETC1 hint generation |
+| `cPackUASTCETC1FastestHints` | `128` | Use fastest ETC1 hint generation |
+| `cPackUASTCETC1DisableFlipAndIndividual` | `256` | Disable ETC1 flip and individual mode |
+| `cPackUASTCFavorSimplerModes` | `512` | Favor UASTC modes 0 and 10 (experimental, useful for RDO) |
+
+### XUASTC LDR DCT Quality
+
+These constants are in the `basisu::astc_ldr` namespace.
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `astc_ldr::DCT_QUALITY_MIN` | `1` | Minimum DCT quality level |
+| `astc_ldr::DCT_QUALITY_MAX` | `100` | Maximum DCT quality level |
+
+### LDR→HDR Upconversion
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| `LDR_TO_HDR_NITS` | `100.0` | Default luminance in nits for LDR→HDR upconversion |
+
+### `enum class hdr_modes`
+
+Controls the HDR sub-mode when `m_hdr` is `true`. Used by `m_hdr_mode`. Located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
+
+| Value | Description |
+|-------|-------------|
+| `cUASTC_HDR_4X4` | Standard but constrained ASTC HDR 4x4 texture data that can be rapidly transcoded to BC6H |
+| `cASTC_HDR_6X6` | Standard RDO-optimized or non-RDO (highest quality) ASTC HDR 6x6 texture data that can be rapidly re-encoded to BC6H |
+| `cUASTC_HDR_6X6_INTERMEDIATE` | A custom intermediate format based on ASTC HDR 6x6 that can be rapidly decoded straight to ASTC HDR 6x6 or re-encoded to BC6H |
+
+### `enum basist::ktx2_supercompression`
+
+Controls KTX2 supercompression via `m_ktx2_uastc_supercompression`. Located in the transcoder module.
+
+| Value | Int | Description |
+|-------|-----|-------------|
+| `KTX2_SS_NONE` | `0` | No supercompression |
+| `KTX2_SS_BASISLZ` | `1` | BasisLZ (ETC1S) supercompression |
+| `KTX2_SS_ZSTANDARD` | `2` | Zstandard supercompression |
+| `KTX2_SS_DEFLATE` | `3` | Deflate (currently unsupported) |
+| `KTX2_SS_UASTC_HDR_6x6I` | `4` | UASTC HDR 6x6i (assigned by Khronos, in KTX-Software as of 2/19/2026) |
+| `KTX2_SS_XUASTC_LDR` | `5` | XUASTC LDR 4x4–12x12 (coordinated with Khronos, not yet in KTX-Software as of 2/19/2026) |
+
+### `enum class basist::astc_ldr_t::xuastc_ldr_syntax`
+
+Controls the XUASTC LDR syntax mode via `m_xuastc_ldr_syntax`. Trades decompression/transcoding speed against compression ratio.
+
+| Value | Int | Description |
+|-------|-----|-------------|
+| `cFullArith` | `0` | Full arithmetic coding (best ratio, slowest transcoding) |
+| `cHybridArithZStd` | `1` | Hybrid arithmetic + Zstandard |
+| `cFullZStd` | `2` | Full Zstandard (fastest transcoding, lower ratio) — **default** |
+
+---
+
+## Parameter Helper Types
+
+The compressor uses two small template wrappers — `bool_param<def>` and `param<T>` — instead of raw types for most member variables. These wrappers track whether a value has been explicitly changed by the caller (via `was_changed()`), which lets the compressor distinguish "the user set this to X" from "this is still the default." Both types implicitly convert to their underlying type, so they can be used like plain `bool` / `int` / `float` values in most contexts.
+
+`bool_param<def>` wraps a `bool` with a compile-time default. `param<T>` wraps a value of type `T` and additionally stores a default, min, and max — assignments are automatically clamped to [min, max]. Both are reset to their defaults (and marked unchanged) by `clear()`.
 
 ---
 
@@ -83,20 +227,194 @@ The compressor will distribute parallel tasks to the supplied custom job pool ob
 
 ---
 
-### `basis_compressor_params` Methods and Member Variables
+### Quick Reference
 
-- `clear()`
+#### Methods
+
+| Name | Description |
+|------|-------------|
+| `clear()` | Resets all members to construction-time state |
+| `set_format_mode()` | Sets desired codec and block size |
+| `set_format_mode_and_effort()` | Sets codec format + effort level |
+| `set_format_mode_and_quality_effort()` | Sets codec format + quality + effort |
+| `set_srgb_options()` | Sets sRGB-related options as a group |
+| `is_etc1s()` | Returns `true` if format is ETC1S |
+| `is_uastc_ldr_4x4()` | Returns `true` if format is UASTC LDR 4x4 |
+| `is_uastc_hdr_4x4()` | Returns `true` if format is UASTC HDR 4x4 |
+| `get_format_mode()` | Returns current `basis_tex_format` |
+
+#### Codec Format & Quality
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_tex_type` | `basist::basis_texture_type` | `basist::cBASISTexType2D` | Texture type (2D, array, cubemap, video) |
+| `m_quality_level` | `int` | `-1` | Unified quality level for ETC1S / XUASTC LDR |
+| `m_perceptual` | `bool_param<true>` | `true` | Perceptual sRGB colorspace metrics vs. linear |
+| `m_uastc` | `bool_param<false>` | `false` | (legacy) `true` for any non-ETC1S format |
+| `m_hdr` | `bool_param<false>` | `false` | (legacy) `true` for HDR modes |
+| `m_hdr_mode` | `hdr_modes` | `cUASTC_HDR_4X4` | (legacy) Selects HDR sub-mode |
+| `m_xuastc_or_astc_ldr_basis_tex_format` | `param<int>` | `-1` | (legacy) XUASTC/ASTC LDR format selector |
+
+#### ETC1S Specific
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_etc1s_max_endpoint_clusters` | `uint32_t` | `0` | Endpoint codebook size |
+| `m_etc1s_max_selector_clusters` | `uint32_t` | `0` | Selector codebook size |
+| `m_etc1s_compression_level` | `param<int>` | `2` | Compression effort level (0–6) |
+| `m_no_selector_rdo` | `bool_param<false>` | `false` | Disable selector RDO |
+| `m_selector_rdo_thresh` | `param<float>` | `1.25` | Selector RDO threshold |
+| `m_no_endpoint_rdo` | `bool_param<false>` | `false` | Disable endpoint RDO |
+| `m_endpoint_rdo_thresh` | `param<float>` | `1.5` | Endpoint RDO threshold |
+| `m_disable_hierarchical_endpoint_codebooks` | `bool_param<false>` | `false` | Disable 2-level endpoint codebook searching |
+| `m_use_opencl` | `bool_param<false>` | `false` | Enables OpenCL in ETC1S mode |
+| `m_pGlobal_codebooks` | `const basist::basisu_lowlevel_etc1s_transcoder*` | `nullptr` | Global codebook pointer |
+
+#### UASTC LDR 4x4 Specific
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_pack_uastc_ldr_4x4_flags` | `uint32_t` | `2` | Packing flags (see `cPackUASTC*`) |
+| `m_rdo_uastc_ldr_4x4` | `bool_param<false>` | `false` | Enable RDO post-process |
+| `m_rdo_uastc_ldr_4x4_quality_scalar` | `param<float>` | `1.0` | RDO quality/lambda scalar |
+| `m_rdo_uastc_ldr_4x4_dict_size` | `param<int>` | `4096` | RDO dictionary size |
+| `m_rdo_uastc_ldr_4x4_max_smooth_block_error_scale` | `param<float>` | `10.0` | Smooth block max error scale |
+| `m_rdo_uastc_ldr_4x4_smooth_block_max_std_dev` | `param<float>` | `18.0` | Smooth block max std dev |
+| `m_rdo_uastc_ldr_4x4_max_allowed_rms_increase_ratio` | `param<float>` | `10.0` | Max allowed RMS increase ratio |
+| `m_rdo_uastc_ldr_4x4_skip_block_rms_thresh` | `param<float>` | `8.0` | Skip block RMS threshold |
+| `m_rdo_uastc_ldr_4x4_favor_simpler_modes_in_rdo_mode` | `bool_param<true>` | `true` | Favor simpler modes during RDO |
+| `m_rdo_uastc_ldr_4x4_multithreading` | `bool_param<true>` | `true` | Enable multithreading for RDO |
+
+#### UASTC HDR / ASTC HDR Specific
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_uastc_hdr_4x4_options` | `uastc_hdr_4x4_codec_options` | (initialized) | UASTC HDR 4x4 codec options |
+| `m_astc_hdr_6x6_options` | `astc_6x6_hdr::astc_hdr_6x6_global_config` | (cleared) | ASTC HDR 6x6 / UASTC HDR 6x6i options |
+| `m_hdr_favor_astc` | `bool_param<false>` | `false` | Favor ASTC HDR quality over BC6H |
+
+#### XUASTC / ASTC LDR Specific
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_xuastc_ldr_effort_level` | `param<int>` | `3` | Effort level (0–10) |
+| `m_xuastc_ldr_use_dct` | `bool_param<false>` | `false` | Enable Weight Grid DCT |
+| `m_xuastc_ldr_use_lossy_supercompression` | `bool_param<false>` | `false` | Allow bounded distortion for smaller files |
+| `m_xuastc_ldr_force_disable_subsets` | `bool_param<false>` | `false` | Disable 2-3 subset usage |
+| `m_xuastc_ldr_force_disable_rgb_dual_plane` | `bool_param<false>` | `false` | Disable RGB dual plane |
+| `m_xuastc_ldr_syntax` | `param<int>` | `cFullZStd` (2) | Syntax mode (speed vs. ratio) |
+| `m_xuastc_ldr_channel_weights[4]` | `uint32_t[4]` | `{1,1,1,1}` | Per-channel error weights |
+| `m_xuastc_ldr_blurring` | `bool_param<false>` | `false` | Experimental blurring (very slow) |
+| `m_ls_min_psnr` | `param<float>` | `35.0` | Lossy supercompression min PSNR |
+| `m_ls_min_alpha_psnr` | `param<float>` | `38.0` | Lossy supercompression min alpha PSNR |
+| `m_ls_thresh_psnr` | `param<float>` | `1.5` | Lossy supercompression threshold PSNR |
+| `m_ls_thresh_alpha_psnr` | `param<float>` | `0.75` | Lossy supercompression threshold alpha PSNR |
+| `m_ls_thresh_edge_psnr` | `param<float>` | `1.0` | Lossy supercompression edge threshold PSNR |
+| `m_ls_thresh_edge_alpha_psnr` | `param<float>` | `0.5` | Lossy supercompression edge threshold alpha PSNR |
+
+#### LDR to HDR Upconversion
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_ldr_hdr_upconversion_srgb_to_linear` | `bool_param<true>` | `true` | Apply sRGB→linear during upconversion |
+| `m_ldr_hdr_upconversion_nit_multiplier` | `param<float>` | `0.0` | Luminance multiplier (0 = default 100 nits) |
+| `m_ldr_hdr_upconversion_black_bias` | `param<float>` | `0.0` | sRGB-space black bias |
+
+#### Input Sources
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_read_source_images` | `bool_param<false>` | `false` | Read inputs from filenames vs. memory |
+| `m_source_filenames` | `basisu::vector<std::string>` | — | Input filenames |
+| `m_source_alpha_filenames` | `basisu::vector<std::string>` | — | Input alpha-channel filenames |
+| `m_source_images` | `basisu::vector<image>` | — | LDR source images in memory |
+| `m_source_images_hdr` | `basisu::vector<imagef>` | — | HDR source images in memory |
+| `m_source_mipmap_images` | `basisu::vector<basisu::vector<image>>` | — | Optional LDR mipmap chain |
+| `m_source_mipmap_images_hdr` | `basisu::vector<basisu::vector<imagef>>` | — | Optional HDR mipmap chain |
+
+#### Resampling
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_resample_width` | `param<int>` | `0` | Target resample width in texels |
+| `m_resample_height` | `param<int>` | `0` | Target resample height in texels |
+| `m_resample_factor` | `param<float>` | `0.0` | Resample scaling factor |
+
+#### Mipmap Generation
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_mip_gen` | `bool_param<false>` | `false` | Enable automatic mipmap generation |
+| `m_mip_scale` | `param<float>` | `1.0` | Mipmap scale |
+| `m_mip_filter` | `std::string` | `"kaiser"` | Mipmap filter name |
+| `m_mip_srgb` | `bool_param<false>` | `false` | sRGB-aware mip filtering |
+| `m_mip_premultiplied` | `bool_param<true>` | `true` | Premultiplied alpha mips (not currently supported) |
+| `m_mip_renormalize` | `bool_param<false>` | `false` | Renormalize mips (for normal maps) |
+| `m_mip_wrapping` | `bool_param<true>` | `true` | Wrap edges during mip filtering |
+| `m_mip_fast` | `bool_param<true>` | `true` | Use fast mip filtering |
+| `m_mip_smallest_dimension` | `param<int>` | `1` | Smallest mip dimension in texels |
+
+#### Output & KTX2
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_out_filename` | `std::string` | — | Output filename |
+| `m_write_output_basis_or_ktx2_files` | `bool_param<false>` | `false` | Write output file(s) to disk |
+| `m_create_ktx2_file` | `bool_param<false>` | `false` | Also generate KTX2 output |
+| `m_ktx2_uastc_supercompression` | `basist::ktx2_supercompression` | `KTX2_SS_NONE` | KTX2 supercompression type |
+| `m_ktx2_key_values` | `basist::ktx2_transcoder::key_value_vec` | — | Custom KTX2 key-value entries |
+| `m_ktx2_zstd_supercompression_level` | `param<int>` | `6` | Zstd supercompression level |
+| `m_ktx2_and_basis_srgb_transfer_function` | `bool_param<true>` | `true` | sRGB vs. linear transfer function in output DFD |
+
+#### Debug, Status & Validation
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_status_output` | `bool_param<true>` | `true` | Print codec status to stdout |
+| `m_debug` | `bool_param<false>` | `false` | Print low-level debug info to stdout |
+| `m_debug_images` | `bool_param<false>` | `false` | Write debug images to disk |
+| `m_validate_etc1s` | `bool_param<false>` | `false` | Low-level ETC1S data validation (slower) |
+| `m_compute_stats` | `bool_param<false>` | `false` | Compute codec statistics |
+| `m_print_stats` | `bool_param<true>` | `true` | Print codec statistics (if computed) |
+| `m_validate_output_data` | `bool_param<false>` | `false` | Try transcoding output after compression |
+| `m_transcode_flags` | `param<uint32_t>` | `0` | Flags for validation transcoding |
+
+#### Miscellaneous
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_multithreading` | `bool_param<true>` | `true` | Enable multithreaded encoding |
+| `m_y_flip` | `bool_param<false>` | `false` | Flip source images on Y axis |
+| `m_check_for_alpha` | `bool_param<true>` | `true` | Auto-detect alpha in source images |
+| `m_force_alpha` | `bool_param<false>` | `false` | Force alpha channel on |
+| `m_swizzle[4]` | `uint8_t[4]` | `{0,1,2,3}` | Input channel swizzle (0=R, 1=G, 2=B, 3=A) |
+| `m_renormalize` | `bool_param<false>` | `false` | Renormalize normal-map texels |
+| `m_userdata0` | `uint32_t` | `0` | User data written to .basis header |
+| `m_userdata1` | `uint32_t` | `0` | User data written to .basis header |
+| `m_us_per_frame` | `uint32_t` | `0` | Frame timing written to .basis header |
+| `m_pJob_pool` | `job_pool*` | `nullptr` | **MUST** be set to a valid job pool |
+
+---
+
+### Methods
+
+#### `clear()`
 
 Resets all member variables to their initial (construction time) state.
 
-- `set_format_mode(basist::basis_tex_format m)`
+---
+
+#### `void set_format_mode(basist::basis_tex_format m)`
 
 This method sets the desired codec and block size: ETC1S, UASTC LDR 4x4, XUASTC LDR 4x4-12x12, etc. It's the preferred way of setting the desired codec. The default is the library's original format, ETC1S.
 
 `basis_tex_format` is documented [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-class-basis_tex_format).
 
-- `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
-- `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
+---
+
+#### `bool set_format_mode_and_effort(basist::basis_tex_format mode, int effort = -1, bool set_defaults = true)`
+
+#### `bool set_format_mode_and_quality_effort(basist::basis_tex_format mode, int quality = -1, int effort = -1, bool set_defaults = true)`
 
 These methods call `set_format_mode()` to set the desired codec format, then optionally set the unified effort [0,10] or quality [1,100] level parameters specific to that codec. They return `true` on success. (Note the quality level can also be set to 0 via this API, which is essentially the same as 1, but it's recommended to only use quality levels [1,100].)
 
@@ -106,7 +424,9 @@ Note the interpretation of the default setting for quality is codec dependent. F
 
 These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec specific configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
 
-- `void set_srgb_options(bool srgb_flag)`
+---
+
+#### `void set_srgb_options(bool srgb_flag)`
 
 This method sets three key member variables related to sRGB vs. linear sampling as a group:
 
@@ -116,9 +436,12 @@ m_mip_srgb = srgb_flag;
 m_ktx2_and_basis_srgb_transfer_function = srgb_flag;
 ```
 
-Note: `m_ktx2_and_basis_srgb_transfer_function` used to be named `m_ktx2_srgb_transfer_func` in previous (pre-v2.0) library versions. We changed the default setting to `true` to match `m_perceptual`, so we renamed the method.
+Note: `m_ktx2_and_basis_srgb_transfer_function` used to be named `m_ktx2_srgb_transfer_func` in previous (pre-v2.0) library versions. We changed the default setting to `true` to match `m_perceptual`, so we renamed the member variable.
 
 This is the recommended way to tell the compressor that the input is sRGB (photographic) or linear content.
+
+<details>
+<summary><strong>Details on <code>m_perceptual</code></strong></summary>
 
 `m_perceptual` is interpreted in a codec specific manner. It should be set to `true` if the input is photographic or sRGB content (like a typical image or albedo map), or `false` if the input is not photographic (linear light, such as a normal map) content. This setting defaults to `true`.
 
@@ -130,21 +453,326 @@ Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, a
 
 For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set to (2,3,1), otherwise they are set to (1,1,1). If `m_perceptual` is `true`, it is possible to customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` member variables to the desired RG weights (B is always 1.0).
 
+</details>
+
+<details>
+<summary><strong>Details on <code>m_ktx2_and_basis_srgb_transfer_function</code></strong></summary>
+
 `m_ktx2_and_basis_srgb_transfer_function` controls the transfer function value written into the DFD of the generated .KTX2 file. It defaults to `true`. It most likely should match `m_perceptual`.
 
 In HDR mode this member variable is ignored and the LINEAR transfer function is always written to the KTX2's DFD. A warning message will be printed if `m_ktx2_and_basis_srgb_transfer_function` is `true` in HDR mode.
 
 The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srgb_transfer_function` to control how candidate ASTC blocks are decoded (linear vs. sRGB) during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
-`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
+</details>
 
-- `basist::basis_texture_type m_tex_type` member variable
+<details>
+<summary><strong>Details on <code>m_mip_srgb</code></strong></summary>
+
+`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set by the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
+
+</details>
+
+---
+
+#### `bool is_etc1s() const`, `bool is_uastc_ldr_4x4() const`, `bool is_uastc_hdr_4x4() const`
+
+Simple helper methods that determine which codec mode is active by querying the legacy member variables. `is_etc1s()` checks `m_uastc` only. `is_uastc_ldr_4x4()` checks `m_uastc`, `m_hdr`, and `m_xuastc_or_astc_ldr_basis_tex_format`. `is_uastc_hdr_4x4()` checks `m_uastc`, `m_hdr`, and `m_hdr_mode`. These exist because the legacy member variable combinations are easy to get wrong.
+
+---
+
+#### `basist::basis_tex_format get_format_mode() const`
+
+Returns the current format mode as a `basist::basis_tex_format`, as set by `set_format_mode()`. Because of backwards API compatibility the compressor doesn't use this value directly yet; it's here to aid the transition to the new API.
+
+---
+
+### Member Variables — Codec Format & Quality
+
+#### `basist::basis_texture_type m_tex_type`
 
 Sets the texture type: 2D, 2D texture array, cubemap array, or texture video frames. See the documentation of this enum [here](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes#enum-basis_texture_type).
 
 This setting impacts the number of source images expected by the compressor. For example, cubemaps require a multiple of 6 images (one for each face), etc.
 
-- Resampling related parameters
+---
+
+#### `int m_quality_level`
+
+This member variable was previously named `m_etc1s_quality_level`. It was renamed because it's no longer ETC1S specific.
+
+The `m_quality_level` member variable allows the developer to directly set the ETC1S or XUASTC LDR quality levels. It defaults to -1. It's recommended to use the method `set_format_mode_and_quality_effort()` (see above) to set the codec quality level, instead of directly manipulating this member variable.
+
+**ETC1S:** this parameter ranges from [1,255] or [`BASISU_QUALITY_MIN`, `BASISU_QUALITY_MAX`]. (Note 0 is also a valid ETC1S quality level setting, but for all practical purposes it's the same as 1.) If `m_quality_level` is -1, manually set codebook sizes (controlled by the `m_etc1s_max_endpoint_clusters` and `m_etc1s_max_selector_clusters` member variables, which both default to 0 after construction) will be used instead.
+
+**XUASTC LDR:** this parameter, which controls the Weight Grid DCT's quantization table, ranges from [1,100] or [`BASISU_XUASTC_QUALITY_MIN`, `BASISU_XUASTC_QUALITY_MAX`]. (Note 0 is also a valid setting, but it'll be the same quality as 1.) If `m_quality_level` is -1, Weight Grid DCT will be disabled, otherwise it'll be enabled if `m_xuastc_ldr_use_dct` is also enabled. This parameter is a libjpeg-style DCT quality setting, where values 90 or above are very high quality, values 75 or higher are average quality, and lower values are progressively worse quality. Values below ~30 (depending on the content and XUASTC LDR block size) may be unusable without some sort of deblocking.
+
+---
+
+#### `bool_param<true> m_perceptual`
+
+Use perceptual sRGB colorspace metrics instead of linear. Defaults to `true`. See [`set_srgb_options()`](#set_srgb_optionsbool-srgb_flag) above for details on how this interacts with other sRGB-related settings.
+
+---
+
+#### `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` (legacy)
+
+These legacy member variables control which codec the format uses. *It's highly recommended to call `set_format_mode()` (or `set_format_mode_and_quality_effort()`, etc.) instead of directly manipulating these member variables, which takes care of setting them correctly for you.* 
+
+They exist for backwards API compatibility with older code, which manipulates them directly.
+
+<details>
+<summary><strong>Legacy codec selection rules</strong></summary>
+
+By default the library generates LDR ETC1S data. The rules are:
+
+- If `m_uastc` is `false` you get ETC1S (the default).
+- If `m_uastc` is `true`, and `m_hdr` is not `true`, and `m_xuastc_or_astc_ldr_basis_tex_format == -1`, we generate UASTC LDR 4x4 data (8bpp with or without RDO).
+- If `m_uastc` is `true`, and `m_hdr` is not `true`, and `m_xuastc_or_astc_ldr_basis_tex_format != -1`, we generate XUASTC 4x4-12x12 or ASTC 4x4-12x12 LDR data, controlled by `m_xuastc_or_astc_ldr_basis_tex_format`.
+- If `m_uastc` is `true` and `m_hdr` is `true`, we generate 4x4 or 6x6 HDR data, controlled by `m_hdr_mode`.
+
+</details>
+
+---
+
+### Member Variables — ETC1S Specific
+
+#### `uint32_t m_etc1s_max_endpoint_clusters` and `uint32_t m_etc1s_max_selector_clusters`
+
+ETC1S: These settings directly control the codebook sizes. They are only used when `m_quality_level` is set to -1. The larger the codebook sizes, the higher the overall quality, but the higher the bitrate. Larger codebooks also take longer to unpack before transcoding.
+
+---
+
+#### `param<int> m_etc1s_compression_level`
+
+ETC1S compression effort level, ranging from 0 to `BASISU_MAX_ETC1S_COMPRESSION_LEVEL` (higher is slower). This parameter controls numerous internal encoding speed vs. compression efficiency/performance tradeoffs. Defaults to `BASISU_DEFAULT_ETC1S_COMPRESSION_LEVEL` (note: the library default is 2, which differs from the command line tool's default of 1).
+
+This is **not** the same as the ETC1S quality level (`m_quality_level`), and most users shouldn't need to change this.
+
+---
+
+#### `bool_param<false> m_no_selector_rdo` and `param<float> m_selector_rdo_thresh`
+
+Controls selector Rate-Distortion Optimization. If `m_no_selector_rdo` is `true`, selector RDO is disabled, resulting in faster compression but larger files. `m_selector_rdo_thresh` sets the RDO threshold (defaults to `BASISU_DEFAULT_SELECTOR_RDO_THRESH`).
+
+---
+
+#### `bool_param<false> m_no_endpoint_rdo` and `param<float> m_endpoint_rdo_thresh`
+
+Controls endpoint Rate-Distortion Optimization. If `m_no_endpoint_rdo` is `true`, endpoint RDO is disabled. `m_endpoint_rdo_thresh` sets the RDO threshold (defaults to `BASISU_DEFAULT_ENDPOINT_RDO_THRESH`).
+
+---
+
+#### `bool_param<false> m_disable_hierarchical_endpoint_codebooks`
+
+If `true` the front end will not use 2-level endpoint codebook searching, for slightly higher quality but much slower execution. Note some `m_etc1s_compression_level` settings disable this automatically.
+
+---
+
+#### `bool_param<false> m_use_opencl`
+
+Enables OpenCL usage in ETC1S mode. The compressor will fall back to CPU encoding if something goes wrong.
+
+OpenCL usage is only available if the `BASISU_SUPPORT_OPENCL` macro was set to 1 at compile time, and if a OpenCL v1.2 driver is available.
+
+---
+
+#### `const basist::basisu_lowlevel_etc1s_transcoder *m_pGlobal_codebooks`
+
+Pointer to an ETC1S global codebook object. Defaults to `nullptr`.
+
+---
+
+### Member Variables — UASTC LDR 4x4 Specific
+
+#### `uint32_t m_pack_uastc_ldr_4x4_flags`
+
+UASTC LDR 4x4 packing/quality flags. Defaults to `cPackUASTCLevelDefault`.
+
+---
+
+#### `bool_param<false> m_rdo_uastc_ldr_4x4`
+
+Enables UASTC LDR 4x4 Rate-Distortion Optimization post-processing. Defaults to `false`.
+
+---
+
+#### `param<float> m_rdo_uastc_ldr_4x4_quality_scalar`
+
+RDO quality/lambda scalar for UASTC LDR 4x4. Defaults to `1.0`.
+
+---
+
+#### `param<int> m_rdo_uastc_ldr_4x4_dict_size`
+
+RDO dictionary size. Defaults to `BASISU_RDO_UASTC_DICT_SIZE_DEFAULT`, range [`BASISU_RDO_UASTC_DICT_SIZE_MIN`, `BASISU_RDO_UASTC_DICT_SIZE_MAX`].
+
+---
+
+#### `m_rdo_uastc_ldr_4x4_max_smooth_block_error_scale`, `m_rdo_uastc_ldr_4x4_smooth_block_max_std_dev`, `m_rdo_uastc_ldr_4x4_max_allowed_rms_increase_ratio`, `m_rdo_uastc_ldr_4x4_skip_block_rms_thresh`
+
+Advanced UASTC LDR 4x4 RDO tuning parameters (`param<float>`). They control how aggressively RDO optimizes smooth blocks and how much quality degradation is allowed. They default to their respective `UASTC_RDO_DEFAULT_*` constants.
+
+---
+
+#### `bool_param<true> m_rdo_uastc_ldr_4x4_favor_simpler_modes_in_rdo_mode`
+
+If `true` (the default), the RDO post-processor favors simpler UASTC modes.
+
+---
+
+#### `bool_param<true> m_rdo_uastc_ldr_4x4_multithreading`
+
+Enables multithreading for the UASTC LDR 4x4 RDO post-processor. Defaults to `true`.
+
+---
+
+### Member Variables — UASTC HDR / ASTC HDR Specific
+
+#### `uastc_hdr_4x4_codec_options m_uastc_hdr_4x4_options`
+
+UASTC HDR 4x4 codec options structure. Initialized via its `init()` method on `clear()`.
+
+If `m_perceptual` is `true`, you can customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` to the desired RG weights (B is always 1.0).
+
+---
+
+#### `astc_6x6_hdr::astc_hdr_6x6_global_config m_astc_hdr_6x6_options`
+
+ASTC HDR 6x6 (and UASTC HDR 6x6 intermediate) codec options structure.
+
+---
+
+#### `bool_param<false> m_hdr_favor_astc`
+
+If `true`, ASTC HDR quality is favored more than BC6H quality by the UASTC HDR 4x4 dual-target encoder. Otherwise it's a rough balance. Defaults to `false`.
+
+---
+
+### Member Variables — XUASTC / ASTC LDR Specific
+
+#### `param<int> m_xuastc_ldr_effort_level`
+
+XUASTC LDR effort level. Defaults to `astc_ldr::EFFORT_LEVEL_DEF`, range [`astc_ldr::EFFORT_LEVEL_MIN`, `astc_ldr::EFFORT_LEVEL_MAX`].
+
+---
+
+#### `bool_param<false> m_xuastc_ldr_use_dct`
+
+Enables Weight Grid DCT for XUASTC LDR. The DCT quality is controlled by `m_quality_level` [1,100]. Defaults to `false`.
+
+---
+
+#### `bool_param<false> m_xuastc_ldr_use_lossy_supercompression`
+
+Allows the compressor to introduce a bounded amount of distortion if doing so would produce smaller ASTC or XUASTC files. Defaults to `false`.
+
+---
+
+#### `bool_param<false> m_xuastc_ldr_force_disable_subsets`
+
+Disables 2-3 subset usage in all effort levels. Results in faster encoding, faster transcoding to BC7, but lower quality. Defaults to `false`.
+
+---
+
+#### `bool_param<false> m_xuastc_ldr_force_disable_rgb_dual_plane`
+
+Disables RGB dual plane usage (dual plane on alpha blocks is still allowed). Results in faster transcoding to BC7 but lower quality. Defaults to `false`.
+
+---
+
+#### `param<int> m_xuastc_ldr_syntax`
+
+Controls the XUASTC LDR syntax mode, which trades decompression speed against compression ratio. Defaults to `basist::astc_ldr_t::xuastc_ldr_syntax::cFullZStd` (fastest transcoding but lower ratio).
+
+---
+
+#### `uint32_t m_xuastc_ldr_channel_weights[4]`
+
+Per-channel error weights for XUASTC LDR. Defaults to `{1,1,1,1}`.
+
+---
+
+#### `bool_param<false> m_xuastc_ldr_blurring`
+
+Experimental blurring option. Not recommended, very slow. Defaults to `false`.
+
+---
+
+#### Lossy Supercompression PSNR Threshold Parameters
+
+These `param<float>` variables control the XUASTC lossy supercompression quality thresholds:
+
+```
+param<float> m_ls_min_psnr;                // default 35.0
+param<float> m_ls_min_alpha_psnr;           // default 38.0
+param<float> m_ls_thresh_psnr;              // default 1.5
+param<float> m_ls_thresh_alpha_psnr;        // default 0.75
+param<float> m_ls_thresh_edge_psnr;         // default 1.0
+param<float> m_ls_thresh_edge_alpha_psnr;   // default 0.5
+```
+
+---
+
+### Member Variables — LDR→HDR Upconversion
+
+These parameters control how LDR/SDR input images are converted to HDR when compressing to an HDR output format.
+
+#### `bool_param<true> m_ldr_hdr_upconversion_srgb_to_linear`
+
+If `true` (the default), LDR images (such as PNG) will be converted to normalized [0,1] linear light via a sRGB→linear conversion, or absolute luminance (nits/cd/m²), and then processed as HDR. If `false`, LDR images are assumed to already be in linear light (i.e. they don't use the sRGB transfer function).
+
+---
+
+#### `param<float> m_ldr_hdr_upconversion_nit_multiplier`
+
+Luminance multiplier used when loading SDR/LDR images and compressing to an HDR output format. Defaults to `0.0`, which means use the default of `100.0` nits (`LDR_TO_HDR_NITS`). This value is an override for the default.
+
+UASTC HDR 4x4: The default multiplier of `1.0` was previously used in this codec's original release. Note this encoder isn't dependent on absolute nits, unlike the ASTC HDR 6x6 encoder.
+
+ASTC HDR 6x6 / UASTC HDR 6x6i: These encoders expect inputs in absolute nits, so the LDR upconversion luminance multiplier default is 100 nits. (Most SDR monitors are/were 80–100 nits.)
+
+---
+
+#### `param<float> m_ldr_hdr_upconversion_black_bias`
+
+Optional sRGB-space bias applied during LDR→HDR upconversion. Should be between [0, ~0.49]. Only applied to black (0.0) color components. Defaults to `0.0` (no bias).
+
+---
+
+### Member Variables — Input Sources
+
+#### `m_read_source_images` (`bool_param<false>`, default: `false`)
+
+If `true`, input image files (in any of the supported image file or .DDS format) will be read using filenames in the `m_source_filenames` and `m_source_alpha_filenames` arrays. 
+
+Otherwise, the inputs are assumed to be directly in the `m_source_images`, `m_source_images_hdr`, `m_source_mipmap_images`, and `m_source_mipmap_images_hdr` arrays.
+
+---
+
+#### `basisu::vector<std::string> m_source_filenames` and `basisu::vector<std::string> m_source_alpha_filenames`
+
+The input filenames to process. `m_read_source_images` must be `true` to read images from files.
+
+---
+
+#### `basisu::vector<image> m_source_images` and `basisu::vector<imagef> m_source_images_hdr`
+
+The source images to process. Note the compressor only accepts all-LDR or all-HDR input images (i.e. you can't mix LDR and HDR inputs).
+
+---
+
+#### `basisu::vector< basisu::vector<image> > m_source_mipmap_images` and `basisu::vector< basisu::vector<imagef> > m_source_mipmap_images_hdr`
+
+The optional source mipmaps to process. These member variables allow the developer to bypass the automatic mipmap generator.
+
+Stores mipmaps starting from level 1 (level 0 is still in `m_source_images`). If `m_source_mipmap_images` isn't empty, automatic mipmap generation is skipped. Its size **must** equal `m_source_images.size()` or the compressor returns an error. The compressor applies the user-provided swizzling (in `m_swizzle`) to these images.
+
+---
+
+### Member Variables — Resampling
+
+#### `m_resample_width`, `m_resample_height`, and `m_resample_factor`
 
 These settings control how the input images are resampled prior to compression. By default there is no resampling.
 
@@ -158,101 +786,11 @@ If `m_resample_width` and `m_resample_height` are both > 0, the input images wil
 
 In both cases, for LDR/SDR inputs, the `m_perceptual` member variable will control whether or not sRGB to linear conversion will be applied before filtering, and linear to sRGB conversion after filtering.
 
-- `int m_quality_level` member variable
+---
 
-This member variable was previously named `m_etc1s_quality_level`. It was renamed because it's no longer ETC1S specific.
+### Member Variables — Mipmap Generation
 
-The `m_quality_level` member variable allows the developer to directly set the ETC1S or XUASTC LDR quality levels. It defaults to -1. It's recommended to use the method `set_format_mode_and_quality_effort()` (see above) to set the codec quality level, instead of directly manipulating this member variable.
-
-ETC1S: this parameter ranges from [1,255] or [`BASISU_QUALITY_MIN`, `BASISU_QUALITY_MAX`]. (Note 0 is also a valid ETC1S quality level setting, but for all practical purposes it's the same as 1.) If `m_quality` is -1, manually set codebook sizes (controlled by the `m_etc1s_max_endpoint_clusters` and `m_etc1s_max_selector_clusters` member variables, which both default to 512, 512) will be used instead.
-
-XUASTC LDR: this parameter, which controls the Weight Grid DCT's quantization table, ranges from [1,100]. (Note 0 is also a valid setting, but it'll be the same quality as 1.) If `m_quality` is -1, Weight Grid DCT will be disabled, otherwise it'll be enabled if `m_xuastc_ldr_use_dct` is also enabled. This parameter is a libjpeg-style DCT quality setting, where values 90 or above are very high quality, values 75 or higher are average quality, and lower values are progressively worse quality. Values below ~30 (depending on the content and XUASTC LDR block size) may be unusable without some sort of deblocking.
-
-- `uint32_t m_etc1s_max_endpoint_clusters` and `uint32_t m_etc1s_max_selector_clusters` member variables
-
-ETC1S: These settings directly control the codebook sizes. They are only used when `m_quality_level` is set to -1. The larger the codebook sizes, the higher the overall quality, but the higher the bitrate. Larger codebooks also take longer to unpack before transcoding.
-
-- `m_uastc`, `m_hdr`, `m_hdr_mode`, and `m_xuastc_or_astc_ldr_basis_tex_format` member variables
-
-These legacy member variables control which codec the format uses. *It's highly recommended to call `set_format_mode()` (or `set_format_mode_and_quality_effort()`, etc.) instead of directly manipulating these member variables, which takes care of setting them correctly for you.* 
-
-They exist for backwards API compatibility with older code, which manipulates them directly.
-
-- `m_use_opencl` `bool` member variable
-
-Enables OpenCL usage in ETC1S mode. 
-
-OpenCL usage is only available if the `BASISU_SUPPORT_OPENCL` macro was set to 1 at compile time, and if a OpenCL v1.2 driver is available.
-
-- `std::string m_out_filename` member variable
-
-The output filename. `m_write_output_basis_or_ktx2_files` must be set to `true` to have the compressor write output files to disk.
-
-- 'm_multithreading' `bool` member variable
-
-If `true`, the ETC1S codec will use multiple threads. The other codecs always distribute their work into the passed in job pool as tasks (see above). The job pool always has at least one thread (the calling thread). The job pool object can be configured to use only a single thread, or multiple threads.
-
-- `m_compute_stats` and `m_print_stats` `bool` member variables
-
-These member variables control codec statistic computation and display.
-
-- `m_read_source_images` `bool` member variable
-
-If `true`, input image files (in any of the supported image file or .DDS format) will be read using filenames in the `m_source_filenames` and `m_source_alpha_filenames` arrays. 
-
-Otherwise, the inputs are assumed to be directly in the `m_source_images`, `m_source_images_hdr`, `m_source_mipmap_images`, and `m_source_mipmap_images_hdr` arrays.
-
-- `basisu::vector<std::string> m_source_filenames` and `basisu::vector<std::string> m_source_alpha_filenames` member variables
-
-The input filenames to process. `m_read_source_images` must be `true` to read images from files.
-
-- `basisu::vector<image> m_source_images` and `basisu::vector<imagef> m_source_images_hdr` member variables
-
-The source images to process. Note the compressor only accepts all-LDR or all-HDR input images (i.e. you can't mix LDR and HDR inputs).
-
-- `basisu::vector< basisu::vector<image> > m_source_mipmap_images` and `basisu::vector< basisu::vector<imagef> > m_source_mipmap_images_hdr` member variables
-
-The optional source mipmaps to process. These member variables allow the developer to bypass the automatic mipmap generator.
-
-- `m_y_flip` `bool` member variable
-
-If `true` each source image will be flipped on the Y axis, which is useful for API's such as WebGL/OpenGL.
-
-- `m_status_output` `bool` member variable
-
-If `true`, codec status output will be printed to stdout.
-
-- `m_debug` `bool` member variable
-
-If `true`, low-level codec debug information will be printed to stdout.
-
-- `m_debug_images` `bool` member variable
-
-If `true`, low-level codec specific debug images will be written to disk, typically as .PNG or .EXR files. (This slows compression.)
-
-- `m_write_output_basis_or_ktx2_files` `bool` member variable. The default is `false`.
-
-The output filename is controlled by `m_out_filename`.
-
-If `true` an output file will be written to disk. 
-
-- `m_check_for_alpha` and `m_force_alpha` `bool` member variables
-
-These parameters control how the compressor decides if the input image(s) have alpha channels or not. For ETC1S, if the input is determined (or force) to have alpha, the output will contain alpha slices.
-
-If `m_check_for_alpha` is `true`, the alpha channels of each source image are checked for any values < 255, and if so the input is assumed to have alpha.
-
-If `m_force_alpha` is `true`, it's assumed the input always has alpha. It defaults to `false`.
-
-- `uint8_t m_swizzle[4]` member variable
-
-This array allows the developer to swizzle the input channels before compression. It defaults to (0,1,2,3). 
-
-- `m_renormalize` `bool` member variable
-
-Treats the input LDR image as a tangent space normal map. If `true` the input texels of all input images will be renormalized to approximately unit length. See the `image::renormalize_normal_map()` method for details on exactly how this is done.
-
-- Mipmap generation: Controlled by the `m_mip_gen` `bool` member variable
+Mipmap generation is controlled by the `m_mip_gen` `bool_param<false>` member variable.
 
 The following parameters control the automatic mipmap generator:
 
@@ -271,21 +809,153 @@ param<int> m_mip_smallest_dimension;
 
 If `m_mip_gen` is `true` the automatic mipmap generator is enabled, and the other "mip" related settings control its behavior. It defaults to `false`.
 
-`m_mip_smallest_dimension` defaults to 1 texel.
+`m_mip_scale` defaults to `1.0`. `m_mip_filter` defaults to `"kaiser"`. `m_mip_smallest_dimension` defaults to 1 texel.
 
-- `basist::ktx2_supercompression m_ktx2_uastc_supercompression` member variable
+---
+
+### Member Variables — Output & KTX2
+
+#### `std::string m_out_filename`
+
+The output filename. `m_write_output_basis_or_ktx2_files` must be set to `true` to have the compressor write output files to disk.
+
+---
+
+#### `m_write_output_basis_or_ktx2_files` (`bool_param<false>`, default: `false`)
+
+The output filename is controlled by `m_out_filename`.
+
+If `true` an output file will be written to disk. 
+
+---
+
+#### `bool_param<false> m_create_ktx2_file`
+
+If `true`, the compressor will also generate a KTX2 file in addition to the .basis file. Internally, the compressor always creates a .basis file first, then converts it losslessly to KTX2. Defaults to `false`.
+
+---
+
+#### `basist::ktx2_supercompression m_ktx2_uastc_supercompression`
 
 Sets the type of KTX2 supercompression to apply for those codecs which support it: UASTC LDR 4x4, UASTC HDR 4x4, ASTC HDR 6x6, and ASTC LDR 4x4-12x12. 
 
 Set to `basist::KTX2_SS_ZSTANDARD` or `basist::KTX2_SS_NONE` (the default).
 
-- `basist::ktx2_transcoder::key_value_vec m_ktx2_key_values` member variable
+---
+
+#### `basist::ktx2_transcoder::key_value_vec m_ktx2_key_values`
 
 This member variable allows the developer to insert custom key-value entries into the output KTX2 file.
 
-- `param<int> m_ktx2_zstd_supercompression_level` member variable
+---
+
+#### `param<int> m_ktx2_zstd_supercompression_level`
 
 Sets the KTX2 Zstd supercompression level. The default Zstd level is 6. (See the Zstd documentation for more information.)
+
+---
+
+#### `bool_param<true> m_ktx2_and_basis_srgb_transfer_function`
+
+Controls the transfer function value written into the DFD of the generated .KTX2 file (and also used for .basis files). Defaults to `true` (sRGB transfer function). Set to `false` for linear transfer function.
+
+This also controls the XUASTC LDR ASTC decode profile (linear vs. sRGB) in the simulated decoder block. For XUASTC LDR, it's also still used when generating .basis files vs. .KTX2.
+
+See [`set_srgb_options()`](#set_srgb_optionsbool-srgb_flag) for the recommended way to set this along with related parameters.
+
+---
+
+### Member Variables — Debug, Status & Validation
+
+#### `m_status_output` (`bool_param<true>`, default: `true`)
+
+If `true`, codec status output will be printed to stdout.
+
+---
+
+#### `m_debug` (`bool_param<false>`, default: `false`)
+
+If `true`, low-level codec debug information will be printed to stdout.
+
+---
+
+#### `m_debug_images` (`bool_param<false>`, default: `false`)
+
+If `true`, low-level codec specific debug images will be written to disk, typically as .PNG or .EXR files. (This slows compression.)
+
+---
+
+#### `m_validate_etc1s` (`bool_param<false>`, default: `false`)
+
+Low-level ETC1S data validation during encoding. This is slower and primarily useful during development.
+
+---
+
+#### `m_compute_stats` (`bool_param<false>`, default: `false`) and `m_print_stats` (`bool_param<true>`, default: `true`)
+
+These member variables control codec statistic computation and display. `m_print_stats` only has an effect if `m_compute_stats` is `true`.
+
+---
+
+#### `m_validate_output_data` (`bool_param<false>`, default: `false`)
+
+If `true`, the compressor will try transcoding the generated output after compression to a few formats, to verify the output is valid.
+
+---
+
+#### `param<uint32_t> m_transcode_flags` (default: `0`)
+
+The flags to use while transcoding if `m_validate_output_data` is `true`.
+
+---
+
+### Member Variables — Miscellaneous
+
+#### `m_multithreading` (`bool_param<true>`, default: `true`)
+
+If `true`, the ETC1S codec will use multiple threads. The other codecs always distribute their work into the passed in job pool as tasks (see above). The job pool always has at least one thread (the calling thread). The job pool object can be configured to use only a single thread, or multiple threads.
+
+Note: currently, some compressors (like ASTC/XUASTC LDR) will utilize threading anyway if the job pool has more than one thread.
+
+---
+
+#### `m_y_flip` (`bool_param<false>`, default: `false`)
+
+If `true` each source image will be flipped on the Y axis, which is useful for API's such as WebGL/OpenGL.
+
+---
+
+#### `m_check_for_alpha` (`bool_param<true>`, default: `true`) and `m_force_alpha` (`bool_param<false>`, default: `false`)
+
+These parameters control how the compressor decides if the input image(s) have alpha channels or not. For ETC1S, if the input is determined (or forced) to have alpha, the output will contain alpha slices.
+
+If `m_check_for_alpha` is `true`, the alpha channels of each source image are checked for any values < 255, and if so the input is assumed to have alpha.
+
+If `m_force_alpha` is `true`, it's assumed the input always has alpha. It defaults to `false`.
+
+---
+
+#### `uint8_t m_swizzle[4]`
+
+This array remaps input channels before compression. Each element is a source channel index (0=R, 1=G, 2=B, 3=A). The default `{0,1,2,3}` is identity (no swizzle). For example, setting `{0,0,0,1}` copies R to RGB and G to alpha, which is useful for compressing two-channel data (such as a normal map's XY stored in RG) into a basis/KTX2 file with alpha slices.
+
+---
+
+#### `m_renormalize` (`bool_param<false>`, default: `false`)
+
+Treats the input LDR image as a tangent space normal map. If `true` the input texels of all input images will be renormalized to approximately unit length. See the `image::renormalize_normal_map()` method for details on exactly how this is done.
+
+---
+
+#### `uint32_t m_userdata0`, `uint32_t m_userdata1`, and `uint32_t m_us_per_frame`
+
+These fields go directly into the .basis file header. `m_userdata0` and `m_userdata1` default to `0`. `m_us_per_frame` (microseconds per frame, for texture video) defaults to `0`.
+
+---
+
+#### `job_pool *m_pJob_pool`
+
+Pointer to the job pool used for multithreaded work distribution. **MUST not be `nullptr`** — see the [initialization example](#struct-basis_compressor_params) at the top of this section.
 
 ---
 
@@ -295,13 +965,17 @@ This class compresses one or more source images (specified via filenames or dire
 
 Here are the primary methods used for compression:
 
-- `bool init(const basis_compressor_params &params)`
+---
+
+### `bool init(const basis_compressor_params &params)`
 
 Initializes the compressor with the specified parameter structure. Returns `true` on success, or `false` on failure.
 
 Note it should be possible to call `init()` multiple times with different inputs, but this scenario isn't well tested yet. Ideally, create one `basis_compressor` object, compress, then delete it.
 
-- `error_code process()` 
+---
+
+### `error_code process()` 
 
 Valid to call after a successful call to `init()`. Compresses the input to .basis and optionally .KTX2.
 
@@ -326,13 +1000,19 @@ enum error_code
 };
 ```
 
-- `const uint8_vec &get_output_basis_file()`
+---
+
+### `const uint8_vec &get_output_basis_file()`
 
 Returns a reference to a `uint8_t` dynamic array containing the output .basis file data, which is always valid if `process()` succeeds.
 
-- `const uint8_vec& get_output_ktx2_file()`
+---
+
+### `const uint8_vec& get_output_ktx2_file()`
 
 Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 file data, which is valid if `process()` succeeds and KTX2 output file generation was enabled by setting the `m_create_ktx2_file` parameter to `true`.
+
+---
 
 # See Also
 
