@@ -1,3 +1,5 @@
+This documentation is based off Basis Universal v2.1.
+
 ## Table of Contents
 
 - [Intro](#intro)
@@ -13,8 +15,6 @@
 - [See Also](#see-also)
 
 ## Intro
-
-This documentation is up to date as of Basis Universal v2.0.
 
 See **Header:** [`basisu_wasm_api.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_api.h)
 
