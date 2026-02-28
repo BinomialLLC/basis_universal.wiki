@@ -1029,3 +1029,4 @@ Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 fil
 # See Also
 
 - [Transcoder Module Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes)
+- [Pure C API Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression) — layered directly on top of this C++ API; useful as a simpler reference
