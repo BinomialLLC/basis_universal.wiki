@@ -345,13 +345,13 @@ The compressor will distribute parallel tasks to the supplied custom job pool ob
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `m_mip_gen` | `bool_param<false>` | `false` | Enable automatic mipmap generation |
-| `m_mip_scale` | `param<float>` | `1.0` | Mipmap scale |
+| `m_mip_scale` | `param<float>` | `1.0` | Filter kernel scale (<1.0 sharpens, >1.0 blurs) |
 | `m_mip_filter` | `std::string` | `"kaiser"` | Mipmap filter name |
-| `m_mip_srgb` | `bool_param<false>` | `false` | sRGB-aware mip filtering |
+| `m_mip_srgb` | `bool_param<false>` | `false` | Convert sRGB→linear before filtering, then back (use `set_srgb_options()`) |
 | `m_mip_premultiplied` | `bool_param<true>` | `true` | Premultiplied alpha mips (not currently supported) |
-| `m_mip_renormalize` | `bool_param<false>` | `false` | Renormalize mips (for normal maps) |
-| `m_mip_wrapping` | `bool_param<true>` | `true` | Wrap edges during mip filtering |
-| `m_mip_fast` | `bool_param<true>` | `true` | Use fast mip filtering |
+| `m_mip_renormalize` | `bool_param<false>` | `false` | Renormalize mip texels to unit length (for tangent space normal maps) |
+| `m_mip_wrapping` | `bool_param<true>` | `true` | Assume wrap UV addressing; if `false`, clamp |
+| `m_mip_fast` | `bool_param<true>` | `true` | Generate each mip from previous level (faster but less accurate) |
 | `m_mip_smallest_dimension` | `param<int>` | `1` | Smallest mip dimension in texels |
 
 #### Output & KTX2
@@ -803,13 +803,13 @@ The following parameters control the automatic mipmap generator:
 ```
 // mipmap generation parameters
 bool_param<false> m_mip_gen;
-param<float> m_mip_scale;
+param<float> m_mip_scale; // scales the filter kernel: <1.0 sharpens, >1.0 blurs. Slightly sharpening (e.g. 0.75) can be useful for textures.
 std::string m_mip_filter;
-bool_param<false> m_mip_srgb;
+bool_param<false> m_mip_srgb; // if true, LDR images are converted sRGB→linear before filtering, then back to sRGB. Recommended to use set_srgb_options() instead.
 bool_param<true> m_mip_premultiplied; // not currently supported, but you can filter the mipmaps yourself and pass them in as .DDS or into member variables
-bool_param<false> m_mip_renormalize; 
-bool_param<true> m_mip_wrapping;
-bool_param<true> m_mip_fast;
+bool_param<false> m_mip_renormalize; // if true, each mip texel is renormalized to approximately unit length (for tangent space normal maps)
+bool_param<true> m_mip_wrapping; // if true, assumes wrap UV addressing; if false, assumes clamp
+bool_param<true> m_mip_fast; // if true, generates each mip from the previous level (faster); if false, always from the top level (more accurate)
 param<int> m_mip_smallest_dimension;
 ```
 
