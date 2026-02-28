@@ -267,7 +267,7 @@ The standard ASTC/XUASTC block dimensions are written into the DFD.
 
 The supercompression type must be `KTX2_SS_XUASTC_LDR` (5).
 
-The supercompression global data contains the same format seek tables as [UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate). See the `ktx2_slice_offset_len_desc_std` struct above. The profile field's lowest 8 bits will be the entropy profile used (arithmetic, hybrid, or full Zstd), and the next 8 bits (starting at bit position 8 relative to the LSB) contain the profile codec variant (currently always 0x01, as there are no variants). See the `xuastc_ldr_syntax` profile enum in the [XUASTC LDR specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0).
+The supercompression global data contains the same format seek tables as [UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate). See the `ktx2_slice_offset_len_desc_std` struct above. The profile field's lowest 8 bits will be the entropy profile used (arithmetic, hybrid, or full Zstd), and the next 8 bits (starting at bit position 8 relative to the LSB) contain the profile codec variant (currently always 0x01, as there are no variants). See the `xuastc_ldr_syntax` profile enum in the [XUASTC LDR specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#xuastc-ldr-profiles-syntaxes).
 
 XUASTC LDR 4x4-12x12 may have an alpha channel.
 
