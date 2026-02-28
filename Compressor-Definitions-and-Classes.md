@@ -752,7 +752,7 @@ Optional sRGB-space bias applied during LDR→HDR upconversion. Should be betwee
 
 If `true`, input image files (in any of the supported image file or .DDS format) will be read using filenames in the `m_source_filenames` and `m_source_alpha_filenames` arrays. 
 
-For .DDS source files: mipmapped or plain 2D textures are supported (but not cubemaps). Only uncompressed 32-bit RGBA/BGRA, half float RGBA, or float RGBA .DDS files are supported.
+For .DDS source files: mipmapped or plain 2D textures are supported (but not cubemaps). Only uncompressed 32-bit RGBA/BGRA, half float RGBA, or float RGBA .DDS files are supported. Using mipmapped .DDS files allows the developer to control exactly what each mipmap level contains, bypassing the automatic mipmap generator.
 
 For .EXR source files: the TinyEXR library is used to read .EXR images. This small library does not support all .EXR compression methods. For unsupported images, you can use a tool like ImageMagick to convert them to uncompressed .EXR.
 
