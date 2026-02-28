@@ -547,7 +547,7 @@ ETC1S: These settings directly control the codebook sizes. They are only used wh
 
 ETC1S compression effort level, ranging from 0 to `BASISU_MAX_ETC1S_COMPRESSION_LEVEL` (higher is slower). This parameter controls numerous internal encoding speed vs. compression efficiency/performance tradeoffs. Defaults to `BASISU_DEFAULT_ETC1S_COMPRESSION_LEVEL` (note: the library default is 2, which differs from the command line tool's default of 1).
 
-This is **not** the same as the ETC1S quality level (`m_quality_level`), and most users shouldn't need to change this.
+This is **not** the same as the ETC1S quality level (`m_quality_level`), and most users shouldn't need to change this. It's recommended to use `set_format_mode_and_effort()` or `set_format_mode_and_quality_effort()` to set the effort level in a unified way across all codecs, rather than setting this member variable directly.
 
 ---
 
@@ -653,7 +653,7 @@ If `true`, ASTC HDR quality is favored more than BC6H quality by the UASTC HDR 4
 
 #### `param<int> m_xuastc_ldr_effort_level`
 
-XUASTC LDR effort level. Defaults to `astc_ldr::EFFORT_LEVEL_DEF`, range [`astc_ldr::EFFORT_LEVEL_MIN`, `astc_ldr::EFFORT_LEVEL_MAX`].
+XUASTC LDR effort level. Defaults to `astc_ldr::EFFORT_LEVEL_DEF`, range [`astc_ldr::EFFORT_LEVEL_MIN`, `astc_ldr::EFFORT_LEVEL_MAX`]. It's recommended to use `set_format_mode_and_quality_effort()` to set this rather than manipulating it directly.
 
 ---
 
