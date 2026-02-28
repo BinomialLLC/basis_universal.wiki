@@ -599,7 +599,7 @@ Enables UASTC LDR 4x4 Rate-Distortion Optimization post-processing. Defaults to 
 
 #### `param<float> m_rdo_uastc_ldr_4x4_quality_scalar`
 
-RDO quality/lambda scalar for UASTC LDR 4x4. Defaults to `1.0`.
+RDO quality/lambda scalar for UASTC LDR 4x4. Defaults to `1.0`. The higher this value, the lower the quality, but the more compressible the output data will be. It's recommended to use `set_format_mode_and_quality_effort()` to set this rather than manipulating it directly.
 
 ---
 
