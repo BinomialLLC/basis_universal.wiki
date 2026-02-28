@@ -597,7 +597,7 @@ It's recommended to use `set_format_mode_and_effort()` or `set_format_mode_and_q
 
 #### `bool_param<false> m_rdo_uastc_ldr_4x4`
 
-Enables UASTC LDR 4x4 Rate-Distortion Optimization post-processing. Defaults to `false`.
+Enables UASTC LDR 4x4 Rate-Distortion Optimization post-processing. Defaults to `false`. This variable and `m_rdo_uastc_ldr_4x4_quality_scalar` will be set automatically if you use `set_format_mode_and_effort()` or `set_format_mode_and_quality_effort()`.
 
 ---
 
