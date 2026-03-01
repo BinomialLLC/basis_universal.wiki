@@ -34,11 +34,15 @@ The current system only supports I-frames and basic P-frames with skip blocks; h
 
 To compress small video sequences, using tools like ffmpeg or VirtualDub, first uncompress the video frames to multiple individual .PNG files:
 
-`ffmpeg -i input.mp4 pic%04d.png`
+```
+ffmpeg -i input.mp4 pic%04d.png`
+```
 
 Then, to compress the first 200 frames to a .basis file (.KTX2 works too):
 
-`basisu -basis -comp_level 2 -tex_type video -multifile_printf "pic%04u.png" -multifile_num 200 -multifile_first 1 -max_selectors 16128 -max_endpoints 16128 -endpoint_rdo_thresh 1.05 -selector_rdo_thresh 1.05`
+```
+basisu -basis -comp_level 2 -tex_type video -multifile_printf "pic%04u.png" -multifile_num 200 -multifile_first 1 -max_selectors 16128 -max_endpoints 16128 -endpoint_rdo_thresh 1.05 -selector_rdo_thresh 1.05`
+```
 
 The `-resample_factor .5` option, which resamples each input frame to half size, can be useful for testing.
 
