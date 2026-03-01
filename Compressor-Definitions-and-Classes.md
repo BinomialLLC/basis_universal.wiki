@@ -1653,8 +1653,8 @@ static bool encode_uastc_hdr_6x6i_array_custom_mipmap()
     // Unified quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_6x6_INTERMEDIATE, 75, 3);
 
-    // Input is sRGB.
-    params.set_srgb_options(true);
+    // Input is linear.
+    params.set_srgb_options(false);
 
     // Create the array slices, each with a full custom mipmap chain.
     for (uint32_t array_index = 0; array_index < ARRAY_SIZE; array_index++)
