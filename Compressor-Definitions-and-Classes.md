@@ -894,7 +894,7 @@ If `true`, codec status output will be printed to stdout.
 
 #### `m_debug` (`bool_param<false>`, default: `false`)
 
-If `true`, low-level codec debug information will be printed to stdout.
+If `true`, low-level codec debug information will be printed to stdout. You must also call `basisu::enable_debug_printf(true)` to enable debug output at the library level. See [Debug Output](#debug-output) for details.
 
 ---
 
