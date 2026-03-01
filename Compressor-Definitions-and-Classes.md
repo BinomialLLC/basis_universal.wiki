@@ -35,6 +35,7 @@ This documentation is based off Basis Universal v2.10.
   - [XUASTC LDR 4x4-12x12](#xuastc-ldr-4x4-12x12)
   - [ETC1S Texture Video](#etc1s-texture-video)
   - [XUASTC LDR Texture Video](#xuastc-ldr-texture-video)
+  - [UASTC HDR 6x6i Texture Array with Custom Mipmaps](#uastc-hdr-6x6i-texture-array-with-custom-mipmaps)
 - [See Also](#see-also)
 
 ---
@@ -730,6 +731,8 @@ param<float> m_ls_thresh_edge_alpha_psnr;   // default 0.5
 ### Member Variables — LDR→HDR Upconversion
 
 These parameters control how LDR/SDR input images are converted to HDR when compressing to an HDR output format.
+
+**Important:** LDR/SDR→HDR upconversion is currently only supported when reading source images from files (`m_read_source_images = true`). It is not applied when providing images directly in memory via `m_source_images`. If you need to provide LDR images in memory and compress to an HDR format, you must perform the upconversion yourself and place the results in `m_source_images_hdr`.
 
 #### `bool_param<true> m_ldr_hdr_upconversion_srgb_to_linear`
 
@@ -1606,6 +1609,97 @@ static bool encode_xuastc_ldr_texture_video()
     // (.KTX2 supports texture video too, but our current texture video WebGL sample only supports .basis.)
     params.m_write_output_basis_or_ktx2_files = true;
     params.m_out_filename = "test_xuastc_ldr_texture_video.basis";
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true;
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## UASTC HDR 6x6i Texture Array with Custom Mipmaps
+
+This example creates a 2D texture array with custom mipmap levels, performing manual LDR→HDR upconversion in memory, and outputs a UASTC HDR 6x6i .KTX2 file. It demonstrates how to use `m_source_mipmap_images_hdr` to provide your own mipmap chain and how to use `convert_ldr_to_hdr_image()` for manual upconversion.
+
+```cpp
+#include "../encoder/basisu_comp.h"
+
+static bool encode_uastc_hdr_6x6i_array_custom_mipmap()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    const uint32_t ARRAY_SIZE = 2;
+    const uint32_t W = 384, H = 256;
+
+    basis_compressor_params params;
+
+    // Set the format to UASTC HDR 6x6i using the recommended unified method.
+    // Unified quality [1,100], unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_6x6_INTERMEDIATE, 75, 3);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Create the array slices, each with a full custom mipmap chain.
+    for (uint32_t array_index = 0; array_index < ARRAY_SIZE; array_index++)
+    {
+        int cur_w = W, cur_h = H;
+        int mip_index = 0;
+
+        params.m_source_images_hdr.enlarge(1);
+        params.m_source_mipmap_images_hdr.enlarge(1);
+
+        do
+        {
+            image img(cur_w, cur_h);
+            img.debug_text(0, 10, 1, 1, g_white_color, &g_black_color, false,
+                fmt_string("{} {} {}x{}", array_index, mip_index, cur_w, cur_h).c_str());
+
+            // Manually upconvert LDR to HDR (sRGB→linear, 100 nits, no black bias).
+            imagef hdr_img;
+            convert_ldr_to_hdr_image(hdr_img, img, true, 100.0f, 0.0f);
+
+            // The first mip level (0) goes in m_source_images_hdr,
+            // and the remaining mip levels go in m_source_mipmap_images_hdr.
+            if (!mip_index)
+                params.m_source_images_hdr[array_index] = hdr_img;
+            else
+                params.m_source_mipmap_images_hdr[array_index].push_back(hdr_img);
+
+            ++mip_index;
+            cur_w = maximum(1, cur_w / 2);
+            cur_h = maximum(1, cur_h / 2);
+        } while ((cur_w > 1) || (cur_h > 1));
+    }
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Set the texture type to 2D array.
+    params.m_tex_type = basist::basis_texture_type::cBASISTexType2DArray;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_uastc_hdr_6x6i_array_custom_mips.ktx2";
 
     // Create a job pool. A job pool MUST always be created, even if threading is disabled.
     // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
