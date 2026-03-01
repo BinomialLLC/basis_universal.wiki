@@ -1513,7 +1513,7 @@ static bool encode_etc1s_texture_video()
 
     // Set the format to ETC1S using the recommended unified method.
     // Quality [1,255], unified effort [0,10].
-    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cETC1S, 75, 3);
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cETC1S, 100, 3);
 
     // Input is sRGB.
     params.set_srgb_options(true);
