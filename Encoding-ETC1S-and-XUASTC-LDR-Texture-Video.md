@@ -16,6 +16,8 @@ XUASTC LDR is way higher quality but only supports I-frames (so no skip blocks, 
 
 The [video_test](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL example can be used to view .basis Texture Video files, as long as they fit into available WASM memory. This sample doesn't support our HDR formats yet, just LDR. (The library, JavaScript wrappers, and command line tool do support HDR Texture Video, just not this sample yet.) It supports ETC1S, ASTC LDR/XUASTC LDR in all 14 block sizes, along with the other LDR codec formats.
 
+Texture video files can be directly created [using the C++ API](https://github.com/BinomialLLC/basis_universal/wiki/Compressor-Definitions-and-Classes#etc1s-texture-video).
+
 # XUASTC LDR Examples
 
 Screenshots resampled to fit the wiki.
