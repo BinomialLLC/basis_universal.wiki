@@ -1,5 +1,9 @@
 ## Release Notes
 
+### 2/28/2026: KTX2 header parser potential overflow fix
+
+- The KTX2 DFD and KVD offset/length checks were [upgraded to 64-bits](https://github.com/BinomialLLC/basis_universal/commit/58e3afbabae592e97e6a736e0908c03bc7a4dd4f). Thanks to k1rnt for the report.
+
 ### 2/24/2026: v2.1 release: KTX-Software (KTX2 file format) compatibility changes for UASTC HDR 4x4, UASTC HDR 6x6i, and XUASTC LDR formats
 
 This update impacts the UASTC HDR 4x4, UASTC HDR 6x6i, and XUASTC LDR formats. New UASTC HDR 6x6i and XUASTC LDR KTX2 files written using basisu v2.1 can't be loaded using v2.0, however we've kept full backwards compatibility with all of our previously written KTX2 files in v2.1. The v2.1 transcoder/introspection API's transparently supports the KTX2 headers and supercompressed data written by v1.6 and v2.0. This is part of our effort to be compatible with Khronos's KTX2 specification.
