@@ -504,3 +504,151 @@ rgbSliceByteLength: 205424
 rgbSliceByteOffset: 0
 rgbSliceType: 0xabcd
 ```
+
+Another example, this time a mipmapped texture array with 2 slices, UASTC HDR 6x6i:
+
+```
+C:\dev\bu_2_28\basis_universal\example>c:\dev\ktx2_2\KTX-Software-main\build\Debug\ktx info test_uastc_hdr_6x6i_array_custom_mips.ktx2
+Validation successful
+
+Header
+
+identifier: «KTX 20»\r\n\x1A\n
+vkFormat: VK_FORMAT_UNDEFINED
+typeSize: 1
+pixelWidth: 384
+pixelHeight: 256
+pixelDepth: 0
+layerCount: 2
+faceCount: 1
+levelCount: 8
+supercompressionScheme: KTX_SS_UASTC_HDR_6x6_INTERMEDIATE
+dataFormatDescriptor.byteOffset: 0x110
+dataFormatDescriptor.byteLength: 44
+keyValueData.byteOffset: 0x13c
+keyValueData.byteLength: 60
+supercompressionGlobalData.byteOffset: 0x178
+supercompressionGlobalData.byteLength: 192
+
+Level Index
+
+Level0.byteOffset: 0xb2b
+Level0.byteLength: 869
+Level0.uncompressedByteLength: 0
+Level1.byteOffset: 0x7d2
+Level1.byteLength: 857
+Level1.uncompressedByteLength: 0
+Level2.byteOffset: 0x597
+Level2.byteLength: 571
+Level2.uncompressedByteLength: 0
+Level3.byteOffset: 0x352
+Level3.byteLength: 581
+Level3.uncompressedByteLength: 0
+Level4.byteOffset: 0x290
+Level4.byteLength: 194
+Level4.uncompressedByteLength: 0
+Level5.byteOffset: 0x270
+Level5.byteLength: 32
+Level5.uncompressedByteLength: 0
+Level6.byteOffset: 0x254
+Level6.byteLength: 28
+Level6.uncompressedByteLength: 0
+Level7.byteOffset: 0x238
+Level7.byteLength: 28
+Level7.uncompressedByteLength: 0
+
+Data Format Descriptor
+
+DFD total bytes: 44
+Vendor ID: KHR_DF_VENDORID_KHRONOS
+Descriptor type: KHR_DF_KHR_DESCRIPTORTYPE_BASICFORMAT
+Version: KHR_DF_VERSIONNUMBER_1_3
+Descriptor block size: 40
+Flags: 0x0 (KHR_DF_FLAG_ALPHA_STRAIGHT)
+Transfer: KHR_DF_TRANSFER_LINEAR
+Primaries: KHR_DF_PRIMARIES_BT709
+Model: KHR_DF_MODEL_UASTC_HDR_6x6
+Dimensions: 6, 6, 1, 1
+Plane bytes: 16, 0, 0, 0, 0, 0, 0, 0
+Sample 0:
+    Qualifiers: 0x80 (KHR_DF_SAMPLE_DATATYPE_FLOAT)
+    Channel Type: 0x0 (KHR_DF_CHANNEL_UASTC_HDR_6x6_RGB)
+    Length: 128 bits Offset: 0
+    Position: 0, 0, 0, 0
+    Lower: 0x00000000
+    Upper: 0x3f800000
+
+Key/Value Data
+
+KTXmapRange:
+    scale: 1.000000
+    offset: 0.000000
+KTXwriter: Basis Universal 2.10
+
+UASTC HDR6X6 Intermediate Supercompression Global Data
+
+
+rgbSliceByteLength: 440
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 429
+rgbSliceByteOffset: 0x1b8
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 434
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 423
+rgbSliceByteOffset: 0x1b2
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 291
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 280
+rgbSliceByteOffset: 0x123
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 296
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 285
+rgbSliceByteOffset: 0x128
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 105
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 89
+rgbSliceByteOffset: 0x69
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 16
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 16
+rgbSliceByteOffset: 0x10
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 14
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 14
+rgbSliceByteOffset: 0xe
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 14
+rgbSliceByteOffset: 0
+rgbSliceType: 0xabcd
+
+rgbSliceByteLength: 14
+rgbSliceByteOffset: 0xe
+rgbSliceType: 0xabcd
+```
