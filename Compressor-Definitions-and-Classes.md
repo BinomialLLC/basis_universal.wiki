@@ -1,6 +1,3 @@
-> [!NOTE]
-> Page Under Construction
-
 This documentation is based off Basis Universal v2.10.
 
 # Table of Contents 
@@ -1494,7 +1491,7 @@ static bool encode_xuastc_ldr_6x6()
 
 ## ETC1S Texture Video
 
-This example compresses a sequence of LDR frames to an ETC1S .basis texture video file. The resulting file can be viewed using the [`webgl/video_test`](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL sample.
+This example compresses a sequence of LDR frames to an ETC1S .basis texture video file. The resulting file can be viewed using the [`webgl/video_test`](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL sample. For more information about the best settings to use for encoding texture video, see [Encoding ETC1S and XUASTC LDR Texture Video](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video).
 
 ```cpp
 #include "../encoder/basisu_comp.h"
@@ -1564,7 +1561,7 @@ static bool encode_etc1s_texture_video()
 
 ## XUASTC LDR Texture Video
 
-This example compresses a sequence of LDR frames to a XUASTC LDR 8x8 .basis texture video file. The resulting file can be viewed using the [`webgl/video_test`](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL sample.
+This example compresses a sequence of LDR frames to a XUASTC LDR 8x8 .basis texture video file. The resulting file can be viewed using the [`webgl/video_test`](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL sample. For more information about the best settings to use for encoding texture video, see [Encoding ETC1S and XUASTC LDR Texture Video](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video).
 
 ```cpp
 #include "../encoder/basisu_comp.h"
