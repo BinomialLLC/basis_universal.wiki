@@ -912,7 +912,7 @@ Low-level ETC1S data validation during encoding. This is slower and primarily us
 
 #### `m_compute_stats` (`bool_param<false>`, default: `false`) and `m_print_stats` (`bool_param<true>`, default: `true`)
 
-These member variables control codec statistic computation and display. `m_print_stats` only has an effect if `m_compute_stats` is `true`.
+These member variables control codec statistic computation and display. `m_print_stats` only has an effect if `m_compute_stats` is `true`. Enabling `m_compute_stats` slows compression.
 
 ---
 
