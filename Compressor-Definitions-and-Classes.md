@@ -55,6 +55,8 @@ Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Class
 
 The transcoder module also includes numerous other useful features, such as a number of fast real-time [analytical GPU texture block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders).
 
+For LDR content, XUASTC LDR (particularly with larger block sizes such as 8x8 or 12x12) generally produces the smallest files overall. ETC1S can still be competitive for simpler texture video content, but even then XUASTC LDR 12x12 can beat it — even without skip blocks or conditional replenishment.
+
 ---
 
 # Debug Output
@@ -985,6 +987,8 @@ Pointer to the job pool used for multithreaded work distribution. **MUST not be 
 ## `class basis_compressor`
 
 This class compresses one or more source images (specified via filenames or directly as 32-bpp RGBA or float images in memory) to a .basis or .KTX2 file. It's located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h).
+
+The compressor is thread safe — multiple `basis_compressor` instances can run concurrently. However, each compressor instance must be given its own individual (unique) `job_pool` object.
 
 Here are the primary methods used for compression:
 
