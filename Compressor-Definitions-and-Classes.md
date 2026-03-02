@@ -480,7 +480,7 @@ The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srg
 <details>
 <summary><strong>Details on <code>m_mip_srgb</code></strong></summary>
 
-`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set by the developer.** It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
+`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set by the developer.** This default exists for backwards API compatibility with older code that uses the C++ API directly — changing it to `true` would alter the output of existing programs that don't explicitly set it. It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
 
 </details>
 
