@@ -900,7 +900,17 @@ The number of source images the compressor expects depends on `m_tex_type`:
 
 `cBASISTexType2D`: N images = N slices (typically N=1 for a single texture). `cBASISTexType2DArray`: N images = N array layers. `cBASISTexTypeCubemapArray`: N must be a multiple of 6 (6 faces per cubemap). For cubemap arrays, faces are grouped in sets of 6: `[cube0 faces 0..5][cube1 faces 0..5]...`. The expected face order is `+X, -X, +Y, -Y, +Z, -Z`. KTX2 cubemap faces must be square. `cBASISTexTypeVideoFrames`: N images = N video frames.
 
-All source images must have the same dimensions, and all must be the same type (all LDR or all HDR — you cannot mix them).
+**Dimension constraints differ between .basis and .KTX2:**
+
+For .basis files in 2D mode (`cBASISTexType2D`), the format supports non-uniform collections of texture slices — each input image can have a different resolution. In array mode (`cBASISTexType2DArray`) and texture video mode (`cBASISTexTypeVideoFrames`), each slice must be the same resolution.
+
+For .KTX2 files, the KTX2 standard is more constrained: all base (mip 0) images must have the same dimensions, and each slice must have the same number of mipmap levels.
+
+For .basis files in array, texture video, cubemap, and cubemap array modes, each slice must also have the same resolution and the same number of mipmap levels. In plain 2D mode, .basis is more flexible — each slice can have a different resolution and a different number of mipmap levels.
+
+These constraints are validated before compression.
+
+All source images must be the same type (all LDR or all HDR — you cannot mix them).
 
 #### Custom Mipmap Rules
 
