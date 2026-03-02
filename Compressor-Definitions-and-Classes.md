@@ -652,11 +652,110 @@ UASTC HDR 4x4 codec options structure. Initialized via its `init()` method on `c
 
 If `m_perceptual` is `true`, you can customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` to the desired RG weights (B is always 1.0).
 
+<details>
+<summary><strong><code>struct uastc_hdr_4x4_codec_options</code></strong></summary>
+
+It's recommended to use `set_format_mode_and_effort()` or `set_format_mode_and_quality_effort()` to configure the UASTC HDR 4x4 codec. However, if you need lower-level control, you can manipulate this struct directly.
+
+```cpp
+struct uastc_hdr_4x4_codec_options : astc_hdr_codec_base_options
+{
+    uastc_hdr_4x4_codec_options();
+    void init();
+
+    static const int cMinLevel = 0;
+    static const int cMaxLevel = 4;
+    static const int cDefaultLevel = 1;
+
+    void set_quality_level(int level); // sets internal codec parameters for the given level [0,4]
+};
+```
+
+`set_quality_level()` configures the codec's internal parameters for a given quality level from `cMinLevel` (`0`) to `cMaxLevel` (`4`). Higher levels produce better quality but are slower. The default level is `cDefaultLevel` (`1`).
+
+Note that calling `set_format_mode_and_quality_effort()` will set this quality level for you via the unified effort mapping. If you call `set_quality_level()` directly afterward, it will override the unified effort level that was set previously.
+
+</details>
+
 ---
 
 #### `astc_6x6_hdr::astc_hdr_6x6_global_config m_astc_hdr_6x6_options`
 
-ASTC HDR 6x6 (and UASTC HDR 6x6 intermediate) codec options structure.
+ASTC HDR 6x6 (and UASTC HDR 6x6 intermediate) codec options structure. Cleared via its `clear()` method.
+
+It's recommended to use `set_format_mode_and_effort()` or `set_format_mode_and_quality_effort()` to configure this codec. However, directly setting `m_lambda` may be necessary for advanced use, because it's quite difficult to map an integer [1,100] quality level to a usable RDO lambda across the wide range of HDR content this codec handles.
+
+<details>
+<summary><strong><code>struct astc_hdr_6x6_global_config</code></strong></summary>
+
+The "user comp level" is the codec's effort level, ranging from 0 to `ASTC_HDR_6X6_MAX_USER_COMP_LEVEL` (`12`). The default is `ASTC_HDR_6X6_DEF_USER_COMP_LEVEL` (`2`). This is translated internally into `m_master_comp_level` and `m_highest_comp_level`.
+
+```cpp
+// Constants
+const uint32_t ASTC_HDR_6X6_DEF_USER_COMP_LEVEL = 2;
+const uint32_t ASTC_HDR_6X6_MAX_USER_COMP_LEVEL = 12;
+
+struct astc_hdr_6x6_global_config
+{
+    // --- Input colorspace ---
+
+    // If true, input is treated as REC 2020/BT.2100 gamut (wider than REC 709).
+    // By default (false), input is assumed to be REC 709 linear light in absolute nits.
+    bool m_rec2020_bt2100_color_gamut = false;
+
+    // --- Compression levels ---
+    // These are set automatically by set_user_level(). Levels 0-3 are normal, 4 is exhaustive.
+    uint32_t m_master_comp_level = 0;
+    uint32_t m_highest_comp_level = 1;
+
+    // --- RDO lambda ---
+    // Controls rate-distortion optimization. 0.0 = no RDO.
+    // Directly setting this may be necessary for advanced use cases.
+    float m_lambda = 0.0f;
+
+    // --- Encoding options ---
+    bool m_extra_patterns_flag = false;         // works in comp levels [1,4]
+    bool m_brute_force_partition_matching = false;
+    bool m_force_one_strip = false;
+    bool m_disable_delta_endpoint_usage = false; // may give slight increase in RDO efficiency, also faster
+
+    // --- JND (Just Noticeable Difference) optimization ---
+    // Defaults to false for HDR inputs. For SDR upconverted images, can default to enabled.
+    bool m_jnd_optimization = false;
+    float m_jnd_delta_itp_thresh = 0.75f;
+
+    // --- Gaussian fallback filters ---
+    bool m_gaussian1_fallback = true;           // if disabled, m_gaussian2_fallback should be disabled too
+    float m_gaussian1_strength = 1.45f;
+    bool m_gaussian2_fallback = true;
+    float m_gaussian2_strength = 1.83f;
+
+    // --- Dark pixel adjustment ---
+    // Scale up Delta ITP errors for very dark pixels, assuming they may be brightly exposed.
+    bool m_delta_itp_dark_adjustment = true;
+
+    // --- Compatibility ---
+    // Write v1.6 compatible UASTC HDR 6x6i files for KTX-Software compatibility.
+    // The transcoder supports both variants.
+    bool m_write_basisu_1_6_compatible_files = true;
+
+    void clear();
+    // Max level is ASTC_HDR_6X6_MAX_USER_COMP_LEVEL (12).
+    void set_user_level(int level);
+};
+```
+
+**Key members:**
+
+`m_lambda` controls the RDO strength. A value of `0.0` disables RDO entirely. Higher values produce smaller files at the cost of quality. Because Delta ITP colorspace error metrics are used internally, finding a good lambda value depends heavily on the input content's luminance range, which is why the unified quality mapping can be difficult to apply universally to HDR content.
+
+`m_rec2020_bt2100_color_gamut` should be set to `true` if input HDR data uses the wider REC 2020/BT.2100 color gamut rather than the default REC 709. The encoder computes colorspace error in Delta E ITP, so getting this correct is important.
+
+`m_jnd_optimization` enables Just Noticeable Difference optimization, which skips encoding effort on blocks where the error is already below the perceptual threshold (`m_jnd_delta_itp_thresh`). This defaults to `false` for HDR inputs but can be useful for SDR-upconverted images.
+
+`set_user_level()` configures the internal compression levels for a given user effort level [0, 12]. Calling `set_format_mode_and_effort()` or `set_format_mode_and_quality_effort()` will call this for you via the unified effort mapping.
+
+</details>
 
 ---
 
