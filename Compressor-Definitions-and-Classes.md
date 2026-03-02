@@ -921,7 +921,7 @@ When providing custom mipmaps via `m_source_mipmap_images` (or `m_source_mipmap_
 | Mip level 0 (base) | `m_source_images[i]` or `m_source_images_hdr[i]` |
 | Mip levels 1..N | `m_source_mipmap_images[i][0..N-1]` or `m_source_mipmap_images_hdr[i][0..N-1]` |
 
-The outer vector size must equal the number of source images (slices/faces/frames). Each slice must provide a complete mipmap chain — partial chains are not supported. All slices must have the same base dimensions and the same number of mip levels. If custom mipmaps are present, automatic mipmap generation (`m_mip_gen`) is skipped entirely.
+The outer vector size must equal the number of source images (slices/faces/frames). Each slice must provide a complete mipmap chain — partial chains are not supported. If custom mipmaps are present, automatic mipmap generation (`m_mip_gen`) is skipped entirely. The same dimension and mipmap count constraints described in [Source Image Count Rules](#source-image-count-rules) above apply.
 
 See the [UASTC HDR 6x6i Texture Array with Custom Mipmaps](#uastc-hdr-6x6i-texture-array-with-custom-mipmaps) example for a working demonstration.
 
