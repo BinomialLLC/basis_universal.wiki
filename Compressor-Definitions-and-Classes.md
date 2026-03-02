@@ -989,8 +989,8 @@ h = base_height
 total_levels = 1
 
 while max(w, h) > m_mip_smallest_dimension:
-    w = max(w / 2, 1)
-    h = max(h / 2, 1)
+    w = max(w >> 1, 1)    // integer (flooring) division by 2
+    h = max(h >> 1, 1)    // integer (flooring) division by 2
     total_levels++
 ```
 
