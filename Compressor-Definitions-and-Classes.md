@@ -51,7 +51,7 @@ The JavaScript emscripten wrapper functions, and the C API (which is used by WAS
 
 Compression functionality lives in the `basisu` namespace, and transcoder functionality lives in the `basist` namespace. The transcoder module also has some low-level functionality in the `basisu` namespace. The compression library depends on functionality provided by the transcoder module.
 
-Also see the C++ [transcript module API](Transcoder-Module-Definitions-and-Classes) reference. The [compression C API](Pure-C-API-Compression) may also be a useful reference, as it's layered directly on top of this C++ API.
+Also see the C++ [transcoder module API](Transcoder-Module-Definitions-and-Classes) reference. The [compression C API](Pure-C-API-Compression) may also be a useful reference, as it's layered directly on top of this C++ API.
 
 The transcoder module also includes numerous other useful features, such as a number of fast real-time [analytical GPU texture block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders).
 
@@ -866,9 +866,9 @@ Optional sRGB-space bias applied during LDR→HDR upconversion. Should be betwee
 
 If `true`, input image files (in any of the supported image file or .DDS format) will be read using filenames in the `m_source_filenames` and `m_source_alpha_filenames` arrays. 
 
-For .DDS source files: mipmapped or plain 2D textures are supported (but not cubemaps). Only uncompressed 32-bit RGBA/BGRA, half float RGBA, or float RGBA .DDS files are supported. Using mipmapped .DDS files allows the developer to control exactly what each mipmap level contains, bypassing the automatic mipmap generator.
+For .DDS source files: the library uses a forked version of [TinyDDS](https://github.com/DeanoC/tiny_dds) (with some fixes) to read .DDS images. Mipmapped or plain 2D textures are supported (but not cubemaps). The supported .DDS pixel formats are: `R8G8B8A8_UNORM`, `R8G8B8A8_SRGB`, `B8G8R8A8_UNORM`, `B8G8R8A8_SRGB` (LDR), `R16G16B16A16_SFLOAT` (half float HDR), and `R32G32B32A32_SFLOAT` (float HDR). DDS loading has been tested against the format [AMD Compressonator](https://gpuopen.com/compressonator/) supports. Using mipmapped .DDS files allows the developer to control exactly what each mipmap level contains, bypassing the automatic mipmap generator. Note: if any input filename is .DDS, all input filenames must be .DDS, and either all must be LDR .DDS or all must be HDR .DDS.
 
-For .EXR source files: the TinyEXR library is used to read .EXR images. This small library does not support all .EXR compression methods. For unsupported images, you can use a tool like ImageMagick to convert them to uncompressed .EXR.
+For .EXR source files: the [TinyEXR](https://github.com/syoyo/tinyexr) library is used to read .EXR images. This small library does not support all .EXR compression methods. For unsupported images, you can use a tool like ImageMagick to convert them to uncompressed .EXR.
 
 Otherwise, the inputs are assumed to be directly in the `m_source_images`, `m_source_images_hdr`, `m_source_mipmap_images`, and `m_source_mipmap_images_hdr` arrays.
 
