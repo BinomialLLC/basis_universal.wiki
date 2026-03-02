@@ -1190,7 +1190,7 @@ static bool encode_etc1s()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1253,7 +1253,7 @@ static bool encode_uastc_ldr_4x4()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1320,7 +1320,7 @@ static bool encode_uastc_hdr_4x4()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1383,7 +1383,7 @@ static bool encode_astc_hdr_6x6()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1446,7 +1446,7 @@ static bool encode_uastc_hdr_6x6i()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1515,7 +1515,7 @@ static bool encode_astc_ldr_6x6()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1581,7 +1581,7 @@ static bool encode_xuastc_ldr_6x6()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1651,7 +1651,7 @@ static bool encode_etc1s_texture_video()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1721,7 +1721,7 @@ static bool encode_xuastc_ldr_texture_video()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1812,7 +1812,7 @@ static bool encode_uastc_hdr_6x6i_array_custom_mipmap()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
@@ -1886,7 +1886,7 @@ static bool encode_etc1s_cubemap()
     const uint32_t NUM_THREADS = 7;
     job_pool jp(NUM_THREADS);
     params.m_pJob_pool = &jp;
-    params.m_multithreading = true;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
 
     // Initialize and run the compressor.
     basis_compressor comp;
