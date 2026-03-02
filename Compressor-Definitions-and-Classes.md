@@ -894,6 +894,29 @@ Stores mipmaps starting from level 1 (level 0 is still in `m_source_images`). If
 
 ---
 
+#### Source Image Count Rules
+
+The number of source images the compressor expects depends on `m_tex_type`:
+
+`cBASISTexType2D`: N images = N slices (typically N=1 for a single texture). `cBASISTexType2DArray`: N images = N array layers. `cBASISTexTypeCubemapArray`: N must be a multiple of 6 (6 faces per cubemap). For cubemap arrays, faces are grouped in sets of 6: `[cube0 faces 0..5][cube1 faces 0..5]...`. The expected face order is `+X, -X, +Y, -Y, +Z, -Z`. KTX2 cubemap faces must be square. `cBASISTexTypeVideoFrames`: N images = N video frames.
+
+All source images must have the same dimensions, and all must be the same type (all LDR or all HDR — you cannot mix them).
+
+#### Custom Mipmap Rules
+
+When providing custom mipmaps via `m_source_mipmap_images` (or `m_source_mipmap_images_hdr`):
+
+| What you provide | Where it goes |
+|---|---|
+| Mip level 0 (base) | `m_source_images[i]` or `m_source_images_hdr[i]` |
+| Mip levels 1..N | `m_source_mipmap_images[i][0..N-1]` or `m_source_mipmap_images_hdr[i][0..N-1]` |
+
+The outer vector size must equal the number of source images (slices/faces/frames). Each slice must provide a complete mipmap chain — partial chains are not supported. All slices must have the same base dimensions and the same number of mip levels. If custom mipmaps are present, automatic mipmap generation (`m_mip_gen`) is skipped entirely.
+
+See the [UASTC HDR 6x6i Texture Array with Custom Mipmaps](#uastc-hdr-6x6i-texture-array-with-custom-mipmaps) example for a working demonstration.
+
+---
+
 ### Member Variables — Resampling
 
 #### `m_resample_width`, `m_resample_height`, and `m_resample_factor`
