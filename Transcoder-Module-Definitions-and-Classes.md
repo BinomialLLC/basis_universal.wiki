@@ -1,4 +1,4 @@
-This documentation is based off Basis Universal v2.1.
+This documentation is based off Basis Universal v2.10.
 
 # Table of Contents
 - [Intro](#intro)
@@ -32,6 +32,8 @@ It's recommend to first study our C API before using the C++ API, which is direc
 - [Pure C API - Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression)
 
 **The KTX2 file parser in the transcoder module only supports the specific codecs supported by our compression library**, i.e. we don't attempt to support generic KTX2 files using any texture format. See the page [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
+
+This page primarily documents the `ktx2_transcoder` class for transcoding KTX2 files. For transcoding legacy `.basis` files, see the `basisu_transcoder` class, which provides a very similar interface with some additional flexibility. It is briefly described [at the end of this page](#transcoding-basis-files-using-the-basisu_transcoder-class).
 
 Our C++17 code doesn't explicitly use C++ exceptions.
 
@@ -544,6 +546,7 @@ const basisu::uint8_vec *ktx2_transcoder::find_key(const std::string& key_name) 
 
 ```
 // For ETC1S data, if this returns true you must currently transcode the file from first to last frame, in order, without skipping any frames.
+// XUASTC LDR texture video is intra-only and supports random access seeking — frames can be transcoded in any order.
 bool ktx2_transcoder::is_video() const;
 
 // Defaults to 0, only non-zero if the expected key existed in the source KTX2 file.
@@ -574,7 +577,7 @@ This method transcodes a specific level/layer/face to a GPU texture or raster im
 
 For multithreaded transcoding, a user-controlled state object must be created and passed to this method, otherwise it'll use a state object associated with the `ktx2_transcoder` object (which is not thread safe).
 
-Currently, ETC1S texture video must always be transcoded from first to last frame (or KTX2 "layer"), in order, with no skipping of frames.
+Currently, ETC1S texture video must always be transcoded from first to last frame (or KTX2 "layer"), in order, with no skipping of frames. XUASTC LDR texture video frames are independently decodable and can be transcoded in any order.
 
 If the file is supercompressed with Zstandard, and the file is a texture array or cubemap, it's recommended that each mipmap level is 
 completely transcoded before switching to another level. Every time the mipmap level is changed all supercompressed level data must be decompressed 
@@ -606,6 +609,10 @@ bool ktx2_transcoder::transcode_image_level(
 | `pState `                               | `ktx2_transcoder_state *` | Thread-local state, or nullptr to use the default internal state (single-threaded).  |
 
 **Returns:** True on success, false on failure.
+
+# Transcoding .basis Files using the `basisu_transcoder` class
+
+For transcoding `.basis` files (the original Basis Universal container format), use the `basisu_transcoder` class defined in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h). Its interface is very similar to `ktx2_transcoder` — initialization, introspection, `start_transcoding()`, and per-image-level transcoding all follow the same pattern. The `.basis` format is slightly less constrained than KTX2: in plain 2D mode (`cBASISTexType2D`), it supports non-uniform collections of 2D textures where each image may have a different resolution and number of mipmap levels. KTX2 does not support this. (This only applies to plain 2D textures, not 2D texture arrays, cubemaps, or texture video.) See the header for full details.
 
 # See Also
 
