@@ -59,9 +59,9 @@ The library and transcoder module is written in C++, but we do support a plain C
 ## C++ API Documentation
 The C++ API offers direct access to all compressor functionality in the encoder library and the single .cpp source file transcoder module.
 
+- [Compressor Definitions and Classes](Compressor-Definitions-and-Classes)
 - [Transcoder Module Definitions and Classes](Transcoder-Module-Definitions-and-Classes)
 - [Transcoder Internals: Analytical Real-time Encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders) - These internal real-time GPU texture block encoders are available for use by developers for advanced use cases
-- [Compressor Definitions and Classes](Compressor-Definitions-and-Classes)
 
 ## Python Support
 
