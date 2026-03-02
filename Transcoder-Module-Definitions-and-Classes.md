@@ -616,4 +616,5 @@ For transcoding `.basis` files (the original Basis Universal container format), 
 
 # See Also
 
+- [Pure C API - Transcoding](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Transcoding)
 - [Compressor Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Compressor-Definitions-and-Classes)
