@@ -685,6 +685,8 @@ ASTC HDR 6x6 and UASTC HDR 6x6i codec options structure. Cleared via its `clear(
 
 It's recommended to use `set_format_mode_and_effort()` or `set_format_mode_and_quality_effort()` to configure this codec. However, directly setting `m_lambda` may be necessary for advanced use, because it's quite difficult to map an integer [1,100] quality level to a usable RDO lambda across the wide range of HDR content this codec handles.
 
+**Important:** `m_astc_hdr_6x6_options.m_rec2020_bt2100_color_gamut` is also used to set the KTX2 DFD's color primaries field for **all** codecs, not just ASTC HDR 6x6 / UASTC HDR 6x6i. Set this to `true` if your input uses the REC 2020/BT.2100 gamut. By default (`false`), REC 709 is assumed. This is a known misplacement — in a future release, this option will be moved into the main `basis_compressor_params` structure.
+
 <details>
 <summary><strong><code>struct astc_hdr_6x6_global_config</code></strong></summary>
 
@@ -749,9 +751,7 @@ struct astc_hdr_6x6_global_config
 
 `m_lambda` controls the RDO strength. A value of `0.0` disables RDO entirely. Higher values produce smaller files at the cost of quality. Because Delta ITP colorspace error metrics are used internally, finding a good lambda value depends heavily on the input content's luminance range, which is why the unified quality mapping can be difficult to apply universally to HDR content.
 
-`m_rec2020_bt2100_color_gamut` controls the assumed input color gamut. The ASTC HDR 6x6 encoder computes colorspace error internally using Delta E ITP, so specifying the correct gamut is important. By default (`false`), the encoder assumes the input is REC 709 linear light RGB in absolute luminance (nits). If `true`, the input is treated as the wider REC 2020/BT.2100 gamut. For SDR/LDR→HDR upconverted content, the sRGB input should be converted to linear light and scaled by 80–100 nits (typical SDR monitor luminance). Upconversion to normalized [0,1] luminances (i.e. non-absolute) is not supported because ITP errors will not be predicted correctly.
-
-**Note:** This flag is used to set the KTX2 DFD's color primaries field for *all* codecs, not just ASTC HDR 6x6 / UASTC HDR 6x6i. This is a known misplacement — in a future release, this option will be moved into the main `basis_compressor_params` structure.
+`m_rec2020_bt2100_color_gamut` controls the assumed input color gamut for the ASTC HDR 6x6 encoder's Delta E ITP error metric. By default (`false`), the encoder assumes REC 709 linear light RGB in absolute luminance (nits). If `true`, the wider REC 2020/BT.2100 gamut is assumed. For SDR/LDR→HDR upconverted content, the sRGB input should be converted to linear light and scaled by 80–100 nits (typical SDR monitor luminance). Upconversion to normalized [0,1] luminances (i.e. non-absolute) is not supported because ITP errors will not be predicted correctly.
 
 `m_jnd_optimization` enables Just Noticeable Difference optimization, which allows the encoder to use cheaper encodings when the resulting error is modeled to be invisible or nearly invisible (`m_jnd_delta_itp_thresh` controls the threshold). This defaults to `false`. In practice, JND mode works well for upconverted SDR/LDR content but can be fragile with native HDR content.
 
