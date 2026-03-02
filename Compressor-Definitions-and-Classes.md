@@ -884,6 +884,8 @@ The input filenames to process. `m_read_source_images` must be `true` to read im
 
 The source images to process. Note the compressor only accepts all-LDR or all-HDR input images (i.e. you can't mix LDR and HDR inputs).
 
+Source images do not need to be a multiple of the codec's block size. Before compression, the compressor will automatically enlarge each image to block boundaries by duplicating edge pixels (rows and/or columns), which avoids introducing extra colors into border blocks.
+
 ---
 
 #### `basisu::vector< basisu::vector<image> > m_source_mipmap_images` and `basisu::vector< basisu::vector<imagef> > m_source_mipmap_images_hdr`
@@ -922,6 +924,15 @@ When providing custom mipmaps via `m_source_mipmap_images` (or `m_source_mipmap_
 | Mip levels 1..N | `m_source_mipmap_images[i][0..N-1]` or `m_source_mipmap_images_hdr[i][0..N-1]` |
 
 The outer vector size must equal the number of source images (slices/faces/frames). Each slice must provide a contiguous mipmap chain starting from level 1 — you cannot skip levels in the middle. However, the chain can stop at any dimension you want (i.e. you don't have to go all the way down to 1x1). If custom mipmaps are present, automatic mipmap generation (`m_mip_gen`) is skipped entirely. The same dimension and mipmap count constraints described in [Source Image Count Rules](#source-image-count-rules) above apply.
+
+The expected dimensions for each mipmap level follow the standard GPU convention (OpenGL, WebGL, D3D, Vulkan, Metal):
+
+```
+mip_width  = max(1, base_width  >> mip_index)
+mip_height = max(1, base_height >> mip_index)
+```
+
+Where `mip_index` is 0 for the base level (in `m_source_images`), 1 for the first mip (in `m_source_mipmap_images[i][0]`), and so on.
 
 See the [UASTC HDR 6x6i Texture Array with Custom Mipmaps](#uastc-hdr-6x6i-texture-array-with-custom-mipmaps) example for a working demonstration.
 
@@ -969,6 +980,21 @@ If `m_mip_gen` is `true` the automatic mipmap generator is enabled, and the othe
 `m_mip_scale` defaults to `1.0`. `m_mip_filter` defaults to `"kaiser"`. `m_mip_smallest_dimension` defaults to 1 texel.
 
 Available `m_mip_filter` names: `"box"`, `"tent"`, `"bell"`, `"b-spline"`, `"mitchell"`, `"blackman"`, `"lanczos3"`, `"lanczos4"`, `"lanczos6"`, `"lanczos12"`, `"kaiser"`, `"gaussian"`, `"catmullrom"`, `"quadratic_interp"`, `"quadratic_approx"`, `"quadratic_mix"`.
+
+The automatic mipmap generator computes mipmap level sizes as follows:
+
+```
+w = base_width
+h = base_height
+total_levels = 1
+
+while max(w, h) > m_mip_smallest_dimension:
+    w = max(w / 2, 1)
+    h = max(h / 2, 1)
+    total_levels++
+```
+
+Each dimension is halved per level (with a minimum of 1), and generation stops once the largest dimension reaches `m_mip_smallest_dimension`.
 
 ---
 
