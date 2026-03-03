@@ -3,6 +3,7 @@
 ### 3/2/2026: WebGL .KTX2 GPU Texture Encoding/Transcoding Testbed updated to v2.11
 
 [KTX2 viewer/compression testbed](https://subquantumtech.com/xu/ktx2_encode_test/) sample updated:
+- Codec options/controls and WebGL canvas panes are now independently scrollable
 - Added zooming
 - Bilinear filtering checkbox
 - Mipmap level selection
