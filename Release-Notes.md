@@ -12,6 +12,8 @@
 
 LDR and HDR texture video files can now be examined using the viewer, now. We've tested it up to ~1900 frames of 1920 XUASTC LDR video at 8x8 and 12x12. Note scrubbing ETC1S texture video files may show block artifacts because of directly seeking to individual p-frames, which we'll fix in the next update.
 
+At this point the KTX2 WebGL testbed is now a full viewer for our KTX2 files. (Just drag and drop or select a .KTX2 file to view it.) The major remaining constraint are WASM/WASM64 memory limits (which limit the maximum texture or image we can compress using XUASTC LDR), which we'll be working on reducing in our next major release.
+
 ### 2/28/2026: KTX2 header parser potential overflow fix
 
 - The KTX2 DFD and KVD offset/length checks were [upgraded to 64-bits](https://github.com/BinomialLLC/basis_universal/commit/58e3afbabae592e97e6a736e0908c03bc7a4dd4f). Thanks to k1rnt for the report.
