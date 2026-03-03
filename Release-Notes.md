@@ -1,5 +1,17 @@
 ## Release Notes
 
+### 3/2/2026: WebGL .KTX2 GPU Texture Encoding/Transcoding Testbed updated to v2.11
+
+[KTX2 viewer/compression testbed](https://subquantumtech.com/xu/ktx2_encode_test/) sample updated:
+- Added zooming
+- Bilinear filtering checkbox
+- Mipmap level selection
+- Texture array selection
+- Cubemap face selection
+- Most mipmap generator options now exposed
+
+LDR and HDR texture video files can now be examined using the viewer, now. We've tested it up to ~1900 frames of 1920 XUASTC LDR video at 8x8 and 12x12. Note scrubbing ETC1S texture video files may show block artifacts because of directly seeking to individual p-frames, which we'll fix in the next update.
+
 ### 2/28/2026: KTX2 header parser potential overflow fix
 
 - The KTX2 DFD and KVD offset/length checks were [upgraded to 64-bits](https://github.com/BinomialLLC/basis_universal/commit/58e3afbabae592e97e6a736e0908c03bc7a4dd4f). Thanks to k1rnt for the report.
