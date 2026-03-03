@@ -1,5 +1,11 @@
 ## Release Notes
 
+### 3/3/2026: WebGL .KTX2 GPU Texture Encoding/Transcoding Testbed updated to v2.14
+
+[KTX2 viewer/compression testbed](https://subquantumtech.com/xu/ktx2_encode_test/) sample updated:
+- "Encoding please wait" modal dialog is now just a small dialog with no screen dimming
+- Minor UI improvements
+
 ### 3/2/2026: WebGL .KTX2 GPU Texture Encoding/Transcoding Testbed updated to v2.11
 
 [KTX2 viewer/compression testbed](https://subquantumtech.com/xu/ktx2_encode_test/) sample updated:
