@@ -35,7 +35,7 @@ When textures are distributed in a highly compressed intermediate form and trans
 
 This model is supported by current, widely deployed hardware characteristics:
 
-- **NVMe SSD bandwidth**: approximately **5–14 GB/s** on common PCIe Gen 4 and Gen 5 systems.
+- **NVMe SSD bandwidth**: approximately **5–14 GB/s** on common PCIe Gen 4 and Gen 5 systems. The [first Gen 6 drive](https://www.micron.com/about/blog/storage/ssd/micron-9650-ssd-the-worlds-first-pcie-gen6-ssd-reaches-a-new-shipping-milestone) has 14 GB/s write and 28 GB/s read throughput.
 - **CPU parallelism**: commonly **8–32 cores** on desktop and workstation CPUs, with additional efficiency cores on many platforms.
 
 Texture transcoding scales well across threads and can run on background workers. When combined with modern SSD disk caching, the cost of generating GPU-ready textures is typically paid once per asset, in the background. In this context, reducing distribution size can yield much larger overall gains than minimizing local compute time.
