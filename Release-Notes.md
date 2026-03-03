@@ -11,7 +11,7 @@
 - Cubemap face selection
 - Most mipmap generator options now exposed
 
-LDR and HDR texture video files can now be examined using the viewer, now. We've tested it up to ~1900 frames of 1920 XUASTC LDR video at 8x8 and 12x12. Note scrubbing ETC1S texture video files may show block artifacts because of directly seeking to individual p-frames, which we'll fix in the next update.
+LDR and HDR texture video files can now be examined using the viewer, now. We've tested it up to ~1900 frames of 1920 XUASTC LDR video at 8x8 and 12x12. Note scrubbing ETC1S texture video files may show block artifacts because of directly seeking to individual P-frames, which we'll fix in the next update.
 
 At this point the KTX2 WebGL testbed is now a full viewer for our KTX2 files. (Just drag and drop or select a .KTX2 file to view it.) The major remaining constraint are WASM/WASM64 memory limits (which limit the maximum texture or image we can compress using XUASTC LDR), which we'll be working on reducing in our next major release.
 
