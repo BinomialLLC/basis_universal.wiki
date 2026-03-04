@@ -178,7 +178,7 @@ astcenc_error astcenc_decompress_image(
 
 ## Physical Block Decoders
 
-| Decoder | Coverage | State | Notable Issues |
+| Decoder | Coverage | State | Notable Issues & Notes |
 |---|---|---|---|
 | ARM astcenc | LDR + HDR | Active | Needs decoder error patch; reference; should match hardware |
 | Binomial basisu_astc_helpers.h | LDR + HDR | Active | Fuzzed ~1.8M configs vs. ARM |
