@@ -289,7 +289,7 @@ cem0 = 5;
 cem1 = 5;
 ```
 
-Typically the BISE range indices only differ by 1, but sometimes they differ by 2 in our (ongoing) fuzzing.
+Typically the BISE endpoint range indices only differ by 1, but sometimes they differ by 2 in our (ongoing) fuzzing.
 
 This means the mapping from logical configs to physical blocks isn't unique, which complicates any exhaustive enumeration or testing. Additionally, it means decoders must be tested with both "normal" and suboptimal CEM encodings.
 
