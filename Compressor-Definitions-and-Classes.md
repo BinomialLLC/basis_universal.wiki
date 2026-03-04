@@ -1661,6 +1661,8 @@ static bool encode_xuastc_ldr_6x6()
 
 This example compresses a sequence of LDR frames to an ETC1S .basis texture video file. The resulting file can be viewed using the [`webgl/video_test`](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL sample. For more information about the best settings to use for encoding texture video, see [Encoding ETC1S and XUASTC LDR Texture Video](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video).
 
+.KTX2 texture video texture files can also be viewed using our [ktx2_encode_test WebGL sample](https://subquantumtech.com/xu/ktx2_encode_test/).
+
 ```cpp
 #include "../encoder/basisu_comp.h"
 
@@ -1731,6 +1733,8 @@ static bool encode_etc1s_texture_video()
 
 This example compresses a sequence of LDR frames to a XUASTC LDR 8x8 .basis texture video file. The resulting file can be viewed using the [`webgl/video_test`](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test) WebGL sample. For more information about the best settings to use for encoding texture video, see [Encoding ETC1S and XUASTC LDR Texture Video](https://github.com/BinomialLLC/basis_universal/wiki/Encoding-ETC1S-and-XUASTC-LDR-Texture-Video).
 
+.KTX2 texture video texture files can also be viewed using our [ktx2_encode_test WebGL sample](https://subquantumtech.com/xu/ktx2_encode_test/).
+
 ```cpp
 #include "../encoder/basisu_comp.h"
 
@@ -1800,6 +1804,8 @@ static bool encode_xuastc_ldr_texture_video()
 ## UASTC HDR 6x6i Texture Array with Custom Mipmaps
 
 This example creates a 2D texture array with custom mipmap levels, performing manual LDR→HDR upconversion in memory, and outputs a UASTC HDR 6x6i .KTX2 file. It demonstrates how to use `m_source_mipmap_images_hdr` to provide your own mipmap chain and how to use `convert_ldr_to_hdr_image()` for manual upconversion.
+
+.KTX2 texture array files can also be viewed using our [ktx2_encode_test WebGL sample](https://subquantumtech.com/xu/ktx2_encode_test/).
 
 ```cpp
 #include "../encoder/basisu_comp.h"
