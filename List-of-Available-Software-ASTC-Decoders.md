@@ -76,14 +76,16 @@ for each component c in {R, G, B, A}:
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
 Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware and the latest ASTC spec.
 
-- Binomial: [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)  
+- Binomial: [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)
+
 `basisu_astc_helpers.h` is a single header file library for unpacking logical and physical ASTC LDR/HDR blocks to texels, packing logical blocks to physical blocks, unpacking physical blocks to logical blocks, BISE quantization helpers, etc. Fuzzed vs. ARM's (as of 3/3/2026) decoder for HDR FP16 decoding, sRGB, and unorm8 linear, on 387,471 LDR-only configs at 12x12 and 1,835,364 total LDR/HDR configs at 12x12. We follow this [ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt), dated 2/12/2025 (KDFS 1.4.0).
 
 For testing, we have iterated through all ASTC configurations our LDR/HDR encoders use, packed physical ASTC blocks using these configurations, unpacked them using various decoders to texels, and ensured the results are the same. Our ASTC/XUASTC LDR compressor unpacks each candidate block using both this decoder and `tcuAstcUtil.cpp` for verification purposes.
 
 We have also created millions of ASTC blocks filled with random bits, fed them into ARM's decoder and ours in HDR mode at 12x12, and ensured both decoders agree on if the block is correct or not. We also ensured the resulting random blocks decompressed to the exact same texels. To do this, we had to disable NaN/Inf void-extent color checks in our decoder (and Android's).
 
-- Android's "drawElements Quality Program Tester Core": [tcuAstcUtil.cpp](https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)  
+- Android's "drawElements Quality Program Tester Core": [tcuAstcUtil.cpp](https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)
+
 This is the best LDR/HDR decoder we've found so far, but we still had to fix it. `decodeVoidExtentBlock()` doesn't correctly check the reserve bits (at bit positions 10,11) to ensure they are 1, but other software decoders do, which is wrong ("Bits 10 and 11 are reserved and must be 1."). It'll throw an exception on NaN/Inf void-extent colors, which goes against the spec ("In the HDR case, if the color component values are infinity or NaN, this will result in undefined behavior. As usual, this must not lead to an API’s interruption or termination.").
 
 Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We use a forked version for verification vs. our decoder internally. We have fuzzed our fork vs. ARM's decoder and our decoder.
