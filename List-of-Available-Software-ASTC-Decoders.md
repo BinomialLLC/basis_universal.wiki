@@ -83,6 +83,16 @@ This loophole breaks the ability to make format decisions from metadata alone. (
 
 ## Physical Block Decoders
 
+| Decoder | Coverage | State | Notable Issues |
+|---|---|---|---|
+| ARM astcenc | LDR + HDR | Active | Reference; should match hardware |
+| Binomial basisu_astc_helpers.h | LDR + HDR | Active | Fuzzed ~1.8M configs vs. ARM |
+| Android tcuAstcUtil.cpp | LDR + HDR | Active (forked) | Reserved bit check wrong; NaN/Inf throws |
+| Google astc-codec | LDR only | Archived | Known bugs; Binomial abandoned it |
+| Mesa texcompress_astc.cpp | LDR only | Active | MIT; agrees with ARM on unorm8/sRGB |
+| oastc | LDR only | Stale | Mesa's base; Mesa is likely newer |
+| FasTC | LDR only | Unknown | 16-bit output only, untested by Binomial |
+
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
 Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware and the latest ASTC spec.
 
