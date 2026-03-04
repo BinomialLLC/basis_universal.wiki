@@ -289,6 +289,8 @@ cem0 = 5;
 cem1 = 5;
 ```
 
+This capability can be very useful to an encoder. Sometimes it's beneficial to use a slightly lower BISE endpoint range, because when it's decoded the available dequantized values align better with the block's actual content.
+
 Typically the BISE endpoint range indices only differ by 1, but sometimes they differ by 2 in our (ongoing) fuzzing:
 
 ```
