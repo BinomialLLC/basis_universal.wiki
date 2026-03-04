@@ -1,5 +1,14 @@
 # ASTC Decoding: Software Decoders, Spec Issues, and ARM Errata
 
+## Table of Contents
+- [ASTC Spec Complexity and Known Issues](#astc-spec-complexity-and-known-issues)
+- [ARM Errata](#arm-errata)
+- [How We Interpret the Latest ASTC Spec](#how-we-interpret-the-latest-astc-spec)
+- [Negative color values in void-extent blocks: a spec footgun](#negative-color-values-in-void-extent-blocks-a-spec-footgun)
+- [ARM's reference decoder in astcenc doesn't return error codes on invalid blocks](#arms-reference-decoder-in-astcenc-doesnt-return-error-codes-on-invalid-blocks)
+- [Physical Block Decoders](#physical-block-decoders)
+- [Logical to Physical ASTC Block Packers](#logical-to-physical-astc-block-packers)
+
 *ASTC's complexity has created an ecosystem where correctness is an ongoing research problem rather than a fully solved one.*
 
 We've been trying to track down all the available open-source software CPU ASTC decoders in the wild, to use for testing and verification purposes. There are also several known ASTC compute shader decoders, but it's unknown to us how correct or reliable they are. (Given their exposure to driver and shader compiler variability, we’re wary.)
