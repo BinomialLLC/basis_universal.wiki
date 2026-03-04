@@ -1,5 +1,7 @@
 # ASTC Decoding: Software Decoders, Spec Issues, and ARM Errata
 
+*ASTC's complexity has created an ecosystem where correctness is an ongoing research problem rather than a fully solved one. *
+
 We've been trying to track down all the available open-source software CPU ASTC decoders in the wild, to use for testing and verification purposes. There are also several known ASTC compute shader decoders, but it's unknown to us how correct or reliable they are. (Given their exposure to driver and shader compiler variability, we’re wary.)
 
 There are also known hardware decoding bugs with ASTC decoding.
