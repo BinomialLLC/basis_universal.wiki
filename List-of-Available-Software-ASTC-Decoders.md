@@ -186,7 +186,7 @@ astcenc_error astcenc_decompress_image(
 | Google astc-codec | LDR only | Archived | Known bugs; Binomial abandoned it |
 | Mesa texcompress_astc.cpp | LDR only | Active | agrees with ARM on unorm8/sRGB; easily isolated; MIT |
 | oastc | LDR only | Stale | Mesa's base; Mesa is likely newer |
-| FasTC | LDR only | Unknown | 16-bit output only, untested by Binomial |
+| FasTC | LDR only | Unknown | 16-bit output only; untested by Binomial |
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
 Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware and the latest ASTC spec.
@@ -225,7 +225,7 @@ LDR only. Mesa used this as a base, so Mesa's is likely the latest version.
 
 - [FasTC](https://github.com/GammaUNC/FasTC/blob/master/ASTCEncoder/src/Decompressor.cpp)
 
-LDR only, only 16-bit per channel output (no srgb/unorm8). We haven't tried it yet.
+LDR only, only 16-bit per channel output (no srgb/unorm8). We haven't tried it yet. It looks tricky to isolate/extract from the rest of the codebase.
 
 ## Logical to Physical ASTC Block Packers
 
