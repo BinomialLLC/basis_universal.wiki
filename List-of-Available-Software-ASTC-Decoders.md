@@ -94,7 +94,7 @@ Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_univ
 LDR only. Has a couple of known decoding issues (see its github Issues), slow in debug, and archived. Early on we used this for verification purposes, but as the issues piled up we had to move on to `tcuAstcUtil.cpp`.
 
 - Mesa: [texcompress_astc.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/util/texcompress_astc.cpp)  
-As of 3/3/2026, unorm8 and sRGB decompression agrees with ARM's, our decoder and our fork of Android's tcuAstcUtil.cpp. It's MIT, so we'll be integrating this decoder into our encoder in the next major release.
+LDR only. As of 3/3/2026, unorm8 and sRGB decompression agrees with ARM's, our decoder and our fork of Android's tcuAstcUtil.cpp. It's MIT, so we'll be integrating this decoder into our encoder in the next major release.
 
 - [oastc](https://github.com/philiptaylor/oastc)  
 LDR only. Mesa used this as a base, so Mesa's is likely the latest version.
