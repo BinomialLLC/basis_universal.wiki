@@ -542,7 +542,7 @@ Internally the same codec is used for ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x1
 ```
 uint32_t flags = BU_COMP_FLAGS_KTX2_OUTPUT | BU_COMP_FLAGS_KTX2_UASTC_ZSTD | BU_COMP_FLAGS_THREADED | BU_COMP_FLAGS_SRGB;
 int old_effort_level = 2; // use ASTC LDR 4x4-12x12 default effort level 2, valid range [0,10]
-float dct_quality = 75.0f; // use DCT level 75, valid range [1,99], 0=disable DCT (note: but not 100, this will be changed in v2.1)
+float dct_quality = 75.0f; // use DCT level 75, valid range [1,99], 0=disable DCT (note: but not 100; will be fixed in the next major release)
 bu_compress_texture(comp_params, BTF_XUASTC_LDR_4X4, -1, -1, flags | old_effort_level, dct_quality);
 ```
 
