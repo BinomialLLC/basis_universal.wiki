@@ -291,4 +291,4 @@ cem1 = 5;
 
 This means the mapping from logical configs to physical blocks isn't unique, which complicates any exhaustive enumeration or testing. Additionally, it means decoders must be tested with both "normal" and suboptimal CEM encodings.
 
-Interestingly, a particularly strong ASTC encoder could exploit these suboptimal CEM encodings to access more BISE endpoint ranges than a "normal" encoder. There are a lot of these configs.
+Interestingly, a particularly strong ASTC encoder could exploit these suboptimal CEM encodings to access more BISE endpoint ranges than a "normal" encoder. There are a lot of these configs, and they are totally valid.
