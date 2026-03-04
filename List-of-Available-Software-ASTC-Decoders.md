@@ -277,7 +277,7 @@ cem0 = 5;
 cem1 = 5;
 ```
 
-There are other (more useful) redundant encodings, like this one which can be encoded using endpoint BISE range 17 (128 levels) or 16 (96 levels):
+There are other (actually useful) redundant encodings, like this one which can be encoded using endpoint BISE range 17 (128 levels) or 16 (96 levels):
 
 ```
 grid_width = 5;
