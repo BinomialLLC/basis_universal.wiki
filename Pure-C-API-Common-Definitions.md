@@ -59,6 +59,8 @@ The `quality_level` parameter passed to `bu_compress_texture()` ranges from **0*
 fastest) to **100** (highest quality, slowest). This controls the internal RDO (rate-distortion
 optimization) target for ETC1S and related formats.
 
+Note the recommended usable unified quality range is [1,100], but the C API accepts [0,100].
+
 ### Effort Level
 
 ```c
