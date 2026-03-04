@@ -289,7 +289,52 @@ cem0 = 5;
 cem1 = 5;
 ```
 
-Typically the BISE endpoint range indices only differ by 1, but sometimes they differ by 2 in our (ongoing) fuzzing.
+Typically the BISE endpoint range indices only differ by 1, but sometimes they differ by 2 in our (ongoing) fuzzing:
+
+```
+Found 1231823 degenerate configs, expected endpoint BISE range 17, block packer returned range 18
+Found 1231824 degenerate configs, expected endpoint BISE range 7, block packer returned range 8
+Found 1231825 degenerate configs, expected endpoint BISE range 16, block packer returned range 17
+Trial 385997000, Total unique configs found: 1772728
+Found 1231826 degenerate configs, expected endpoint BISE range 10, block packer returned range 11
+Found 1231827 degenerate configs, expected endpoint BISE range 9, block packer returned range 10
+Found 1231828 degenerate configs, expected endpoint BISE range 7, block packer returned range 8
+Trial 385998000, Total unique configs found: 1772728
+Found 1231829 degenerate configs, expected endpoint BISE range 7, block packer returned range 8
+Found 1231830 degenerate configs, expected endpoint BISE range 16, block packer returned range 17
+Found 1231831 degenerate configs, expected endpoint BISE range 4, block packer returned range 5
+Found 1231832 degenerate configs, expected endpoint BISE range 7, block packer returned range 8
+Trial 385999000, Total unique configs found: 1772729
+Found 1231833 degenerate configs, expected endpoint BISE range 19, block packer returned range 20
+Found 1231834 degenerate configs, expected endpoint BISE range 11, block packer returned range 12
+Found 1231835 degenerate configs, expected endpoint BISE range 14, block packer returned range 15
+Trial 386000000, Total unique configs found: 1772730
+Found 1231836 degenerate configs, expected endpoint BISE range 9, block packer returned range 10
+Found 1231837 degenerate configs, expected endpoint BISE range 6, block packer returned range 7
+Found 1231838 degenerate configs, expected endpoint BISE range 13, block packer returned range 14
+Trial 386001000, Total unique configs found: 1772730
+Found 1231839 degenerate configs, expected endpoint BISE range 8, block packer returned range 9
+Found 1231840 degenerate configs, expected endpoint BISE range 7, block packer returned range 8
+Found 1231841 degenerate configs, expected endpoint BISE range 13, block packer returned range 14
+Trial 386002000, Total unique configs found: 1772730
+Found 1231842 degenerate configs, expected endpoint BISE range 17, block packer returned range 18
+Trial 386003000, Total unique configs found: 1772730
+Found 1231843 degenerate configs, expected endpoint BISE range 6, block packer returned range 7
+Found 1231844 degenerate configs, expected endpoint BISE range 13, block packer returned range 14
+Found 1231845 degenerate configs, expected endpoint BISE range 14, block packer returned range 15
+Found 1231846 degenerate configs, expected endpoint BISE range 11, block packer returned range 12
+Found 1231847 degenerate configs, expected endpoint BISE range 16, block packer returned range 17
+Trial 386004000, Total unique configs found: 1772730
+Found 1231848 degenerate configs, expected endpoint BISE range 6, block packer returned range 8
+Found 1231849 degenerate configs, expected endpoint BISE range 7, block packer returned range 8
+Found 1231850 degenerate configs, expected endpoint BISE range 16, block packer returned range 17
+Found 1231851 degenerate configs, expected endpoint BISE range 18, block packer returned range 20
+Trial 386005000, Total unique configs found: 1772730
+Found 1231852 degenerate configs, expected endpoint BISE range 8, block packer returned range 10
+Found 1231853 degenerate configs, expected endpoint BISE range 8, block packer returned range 9
+Found 1231854 degenerate configs, expected endpoint BISE range 4, block packer returned range 5
+Found 1231855 degenerate configs, expected endpoint BISE range 7, block packer returned range 8
+```
 
 This means the mapping from logical configs to physical blocks isn't unique, which complicates any exhaustive enumeration or testing. Additionally, it means decoders must be tested with both "normal" and suboptimal CEM encodings.
 
