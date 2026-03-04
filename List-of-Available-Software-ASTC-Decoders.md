@@ -263,7 +263,7 @@ Note these totals purposely don't include all CCS index values, or partition see
 
 ## Degenerate but valid ASTC configs
 
-There are some valid ASTC configs with redundant/duplicate encodings which can be packed using more than one BISE endpoint range. Normally, an ASTC physical block packer will choose the BISE endpoint range with the largest number of levels that fits into the remaining block bits after everything else (header bits, weights, partition pattern seed index, etc.) is packed. However, an ASTC block packer has a choice on how it encodes the CEM indices, and it's possible to purposely encode equal CEM indices in an suboptimal way, resulting in less available bits remaining to pack the BISE encoded endpoint bits.
+There are some valid ASTC configs with encodings which can be packed using more than one BISE endpoint range, which we discovered while fuzzing decoders. Normally, an ASTC physical block packer will choose the BISE endpoint range with the largest number of levels that fits into the remaining block bits after everything else (header bits, weights, partition pattern seed index, encoded CEM indices, etc.) has been packed. However, an ASTC block packer has a choice on how it encodes the CEM indices, and it's possible to purposely encode equal CEM indices in an suboptimal way. This results in less available bits remaining to pack the BISE encoded endpoint bits.
 
 For example, this config can be packed using endpoint BISE range 20 (256 levels) or 19 (192 levels), depending on how the CEM indices are packed into the physical block:
 
