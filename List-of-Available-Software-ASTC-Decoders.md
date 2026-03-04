@@ -251,7 +251,7 @@ LDR CEM's only: 387,471 total configs
 LDR+HDR: 1,835,364 total configs
 ```
 
-These counts don't include the LDR/HDR void-extent configurations.
+These counts don't include the LDR/HDR void-extent configurations, or "degenerate" (suboptimal CEM) configs (see next section).
 
 As a second, bottom-up validation: we computed ~631 million random (fuzzed) 128-bit blocks, and attempted to unpack them to 12x12 using several decoders in HDR mode (ARM's, ours, and tcuAstcUtil's). To normalize each decoder's behavior: ARM's decoder was patched to return error codes on invalid blocks (see above), the other two decoders were modified to disable void-extent NaN/Inf checking (to be compatible with ARM's decoder), and tcuAstcUtil was fixed to check the 2 reserved void-extent bits (also see above) like the other decoders already do. 
 
