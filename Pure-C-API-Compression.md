@@ -356,7 +356,7 @@ Codec unified effort/quality level support matrix:
 | Codec | Quality Control | Effort Control | Standard ASTC in .KTX2 File | Built-in Compression/RDO+Zstd Support | Rough On-Disk Bitrate Range |
 |-------|----------------|----------------|-------------|-------------|-------------|
 | ETC1S | ✅ Unified | ✅ Unified (Only) | No | Built-in: VQ+entropy coding of ETC1S latent, custom format | ~0.5 - ~2.5 bpp |
-| UASTC LDR 4×4 | ✅ Unified | ✅ Unified | No | Via RDO lambda+Zstd | 4 - 8.0 bpp | 
+| UASTC LDR 4×4 | ✅ Unified | ✅ Unified | No | Via RDO lambda+Zstd | ~4 - 8.0 bpp | 
 | UASTC HDR 4×4 | ❌ Ignored | ✅ Unified | Yes | No (non-RDO+Zstd) | ~6 - 8.0 bpp |
 | ASTC HDR 6×6 | ✅ Unified | ✅ Unified | Yes | Via RDO lambda+Zstd | ~2.25 - 3.56 bpp | 
 | UASTC HDR 6×6i | ✅ Unified | ✅ Unified | No | Built-in: latent compression of ASTC, custom format | ~1.75 - ~3.0 bpp |
