@@ -71,6 +71,12 @@ for each component c in {R, G, B, A}:
             output[c] = round_to_zero_fp16(C / 65536.0)
 ```
 
+## Negative color values in void-extent blocks
+
+ASTC HDR doesn't support encoding negative values in general (non-void extent) blocks, but there is a loophole: void-extent FP16 colors can be negative. However, the spec says "In the HDR case, if the decoding mode is decode_rgb9e5, then any negative color component values are set to 0 before conversion to the shared exponent format". 
+
+One ramification of this loophole: *it means the only way you can determine if an ASTC texture can be 100% safely decoded to rgb9e5 format is to examine every single block to check for negative values in void-extent blocks.*
+
 ## Physical Block Decoders
 
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
