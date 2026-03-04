@@ -180,7 +180,7 @@ astcenc_error astcenc_decompress_image(
 
 | Decoder | Coverage | State | Notable Issues & Notes |
 |---|---|---|---|
-| ARM astcenc | LDR + HDR | Active | Needs decoder error patch; reference; *should* match hardware (but doesn't - see ARM Errata) |
+| ARM astcenc | LDR + HDR | Active | Needs decoder error patch; reference; *should* match hardware (but doesn't - see [ARM Errata](https://github.com/BinomialLLC/basis_universal/wiki/List-of-Available-Software-ASTC-Decoders#arm-errata)) |
 | Binomial basisu_astc_helpers.h | LDR + HDR | Active | Fuzzed ~1.8M configs vs. ARM |
 | Android tcuAstcUtil.cpp | LDR + HDR | Active (forked) | Reserved bit check wrong; NaN/Inf throws; tangled with test code; tricky to isolate/extract source |
 | Google astc-codec | LDR only | Archived | Known bugs; Binomial abandoned it |
