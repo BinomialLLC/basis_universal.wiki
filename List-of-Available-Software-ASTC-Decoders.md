@@ -259,3 +259,33 @@ In each test case the results matched, i.e. either all decoders all failed the b
 When a test case passed validation, we entered the decoded block's logical parameters into a hash table setup to only save unique configurations. After 631,125,000 fuzz candidates we found 1,833,440 valid decodable configurations. (Testing is ongoing, this number is slowly increasing.)
 
 Note these totals purposely don't include all CCS index values, or partition seed values.
+
+## Redundant/duplicate ASTC configs
+
+There are some valid ASTC configs with redundant/duplicate encodings which can be packed using more than one BISE endpoint range. Normally, an ASTC physical block packer will choose the BISE endpoint range with the largest number of levels that fits into the remaining block bits after everything else (header bits, weights, partition pattern seed index, etc.) is packed. However, an ASTC block packer has a choice on how it encodes the CEM indices, and it's possible to purposely encode equal CEM indices in an suboptimal way, resulting in less available bits remaining to pack the BISE encoded endpoint bits.
+
+For example, this config can be packed using endpoint BISE range 20 (256 levels) or 19 (192 levels), depending on how the CEM indices are packed into the physical block:
+
+```
+grid_width = 3;
+grid_height = 7;
+dp = false;
+weight_range = 1;
+num_parts = 2;
+cem0 = 5;
+cem1 = 5;
+```
+
+There are other (more useful) redundant encodings, like this one which can be encoded using endpoint BISE range 17 (128 levels) or 16 (96 levels):
+
+```
+grid_width = 5;
+grid_height = 2;
+dp = true;
+weight_range = 2;
+num_parts = 2;
+cem0 = 5;
+cem1 = 5;
+```
+
+
