@@ -213,7 +213,7 @@ This decoder is not easy to cleanly separate from the library it lives in. We ha
 
 LDR only. Has a couple of known decoding issues (see its github Issues), slow in debug, and archived. Early on we used this for verification purposes, but as the issues piled up we had to move on to Android's `tcuAstcUtil.cpp`.
 
-An unknown variant of this decoder is also in the [Android open source code](https://android.googlesource.com/platform/external/astc-codec/%2B/refs/heads/emu-31-release). It's LDR only and doesn't support sRGB decoding.
+An unknown variant of this decoder is also in the [Android open source code](https://android.googlesource.com/platform/external/astc-codec/%2B/refs/heads/emu-31-release). It's also LDR only and code remarks state it doesn't support sRGB decoding.
 
 - Mesa: [texcompress_astc.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/util/texcompress_astc.cpp)
 
