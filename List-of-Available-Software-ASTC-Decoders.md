@@ -9,7 +9,7 @@
 - [Physical Block Decoders](#physical-block-decoders)
 - [Logical to Physical ASTC Block Packers](#logical-to-physical-astc-block-packers)
 - [How many valid ASTC LDR/HDR 12x12 configs are there?](#how-many-valid-astc-ldrhdr-12x12-configs-are-there)
-- [Degenerate but valid ASTC configs](#degenerate-but-valid-astc-configs)
+- [Degenerate but valid ASTC configs (suboptimal CEM encodings)](#degenerate-but-valid-astc-configs)
 
 *ASTC's complexity has created an ecosystem where correctness is an ongoing research problem rather than a fully solved one.*
 
