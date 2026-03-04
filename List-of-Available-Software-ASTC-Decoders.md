@@ -77,7 +77,9 @@ for each component c in {R, G, B, A}:
 
 ASTC HDR doesn't support encoding negative values in general (non-void extent) blocks, but there is a (overly clever) loophole: void-extent FP16 colors can be negative. However, the spec says "In the HDR case, if the decoding mode is decode_rgb9e5, then any negative color component values are set to 0 before conversion to the shared exponent format".
 
-One ramification of this loophole: the only way you can determine if a ASTC HDR texture can be fully decoded to rgb9e5 format is to examine every single block to check for negative values in void-extent blocks.
+One ramification of this loophole: the only way you can determine if a ASTC HDR texture can be fully decoded to rgb9e5 format is to examine every single block to check for negative values in void-extent blocks. 
+
+This loophole breaks the ability to make format decisions from metadata alone.
 
 ## Physical Block Decoders
 
