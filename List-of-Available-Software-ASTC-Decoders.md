@@ -103,6 +103,8 @@ Our variant with minor fixes is [here](https://github.com/BinomialLLC/basis_univ
 - Google: [astc-codec](https://github.com/google/astc-codec)  
 LDR only. Has a couple of known decoding issues (see its github Issues), slow in debug, and archived. Early on we used this for verification purposes, but as the issues piled up we had to move on to `tcuAstcUtil.cpp`.
 
+An unknown variant of this decoder is also in the [Android open source code](https://android.googlesource.com/platform/external/astc-codec/%2B/refs/heads/emu-31-release). It's LDR only and doesn't support sRGB decoding.
+
 - Mesa: [texcompress_astc.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/src/util/texcompress_astc.cpp)  
 LDR only. As of 3/3/2026, unorm8 and sRGB decompression agrees with ARM's, our decoder and our fork of Android's tcuAstcUtil.cpp. It's MIT, so we'll be integrating this decoder into our encoder in the next major release.
 
