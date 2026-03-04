@@ -25,7 +25,7 @@ This documentation is based off Basis Universal v2.10.
     - [Member Variables — Debug, Status & Validation](#member-variables--debug-status--validation)
     - [Member Variables — Miscellaneous](#member-variables--miscellaneous)
   - [`class basis_compressor`](#class-basis_compressor)
-- [Examples](#examples)
+- [Code Examples](#code-examples)
   - [ETC1S](#etc1s-1)
   - [UASTC LDR 4x4](#uastc-ldr-4x4)
   - [UASTC HDR 4x4](#uastc-hdr-4x4)
@@ -1201,7 +1201,7 @@ Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 fil
 
 ---
 
-# Examples
+# Code Examples
 
 ## ETC1S
 
