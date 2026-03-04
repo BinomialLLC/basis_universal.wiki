@@ -258,4 +258,4 @@ In each test case the results matched, i.e. either all decoders all failed the b
 
 When a test case passed validation, we entered the decoded block's logical parameters into a hash table setup to only save unique configurations. After 631,125,000 fuzz candidates we found 1,833,440 valid decodable configurations. (Testing is ongoing, this number is slowly increasing.)
 
-Note these totals purposely don't include all CCS values, or partition seed values.
+Note these totals purposely don't include all CCS index values, or partition seed values.
