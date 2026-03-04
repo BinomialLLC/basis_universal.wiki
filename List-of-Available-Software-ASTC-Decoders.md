@@ -83,6 +83,116 @@ One ramification of this loophole: the only way you can determine if a ASTC HDR 
 
 This loophole breaks the ability to make format decisions from metadata alone. (In our opinion, this should have been disallowed in the spec.)
 
+## ARM's reference decoder in astcenc doesn't return error codes on invalid blocks
+
+For fuzzing, we had to slightly modify [astcenc](https://github.com/ARM-software/astc-encoder/) to return proper error codes if it encounters invalid blocks during decompression. Otherwise, the caller has to examine all the texels of every single output block to determine which ones were set to the error color (which isn't reliable, because the actual texture could have these "invalid" error colors). For a reference decoder, this behavior (of silently failing) isn't acceptable.
+
+To fix this issue, you can patch `astcenc_decompress_image()` in `source/astcenc_entry.cpp` like this (new/changed lines marked):
+
+```
+astcenc_error astcenc_decompress_image(
+    astcenc_context* ctxo,
+    const uint8_t* data,
+    size_t data_len,
+    astcenc_image* image_outp,
+    const astcenc_swizzle* swizzle,
+    unsigned int thread_index
+) {
+    astcenc_error status;
+    astcenc_image& image_out = *image_outp;
+    astcenc_contexti* ctx = &ctxo->context;
+
+    // Today this doesn't matter (working set on stack) but might in future ...
+    if (thread_index >= ctx->thread_count)
+    {
+        return ASTCENC_ERR_BAD_PARAM;
+    }
+
+    status = validate_decompression_swizzle(*swizzle);
+    if (status != ASTCENC_SUCCESS)
+    {
+        return status;
+    }
+
+    unsigned int block_x = ctx->config.block_x;
+    unsigned int block_y = ctx->config.block_y;
+    unsigned int block_z = ctx->config.block_z;
+
+    unsigned int xblocks = (image_out.dim_x + block_x - 1) / block_x;
+    unsigned int yblocks = (image_out.dim_y + block_y - 1) / block_y;
+    unsigned int zblocks = (image_out.dim_z + block_z - 1) / block_z;
+    unsigned int block_count = zblocks * yblocks * xblocks;
+
+    int row_blocks = xblocks;
+    int plane_blocks = xblocks * yblocks;
+
+    // Check we have enough output space (16 bytes per block)
+    size_t size_needed = xblocks * yblocks * zblocks * 16;
+    if (data_len < size_needed)
+    {
+        return ASTCENC_ERR_OUT_OF_MEM;
+    }
+
+    image_block blk {};
+    blk.texel_count = static_cast<uint8_t>(block_x * block_y * block_z);
+
+    // Decode mode inferred from the output data type
+    blk.decode_unorm8 = image_out.data_type == ASTCENC_TYPE_U8;
+
+    // If context thread count is one then implicitly reset
+    if (ctx->thread_count == 1)
+    {
+        astcenc_decompress_reset(ctxo);
+    }
+
+    // Only the first thread actually runs the initializer
+    ctxo->manage_decompress.init(block_count, nullptr);
+
+    bool any_failed = false; // <-- rg: new line
+
+    // All threads run this processing loop until there is no work remaining
+    while (true)
+    {
+        unsigned int count;
+        unsigned int base = ctxo->manage_decompress.get_task_assignment(128, count);
+        if (!count)
+        {
+            break;
+        }
+
+        for (unsigned int i = base; i < base + count; i++)
+        {
+            // Decode i into x, y, z block indices
+            int z = i / plane_blocks;
+            unsigned int rem = i - (z * plane_blocks);
+            int y = rem / row_blocks;
+            int x = rem - (y * row_blocks);
+
+            unsigned int offset = (((z * yblocks + y) * xblocks) + x) * 16;
+            const uint8_t* bp = data + offset;
+
+            symbolic_compressed_block scb;
+
+            physical_to_symbolic(*ctx->bsd, bp, scb);
+
+            if (scb.block_type == SYM_BTYPE_ERROR) // <-- rg: new line
+                any_failed = true;                 // <-- rg: new line
+
+            decompress_symbolic_block(ctx->config.profile, *ctx->bsd,
+                                      x * block_x, y * block_y, z * block_z,
+                                      scb, blk);
+
+            store_image_block(image_out, blk, *ctx->bsd,
+                              x * block_x, y * block_y, z * block_z, *swizzle);
+        }
+
+        ctxo->manage_decompress.complete_task_assignment(count);
+    }
+
+    return any_failed ? ASTCENC_ERR_BAD_PARAM : ASTCENC_SUCCESS; // <-- rg: changed line (can also create a new error code like ASTCENC_ERR_BAD_BLOCK)
+}
+```
+
 ## Physical Block Decoders
 
 | Decoder | Coverage | State | Notable Issues |
