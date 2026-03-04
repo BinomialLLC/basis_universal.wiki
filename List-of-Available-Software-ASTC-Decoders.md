@@ -219,6 +219,8 @@ astcenc_error astcenc_decompress_image(
 - ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
 Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware and the latest ASTC spec.
 
+As pointed out [above](#arms-reference-decoder-in-astcenc-doesnt-return-error-codes-on-invalid-blocks), invalid blocks don't cause actual error codes to be returned, so out of the box it's not ideal for robust verification purposes.
+
 - Binomial: [transcoder/basisu_astc_helpers.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_astc_helpers.h)
 
 `basisu_astc_helpers.h` is a single header file library for unpacking logical and physical ASTC LDR/HDR blocks to texels, packing logical blocks to physical blocks, unpacking physical blocks to logical blocks, BISE quantization helpers, etc. Fuzzed vs. ARM's (as of 3/3/2026) decoder for HDR FP16 decoding, sRGB, and unorm8 linear, on 387,471 LDR-only configs at 12x12 and 1,835,364 total LDR/HDR configs at 12x12. We follow this [ASTC spec](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt), dated 2/12/2025 (KDFS 1.4.0).
