@@ -687,6 +687,8 @@ It's recommended to use `set_format_mode_and_effort()` or `set_format_mode_and_q
 
 **Important:** `m_astc_hdr_6x6_options.m_rec2020_bt2100_color_gamut` is also used to set the KTX2 DFD's color primaries field for **all** codecs, not just ASTC HDR 6x6 / UASTC HDR 6x6i. Set this to `true` if your input uses the REC 2020/BT.2100 gamut. By default (`false`), REC 709 is assumed. This is a known misplacement — in a future release, this option will be moved into the main `basis_compressor_params` structure.
 
+The ASTC HDR 6x6 and UASTC HDR 6x6i's encoder uses different formulas to convert the input HDR linear RGB pixels to ICtCp/Delta E ITP space if the input is known to be REC 2020/BT 2100 vs. the default REC 709. **It's important this flag is set correctly, otherwise the encoder will be internally computing distortions in the wrong color space.**
+
 <details>
 <summary><strong><code>struct astc_hdr_6x6_global_config</code></strong></summary>
 
