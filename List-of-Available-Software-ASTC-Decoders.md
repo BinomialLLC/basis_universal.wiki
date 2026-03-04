@@ -182,7 +182,7 @@ astcenc_error astcenc_decompress_image(
 |---|---|---|---|
 | ARM astcenc | LDR + HDR | Active | Needs decoder error patch; reference; should match hardware |
 | Binomial basisu_astc_helpers.h | LDR + HDR | Active | Fuzzed ~1.8M configs vs. ARM |
-| Android tcuAstcUtil.cpp | LDR + HDR | Active (forked) | Reserved bit check wrong; NaN/Inf throws; tangled with test code; tricky to extract |
+| Android tcuAstcUtil.cpp | LDR + HDR | Active (forked) | Reserved bit check wrong; NaN/Inf throws; tangled with test code; tricky to isolate/extract source |
 | Google astc-codec | LDR only | Archived | Known bugs; Binomial abandoned it |
 | Mesa texcompress_astc.cpp | LDR only | Active | agrees with ARM on unorm8/sRGB; easily isolated; MIT |
 | oastc | LDR only | Stale | Mesa's base; Mesa is likely newer |
