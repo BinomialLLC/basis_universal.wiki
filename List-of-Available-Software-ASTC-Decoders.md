@@ -81,6 +81,8 @@ Also includes their encoder, so it's a big library. One would hope (or pray) the
 
 For testing, we have iterated through all ASTC configurations our LDR/HDR encoders use, packed physical ASTC blocks using these configurations, unpacked them using various decoders to texels, and ensured the results are the same. Our ASTC/XUASTC LDR compressor unpacks each candidate block using both this decoder and `tcuAstcUtil.cpp` for verification purposes.
 
+We have also created millions of ASTC blocks filled with random bits, fed them into ARM's decoder and ours in HDR mode at 12x12, and ensured both decoders agree on if the block is correct or not. We also ensured the resulting random blocks decompressed to the exact same texels. To do this, we had to disable NaN/Inf void-extent color checks in our decoder (and Android's).
+
 - Android's "drawElements Quality Program Tester Core": [tcuAstcUtil.cpp](https://chromium.googlesource.com/external/deqp/+/refs/heads/master/framework/common/tcuAstcUtil.cpp)  
 `decodeVoidExtentBlock()` doesn't correctly check the reserve bits (at bit positions 10,11) to ensure they are 1, but other software decoders do, which is wrong ("Bits 10 and 11 are reserved and must be 1."). It'll throw an exception on NaN/Inf void-extent colors, which goes against the spec ("In the HDR case, if the color component values are infinity or NaN, this will result in undefined behavior. As usual, this must not lead to an API’s interruption or termination.").
 
