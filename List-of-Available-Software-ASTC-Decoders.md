@@ -23,6 +23,8 @@ Future hardware should be bit-exact, so software should rely on the
 behavior documented in this specification.
 ```
 
+*That's not a spec, that's hope.*
+
 The end result: ASTC decoding is unfortunately not quite bit-exact in all cases, depending on decode profile and whether sRGB conversion is enabled. This further complicates decoder fuzz testing and deciding when a decode is "correct" or not.
 
 ## ARM Errata
