@@ -101,6 +101,7 @@ For fuzzing, we had to slightly modify [astcenc](https://github.com/ARM-software
 To fix this issue, you can patch `astcenc_decompress_image()` in `source/astcenc_entry.cpp` like this (new/changed lines marked):
 
 ```
+// Copyright 2011-2025 Arm Limited, Licensed under the Apache License, Version 2.0
 astcenc_error astcenc_decompress_image(
     astcenc_context* ctxo,
     const uint8_t* data,
