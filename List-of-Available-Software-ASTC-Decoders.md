@@ -237,3 +237,24 @@ Includes a logical to physical block packer for LDR/HDR. See function `pack_astc
 
 - Intel: [ispc_texcomp](https://github.com/GameTechDev/ISPCTextureCompressor)  
 This ASTC encoder includes a working ASTC logical to physical block packer. Note this encoder is archived, and in our analysis has several serious quality issues and only supports up to 8x8 - but it does more or less work. See function `pack_block()` [here](https://github.com/GameTechDev/ISPCTextureCompressor/blob/master/ispc_texcomp/ispc_texcomp_astc.cpp#L374).
+
+## How many valid ASTC LDR/HDR 12x12 configs are there?
+
+We computed this first using top-down validation: by iterating through the space of all potentially valid configuration parameters (weight grid sizes, weight/endpoint BISE levels, single vs. dual plane flag, number of partitions, and the CEM indices for each partition). We created a ASTC logical block structure containing this config, along with random weight and endpoint values. For each potential logical block config, we tried to pack a physical block using our block packer in `astc_helpers`. If the logical block was valid ASTC, when then unpacked the resulting physical block using several different decoders for validation/cross checking.
+
+The totals:
+
+```
+LDR CEM's only: 387,471 total configs
+LDR+HDR: 1,835,364 total configs
+```
+
+These counts don't include the LDR/HDR void-extent configurations.
+
+As a second, bottom-up validation: we computed ~631 million random (fuzzed) 128-bit blocks, and attempted to unpack them to 12x12 using several decoders in HDR mode (ARM's, ours, and tcuAstcUtil's). ARM's decoder was patched to return error codes on invalid blocks (see above), the other two decoders were modified to disable void-extent NaN/Inf checking (to be compatible with ARM's decoder), and tcuAstcUtil was fixed to check the 2 reserved void-extent bits (also see above) like the other decoders already do. 
+
+In each test case the results matched, i.e. either all decoders all failed the block as being invalid, or all passed the block as being decodable, and in each case the same decoded FP16 texels were returned.
+
+When a test case passed validation, we entered the decoded block's logical parameters into a hash table setup to only save unique configurations. After 631,125,000 fuzz candidates we found 1,833,440 valid decodable configurations. (Testing is ongoing, this number is slowly increasing.)
+
+Note these totals purposely don't include all CCS values, or partition seed values.
