@@ -113,36 +113,7 @@ astcenc_error astcenc_decompress_image(
     astcenc_image& image_out = *image_outp;
     astcenc_contexti* ctx = &ctxo->context;
 
-    // Today this doesn't matter (working set on stack) but might in future ...
-    if (thread_index >= ctx->thread_count)
-    {
-        return ASTCENC_ERR_BAD_PARAM;
-    }
-
-    status = validate_decompression_swizzle(*swizzle);
-    if (status != ASTCENC_SUCCESS)
-    {
-        return status;
-    }
-
-    unsigned int block_x = ctx->config.block_x;
-    unsigned int block_y = ctx->config.block_y;
-    unsigned int block_z = ctx->config.block_z;
-
-    unsigned int xblocks = (image_out.dim_x + block_x - 1) / block_x;
-    unsigned int yblocks = (image_out.dim_y + block_y - 1) / block_y;
-    unsigned int zblocks = (image_out.dim_z + block_z - 1) / block_z;
-    unsigned int block_count = zblocks * yblocks * xblocks;
-
-    int row_blocks = xblocks;
-    int plane_blocks = xblocks * yblocks;
-
-    // Check we have enough output space (16 bytes per block)
-    size_t size_needed = xblocks * yblocks * zblocks * 16;
-    if (data_len < size_needed)
-    {
-        return ASTCENC_ERR_OUT_OF_MEM;
-    }
+    // ..... rg: lines removed .....
 
     image_block blk {};
     blk.texel_count = static_cast<uint8_t>(block_x * block_y * block_z);
