@@ -30,7 +30,7 @@ unorm8 decode mode".
 
 <img width="1102" height="1223" alt="image" src="https://github.com/user-attachments/assets/bbb39d7d-3d12-44ec-80e4-a02e102a153d" />
 
-# How We Interpret the Latest ASTC Spec
+## How We Interpret the Latest ASTC Spec
 
 *The entire "Weight Application" section should just be pseudocode.* Something like:
 
