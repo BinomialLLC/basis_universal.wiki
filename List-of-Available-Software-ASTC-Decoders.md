@@ -9,6 +9,7 @@
 - [Physical Block Decoders](#physical-block-decoders)
 - [Logical to Physical ASTC Block Packers](#logical-to-physical-astc-block-packers)
 - [How many valid ASTC LDR/HDR 12x12 configs are there?](#how-many-valid-astc-ldrhdr-12x12-configs-are-there)
+- [Degenerate but valid ASTC configs](#degenerate-but-valid-astc-configs)
 
 *ASTC's complexity has created an ecosystem where correctness is an ongoing research problem rather than a fully solved one.*
 
@@ -260,7 +261,7 @@ When a test case passed validation, we entered the decoded block's logical param
 
 Note these totals purposely don't include all CCS index values, or partition seed values.
 
-## Redundant/duplicate ASTC configs
+## Degenerate but valid ASTC configs
 
 There are some valid ASTC configs with redundant/duplicate encodings which can be packed using more than one BISE endpoint range. Normally, an ASTC physical block packer will choose the BISE endpoint range with the largest number of levels that fits into the remaining block bits after everything else (header bits, weights, partition pattern seed index, etc.) is packed. However, an ASTC block packer has a choice on how it encodes the CEM indices, and it's possible to purposely encode equal CEM indices in an suboptimal way, resulting in less available bits remaining to pack the BISE encoded endpoint bits.
 
