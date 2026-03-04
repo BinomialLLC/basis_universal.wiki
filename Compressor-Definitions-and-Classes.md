@@ -981,6 +981,8 @@ If `m_mip_gen` is `true` the automatic mipmap generator is enabled, and the othe
 
 Available `m_mip_filter` names: `"box"`, `"tent"`, `"bell"`, `"b-spline"`, `"mitchell"`, `"blackman"`, `"lanczos3"`, `"lanczos4"`, `"lanczos6"`, `"lanczos12"`, `"kaiser"`, `"gaussian"`, `"catmullrom"`, `"quadratic_interp"`, `"quadratic_approx"`, `"quadratic_mix"`.
 
+Note for HDR mode: the HDR resample filter applied is currently always "box" (independent of the selected filter in `m_mip_filter`). This is done to avoid introducing negative pixel values, caused by negative filter kernel weights. We will be improving this in a future release to use range compression filtering (or log-domain filtering).
+
 The automatic mipmap generator computes mipmap level sizes as follows:
 
 ```
@@ -995,8 +997,6 @@ while max(w, h) > m_mip_smallest_dimension:
 ```
 
 Each dimension is halved per level (with a minimum of 1), and generation stops once the largest dimension reaches `m_mip_smallest_dimension`.
-
-Note for HDR inputs: the resample filter applied is currently always "box" (independent of the selected filter in `m_mip_filter`). This is done to avoid introducing negative pixel values, caused by negative filter kernel weights. We will be improving this in a future release to use range compression filtering (or log-domain filtering).
 
 ---
 
