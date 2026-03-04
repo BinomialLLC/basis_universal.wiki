@@ -188,7 +188,8 @@ astcenc_error astcenc_decompress_image(
 | oastc | LDR only | Stale | Mesa's base; Mesa is likely newer |
 | FasTC | LDR only | Unknown | 16-bit output only; untested by Binomial |
 
-- ARM: [astcenc](https://github.com/ARM-software/astc-encoder)  
+- ARM: [astcenc](https://github.com/ARM-software/astc-encoder)
+
 Also includes their encoder, so it's a big library. One would hope (or pray) their reference decoder matches the actual hardware and the latest ASTC spec.
 
 As pointed out [above](#arms-reference-decoder-in-astcenc-doesnt-return-error-codes-on-invalid-blocks), invalid blocks don't cause actual error codes to be returned, so out of the box it's not ideal for robust verification purposes.
