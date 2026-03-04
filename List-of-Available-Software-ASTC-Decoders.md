@@ -12,7 +12,7 @@ This problem is serious enough that we decided to not implement [LZ match-inject
 
 The Khronos ASTC specification is so dense that it's barely enough for implementors to use to create robust decoders (let alone encoders). For example, there is a [known issue with 8-bit alpha decoding in ASTC](https://github.com/ARM-software/astc-encoder/issues/447), because the spec was (and still is) too vague/incomplete. Also see ["Inconsistent decode formats"](https://themaister.net/blog/2021/08/29/compressed-gpu-texture-formats-a-review-and-compute-shader-decoders-part-3-3/).
 
-From a newer version of the ASTC spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt):
+This is from a newer version of the Khronos ASTC spec [here](https://raw.githubusercontent.com/KhronosGroup/DataFormat/refs/heads/main/astc.txt):
 
 ```
 NOTE: There are a number of implementations in the wild which have
