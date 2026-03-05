@@ -242,6 +242,8 @@ This ASTC encoder includes a working ASTC logical to physical block packer. Note
 
 ## How many valid ASTC LDR/HDR 12x12 configs are there?
 
+How many unique, valid ASTC block structural configurations exist? We couldn't find the answer.
+
 We computed this first using top-down validation: by iterating through the space of all potentially valid configuration parameters (weight grid sizes, weight BISE levels, single vs. dual plane flag, number of partitions, the CEM indices for each partition, and the resulting endpoint BISE levels that fit into the remaining bits in the ASTC block). We created a ASTC logical block structure containing this config, along with random weight and endpoint values. For each potential logical block config, we tried to pack a physical block using our block packer in `astc_helpers`. If the logical block was valid ASTC, we then unpacked the resulting physical block using several different decoders for validation/cross checking.
 
 The configuration totals ("normal" configs only, no void-extent, no suboptimal CEM configs):
