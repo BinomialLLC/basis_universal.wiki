@@ -244,14 +244,14 @@ This ASTC encoder includes a working ASTC logical to physical block packer. Note
 
 We computed this first using top-down validation: by iterating through the space of all potentially valid configuration parameters (weight grid sizes, weight BISE levels, single vs. dual plane flag, number of partitions, the CEM indices for each partition, and the resulting endpoint BISE levels that fit into the remaining bits in the ASTC block). We created a ASTC logical block structure containing this config, along with random weight and endpoint values. For each potential logical block config, we tried to pack a physical block using our block packer in `astc_helpers`. If the logical block was valid ASTC, we then unpacked the resulting physical block using several different decoders for validation/cross checking.
 
-The totals:
+The configuration totals ("normal" configs only, no void-extent, no suboptimal CEM configs):
 
 ```
 LDR CEM's only: 387,471 total configs
 LDR+HDR: 1,835,364 total configs
 ```
 
-These counts don't include the 2 LDR/HDR void-extent configurations, or the "degenerate" (suboptimal CEM) configs (see next section). Adding the two void-extent configs, the grant total is 1,835,366 configs.
+These counts don't include the 2 LDR/HDR void-extent configurations, or the suboptimal CEM configs (see the next section). Adding the two void-extent configs, the grant total is 1,835,366 configs.
 
 As a second, bottom-up validation: we computed >1.8 billion random (fuzzed) 128-bit blocks, and attempted to unpack them to 12x12 using several decoders in HDR mode (ARM's, ours, and tcuAstcUtil's). (LDR CEM's work and are spec compliant in HDR decoding mode, and using a block size of 12x12 means all weight grid resolutions are valid to decode.) To normalize each decoder's behavior: ARM's decoder was patched to return error codes on invalid blocks (see above), the other two decoders were modified to disable void-extent NaN/Inf checking (to be compatible with ARM's decoder), and tcuAstcUtil was fixed to check the 2 reserved void-extent bits (also mentioned above) like the other decoders already do.
 
@@ -265,6 +265,8 @@ Note these totals purposely don't include all CCS index values, or partition see
 ## Degenerate but valid ASTC configs (suboptimal CEM encoding)
 
 Surprisingly, there are some valid ASTC configs with encodings which can be packed using more than one BISE endpoint range, which we discovered while fuzzing decoders. Normally, an ASTC physical block packer will choose the BISE endpoint range with the largest number of levels that fits into the remaining block bits after everything else (header bits, weights, partition pattern seed index, encoded CEM indices, etc.) has been packed. **However, an ASTC block packer has a choice on how it encodes the CEM indices, and it's possible to purposely encode equal CEM indices in a suboptimal way.** This results in less available bits remaining to pack the BISE encoded endpoint bits.
+
+There are 9,588 total suboptimal LDR/HDR CEM configs that change the endpoint BISE level in some way. (Suboptimal CEM configs that don't nudge the endpoint BISE range index down aren't being counted, because they don't seem useful.) This brings the grand total LDR/HDR configs up to 1,844,954. (This includes void-extent, normal configs, and suboptimal CEM configs that change the endpoint BISE level.)
 
 For example, this config can be packed using endpoint BISE range 20 (256 levels) or 19 (192 levels), depending on how the CEM indices are packed into the physical block:
 
