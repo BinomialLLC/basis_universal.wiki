@@ -208,7 +208,7 @@ We have also created millions of ASTC blocks filled with random bits, fed them i
 
 This is the best (non-ARM) LDR/HDR decoder we've found so far, but it still needed some fixes. `decodeVoidExtentBlock()` doesn't correctly check the reserve bits (at bit positions 10,11) to ensure they are 1, but other software decoders do, which is wrong ("Bits 10 and 11 are reserved and must be 1."). It'll throw an exception on NaN/Inf void-extent colors, which goes against the spec ("In the HDR case, if the color component values are infinity or NaN, this will result in undefined behavior. As usual, this must not lead to an API’s interruption or termination.").
 
-Our variant with minor fixes and improvements is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We had to add support for the usual decode profiles (linear unorm8 and sRGB), and add our own half-float related code to get it to compile in an isolated form. We use this forked version for verification vs. our decoder internally. We have fuzzed our fork vs. ARM's decoder and our decoder.
+Our variant with minor fixes and improvements is [here](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/3rdparty/android_astc_decomp.cpp). We had to add support for linear unorm8 decoding, and also add our own half-float related helper code to get it to compile in an isolated form. We use this forked version for verification vs. our decoder internally. We have fuzzed our fork vs. ARM's decoder and our decoder.
 
 This decoder is not easy to cleanly separate from the library it lives in. We had to track down many helper routines/functions to isolate it.
 
