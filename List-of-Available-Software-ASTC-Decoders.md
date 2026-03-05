@@ -248,14 +248,14 @@ How many unique, valid ASTC block structural configurations exist? We couldn't f
 
 We computed this first using top-down validation: by iterating through the space of all potentially valid configuration parameters (weight grid sizes, weight BISE levels, single vs. dual plane flag, number of partitions, the CEM indices for each partition, and the resulting endpoint BISE levels that fit into the remaining bits in the ASTC block). We created a ASTC logical block structure containing this config, along with random weight and endpoint values. For each potential logical block config, we tried to pack a physical block using our block packer in `astc_helpers`. If the logical block was valid ASTC, we then unpacked the resulting physical block using several different decoders for validation/cross checking.
 
-The configuration totals ("normal" configs only, no void-extent, no suboptimal CEM configs):
+The configuration totals:
 
 ```
 LDR CEM's only: 387,471 total configs
 LDR+HDR: 1,835,364 total configs
 ```
 
-These counts don't include the 2 LDR/HDR void-extent configurations, or the suboptimal CEM configs (see the next section). Adding the two void-extent configs, the grant total is 1,835,366 configs.
+These counts don't include the 2 LDR/HDR void-extent configurations, or the suboptimal equal CEM configs (see the next section). Adding the two void-extent configs, the grant total is 1,835,366 "normal" configs.
 
 As a second, bottom-up validation: we computed >1.8 billion random (fuzzed) 128-bit blocks, and attempted to unpack them to 12x12 using several decoders in HDR mode (ARM's, ours, and tcuAstcUtil's). (LDR CEM's work and are spec compliant in HDR decoding mode, and using a block size of 12x12 means all weight grid resolutions are valid to decode.) To normalize each decoder's behavior: ARM's decoder was patched to return error codes on invalid blocks (see above), the other two decoders were modified to disable void-extent NaN/Inf checking (to be compatible with ARM's decoder), and tcuAstcUtil was fixed to check the 2 reserved void-extent bits (also mentioned above) like the other decoders already do.
 
