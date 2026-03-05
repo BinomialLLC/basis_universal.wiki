@@ -251,13 +251,14 @@ LDR CEM's only: 387,471 total configs
 LDR+HDR: 1,835,364 total configs
 ```
 
-These counts don't include the LDR/HDR void-extent configurations, or "degenerate" (suboptimal CEM) configs (see next section).
+These counts don't include the 2 LDR/HDR void-extent configurations, or the "degenerate" (suboptimal CEM) configs (see next section). 
 
-As a second, bottom-up validation: we computed ~631 million random (fuzzed) 128-bit blocks, and attempted to unpack them to 12x12 using several decoders in HDR mode (ARM's, ours, and tcuAstcUtil's). To normalize each decoder's behavior: ARM's decoder was patched to return error codes on invalid blocks (see above), the other two decoders were modified to disable void-extent NaN/Inf checking (to be compatible with ARM's decoder), and tcuAstcUtil was fixed to check the 2 reserved void-extent bits (also see above) like the other decoders already do. 
+As a second, bottom-up validation: we computed >1.8 billion random (fuzzed) 128-bit blocks, and attempted to unpack them to 12x12 using several decoders in HDR mode (ARM's, ours, and tcuAstcUtil's). To normalize each decoder's behavior: ARM's decoder was patched to return error codes on invalid blocks (see above), the other two decoders were modified to disable void-extent NaN/Inf checking (to be compatible with ARM's decoder), and tcuAstcUtil was fixed to check the 2 reserved void-extent bits (also see above) like the other decoders already do. 
 
 In each test case the results matched, i.e. either all decoders all failed the block as being invalid, or all passed the block as being decodable, and in each case the same decoded FP16 texels were returned.
 
-When a test case passed validation, we entered the decoded block's logical parameters into a hash table setup to only save unique configurations. After 631,125,000 fuzz candidates we found 1,833,440 valid decodable configurations. (Testing is ongoing, this number is slowly increasing.)
+When a test case passed validation, we entered the decoded block's logical parameters into a hash table setup to only save unique configurations. After 
+1.8 billion fuzz candidates we found a total of 1,835,366 valid decodable, unique configurations (of the "normal" variety - excluding suboptimal CEM configs).
 
 Note these totals purposely don't include all CCS index values, or partition seed values.
 
