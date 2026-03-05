@@ -260,11 +260,11 @@ In each test case the results matched, i.e. either all decoders all failed the b
 When a test case passed validation, we entered the decoded block's logical parameters into a hash table setup to only save unique configurations. After 
 1.8 billion fuzz candidates we found a total of 1,835,366 valid decodable, unique configurations (of the "normal" variety - excluding suboptimal CEM configs).
 
-Note these totals purposely don't include all CCS index values, or partition seed values.
+Note these totals purposely don't include all CCS index values, or partition seed values, just the physical block config.
 
 ## Degenerate but valid ASTC configs (suboptimal CEM encoding)
 
-There are some valid ASTC configs with encodings which can be packed using more than one BISE endpoint range, which we discovered while fuzzing decoders. Normally, an ASTC physical block packer will choose the BISE endpoint range with the largest number of levels that fits into the remaining block bits after everything else (header bits, weights, partition pattern seed index, encoded CEM indices, etc.) has been packed. **However, an ASTC block packer has a choice on how it encodes the CEM indices, and it's possible to purposely encode equal CEM indices in a suboptimal way.** This results in less available bits remaining to pack the BISE encoded endpoint bits.
+We're still figuring this out: There are some valid ASTC configs with encodings which can be packed using more than one BISE endpoint range, which we discovered while fuzzing decoders. Normally, an ASTC physical block packer will choose the BISE endpoint range with the largest number of levels that fits into the remaining block bits after everything else (header bits, weights, partition pattern seed index, encoded CEM indices, etc.) has been packed. **However, an ASTC block packer has a choice on how it encodes the CEM indices, and it's possible to purposely encode equal CEM indices in a suboptimal way.** This results in less available bits remaining to pack the BISE encoded endpoint bits.
 
 For example, this config can be packed using endpoint BISE range 20 (256 levels) or 19 (192 levels), depending on how the CEM indices are packed into the physical block:
 
