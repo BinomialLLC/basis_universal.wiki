@@ -240,6 +240,8 @@ Includes a logical to physical block packer for LDR/HDR. See function `pack_astc
 - Intel: [ispc_texcomp](https://github.com/GameTechDev/ISPCTextureCompressor)  
 This ASTC encoder includes a working ASTC logical to physical block packer. Note this encoder is archived, and in our analysis has several serious quality issues and only supports up to 8x8 - but it does more or less work. See function `pack_block()` [here](https://github.com/GameTechDev/ISPCTextureCompressor/blob/master/ispc_texcomp/ispc_texcomp_astc.cpp#L374).
 
+Note neither packer supports suboptimal equal CEM encodings. We'll be releasing an upgrade to ours that does in the next major release.
+
 ## How many valid ASTC LDR/HDR 12x12 configs are there?
 
 How many unique, valid ASTC block structural configurations exist? We couldn't find the answer.
