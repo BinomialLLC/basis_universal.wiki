@@ -69,7 +69,7 @@ Internally this calls `basisu_encoder_init()`, which is mutexed.
 
 ## Memory Management
 
-Use `bu_alloc` and `bu_free` to manage heap allocated buffers that you pass to the API. In WASI modules, the returned `uint64_t`'s are casted pointers into the module's internal address space. In WASM mode, all heap buffers you pass to the C API **must** be allocated via these API's.
+Use `bu_alloc` and `bu_free` to manage heap allocated buffers that you pass to the API. In WASI modules, the returned `uint64_t`'s are casted pointers into the module's internal address space. In WASM mode, all heap buffers you pass to the C API **must** be allocated via these API's. In native mode, these "offsets" are just pointers casted to `uint64_t` values.
 
 ### `bu_alloc()`
 
