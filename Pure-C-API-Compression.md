@@ -229,7 +229,7 @@ wasm_bool_t bu_comp_params_set_image_float_rgba(
 ```
 
 Sets a 32-bit-float-per-channel RGBA source image (16 bytes per pixel).
-Use this for HDR content. There [Valid HDR Inputs](https://github.com/BinomialLLC/basis_universal/wiki/Compressor-Definitions-and-Classes#valid-hdr-inputs) section in the C++ API documentation for information about the valid range of input values.
+Use this for HDR content. See the [Valid HDR Inputs](https://github.com/BinomialLLC/basis_universal/wiki/Compressor-Definitions-and-Classes#valid-hdr-inputs) section in the C++ API documentation for information about the valid range of HDR input values.
 
 | Parameter        | Type       | Description                                                      |
 |------------------|------------|------------------------------------------------------------------|
