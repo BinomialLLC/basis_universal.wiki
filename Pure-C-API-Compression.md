@@ -552,3 +552,4 @@ bu_compress_texture(comp_params, BTF_XUASTC_LDR_4X4, -1, -1, flags | old_effort_
 
 - [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions) — Common definitions
 - [`basisu_wasm_transcoder_api.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Transcoding) — Transcoder API
+- [C++ API: Compressor Definitions and Classes](Compressor-Definitions-and-Classes)
