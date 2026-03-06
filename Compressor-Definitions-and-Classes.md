@@ -57,6 +57,8 @@ The transcoder module also includes numerous other useful features, such as a nu
 
 For LDR content, XUASTC LDR (particularly with larger block sizes such as 8x8 or 12x12) generally produces the smallest files overall. ETC1S can still be competitive for simpler texture video content, but even then XUASTC LDR 12x12 can beat it — even without skip blocks or conditional replenishment.
 
+The maximum HDR input value is `basist::ASTC_HDR_MAX_VAL` (65216.0), which is slightly less than MAX_HALF (65504.0). (This is an ASTC HDR limitation.) If an input HDR image has any RGB color components larger than this, it'll be rescaled linearly and a warning will be printed to stdout. The output .KTX2 file's [ktx_map_range](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details#hdr-range-ktx_map_range) key-value entry will contain the proper scale to apply in the pixel shader (or while decoding) to recover the original linear range.
+
 ---
 
 # Debug Output
