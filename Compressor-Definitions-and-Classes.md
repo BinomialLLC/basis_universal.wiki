@@ -57,7 +57,17 @@ The transcoder module also includes numerous other useful features, such as a nu
 
 For LDR content, XUASTC LDR (particularly with larger block sizes such as 8x8 or 12x12) generally produces the smallest files overall. ETC1S can still be competitive for simpler texture video content, but even then XUASTC LDR 12x12 can beat it — even without skip blocks or conditional replenishment.
 
-The maximum HDR input value is `basist::ASTC_HDR_MAX_VAL` (65216.0), which is slightly less than MAX_HALF (65504.0). (This is an ASTC HDR limitation.) If an input HDR image has any RGB color components larger than this, it'll be rescaled linearly and a warning will be printed to stdout. The output .KTX2 file's [ktx_map_range](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details#hdr-range-ktx_map_range) key-value entry will contain the proper scale to apply in the pixel shader (or while decoding) to recover the original linear range.
+---
+
+# Valid HDR Inputs
+
+The minimum HDR input value is 0, and the maximum HDR input value is `basist::ASTC_HDR_MAX_VAL` (65216.0), which is slightly less than MAX_HALF (65504.0). Both are ASTC HDR limitations, ignoring void-extent block ASTC spec loopholes which we don't exploit.
+
+Signed inputs will be clamped to 0, with a warning printed to stdout. 
+
+If an input HDR image has any RGB color components larger than `basist::ASTC_HDR_MAX_VAL`, each RGB texel in the input image will be rescaled linearly, with a warning printed to stdout. The output .KTX2 file's [ktx_map_range](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details#hdr-range-ktx_map_range) key-value entry will contain the proper scale to apply in the pixel shader (or while decoding) to recover the original linear range.
+
+Currently, the code that enforces the maximum HDR input limit is very simplistic, so it's recommended that the input image(s) or mipmap levels be in the allowed [0, ASTC_HDR_MAX_VAL] range before compressing them. The HDR input clamp code is currently not very smart: it applies the clamping to each input image individually, which works fine if there's only a single input image, but not with texture array inputs or if custom HDR mipmap chains are supplied. (This will be improved in the next major release.)
 
 ---
 
