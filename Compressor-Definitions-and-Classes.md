@@ -3,6 +3,7 @@ This documentation is based off Basis Universal v2.10.
 # Table of Contents 
 
 - [Intro](#intro)
+- [Valid HDR Inputs](#valid-hdr-inputs)
 - [Debug Output](#debug-output)
 - [Compressor Global Initialization](#compressor-global-initialization)
 - [Compressor Library Functionality](#compressor-library-functionality)
