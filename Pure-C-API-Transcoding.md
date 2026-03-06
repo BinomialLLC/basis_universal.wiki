@@ -801,3 +801,4 @@ bt_free(ktx2_ofs);
 
 - [`basisu_wasm_api_common.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Common-Definitions) — Common definitions
 - [`basisu_wasm_api.h`](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression) — Encoder / compressor API
+- [C++ API: Transcoder Module Definitions and Classes](Transcoder-Module-Definitions-and-Classes)
