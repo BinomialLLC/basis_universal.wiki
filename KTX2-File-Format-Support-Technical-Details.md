@@ -93,6 +93,8 @@ The transcoder supports 2D or cubemap textures, with or without mipmaps. Array t
 - [Vulkan Buffer and Image Formats](https://docs.vulkan.org/spec/latest/chapters/formats.html)
 - [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) or [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
 
+---
+
 # Official Khronos KTX-Software Codec Support
 
 [KTX-Software](https://github.com/KhronosGroup/KTX-Software) supports the following supercompressed codecs:
