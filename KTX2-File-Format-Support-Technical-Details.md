@@ -30,6 +30,8 @@
 
 **Important Note**: KTX-Software does not correctly pass through HDR codec related "effort" level parameters [due to simple bugs](https://github.com/KhronosGroup/KTX-Software/pull/1141). (Specifically, they parse the `--uastc-quality level` and `--uastc-hdr-6x6i-level` options, but they aren't properly hooked up to anything and are silently ignored.) We're currently attempting to have these bugs in their software addressed. Users seeking fully validated codec control should use our `basisu` command line tool, call our library directly, or use our [KTX2 WebGL compression/transcoding testbed](https://subquantumtech.com/xu/ktx2_encode_test/).
 
+# KTX2 Validation, DFD's, and `vk_format` values
+
 This document assumes familiarity with the KTX2 container format, Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats. The Khronos [KTX-Software](https://github.com/KhronosGroup/KTX-Software) "info" command can be used to validate and display detailed file information about our written .KTX2 files. 
 
 To see exactly how the compressor creates the output KTX2 file's DFD, see [encoder/basisu_comp.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.cpp), method `basis_compressor::get_dfd()`.
