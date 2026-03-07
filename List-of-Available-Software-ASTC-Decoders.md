@@ -10,6 +10,7 @@
 - [Logical to Physical ASTC Block Packers](#logical-to-physical-astc-block-packers)
 - [How many valid ASTC LDR/HDR 12x12 configs are there?](#how-many-valid-astc-ldrhdr-12x12-configs-are-there)
 - [Degenerate but valid ASTC configs (suboptimal CEM encodings)](#degenerate-but-valid-astc-configs-suboptimal-cem-encoding)
+- [Other tests](#other-tests)
 
 *ASTC's complexity has created an ecosystem where correctness is an ongoing research problem rather than a fully solved one. ASTC is a format where the spec's ambition outran the ecosystem's ability to implement it consistently.*
 
@@ -350,3 +351,8 @@ This means the mapping from logical configs to physical blocks isn't unique, whi
 Interestingly, a particularly strong ASTC encoder could exploit these suboptimal CEM encodings to access more BISE endpoint ranges than a "normal" encoder. There are a lot of these configs, and they are totally valid. 
 
 We've locally added suboptimal CEM usage detection to [basisu's .astc file "-peek" command](https://github.com/BinomialLLC/basis_universal/wiki/Displaying-.astc-file-block-statistics-using-the-peek-command-line-option), and it turns out that ARM's astcenc exploits these suboptimal CEM configs quite often. However, it seems the vast majority of the time it uses them they don't usefully change the BISE endpoint level.
+
+## Other tests
+
+As a final verification, we've fed 1000's of test images to ARM's astenc, using various decode profiles, at various quality settings. We then ensured the resulting compressed ASTC blocks could be fully unpacked, then cross checked the resulting texels vs. ARM's decoder.
+
