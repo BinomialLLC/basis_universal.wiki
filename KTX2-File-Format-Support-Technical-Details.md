@@ -454,7 +454,7 @@ Success
 
 # Using the KTX command line tool to validate KTX2 files
 
-This tool was built from the [KTX-Software repo](https://github.com/KhronosGroup/KTX-Software) as of 2/24/2026. Here's an example on a UASTC HDR 6x6i file generated using Basis Universal v2.1:
+This tool was built from the KTX-Software repo as of 2/24/2026. Here's an example on a UASTC HDR 6x6i file generated using Basis Universal v2.1:
 
 ```
 C:\dev\ktx2_2\KTX-Software-main\build\Debug>ktx info c:\dev\bu_2_13\basis_universal\bin\uastc_hdr_6x6i\Desk.ktx2
