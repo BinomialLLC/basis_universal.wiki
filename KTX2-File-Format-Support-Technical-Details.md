@@ -33,7 +33,7 @@ The Basis Universal transcoder only supports reading compressed texture data fro
 
 **Important Note: As of 3/7/2026, KTX-Software (and the `ktx` command line tool) does not correctly pass through HDR codec related "effort" level parameters due to simple bugs, which [we have pointed out](https://github.com/KhronosGroup/KTX-Software/pull/1141).** (Specifically, they parse the `--uastc-quality level` and `--uastc-hdr-6x6i-level` options, but they aren't properly hooked up to anything and are silently ignored.) We're currently attempting to have these bugs in their software addressed. Users seeking fully validated codec control should use our `basisu` command line tool, call our library directly, or use our [KTX2 WebGL compression/transcoding testbed](https://subquantumtech.com/xu/ktx2_encode_test/). We can't yet recommend using KTX-Software for any compression until these issues are fixed, but it can still be useful for basic validation of already compressed files created by our software.
 
-In the mean time, we have [forked the KTX-Software repository](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/tree/main) on GitHub. Our fork fixes these key bugs, and will be periodically sync'd with the Khronos repo as needed. We will be maintaining this fork with v1.6 related HDR fixes, and we'll be integrating Basis Universal v2.1 with XUASTC LDR support into this forked repo very soon. At this point, we suspect we'll be maintaining this fork of KTX-Software for the foreseeable future.
+In the mean time, we have [forked the KTX-Software repository](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork) on GitHub. Our fork fixes these key bugs, and will be periodically sync'd with the Khronos repo as needed. We will be maintaining this fork with v1.6 related HDR fixes, and we'll be integrating Basis Universal v2.1 with XUASTC LDR support into this forked repo very soon. At this point, we suspect we'll be maintaining this fork of KTX-Software for the foreseeable future.
 
 ---
 
@@ -50,7 +50,7 @@ In the mean time, we have [forked the KTX-Software repository](https://github.co
 
 # Khronos KTX-Software Codec Support Status
 
-[KTX-Software](https://github.com/KhronosGroup/KTX-Software) supports the following supercompressed codecs:
+KTX-Software supports the following supercompressed codecs:
 
 BasisU Codec Name    | KTX-Software Name
 ---------------------|-----------------------
@@ -94,7 +94,7 @@ The `extract` command (or `extract --all`) can be used to unpack a KTX2 file to 
 
 # KTX2 Validation, DFD's, and `vk_format` values
 
-This document assumes familiarity with the KTX2 container format, Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats. The Khronos [KTX-Software](https://github.com/KhronosGroup/KTX-Software) `ktx` (or `btx` in our [fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork)) "info" command can be used to validate and display detailed file information about our written .KTX2 files. Alternatively, `basisu -validate file.ktx2` can be used too.
+This document assumes familiarity with the KTX2 container format, Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats. The Khronos [KTX-Software](https://github.com/KhronosGroup/KTX-Software) `ktx` (or `btx` in our [fork with fixes](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork)) "info" command can be used to validate and display detailed file information about our written .KTX2 files. Alternatively, `basisu -validate file.ktx2` can be used too.
 
 To see exactly how the compressor creates the output KTX2 file's DFD, see [encoder/basisu_comp.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.cpp), method `basis_compressor::get_dfd()`.
 
