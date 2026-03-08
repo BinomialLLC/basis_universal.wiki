@@ -394,7 +394,7 @@ The `LDRUpconversionSRGBToLinear` key indicates whether the input LDR/SDR asset 
 
 # Using the basisu command line tool to dump basic KTX2 header info
 
-Our command line tool can help examine our generated .KTX2 files. Example on bik158.ktx2:
+Our command line tool can examine our generated .KTX2 files. Example on bik158.ktx2:
 
 ```
 C:\dev\bin>wasmtime --wasm threads=yes --wasi threads=yes --dir=. basisu_mt.wasm -info bik158.ktx2
