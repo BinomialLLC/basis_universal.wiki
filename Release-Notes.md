@@ -1,7 +1,7 @@
 ## Release Notes
 
 ### 3/8/2026: [KTX-Software-Binomial-Fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/) created
-We are fixing key KTX-Software bugs in this fork, back porting security fixes from v2.1 to v1.6, and then integrating basisu v2.1 with our ASTC LDR 4x4-12x12, ASTC HDR 6x6 and XUASTC LDR codecs into this fork. 
+We are fixing key KTX-Software codec parameter integration bugs in this fork, back porting security fixes from v2.1 to v1.6, and then integrating basisu v2.1 with our ASTC LDR 4x4-12x12, ASTC HDR 6x6 and XUASTC LDR codecs into this fork. 
 
 ### 3/3/2026: WebGL .KTX2 GPU Texture Encoding/Transcoding Testbed updated to v2.14
 
