@@ -33,7 +33,7 @@ KTX™ is a trademark of [The Khronos Group Inc.](https://www.khronos.org/ktx/)
 
 **Important Note: As of 3/7/2026, KTX-Software (and the `ktx` command line tool) does not correctly pass through HDR codec related "effort" level parameters due to simple bugs, which [we have pointed out](https://github.com/KhronosGroup/KTX-Software/pull/1141).** (Specifically, they parse the `--uastc-quality level` and `--uastc-hdr-6x6i-level` options, but they aren't properly hooked up to anything and are silently ignored.) We're currently attempting to have these bugs in their software addressed. Users seeking fully validated codec control should use our `basisu` command line tool, call our library directly, or use our [KTX2 WebGL compression/transcoding testbed](https://subquantumtech.com/xu/ktx2_encode_test/). We can't yet recommend using KTX-Software for compression until these issues are fixed, but it can still be useful for basic validation of already compressed files created by our software.
 
-In the mean time, we have [forked the KTX-Software repository](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/tree/main) on GitHub. Our fork fixes these key bugs, and will be periodically sync'd with the broken Khronos repo until the bugfixes are applied.
+In the mean time, we have [forked the KTX-Software repository](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/tree/main) on GitHub. Our fork fixes these key bugs, and will be periodically sync'd with the broken Khronos repo until the bugfixes are applied. We will be maintaining this fork with v1.6 related HDR fixes, and another fork that integrates Basis Universal v2.1 with XUASTC LDR support next.
 
 ---
 
