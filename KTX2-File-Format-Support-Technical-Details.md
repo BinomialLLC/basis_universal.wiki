@@ -136,8 +136,8 @@ The supercompression field must be:
 uint32_t KTX2_SS_NONE = 0; // data is raw
 uint32_t KTX2_SS_BASISLZ = 1; // ETC1S, file must have global supercompressed data (sgd_byte_offset/sgd_byte_length must be valid)
 uint32_t KTX2_SS_ZSTANDARD = 2; // data is Zstd compressed
-uint32_t KTX2_SS_UASTC_HDR_6x6I = 4, // UASTC HDR 6x6i
-uint32_t KTX2_SS_XUASTC_LDR = 5 // XUASTC LDR 4x4-12x12
+uint32_t KTX2_SS_UASTC_HDR_6x6I = 4, // UASTC HDR 6x6i (assigned by Khronos in early 2026)
+uint32_t KTX2_SS_XUASTC_LDR = 5 // XUASTC LDR 4x4-12x12 (assignment in progress with Khronos as of early 2026)
 ```
 
 Basis Universal doesn't currently support supercompression ID 3 (Deflate).
