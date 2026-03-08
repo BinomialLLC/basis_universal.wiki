@@ -48,7 +48,7 @@ In the mean time, we have [forked the KTX-Software repository](https://github.co
 
 # KTX2 Validation, DFD's, and `vk_format` values
 
-This document assumes familiarity with the KTX2 container format, Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats. The Khronos [KTX-Software](https://github.com/KhronosGroup/KTX-Software) `ktx` (or `btx` in our [fixed fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork)) "info" command can be used to validate and display detailed file information about our written .KTX2 files. Alternatively, `basisu -validate file.ktx2` can be used too.
+This document assumes familiarity with the KTX2 container format, Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats. The Khronos [KTX-Software](https://github.com/KhronosGroup/KTX-Software) `ktx` (or `btx` in our [fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork)) "info" command can be used to validate and display detailed file information about our written .KTX2 files. Alternatively, `basisu -validate file.ktx2` can be used too.
 
 To see exactly how the compressor creates the output KTX2 file's DFD, see [encoder/basisu_comp.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.cpp), method `basis_compressor::get_dfd()`.
 
