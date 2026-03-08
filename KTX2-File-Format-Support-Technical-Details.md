@@ -29,11 +29,21 @@
 
 KTX™ is a trademark of [The Khronos Group Inc.](https://www.khronos.org/ktx/)
 
-**The Basis Universal transcoder only supports reading compressed texture data from .KTX2 container files in the below specific formats. Our transcoder is not yet a general purpose .KTX2 reader.** However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks created by our encoder or external encoders).
+**The Basis Universal transcoder only supports reading compressed texture data from .KTX2 container files in the below specific formats. Our transcoder is not yet a general purpose .KTX2 reader.** However, for standard ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and standard ASTC HDR 6x6, the transcoder fully supports ASTC LDR/HDR blocks: i.e. blocks created by our encoder or external encoders such as ARM's astcenc, Intel's ispc_texcomp, etc.
 
 **Important Note: As of 3/7/2026, KTX-Software (and the `ktx` command line tool) does not correctly pass through HDR codec related "effort" level parameters due to simple bugs, which [we have pointed out](https://github.com/KhronosGroup/KTX-Software/pull/1141).** (Specifically, they parse the `--uastc-quality level` and `--uastc-hdr-6x6i-level` options, but they aren't properly hooked up to anything and are silently ignored.) We're currently attempting to have these bugs in their software addressed. Users seeking fully validated codec control should use our `basisu` command line tool, call our library directly, or use our [KTX2 WebGL compression/transcoding testbed](https://subquantumtech.com/xu/ktx2_encode_test/). We can't yet recommend using KTX-Software for compression until these issues are fixed, but it can still be useful for basic validation of already compressed files created by our software.
 
 In the mean time, we have [forked the KTX-Software repository](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/tree/main) on GitHub. Our fork fixes these key bugs, and will be periodically sync'd with the broken Khronos repo until the bugfixes are applied.
+
+---
+
+# Useful External References
+
+- [KTX-Software-Binomial-Fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/)
+- [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf)
+- [Khronos KTX2 File Format Specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html)
+- [Vulkan Buffer and Image Formats](https://docs.vulkan.org/spec/latest/chapters/formats.html)
+- [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) or [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
 
 # KTX2 Validation, DFD's, and `vk_format` values
 
@@ -89,16 +99,6 @@ The transcoder supports 2D or cubemap textures, with or without mipmaps. Array t
 
 ---
 
-# Useful External References
-
-- [KTX-Software](https://github.com/KhronosGroup/KTX-Software)
-- [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf)
-- [Khronos KTX2 File Format Specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html)
-- [Vulkan Buffer and Image Formats](https://docs.vulkan.org/spec/latest/chapters/formats.html)
-- [ASTC Texture Format Specification v1.1](https://registry.khronos.org/DataFormat/specs/1.1/dataformat.1.1.html#ASTC) or [ASTC Texture Format Specification v1.4](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf?utm)
-
----
-
 # Official Khronos KTX-Software Codec Support
 
 [KTX-Software](https://github.com/KhronosGroup/KTX-Software) supports the following supercompressed codecs:
@@ -137,7 +137,7 @@ ktx create --format R16G16B16_SFLOAT --generate-mipmap --zstd 2 --encode uastc-h
 ktx create --format R16G16B16_SFLOAT --generate-mipmap --encode uastc-hdr-6x6i desk.exr 2.ktx2
 ```
 
-For LDR sRGB images using the `ktx` tool, be sure to use `--format R8G8B8_SRGB`, not the `UNORM` variants which cause a linear->sRGB conversion before compression (which in 8-bit loses a lot of quality).
+For LDR sRGB images using the `ktx` tool, be sure to use `--format R8G8B8_SRGB`, not the `UNORM` variants which can cause a destructive sRGB->linear conversion before compression (which in 8-bit loses an enormous amount of quality, essentially making the results unusable in practice).
 
 Note if you want to build KTX-Software under Windows with Visual Studio/MSVC using `cmake` to create the .SLN, we had to pass in `-D KTX_FEATURE_TOOLS=ON` to `cmake` to get the command line tools (like `ktx`) to build. (Otherwise the command line tools won't be in the generated solution.)
 
