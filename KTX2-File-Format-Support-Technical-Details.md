@@ -3,8 +3,8 @@
 # Table of Contents
 
 - [Intro](#intro)
-- [KTX2 Validation, DFDs, and `vk_format` values](#ktx2-validation-dfds-and-vk_format-values)
 - [Useful External References](#useful-external-references)
+- [KTX2 Validation, DFDs, and `vk_format` values](#ktx2-validation-dfds-and-vk_format-values)
 - [Official Khronos KTX Software Codec Support](#official-khronos-ktx-software-codec-support)
 - [Basis Universal Formats](#basis-universal-formats)
   - [1. ETC1S](#1-etc1s)
