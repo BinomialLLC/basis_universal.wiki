@@ -27,7 +27,7 @@
 
 # Intro
 
-KTX™ is a trademark of [The Khronos Group Inc.](https://www.khronos.org/ktx/).
+KTX™ is a trademark of [The Khronos Group Inc.](https://www.khronos.org/ktx/)
 
 **The Basis Universal transcoder only supports reading compressed texture data from .KTX2 container files in the below specific formats. Our transcoder is not yet a general purpose .KTX2 reader.** However, for ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and ASTC HDR 6x6 the transcoder supports entirely standard ASTC LDR/HDR blocks (i.e. blocks created by our encoder or external encoders).
 
