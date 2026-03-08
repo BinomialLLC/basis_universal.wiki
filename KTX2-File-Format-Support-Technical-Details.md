@@ -141,6 +141,8 @@ For LDR sRGB images using the `ktx` tool, be sure to use `--format R8G8B8_SRGB`,
 
 Note if you want to build KTX-Software under Windows with Visual Studio/MSVC using `cmake` to create the .SLN, we had to pass in `-D KTX_FEATURE_TOOLS=ON` to `cmake` to get the command line tools (like `ktx`) to build. (Otherwise the command line tools won't be in the generated solution.)
 
+The `extract` command (or `extract --all`) can be used to unpack a KTX2 file to individual image files.
+
 # Basis Universal Formats
 
 ## 1. ETC1S
