@@ -5,7 +5,7 @@
 - [Intro](#intro)
 - [Useful External References](#useful-external-references)
 - [KTX2 Validation, DFDs, and `vk_format` values](#ktx2-validation-dfds-and-vk_format-values)
-- [Official Khronos KTX Software Codec Support](#official-khronos-ktx-software-codec-support)
+- [Khronos KTX Software Codec Support Status](#khronos-ktx-software-codec-support-status)
 - [Basis Universal Formats](#basis-universal-formats)
   - [1. ETC1S](#1-etc1s)
   - [2. UASTC LDR 4x4](#2-uastc-ldr-4x4)
@@ -100,7 +100,7 @@ The transcoder supports 2D or cubemap textures, with or without mipmaps. Array t
 
 ---
 
-# Official Khronos KTX-Software Codec Support
+# Khronos KTX-Software Codec Support Status
 
 [KTX-Software](https://github.com/KhronosGroup/KTX-Software) supports the following supercompressed codecs:
 
