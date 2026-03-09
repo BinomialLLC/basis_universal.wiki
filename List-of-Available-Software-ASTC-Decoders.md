@@ -354,5 +354,5 @@ We've locally added suboptimal CEM usage detection to [basisu's .astc file "-pee
 
 ## Other tests
 
-As a final verification, we've fed 1000's of test images to ARM's astenc, using various decode profiles, at various quality settings. We then ensured the resulting compressed ASTC blocks could be fully unpacked, then cross checked the resulting texels vs. ARM's decoder.
+As a final verification, we've fed 1,000s of test images (both artificial and from a custom corpus) to ARM's astenc, using various decode profiles, at various quality settings. We then ensured the resulting compressed ASTC blocks could be fully unpacked with several decoders, then cross checked the resulting decoded texels vs. ARM's decoder.
 
