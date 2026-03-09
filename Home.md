@@ -13,7 +13,7 @@ Here are the [Release Notes](Release-Notes).
 
 - [The Three Generations of GPU Texture Distribution](The-Three-Generations-of-GPU-Texture-Distribution)
 - [GPU Textures as Derived (Compiled) Data](GPU-Textures-as-Derived-(Compiled)-Data) - A conceptual model for modern texture distribution based on shader compilation principles
-- [Basis Universal: Textures as Universal Latents](https://github.com/BinomialLLC/basis_universal/wiki/Basis-Universal:-Textures-as-Universal-Latents)
+- [Basis Universal: Textures as Universal Latents](Textures_as_Universal_Latents)
 - [JPEG for ASTC](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC) - Part of the XUASTC LDR specification
 
 ## Codec Bitstream Specifications
