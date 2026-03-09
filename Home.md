@@ -87,4 +87,4 @@ The higher level Python API's are not stable yet (we are new to Python), but the
 - [How to benchmark or directly call the UASTC LDR 4x4 functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 
 ## See Also
-- [KTX-Software-Binomial-Fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork)
+- [KTX-Software-Binomial-Fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork) - `btx` command line tool, used for validation and interoperability testing of .KTX2 container files containing Basis Universal codec data.
