@@ -93,7 +93,7 @@ ASTC HDR doesn't support encoding negative values in general (non-void extent) b
 
 One ramification of this loophole: the only way you can determine if a ASTC HDR texture can be fully decoded to rgb9e5 format is to examine every single block of each mipmap level, texture array layer, and/or cubemap face, to check for negative values in void-extent blocks. 
 
-This loophole breaks the ability to make format decisions from metadata alone. (In our opinion, this should have been disallowed in the spec.)
+This loophole breaks the ability to make format decisions from metadata alone. In our opinion, this should have been disallowed in the spec.
 
 ## ARM's reference decoder in astcenc doesn't return error codes on invalid blocks
 
