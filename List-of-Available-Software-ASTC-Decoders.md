@@ -99,7 +99,7 @@ This loophole breaks the ability to make format decisions from metadata alone. I
 
 *ARM's reference decoder silently swallows invalid blocks.*
 
-For fuzzing, we had to slightly modify [astcenc](https://github.com/ARM-software/astc-encoder/) to return proper error codes if it encounters invalid blocks during decompression. Otherwise, the caller has to examine all the texels of every single output block to determine which ones were set to the error color (which isn't reliable because the actual texture could have these "invalid" error colors, or because ASTC compression itself is lossy the input texture could have a block which is close enough to the error colors to be accidently compressed to the error colors). For a reference decoder, this behavior (of silently failing) isn't acceptable.
+For fuzzing, we had to slightly modify [astcenc](https://github.com/ARM-software/astc-encoder/) to return proper error codes if it encounters invalid blocks during decompression. Otherwise, the caller has to examine all the texels of every single output block to determine which ones were set to the error color (which isn't reliable because the actual texture could have these "invalid" error colors, or because ASTC compression itself is lossy the input texture could have a block which is close enough to the error colors to be accidently compressed to the error colors). **For a reference decoder, this behavior (of silently failing) isn't acceptable.**
 
 To fix this issue, you can patch `astcenc_decompress_image()` in `source/astcenc_entry.cpp` like this (new/changed lines marked):
 
