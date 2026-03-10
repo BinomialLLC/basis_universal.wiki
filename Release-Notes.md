@@ -3,7 +3,7 @@
 ### 3/10/2026: Upcoming v2.20 release being tested
 This release will support arbitrary textual or binary key-value data in .basis files, bringing the container format up to parity with .ktx2. We left this planned ability in the original file format, so we're able to add this capability without breaking file format compatibility in any way. Older transcoders will be able to consume files with key-values fields - they'll just ignore the data.
 
-Also upcoming: We're in the planning stages for adding the ability of the transcoder module to transparently parse either .basis or .ktx2 using the same transcoding APIs. (Currently, there are two API's, one for each file format.) There wouldn't be a new API, instead we would adapt the current `ktx2_transcoder` class to transparently make a .basis file look like .ktx2 for the sake of internal API compatibility.
+Also upcoming: We're in the planning stages for adding the ability of the transcoder module to transparently parse either .basis or .ktx2 using the same transcoding APIs. (Currently, there are two APIs, one for each file format.) There wouldn't be a new API, instead we would adapt the current `ktx2_transcoder` class to transparently make a .basis file look like .ktx2 for the sake of internal API compatibility.
 
 ### 3/8/2026: [KTX-Software-Binomial-Fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/) created
 We are fixing key KTX-Software codec parameter integration bugs in this fork, back porting security fixes from v2.1 to v1.6, and then integrating basisu v2.1 with our ASTC LDR 4x4-12x12, ASTC HDR 6x6 and XUASTC LDR codecs into this fork. 
