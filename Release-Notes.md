@@ -1,5 +1,7 @@
 ## Release Notes
 
+### 3/10/2026: The upcoming v2.20 release (being tested) will support arbitrary textual or binary key-value data in .basis files, bringing the container format up to parity with KTX2. We left this planned ability in the original format, so we're able to add this capability to the format without breaking file format compatibility in any way.
+
 ### 3/8/2026: [KTX-Software-Binomial-Fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/) created
 We are fixing key KTX-Software codec parameter integration bugs in this fork, back porting security fixes from v2.1 to v1.6, and then integrating basisu v2.1 with our ASTC LDR 4x4-12x12, ASTC HDR 6x6 and XUASTC LDR codecs into this fork. 
 
