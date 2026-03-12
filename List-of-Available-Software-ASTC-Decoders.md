@@ -21,7 +21,7 @@ There is at least one known hardware ASTC decoding bug.
 
 ## ASTC Spec Complexity and Known Issues
 
-The ASTC specification is complex enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. For example, there are software decoders that don't fully enforce the specification on reserved bits in void-extent blocks, and void-extent NaN/Inf handling can differ between software decoders.
+The ASTC specification is complex and vague enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. For example, there are software decoders that don't fully enforce the specification on reserved bits in void-extent blocks, and void-extent NaN/Inf handling can differ between software decoders.
 
 <img width="1070" height="773" alt="image" src="https://github.com/user-attachments/assets/069dacf9-b1a9-4786-93d9-a7d172d8074b" />
 
