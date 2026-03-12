@@ -363,4 +363,4 @@ As a final verification, we've fed 1,000s of test images (both artificial and fr
 
 The reference encoder has HDR quality issues, sometimes quite severe, particularly at block sizes beyond 4x4. See [example images and .EXR files you can use for testing here](https://github.com/richgel999/junkdrawer/wiki/ASTC-HDR-6x6-Encoder-Comparisons).
 
-The Basis Universal HDR encoders don't have these quality problems, so it's not a problem with the ASTC HDR format.
+The Basis Universal HDR encoders don't have these quality problems, so it's not a problem with the ASTC HDR format which is excellent.
