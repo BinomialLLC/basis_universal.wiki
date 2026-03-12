@@ -1,4 +1,4 @@
-# ASTC Decoding: Software Decoders, Spec Issues, and ARM Errata
+# ASTC Decoding: Software Decoders, Spec Issues, ARM Errata and Reference Encoder HDR Quality Issues
 
 ## Table of Contents
 - [ASTC Spec Complexity and Known Issues](#astc-spec-complexity-and-known-issues)
