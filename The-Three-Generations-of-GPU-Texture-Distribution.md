@@ -5,6 +5,7 @@
 | 1 | Raw GPU blocks | None | ~8 bpp |
 | 2 | Distorted GPU blocks | LZ Decompress or CRN transcode | ~4–7 bpp |
 | 3 | Portable latent | Codec Transcode + SSD Cache | ~1.5–3 bpp (0.35–2 at larger block sizes) |
+| Future | Portable latent | GPU Hardware Transcode | ~1.5–3 bpp (0.35–2 at larger block sizes) |
 
 ---
 
