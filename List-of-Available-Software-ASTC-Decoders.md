@@ -11,6 +11,7 @@
 - [How many valid ASTC LDR/HDR 12x12 configs are there?](#how-many-valid-astc-ldrhdr-12x12-configs-are-there)
 - [Degenerate but valid ASTC configs (suboptimal CEM encodings)](#degenerate-but-valid-astc-configs-suboptimal-cem-encoding)
 - [Other tests](#other-tests)
+# [ARM's astcenc HDR quality issues](https://github.com/BinomialLLC/basis_universal/wiki/List-of-Available-Software-ASTC-Decoders/_edit#arms-astcenc-hdr-quality-issues)
 
 *ASTC's complexity has created an ecosystem where correctness is an ongoing research problem rather than a fully solved one. ASTC is a format where the spec's ambition outran the ecosystem's ability to implement it consistently.*
 
@@ -356,3 +357,8 @@ We've locally added suboptimal CEM usage detection to [basisu's .astc file "-pee
 
 As a final verification, we've fed 1,000s of test images (both artificial and from a custom corpus) to ARM's astenc, using various decode profiles, at various quality settings. We then ensured the resulting compressed ASTC blocks could be fully unpacked with several decoders, then cross checked the resulting decoded texels vs. ARM's decoder.
 
+## ARM's astcenc HDR quality issues
+
+The reference encoder has HDR quality issues, sometimes quite severe, particularly at block sizes beyond 4x4. See [example images and .EXR files you can use for testing here](https://github.com/richgel999/junkdrawer/wiki/ASTC-HDR-6x6-Encoder-Comparisons).
+
+The Basis Universal HDR encoders don't have these quality problems, so it's not a problem with the ASTC HDR format.
