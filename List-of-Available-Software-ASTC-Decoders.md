@@ -11,7 +11,7 @@
 - [How many valid ASTC LDR/HDR 12x12 configs are there?](#how-many-valid-astc-ldrhdr-12x12-configs-are-there)
 - [Degenerate but valid ASTC configs (suboptimal CEM encodings)](#degenerate-but-valid-astc-configs-suboptimal-cem-encoding)
 - [Other tests](#other-tests)
-# [ARM's astcenc HDR quality issues](https://github.com/BinomialLLC/basis_universal/wiki/List-of-Available-Software-ASTC-Decoders/_edit#arms-astcenc-hdr-quality-issues)
+- [ARM's astcenc HDR quality issues](https://github.com/BinomialLLC/basis_universal/wiki/List-of-Available-Software-ASTC-Decoders/_edit#arms-astcenc-hdr-quality-issues)
 
 *ASTC's complexity has created an ecosystem where correctness is an ongoing research problem rather than a fully solved one. ASTC is a format where the spec's ambition outran the ecosystem's ability to implement it consistently.*
 
