@@ -1,4 +1,4 @@
-This documentation is based off Basis Universal v2.10.
+This documentation is based on Basis Universal v2.10.
 
 # Table of Contents 
 
