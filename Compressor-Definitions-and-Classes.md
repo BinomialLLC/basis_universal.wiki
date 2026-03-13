@@ -66,7 +66,7 @@ The Basis Universal encoder library and transcoder do not use or handle C++ exce
 
 # Valid HDR Inputs
 
-The minimum HDR input value is 0, and the maximum HDR input value is `basist::ASTC_HDR_MAX_VAL` (65216.0), which is slightly less than MAX_HALF (65504.0). Both are ASTC HDR limitations, ignoring void-extent block ASTC spec loopholes which we don't exploit.
+The minimum HDR input value is 0, and the maximum HDR input value is `basist::ASTC_HDR_MAX_VAL` (65216.0), which is slightly less than MAX_HALF (65504.0). Both are ASTC HDR limitations, ignoring [void-extent block ASTC spec loopholes](https://github.com/BinomialLLC/basis_universal/wiki/List-of-Available-Software-ASTC-Decoders#negative-color-values-in-void-extent-blocks-a-spec-footgun) which we don't exploit.
 
 Signed inputs will be clamped to 0, with a warning printed to stdout. 
 
