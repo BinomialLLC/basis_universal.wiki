@@ -907,6 +907,8 @@ The source images to process. Note the compressor only accepts all-LDR or all-HD
 
 Source images do not need to be a multiple of the codec's block size. Before compression, the compressor will automatically enlarge each image to block boundaries by duplicating edge pixels (rows and/or columns), which avoids introducing extra colors into border blocks.
 
+In HDR modes, HDR input images are always assumed to be linear light (i.e. not using an sRGB transfer function). The ASTC HDR 6x6 and UASTC HDR 6x6i codecs assume the inputs are in linear AND absolute light (in nits). The sRGB flags (set by `set_srgb_options`) are either ignored, or are used as hints to set perceptual codec-specific RGB error weights.
+
 ---
 
 #### `basisu::vector< basisu::vector<image> > m_source_mipmap_images` and `basisu::vector< basisu::vector<imagef> > m_source_mipmap_images_hdr`
