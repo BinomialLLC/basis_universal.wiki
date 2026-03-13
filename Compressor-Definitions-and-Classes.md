@@ -68,7 +68,7 @@ The Basis Universal encoder library and transcoder do not use or handle C++ exce
 
 The minimum HDR input value is 0, and the maximum HDR input value is `basist::ASTC_HDR_MAX_VAL` (65216.0), which is slightly less than MAX_HALF (65504.0). Both are ASTC HDR limitations, ignoring [void-extent block ASTC spec loopholes](https://github.com/BinomialLLC/basis_universal/wiki/List-of-Available-Software-ASTC-Decoders#negative-color-values-in-void-extent-blocks-a-spec-footgun) which we don't exploit.
 
-Signed inputs will be clamped to 0, with a warning printed to stdout. 
+Signed inputs will be clamped to 0, with a warning printed to stdout. It's highly recommend that callers decide how to best deal with negative (out of gamut) inputs before calling the library, to avoid excessive distortion of slightly out of gamut input texels.
 
 If an input HDR image has any RGB color components larger than `ASTC_HDR_MAX_VAL`, each RGB texel in the input image will be rescaled linearly, with a warning printed to stdout. The output .KTX2 file's [ktx_map_range](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details#hdr-range-ktx_map_range) key-value entry will contain the proper scale to apply in the pixel shader (or while decoding) to recover the original linear range.
 
