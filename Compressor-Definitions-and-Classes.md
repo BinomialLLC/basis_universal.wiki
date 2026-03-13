@@ -1888,7 +1888,7 @@ static bool encode_xuastc_ldr_texture_video()
 
 This example creates a 2D texture array with custom mipmap levels, performing manual LDR→HDR upconversion in memory, and outputs a UASTC HDR 6x6i .KTX2 file. It demonstrates how to use `m_source_mipmap_images_hdr` to provide your own mipmap chain and how to use `convert_ldr_to_hdr_image()` for manual upconversion.
 
-.KTX2 texture array files can also be viewed using our [ktx2_encode_test WebGL sample](https://subquantumtech.com/xu/ktx2_encode_test/).
+.KTX2 texture array files can be viewed using our [ktx2_encode_test WebGL sample](https://subquantumtech.com/xu/ktx2_encode_test/).
 
 ```cpp
 // Include path is relative to the project's root directory.
