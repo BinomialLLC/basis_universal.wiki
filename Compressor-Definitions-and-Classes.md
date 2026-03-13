@@ -1401,6 +1401,7 @@ static bool encode_uastc_hdr_4x4()
     // Note: For the UASTC HDR 4x4 codec, the HDR input is assumed to always be in a linear space (i.e. with no sRGB transfer function). 
     // The m_perceptual flag (which this helper sets, along with other flags) is used as a hint that the compressor can use
     // perceptually weighted colorspace error metrics internally. HDR mipmap filtering is always done in linear light.
+    // For all HDR formats, the KTX2 transfer function in the DFD will always be set to linear.
     params.set_srgb_options(true);
 
     // Provide the HDR source image.
