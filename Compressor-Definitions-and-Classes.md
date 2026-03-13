@@ -44,7 +44,7 @@ This documentation is based on Basis Universal v2.10.
 
 # Intro
 
-The compression library, located in the [encoder](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) subdirectory, defines the types and classes needed to compress .KTX2 or .basis files, given one or more LDR/SDR or HDR images. This document describes the key classes and types needed to directly call the C++ compressor, bypassing our higher level (but less capable) [C compression API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression). The tradeoff: the C++ API has sharper edges, and is a bit more tricky to use correctly because of all the codecs and file formats we've added to the system over time while also preventing older code from breaking.
+The compression library, located in the [encoder](https://github.com/BinomialLLC/basis_universal/tree/master/encoder) subdirectory, defines the types and classes needed to compress .KTX2 or .basis files, given one or more LDR/SDR or HDR images. This document describes the key classes and types needed to directly call the C++ compressor, bypassing our higher level (but less capable) [C compression API](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression). The tradeoff: the C++ API has sharper edges, and is a bit tricky to use correctly because of all the codecs and file formats we've added to the system over time while also preventing older code from breaking.
 
 Originally, when Basis Universal was released, the compressor wasn't a library but a command line tool with some internal classes (which also happened to be directly callable by others). Over time the compressor has evolved into a separate C++ encoder library (with a C API), and the API has grown organically as we've added new codecs and capabilities, but we've kept backwards API compatibility with existing C++ code as much as possible.
 
@@ -1041,7 +1041,7 @@ If `true` an output file will be written to disk.
 
 #### `bool_param<false> m_create_ktx2_file`
 
-If `true`, the compressor will also generate a KTX2 file in addition to the .basis file. Internally, the compressor always internally creates a .basis file in memory first, then converts it losslessly to KTX2. Defaults to `false`.
+If `true`, the compressor will also generate a KTX2 file in addition to the .basis file. Internally, the compressor always creates a .basis file in memory first, then converts it losslessly to KTX2. Defaults to `false`.
 
 ---
 
