@@ -1244,7 +1244,7 @@ static bool encode_etc1s()
     basis_compressor_params params;
 
     // Set the format to ETC1S using the recommended unified method.
-    // Quality [1,255], unified effort [0,10].
+    // Quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cETC1S, 75, 3);
 
     // Use perceptual colorspace error metrics.
