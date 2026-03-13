@@ -468,6 +468,8 @@ Note: `m_ktx2_and_basis_srgb_transfer_function` used to be named `m_ktx2_srgb_tr
 
 This is the recommended way to tell the compressor that the input is sRGB (photographic) or linear content.
 
+The sRGB flags are interpreted differently (or even ignored, as the input is assumed to be linear) in HDR modes. See the upcoming details and also the code remarks in the [HDR examples below](Compressor-Definitions-and-Classes#uastc-hdr-4x4).
+
 <details>
 <summary><strong>Details on <code>m_perceptual</code></strong></summary>
 
@@ -480,8 +482,6 @@ ETC1S will use a simple perceptual colorspace error metric if `m_perceptual` is 
 Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, always internally use plain linear SSE/MSE/PSNR metrics, ignoring this setting.
 
 For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set to (2,3,1), otherwise they are set to (1,1,1). If `m_perceptual` is `true`, it is possible to customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` member variables to the desired RG weights (B is always 1.0).
-
-The sRGB flags are interpreted differently (or even ignored, as the input is assumed to be linear) in HDR modes. See the remarks in the [HDR examples below](Compressor-Definitions-and-Classes#uastc-hdr-4x4).
 
 </details>
 
