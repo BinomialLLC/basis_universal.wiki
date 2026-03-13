@@ -1466,8 +1466,8 @@ static bool encode_astc_hdr_6x6()
     // Unified quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cASTC_HDR_6x6, 100, 8);
 
-    // Input is sRGB.
-    params.set_srgb_options(true);
+    // Input is linear.
+    params.set_srgb_options(false);
 
     // Provide the HDR source image.
     params.m_source_images_hdr.push_back(img);
@@ -1535,8 +1535,8 @@ static bool encode_uastc_hdr_6x6i()
     // Unified quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_6x6_INTERMEDIATE, 75, 8);
 
-    // Input is sRGB.
-    params.set_srgb_options(true);
+    // Input is linear.
+    params.set_srgb_options(false);
 
     // Provide the HDR source image.
     params.m_source_images_hdr.push_back(img);
