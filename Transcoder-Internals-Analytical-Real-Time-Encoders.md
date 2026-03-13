@@ -64,7 +64,9 @@ Packs a block of 4x4 LDR/SDR RGBA pixel values to ETC1 using etc1f. etc1f is sig
 `void basist::encode_bc1_solid_block(void* pDst, uint32_t fr, uint32_t fg, uint32_t fb);`  
 `void basist::encode_bc4(void* pDst, const uint8_t* pPixels, uint32_t stride);`  
 
-Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders and are more capable.
+Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Internally these encoders are used as fallbacks for UASTC LDR 4x4 transcoding edge cases. 
+
+Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders and are more capable.
 
 bc7f encodes so rapidly (on average), that apart from lower VRAM consumption (4bpp vs. 8bpp) and better GPU texture cache efficiency, there's little need to use BC1 now. BC3 still has an advantage vs. BC7, because it very strongly separates how RGB is encoded from the alpha channel, in a predictable way.
 
