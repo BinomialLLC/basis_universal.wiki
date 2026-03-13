@@ -20,7 +20,7 @@ Encodes a 4x4 block of RGB FP16 positive half float values to 1-2 subset BC6H (u
 
 `uint32_t basist::bc7f::fast_pack_bc7_auto_rgba(uint8_t* pBlock, const color_rgba* pPixels, uint32_t flags);`
 
-Encodes a 4x4 block of LDR/SDR RGBA pixel values to BC7 using the bc7f encoder, which is a follow up to our popular [bc7e.ispc encoder](https://github.com/richgel999/bc7enc_rdo) The entire BC7 format is supported. See the bc7f flags in this namespace for low-level control over the encoder. This encoder supports a fully analytical mode, or a higher PSNR but slower partially analytical mode (see the flags).
+Encodes a 4x4 block of LDR/SDR RGBA pixel values to BC7 using the bc7f encoder, which is a follow up to our popular [bc7e.ispc encoder](https://github.com/richgel999/bc7enc_rdo). bc7f supports the entire BC7 format: all modes, all dual plane channels, all partition patterns, all mode index options etc. See the bc7f flags in this namespace for low-level control over the encoder. This encoder supports a fully analytical mode, or a higher PSNR but slower partially analytical mode (see the flags).
 
 bc7f is several times faster than our [b7ce.ispc encoder](https://github.com/richgel999/bc7enc_rdo) at level 1, with a slightly lower average PSNR. bc7f is essentially like bc7e.ispc level ~.8, but shockingly faster because it's analytical/predictive. It uses closed form expressions to very rapidly estimate endpoint and weight MSE for each BC7 mode, based off elementary block statistics (block covariance, per-channel variances, channel pair Pearson correlation coefficients, etc.), that must be computed anyway or are dirt cheap to compute. It also heavily exploits divergence between blocks, something bc7e.ispc can't do due to SIMD. bc7f is a "one-shot" encoder.
 
