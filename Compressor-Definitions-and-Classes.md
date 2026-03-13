@@ -1227,7 +1227,8 @@ Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 fil
 This example compresses an LDR image to an ETC1S .KTX2 file using the C++ API directly.
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1295,7 +1296,8 @@ static bool encode_etc1s()
 This example compresses an LDR image to a UASTC LDR 4x4 .KTX2 file using the C++ API directly.
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1363,7 +1365,8 @@ static bool encode_uastc_ldr_4x4()
 This example compresses an HDR image to a UASTC HDR 4x4 .KTX2 file using the C++ API directly.
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1435,7 +1438,8 @@ static bool encode_uastc_hdr_4x4()
 This example compresses an HDR image to an ASTC HDR 6x6 .KTX2 file using the C++ API directly.
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1503,7 +1507,8 @@ static bool encode_astc_hdr_6x6()
 This example compresses an HDR image to a UASTC HDR 6x6 intermediate .KTX2 file using the C++ API directly.
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1571,7 +1576,8 @@ static bool encode_uastc_hdr_6x6i()
 This example compresses an LDR image to an ASTC LDR 6x6 .KTX2 file (with Zstd supercompression and automatic mipmap generation) using the C++ API directly. Any of the standard ASTC block sizes from 4x4 to 12x12 can be used by changing the `basis_tex_format` value.
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1645,7 +1651,8 @@ static bool encode_astc_ldr_6x6()
 This example compresses an LDR image to a XUASTC LDR 6x6 .KTX2 file (with automatic mipmap generation) using the C++ API directly. Any of the standard ASTC block sizes from 4x4 to 12x12 can be used by changing the `basis_tex_format` value.
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1718,7 +1725,8 @@ This example compresses a sequence of LDR frames to an ETC1S .basis texture vide
 .KTX2 texture video texture files can also be viewed using our [ktx2_encode_test WebGL sample](https://subquantumtech.com/xu/ktx2_encode_test/).
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1795,7 +1803,8 @@ This example compresses a sequence of LDR frames to a XUASTC LDR 8x8 .basis text
 .KTX2 texture video texture files can also be viewed using our [ktx2_encode_test WebGL sample](https://subquantumtech.com/xu/ktx2_encode_test/).
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1872,7 +1881,8 @@ This example creates a 2D texture array with custom mipmap levels, performing ma
 .KTX2 texture array files can also be viewed using our [ktx2_encode_test WebGL sample](https://subquantumtech.com/xu/ktx2_encode_test/).
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
@@ -1968,7 +1978,8 @@ static bool encode_uastc_hdr_6x6i_array_custom_mipmap()
 This example creates a KTX2 ETC1S cubemap texture file with automatic mipmap generation. In KTX2, cubemap faces must be square. For cubemap arrays, provide 6×N faces.
 
 ```cpp
-#include "../encoder/basisu_comp.h"
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
 
 using namespace basisu;
 
