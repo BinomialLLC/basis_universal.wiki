@@ -468,7 +468,7 @@ Note: `m_ktx2_and_basis_srgb_transfer_function` used to be named `m_ktx2_srgb_tr
 
 This is the recommended way to tell the compressor that the input is sRGB (photographic) or linear content.
 
-The sRGB flags are interpreted differently (or even ignored, as the input is assumed to be linear) in HDR modes. See the upcoming details and also the code remarks in the [HDR examples below](Compressor-Definitions-and-Classes#uastc-hdr-4x4).
+The sRGB flags are interpreted differently (or even ignored, as the input is assumed to be linear) in HDR modes. See the upcoming details and also the code remarks in the [HDR examples below](#uastc-hdr-4x4).
 
 <details>
 <summary><strong>Details on <code>m_perceptual</code></strong></summary>
