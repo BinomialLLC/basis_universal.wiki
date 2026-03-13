@@ -1234,6 +1234,9 @@ static bool encode_etc1s()
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
 
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
+
     const uint32_t W = 256, H = 256;
 
     image img(W, H);
@@ -1297,6 +1300,9 @@ static bool encode_uastc_ldr_4x4()
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
 
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
+
     const uint32_t W = 256, H = 256;
 
     image img(W, H);
@@ -1359,6 +1365,9 @@ static bool encode_uastc_hdr_4x4()
 {
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
+
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
 
     const uint32_t W = 256, H = 256;
 
@@ -1427,6 +1436,9 @@ static bool encode_astc_hdr_6x6()
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
 
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
+
     const uint32_t W = 256, H = 256;
 
     imagef img(W, H);
@@ -1490,6 +1502,9 @@ static bool encode_uastc_hdr_6x6i()
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
 
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
+
     const uint32_t W = 256, H = 256;
 
     imagef img(W, H);
@@ -1552,6 +1567,9 @@ static bool encode_astc_ldr_6x6()
 {
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
+
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
 
     const uint32_t W = 256, H = 256;
 
@@ -1622,6 +1640,9 @@ static bool encode_xuastc_ldr_6x6()
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
 
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
+
     const uint32_t W = 256, H = 256;
 
     image img(W, H);
@@ -1691,6 +1712,9 @@ static bool encode_etc1s_texture_video()
 {
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
+
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
 
     const uint32_t NUM_FRAMES = 50;
     const uint32_t W = 384, H = 256;
@@ -1764,6 +1788,9 @@ static bool encode_xuastc_ldr_texture_video()
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
 
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
+
     const uint32_t NUM_FRAMES = 50;
     const uint32_t W = 384, H = 256;
 
@@ -1833,6 +1860,9 @@ static bool encode_uastc_hdr_6x6i_array_custom_mipmap()
 {
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
+
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
 
     const uint32_t ARRAY_SIZE = 2;
     const uint32_t W = 384, H = 256;
@@ -1924,6 +1954,9 @@ static bool encode_etc1s_cubemap()
 {
     // basisu_encoder_init() MUST have been called before this point.
     basisu_encoder_init();
+
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
 
     // In KTX2, cubemap faces must be square.
     const uint32_t W = 256, H = 256;
