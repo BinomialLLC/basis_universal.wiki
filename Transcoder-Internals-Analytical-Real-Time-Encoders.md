@@ -24,9 +24,11 @@ Encodes a 4x4 block of LDR/SDR RGBA pixel values to BC7 using the bc7f encoder, 
 
 bc7f is several times faster than our [b7ce.ispc encoder](https://github.com/richgel999/bc7enc_rdo) at level 1, with a slightly lower average PSNR. bc7f is essentially like bc7e.ispc level ~.8, but shockingly faster because it's analytical/predictive. It uses closed form expressions to very rapidly estimate endpoint and weight MSE for each BC7 mode, based off elementary block statistics (block covariance, per-channel variances, channel pair Pearson correlation coefficients, etc.), that must be computed anyway or are dirt cheap to compute. It also heavily exploits divergence between blocks, something bc7e.ispc can't do due to SIMD. bc7f is a "one-shot" encoder.
 
-Note PSNR isn't the whole story: unlike bc7e.ispc level 1, bc7f heavily exploits the **entire BC7 format**: all modes, all dual plane channels, all mode 4/5 index options, and all partition patterns. bc7f works fine without SIMD, but there are optional SIMD optimizations available in the code which are currently disabled.
+Note PSNR isn't the whole story: unlike bc7e.ispc level 1, bc7f heavily exploits the **entire BC7 format**: all modes, all dual plane channels, all mode 4/5 index options, and all partition patterns. 
 
-Also, a fast but low quality (brittle) encoder that uses bc7f in mode 6 only mode, and transcodes the results to ASTC 4x4 LDR is available here: `void fast_pack_astc(void* pBlock, const color_rgba* pPixels)`. (Currently disabled in the code because we don't use it for anything, but it's there if you want to experiment with it.) There are also optional SIMD (SSE 4.1) optimizations checked in, but they are only ~10% faster and not well tested yet.
+Also, a fast but low quality (brittle) encoder that uses bc7f in mode 6 only mode, and transcodes the results to ASTC 4x4 LDR is available here: `void fast_pack_astc(void* pBlock, const color_rgba* pPixels)`. (Currently disabled in the code because we don't use it for anything, but it's there if you want to experiment with it.) 
+
+There are also optional SIMD (SSE 4.1) optimizations checked in, but they are only ~10% faster and not well tested yet. The next version of bc7f will be called bc7g and be heavily SIMD optimized.
 
 Also see the blog post [bc7f: Prediction, Not Search](https://richg42.blogspot.com/2026/01/bc7f-new-real-time-analytical-bc7.html) for more mathematical details. A copy of the post is here:
 
