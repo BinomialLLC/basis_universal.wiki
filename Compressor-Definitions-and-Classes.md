@@ -68,7 +68,7 @@ The Basis Universal encoder library and transcoder do not use or handle C++ exce
 
 The minimum HDR input value is 0, and the maximum HDR input value is `basist::ASTC_HDR_MAX_VAL` (65216.0), which is slightly less than MAX_HALF (65504.0). Both are ASTC HDR limitations, ignoring [void-extent block ASTC spec loopholes](https://github.com/BinomialLLC/basis_universal/wiki/List-of-Available-Software-ASTC-Decoders#negative-color-values-in-void-extent-blocks-a-spec-footgun) which we don't exploit.
 
-Signed inputs will be clamped to 0, with a warning printed to stdout. **It's highly recommend that callers decide how to best deal with negative (out of gamut) inputs before calling the library, to avoid excessive distortion of slightly out of gamut input texels.**
+Signed inputs will be clamped to 0, with a warning printed to stdout. **It's highly recommended that callers decide how to best deal with negative (out of gamut) inputs before calling the library, to avoid excessive distortion of slightly out of gamut input texels.**
 
 If an input HDR image has any RGB color components larger than `ASTC_HDR_MAX_VAL`, each RGB texel in the input image will be rescaled linearly, with a warning printed to stdout. The output .KTX2 file's [ktx_map_range](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details#hdr-range-ktx_map_range) key-value entry will contain the proper scale to apply in the pixel shader (or while decoding) to recover the original linear range.
 
@@ -450,7 +450,7 @@ A value of -1 for `quality` or `effort` results in not changing the specified pa
 
 Note the interpretation of the default setting for quality is codec dependent. For example, for ETC1S it causes the `m_quality_level` member variable to be set to -1, which causes the codec to use manually specified codebook sizes. For other formats it results in no DCT, or no RDO, etc.
 
-These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec specific configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting useable across a wide range of HDR content.
+These methods are the recommended way to set the codec quality and effort levels, however there are lower level methods available to directly set various codec specific configuration parameters, such as "lambda", directly. This can be particularly useful in HDR, because it's tricky for us to compute a RDO lambda setting usable across a wide range of HDR content.
 
 ---
 
@@ -601,7 +601,7 @@ If `true` the front end will not use 2-level endpoint codebook searching, for sl
 
 Enables OpenCL usage in ETC1S mode. The compressor will fall back to CPU encoding if something goes wrong.
 
-OpenCL usage is only available if the `BASISU_SUPPORT_OPENCL` macro was set to 1 at compile time, and if a OpenCL v1.2 driver is available.
+OpenCL usage is only available if the `BASISU_SUPPORT_OPENCL` macro was set to 1 at compile time, and if an OpenCL v1.2 driver is available.
 
 ---
 
@@ -1127,7 +1127,7 @@ The recommended way to control threading is to initialize the job pool to the de
 
 #### `m_y_flip` (`bool_param<false>`, default: `false`)
 
-If `true` each source image will be flipped on the Y axis, which is useful for API's such as WebGL/OpenGL.
+If `true` each source image will be flipped on the Y axis, which is useful for APIs such as WebGL/OpenGL.
 
 ---
 
