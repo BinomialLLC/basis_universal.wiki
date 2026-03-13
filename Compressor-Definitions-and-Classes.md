@@ -78,7 +78,7 @@ If an input HDR image has any RGB color components larger than `ASTC_HDR_MAX_VAL
 
 # Debug Output
 
-The function `basisu::enable_debug_printf(bool enabled)`, defined in [`transcoder/basisu.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu.h), globally enables or disabled debug printing to stdout. You can then set the `m_debug` member of the `basis_compressor_params` compression parameter struct to `true` (see below) to see verbose debug output.
+The function `basisu::enable_debug_printf(bool enabled)`, defined in [`transcoder/basisu.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu.h), globally enables or disables debug printing to stdout. You can then set the `m_debug` member of the `basis_compressor_params` compression parameter struct to `true` (see below) to see verbose debug output.
 
 Enabling debug output can be very useful for verifying that you've properly initialized the compressor and each codec as expected. This corresponds to the command line tool's `-debug` parameter.
 
