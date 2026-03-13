@@ -481,6 +481,8 @@ Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, a
 
 For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set to (2,3,1), otherwise they are set to (1,1,1). If `m_perceptual` is `true`, it is possible to customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` member variables to the desired RG weights (B is always 1.0).
 
+The sRGB flags are interpreted differently (or even ignored, as the input is assumed to be linear) in HDR modes. See the remarks in the [HDR examples below](https://github.com/BinomialLLC/basis_universal/wiki/Compressor-Definitions-and-Classes#uastc-hdr-4x4).
+
 </details>
 
 <details>
