@@ -60,6 +60,8 @@ For LDR content, XUASTC LDR (particularly with larger block sizes such as 8x8 or
 
 The Basis Universal encoder library and transcoder do not use or handle C++ exceptions. The codebase does not explicitly throw or catch exceptions. Exceptions are not part of the library’s supported error-handling model; if one occurs while executing library code, it will propagate to the caller.
 
+**Important: The Basis Universal encoder and transcoder libraries must be compiled with `-fno-strict-aliasing` (MSVC's default, and also the Linux kernel). It should also work without this option, but we do not test with it.**
+
 ---
 
 # Valid HDR Inputs
