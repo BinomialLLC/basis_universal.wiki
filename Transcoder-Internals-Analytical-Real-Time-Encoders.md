@@ -66,6 +66,8 @@ Packs a block of 4x4 LDR/SDR RGBA pixel values to ETC1 using etc1f. etc1f is sig
 
 Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders and are more capable.
 
+bc7f encodes so rapidly (on average), that apart from lower VRAM consumption (4bpp vs. 8bpp) and better GPU texture cache efficiency, there's little need to use BC1 now.
+
 ---
 
 ## ETC2 EAC (alpha portion)
