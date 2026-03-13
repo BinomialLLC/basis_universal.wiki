@@ -1037,7 +1037,7 @@ If `true` an output file will be written to disk.
 
 #### `bool_param<false> m_create_ktx2_file`
 
-If `true`, the compressor will also generate a KTX2 file in addition to the .basis file. Internally, the compressor always creates a .basis file first, then converts it losslessly to KTX2. Defaults to `false`.
+If `true`, the compressor will also generate a KTX2 file in addition to the .basis file. Internally, the compressor always internally creates a .basis file in memory first, then converts it losslessly to KTX2. Defaults to `false`.
 
 ---
 
