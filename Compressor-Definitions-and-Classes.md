@@ -1395,7 +1395,7 @@ static bool encode_uastc_hdr_4x4()
 
     // Set the format to UASTC HDR 4x4 using the recommended unified method.
     // Unified quality [1,100], unified effort [0,10].
-    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_4x4, 100, 8);
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_4x4, 100, 3);
 
     // This sets the low-level UASTC HDR 4x4 codec quality level directly
     // (overriding set_format_mode_and_quality_effort()'s unified effort level set previously).
@@ -1472,7 +1472,7 @@ static bool encode_astc_hdr_6x6()
 
     // Set the format to ASTC HDR 6x6 using the recommended unified method.
     // Unified quality [1,100], unified effort [0,10].
-    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cASTC_HDR_6x6, 100, 8);
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cASTC_HDR_6x6, 100, 3);
 
     // Input is linear.
     params.set_srgb_options(false);
@@ -1541,7 +1541,7 @@ static bool encode_uastc_hdr_6x6i()
 
     // Set the format to UASTC HDR 6x6i using the recommended unified method.
     // Unified quality [1,100], unified effort [0,10].
-    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_6x6_INTERMEDIATE, 75, 8);
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cUASTC_HDR_6x6_INTERMEDIATE, 75, 3);
 
     // Input is linear.
     params.set_srgb_options(false);
