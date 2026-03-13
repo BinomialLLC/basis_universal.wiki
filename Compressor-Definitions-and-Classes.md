@@ -1229,6 +1229,8 @@ This example compresses an LDR image to an ETC1S .KTX2 file using the C++ API di
 ```cpp
 #include "../encoder/basisu_comp.h"
 
+using namespace basisu;
+
 static bool encode_etc1s()
 {
     // basisu_encoder_init() MUST have been called before this point.
@@ -1295,6 +1297,8 @@ This example compresses an LDR image to a UASTC LDR 4x4 .KTX2 file using the C++
 ```cpp
 #include "../encoder/basisu_comp.h"
 
+using namespace basisu;
+
 static bool encode_uastc_ldr_4x4()
 {
     // basisu_encoder_init() MUST have been called before this point.
@@ -1360,6 +1364,8 @@ This example compresses an HDR image to a UASTC HDR 4x4 .KTX2 file using the C++
 
 ```cpp
 #include "../encoder/basisu_comp.h"
+
+using namespace basisu;
 
 static bool encode_uastc_hdr_4x4()
 {
@@ -1431,6 +1437,8 @@ This example compresses an HDR image to an ASTC HDR 6x6 .KTX2 file using the C++
 ```cpp
 #include "../encoder/basisu_comp.h"
 
+using namespace basisu;
+
 static bool encode_astc_hdr_6x6()
 {
     // basisu_encoder_init() MUST have been called before this point.
@@ -1497,6 +1505,8 @@ This example compresses an HDR image to a UASTC HDR 6x6 intermediate .KTX2 file 
 ```cpp
 #include "../encoder/basisu_comp.h"
 
+using namespace basisu;
+
 static bool encode_uastc_hdr_6x6i()
 {
     // basisu_encoder_init() MUST have been called before this point.
@@ -1562,6 +1572,8 @@ This example compresses an LDR image to an ASTC LDR 6x6 .KTX2 file (with Zstd su
 
 ```cpp
 #include "../encoder/basisu_comp.h"
+
+using namespace basisu;
 
 static bool encode_astc_ldr_6x6()
 {
@@ -1635,6 +1647,8 @@ This example compresses an LDR image to a XUASTC LDR 6x6 .KTX2 file (with automa
 ```cpp
 #include "../encoder/basisu_comp.h"
 
+using namespace basisu;
+
 static bool encode_xuastc_ldr_6x6()
 {
     // basisu_encoder_init() MUST have been called before this point.
@@ -1705,6 +1719,8 @@ This example compresses a sequence of LDR frames to an ETC1S .basis texture vide
 
 ```cpp
 #include "../encoder/basisu_comp.h"
+
+using namespace basisu;
 
 // View the resulting texture video .basis file using the webgl/video_test WebGL sample:
 // https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test
@@ -1781,6 +1797,8 @@ This example compresses a sequence of LDR frames to a XUASTC LDR 8x8 .basis text
 ```cpp
 #include "../encoder/basisu_comp.h"
 
+using namespace basisu;
+
 // View the resulting texture video .basis file using the webgl/video_test WebGL sample:
 // https://github.com/BinomialLLC/basis_universal/tree/master/webgl/video_test
 static bool encode_xuastc_ldr_texture_video()
@@ -1855,6 +1873,8 @@ This example creates a 2D texture array with custom mipmap levels, performing ma
 
 ```cpp
 #include "../encoder/basisu_comp.h"
+
+using namespace basisu;
 
 static bool encode_uastc_hdr_6x6i_array_custom_mipmap()
 {
@@ -1949,6 +1969,8 @@ This example creates a KTX2 ETC1S cubemap texture file with automatic mipmap gen
 
 ```cpp
 #include "../encoder/basisu_comp.h"
+
+using namespace basisu;
 
 static bool encode_etc1s_cubemap()
 {
