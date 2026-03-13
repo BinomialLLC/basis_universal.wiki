@@ -36,7 +36,7 @@ Source → GPU blocks
 ```
 
 - Dec. 2011: [crunch](https://code.google.com/archive/p/crunch/) (now [here](https://github.com/BinomialLLC/crunch), also see [SIGGRAPH reference](https://gamma.cs.unc.edu/GST/)) library introduced both .CRN (VQ clustering+entropy coding of the BC1-5 latent) and RDO+LZ. Later: [bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo).
-- crunch library deployed at planetary scale.
+- crunch library deployed at planetary (geospatial) scale.
 - Opaque block stream made more compressible by crudely distorting content (unstructured distortion: GPU block structure reuse).
 - GPU block latent compression introduced (CRN for specifically BC1-5).
 - General-purpose entropy coding (RDO+LZ) or custom entropy coding (CRN).
