@@ -907,7 +907,7 @@ The source images to process. Note the compressor only accepts all-LDR or all-HD
 
 Source images do not need to be a multiple of the codec's block size. Before compression, the compressor will automatically enlarge each image to block boundaries by duplicating edge pixels (rows and/or columns), which avoids introducing extra colors into border blocks.
 
-In HDR modes, input images are always assumed to be in linear light (i.e. not using an sRGB transfer function, or any transfer function). The ASTC HDR 6x6 and UASTC HDR 6x6i codecs additionally assume the inputs represent linear light with absolute luminance units (nits). The sRGB flags (set via set_srgb_options()) are either ignored or interpreted as hints enabling perceptually weighted, codec-specific RGB error metrics. Automatic mipmap generation in HDR mode is always in linear light, and the KTX2 DFD's transfer function is always set to LINEAR.
+In HDR modes, input images are always assumed to be in linear light (i.e. not using an sRGB transfer function, or any transfer function). The ASTC HDR 6x6 and UASTC HDR 6x6i codecs additionally assume the inputs represent linear light with absolute luminance units (nits). The sRGB flags (set via `set_srgb_options()`) are either ignored or interpreted as hints enabling perceptually weighted, codec-specific RGB error metrics. Automatic mipmap generation in HDR mode is always in linear light, and the KTX2 DFD's transfer function is always set to LINEAR.
 
 ---
 
