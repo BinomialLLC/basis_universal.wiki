@@ -473,7 +473,7 @@ This is the recommended way to tell the compressor that the input is sRGB (photo
 
 `m_perceptual` is used to control sRGB vs. linear resampling when the `m_resample_factor` is not 0.
 
-ETC1S will use a simple perceptual colorspace error metric if `m_perceptual` is `true`. For ETC1S, which setting is best to use may need some experimentation for content which isn't a typical photo or albedo map.
+ETC1S will use a simple perceptual colorspace error metric if `m_perceptual` is `true`. For ETC1S, which setting is best to use may need some experimentation for content which isn't a typical photo or albedo map. In practice, due to ETC1S/ETC1 themselves being highly perceptual GPU texture formats (because the principle axis of each block is always forced to be along the luminance axis), even normal maps can look better when `m_perceptual` is set to true when compressing to ETC1S.
 
 Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, always internally use plain linear SSE/MSE/PSNR metrics, ignoring this setting.
 
