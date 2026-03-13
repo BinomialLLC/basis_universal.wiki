@@ -77,7 +77,9 @@ bc7f encodes so rapidly (on average), that apart from lower VRAM consumption (4b
 `static void basist::pack_eac(eac_block& blk, const uint8_t* pPixels, uint32_t stride)`  
 `static void basist::pack_eac_high_quality(eac_block& blk, const uint8_t* pPixels, uint32_t stride)`
 
-The alpha portion of ETC2 RGBA. You can use ETC1 for color, which is compatible with ETC2. Also useful for ETC2 EAC R11 and ETC2 EAC RG11, if you don't need more than 8-bit component precision. These older encoders are less modern (too search-based, minimally analytical vs. etc1f/bc7f), and aren't very fast.
+The alpha portion of ETC2 RGBA. You can use ETC1 for color, which is compatible with ETC2. Also useful for ETC2 EAC R11 and ETC2 EAC RG11, if you don't need more than 8-bit component precision. These older encoders are less modern (too search-based, minimally analytical vs. etc1f/bc7f), and aren't very fast. 
+
+Internally they are used as fallback encoders for UASTC LDR 4x4 transcoding edge cases.
 
 ---
 
