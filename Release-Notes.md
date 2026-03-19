@@ -1,5 +1,8 @@
 ## Release Notes
 
+### 3/18/2026: WebGL .KTX2 GPU Texture Encoding/Transcoding Testbed updated to v2.16
+Left mouse button now scrolls around the texture display pane.
+
 ### 3/10/2026: Upcoming v2.20 release being tested
 This release will support arbitrary textual or binary key-value data in .basis files, bringing the container format up to parity with .ktx2. We left this planned ability in the original file format, so we're able to add this capability without breaking file format compatibility in any way. Older transcoders will be able to consume files with key-values fields - they'll just ignore the data.
 
