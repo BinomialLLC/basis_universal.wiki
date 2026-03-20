@@ -1,7 +1,7 @@
 ## Release Notes
 
 ### 3/20/2026
-- Modified our fork of the [tinydds](https://github.com/DeanoC/tiny_dds/) library so it writes .DDS files with the correct flags, so [dds-ktx](https://github.com/septag/dds-ktx) can view our .DDS files.
+- Modified our fork of the [tinydds](https://github.com/DeanoC/tiny_dds/) library so it writes .DDS files with the correct flags, so [dds-ktx](https://github.com/septag/dds-ktx) can view our .DDS files (as long as they are divisible by 4, which is a [Direct3D limitation](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)).
 - Modified emscripten WASM encoder so its compiled with a max Memory64/WASM64 heap size of 15GB. Max WASM64 texture size for compression is 16 megatexels (which currently requires a lot of RAM for XUASTC).
 - WebGL .KTX2 encoding/transcoding testbed increased to v2.19
 
