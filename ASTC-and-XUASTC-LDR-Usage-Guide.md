@@ -94,6 +94,8 @@ Both transcoders have been extensively fuzzed. **Importantly, the ASTC transcode
 
 Like the other codecs supported by Basis Universal, the ASTC/XUASTC transcoders only support transcoding to PVRTC1 textures with power of 2 texture dimensions. (This constraint could be easily relaxed, but PVRTC1 is a very old format at this point and most devices that support it today also support more flexible texture formats like ASTC LDR, ETC1, or BC1.) There are no such limitations for any of the other supported target formats.
 
+Under Direct3D, the first/largest mipmap level's dimensions for BCn compressed textures [must be a multiple of 4 texels](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression). This is not a constraint of Basis Universal, or OpenGL or Vulkan. If you're going to be creating content that uses mipmaps and targets BC1-7 textures under Direct3D, it's recommended you ensure the texture dimensions are a multiple of 4 before compression. (Our library/command line tool does not do this for you.)
+
 ASTC Features Supported
 -----------------------
 
