@@ -1,5 +1,10 @@
 ## Release Notes
 
+### 3/20/2026
+- Modified our fork of the tinydds library so it writes .DDS files with the correct flags, so [dds-ktx](https://github.com/septag/dds-ktx) can view our .DDS files. (Note dds-ktx has its own bugs: compressed textures must be divisible by 4 texels on each dimension or it crashes.)
+- Modified emscripten WASM encoder so its compiled with a max Memory64/WASM64 heap size of 15GB and encoding textures up to 16 megatexels.
+- WebGL .KTX2 encoding/transcoding testbed increased to v2.19
+
 ### 3/18/2026: WebGL .KTX2 GPU Texture Encoding/Transcoding Testbed updated to v2.18
 - Left mouse button now scrolls around the texture display pane.
 - Mouse wheel zooms in/out the texture display
