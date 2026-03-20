@@ -1,7 +1,7 @@
 ## Release Notes
 
 ### 3/20/2026
-- Modified our fork of the [tinydds](https://github.com/DeanoC/tiny_dds/) library so it writes .DDS files with the correct flags, so [dds-ktx](https://github.com/septag/dds-ktx) can view our .DDS files. Note dds-ktx has its own issues: compressed textures must be divisible by 4 texels on each dimension or it crashes.
+- Modified our fork of the [tinydds](https://github.com/DeanoC/tiny_dds/) library so it writes .DDS files with the correct flags, so [dds-ktx](https://github.com/septag/dds-ktx) can view our .DDS files. Note dds-ktx has its own issues: compressed textures must be divisible by 4 texels on each dimension or it crashes. (AMD Compressonator doesn't have this issue. RenderDoc can view such files, but the left column/row may look odd.)
 - Modified emscripten WASM encoder so its compiled with a max Memory64/WASM64 heap size of 15GB and encoding textures up to 16 megatexels.
 - WebGL .KTX2 encoding/transcoding testbed increased to v2.19
 
