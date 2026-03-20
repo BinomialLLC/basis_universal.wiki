@@ -92,6 +92,11 @@ Typically, `basisu` command line tool options directly correspond to individual 
 
 Both transcoders have been extensively fuzzed. **Importantly, the ASTC transcoder is NOT limited to the XUASTC subset, i.e. it can handle ANY valid, standard ASTC blocks, including ones emitted by other ASTC compressors.**
 
+Texture Dimension Limitations
+-----------------------------
+
+For ASTC/XUASTC, the minimum texture dimension is (1,1) and the maximum dimension is (16384,16384) (`basisu::BASISU_MAX_IMAGE_DIMENSION`). There are no other texture size limitations imposed by the native compressor or transcoder. (The emscripten wrappers have lower compression limits depending on whether WASM64/Memory64 is available. The current limit is 16 megatexels for Memory64, or 4 or 12 megatexels for regular WASM depending on the output format.) Mipmap levels which are not a multiple of the ASTC block size will be padded by repeating columns/rows as needed during compression.
+
 Like the other codecs supported by Basis Universal, the ASTC/XUASTC transcoders only support transcoding to PVRTC1 textures with power of 2 texture dimensions. (This constraint could be easily relaxed, but PVRTC1 is a very old format at this point and most devices that support it today also support more flexible texture formats like ASTC LDR, ETC1, or BC1.) There are no such limitations for any of the other supported target formats.
 
 Under Direct3D, the first/largest mipmap level's dimensions for BCn compressed textures [must be a multiple of 4 texels](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression). This is not a constraint of Basis Universal, or OpenGL or Vulkan. If you're going to be creating content that uses mipmaps and targets BC1-7 textures under Direct3D, it's recommended you ensure the texture dimensions are a multiple of 4 before compression. (Our library/command line tool does not do this for you.)
