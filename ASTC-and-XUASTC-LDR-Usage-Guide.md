@@ -6,6 +6,7 @@ Table of Contents
 
 - [Quick Start](#quick-start)
 - [Intro](#intro)
+- [Texture Dimension Limitations](#texture-dimension-limitations)
 - [ASTC Features Supported](#astc-features-supported)
 - [Block Sizes/Categories](#block-sizescategories)
 - [Available Supercompression Modes](#available-supercompression-modes)
