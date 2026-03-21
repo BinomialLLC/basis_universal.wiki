@@ -959,6 +959,10 @@ Where `mip_index` is 0 for the base level (in `m_source_images`), 1 for the firs
 
 See the [UASTC HDR 6x6i Texture Array with Custom Mipmaps](#uastc-hdr-6x6i-texture-array-with-custom-mipmaps) example for a working demonstration.
 
+#### Direct3D Texture Dimension Limitations
+
+Under Direct3D, the first/largest mipmap level's dimensions for BCn compressed textures [must be a multiple of 4 texels](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression). (Unless [`D3D12_FEATURE_DATA_D3D12_OPTIONS8::UnalignedBlockTexturesSupported` is true](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/ns-d3d12-d3d12_feature_data_d3d12_options8) in D3D 12.) This is not a constraint of Basis Universal, or WebGPU/Metal/OpenGL/WebGL/Vulkan. If you're going to be creating content that uses mipmaps and targets BC1-7 textures under Direct3D, it's recommended you ensure the texture dimensions are a multiple of 4 before compression. (Our library/command line tool does not do this for you.) If no mipmaps are used, this is usually not a significant issue: you can pad the texture to a multiple of 4 texels and adjust how you sample it.
+
 ---
 
 ### Member Variables — Resampling
