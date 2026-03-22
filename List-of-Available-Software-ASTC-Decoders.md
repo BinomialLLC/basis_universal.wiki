@@ -21,7 +21,7 @@ There is at least one known hardware ASTC decoding bug.
 
 ## ASTC Spec Complexity and Known Issues
 
-ASTC is the most complex GPU texture format ever created. The ASTC spec defines a generative decoder with ~1.84 million valid core block configurations at 12x12 LDR+HDR:
+ASTC is the most complex GPU texture format ever created. The ASTC spec defines a generative decoder with ~1.84 million valid structural block configurations at 12x12 LDR+HDR:
 - 387,471 LDR-only
 - 1,835,364 LDR+HDR
 - 1,835,366 including void-extent (excluding all suboptimal CEM configs)
