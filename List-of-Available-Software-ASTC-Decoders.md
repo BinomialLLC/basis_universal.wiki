@@ -25,7 +25,7 @@ ASTC is the most complex GPU texture format ever created:
 - 387,471 LDR-only
 - 1,835,364 LDR+HDR
 - 1,835,366 including void-extent (excluding all suboptimal CEM configs)
-- 1,844,954 including useful suboptimal CEM configs (i.e. suboptimal CEM configs that change the BISE endpoint range, and excluding useless suboptimal CEM configs that don't change the endpoint range)
+- 1,844,954 including useful suboptimal CEM configs (a "useful" suboptimal CEM config changes the BISE endpoint range)
 
 The ASTC specification is complex and vague enough that, when fuzzing, it’s possible to generate random 128 bit blocks that one decoder accepts and another rejects, and it can be a challenge to determine which decoder is actually correct. For example, there are software decoders that don't fully enforce the specification on reserved bits in void-extent blocks, and void-extent NaN/Inf handling can differ between software decoders.
 
