@@ -369,7 +369,7 @@ ASTC HDR 6x6: ARM astcenc exhaustive:
 ASTC HDR 6x6: basisu comp_level=0 (fastest):  
 <img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/9064a45c-c575-4cff-b30f-8a86ca96ebf1" />
 
-**When testing ASTC HDR encoders, it's very important to test input texel values outside the [0,1] range, because that will force the encoder to use HDR CEM's.** (LDR CEM's can still be used in ASTC HDR textures.) This will expose any weaknesses in ASTC HDR CEM support. This flower input image ranges from [0,100] (it was upconverted: from 8-bit sRGB->normalized [0,1] linear light->absolute nits).
+**When testing ASTC HDR encoders, it's very important to test input texel values outside the [0,1] range, because that will force the encoder to use HDR CEM's.** (LDR CEM's can still be used in ASTC HDR textures.) This will expose any weaknesses in ASTC HDR CEM support. This flower input image ranges from [0,100] (it was upconverted: from 8-bit sRGB->normalized [0,1] linear light->absolute nits). Basis Universal's HDR encoder can't "hide" HDR CEM quality issues using LDR CEM's, because it doesn't utilize LDR CEM's at all in HDR mode.
 
 The Basis Universal HDR encoders don't have these quality problems, so it's not a problem with the ASTC HDR format which is excellent.
 
