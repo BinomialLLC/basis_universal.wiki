@@ -363,7 +363,7 @@ As a final verification, we've fed 1,000s of test images (both artificial and fr
 
 The reference encoder has HDR quality issues, sometimes quite severe, particularly at block sizes beyond 4x4. See [example images and .EXR files you can use for testing here](https://github.com/richgel999/junkdrawer/wiki/ASTC-HDR-6x6-Encoder-Comparisons).
 
-ASTC HDR 6x6: ARM astcenc exhaustive :  
+ASTC HDR 6x6: ARM astcenc exhaustive:  
 <img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/0b1cb1b9-40d1-4c85-9376-daba798ed712" />
 
 ASTC HDR 6x6: basisu comp_level=0 (fastest):  
