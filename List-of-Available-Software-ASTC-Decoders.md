@@ -55,7 +55,7 @@ unorm8 decode mode".
 
 ## How We Interpret the Latest ASTC Spec
 
-*The entire "Weight Application" section should just be pseudocode.* Something like:
+**The entire "Weight Application" section should just be pseudocode.** Something like:
 
 ```
 for each component c in {R, G, B, A}:
