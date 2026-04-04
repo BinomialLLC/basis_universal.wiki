@@ -281,6 +281,14 @@ ASTC has now crossed this same conceptual boundary — later than other domains,
 
 ---
 
+### Early Rate vs. Distortion Graph at Various Block Sizes
+
+This was created from 151 test images/textures (the same corpus used to build [bc7e.ispc](https://github.com/richgel999/bc7enc_rdo)). The distortion metric was [PSNR-HVS-M](https://ponomarenko.info/psnrhvsm.htm) (or see [here](https://pypi.org/project/psnr-hvsm/)).
+
+<img width="1331" height="822" alt="image" src="https://github.com/user-attachments/assets/98ea7200-45bd-438d-a217-6e0f6c26add1" />
+
+---
+
 ### What This Unlocks Going Forward
 
 Once a domain becomes *signal compression*, several long-term dynamics become inevitable:
