@@ -10,6 +10,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 - [Relationship to Modern Image Codec Theory](#relationship-to-modern-image-codec-theory)
 - [Comparisons to Older GPU Texture Techniques](#comparisons-to-older-gpu-texture-techniques)
 - [Historical Parallels](#historical-parallels)
+- [Rate vs. Distortion Graph at Various Block Sizes](#rate-vs-distortion-graph-at-various-block-sizes)
 - [What This Unlocks Going Forward](#what-this-unlocks-going-forward)
 
 ## Intro
@@ -281,7 +282,7 @@ ASTC has now crossed this same conceptual boundary — later than other domains,
 
 ---
 
-### Early Rate vs. Distortion Graph at Various Block Sizes
+### Rate vs. Distortion Graph at Various Block Sizes
 
 This was created from 151 test images/textures (the same corpus used to build [bc7e.ispc](https://github.com/richgel999/bc7enc_rdo)). The distortion metric was [PSNR-HVS-M](https://ponomarenko.info/psnrhvsm.htm) (or see [here](https://pypi.org/project/psnr-hvsm/)).
 
