@@ -285,7 +285,7 @@ ASTC has now crossed this same conceptual boundary — later than other domains,
 
 This was created from 151 test images/textures (the same corpus used to build [bc7e.ispc](https://github.com/richgel999/bc7enc_rdo)). The distortion metric was [PSNR-HVS-M](https://ponomarenko.info/psnrhvsm.htm) (or see [here](https://pypi.org/project/psnr-hvsm/)).
 
-<img width="1197" height="744" alt="image" src="https://github.com/user-attachments/assets/ab750a06-d5d3-48d6-a8a1-897709b31842" />
+<img width="1106" height="626" alt="image" src="https://github.com/user-attachments/assets/35f86fa6-f6bf-427d-ae4e-6126db0f67bf" />
 
 ---
 
