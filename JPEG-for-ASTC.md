@@ -296,7 +296,7 @@ Effort 3, 4x4 block sizes, arithmetic vs. Zstd profile:
 
 For comparison here's our older (first generation) ETC1S codec at effort 2:
 
-<img width="1505" height="999" alt="image" src="https://github.com/user-attachments/assets/30aacade-eb2e-4fbe-a0b5-a80067cef3df" />
+<img width="1201" height="791" alt="image" src="https://github.com/user-attachments/assets/58b529f5-db1a-4265-b52c-54383e376442" />
 
 ---
 
