@@ -290,6 +290,10 @@ The benchmark code will be shipping in the next major release (v2.5).
 
 <img width="1106" height="626" alt="R-D graph" src="https://github.com/user-attachments/assets/4c9df687-8190-4120-aac1-956407fc1950" />
 
+Effort 3, a single block sizes, arithmetic vs. Zstd profile:
+
+<img width="1284" height="760" alt="image" src="https://github.com/user-attachments/assets/21105e4f-e91a-4561-965e-183bd2e5dec8" />
+
 ---
 
 ### What This Unlocks Going Forward
