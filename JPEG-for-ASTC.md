@@ -284,7 +284,9 @@ ASTC has now crossed this same conceptual boundary — later than other domains,
 
 ### Rate vs. Distortion Graph at Various Block Sizes
 
-This was created from 151 test images/textures (the same corpus used to build [bc7e.ispc](https://github.com/richgel999/bc7enc_rdo)). The distortion metric was [PSNR-HVS-M](https://ponomarenko.info/psnrhvsm.htm) (or see [here](https://pypi.org/project/psnr-hvsm/)). The benchmark code will be shipping in the next major release (v2.5). The XUASTC LDR textures were transcoded to ASTC LDR and then unpacked to images.
+This was created from 151 test images/textures (the same corpus used to build [bc7e.ispc](https://github.com/richgel999/bc7enc_rdo)). The distortion metric was [PSNR-HVS-M](https://ponomarenko.info/psnrhvsm.htm) (or see [here](https://pypi.org/project/psnr-hvsm/)). The XUASTC LDR textures were transcoded to ASTC LDR and then unpacked to images. The arithmetic entropy coding profile was used.
+
+The benchmark code will be shipping in the next major release (v2.5).
 
 <img width="1106" height="626" alt="R-D graph" src="https://github.com/user-attachments/assets/4c9df687-8190-4120-aac1-956407fc1950" />
 
