@@ -102,7 +102,7 @@ Note ARM's `astcenc` encoder doesn't utilize the L base+offset CEM at all.
 Most encoders very rarely use 4 subsets (less than ~.4% of blocks), because 4 individual endpoint pairs place high pressure on the other block metadata.
 * **For 2-3 subsets, all CEM indices must be equal**  
 The CEM (Color Endpoint Mode) used for each subset must use the same CEM indices. This is the strongest constraint, but also the most valuable from a rate distortion, implementation complexity, and reduced transcoder memory size perspective.
-* CEM 0 (LDR Luminance, direct) must always use a single plane
+* CEM 0 (LDR Luminance, direct) must always use a single plane. For CEM 4 (LDR Luminance+Alpha, direct), both single and dual plane is supported but for dual plane mode the CCS index must always be 3.
 
 In practice the "no unequal CEM" constraint barely matters for 4x4, impacts 6x6 very little (a low fraction of a RGBA dB PSNR), and on larger block sizes the PSNR drop vs. full ASTC LDR is negligible (a low fraction of a RGBA dB PSNR with a strong encoder at 12x12). A strong encoder can work around this constraint by targeting the other configs with more effective encoding approaches.
 
