@@ -27,6 +27,8 @@ Each ASTC block explicitly signals whether it uses DPCM or DCT for its weight da
 
 The JPEG luminance 8x8 quantization table below can be found in [JPEG Standard - CCITT Rec. T.81 (9/1992 E), Table K.1](https://www.w3.org/Graphics/JPEG/itu-t81.pdf), page 143.
 
+*Important note: A future variant of XUASTC is likely to support additional weight quantization matrices. For example, simpler matrices for normal maps, JPEG-like but rotationally invariant, or matrices designed for block residual coding.*
+
 --- 
 
 # Weight Decoding
