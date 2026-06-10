@@ -14,6 +14,8 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 - [2D IDCT](#2d-idct)
 - [Note on Adaptive Quantization: The Relationship Between Weight Grid Precision and Texture Masking](#note-on-adaptive-quantization-the-relationship-between-weight-grid-precision-and-texture-masking)
 
+_Also see this external post: [Intra-Residual Weight Grid DCT/DST for BC7/ASTC](https://richg42.blogspot.com/2026/06/intra-residual-weight-grid-dctdst-for.html)_
+
 # Intro
 This document provides implementation-level specification of the Weight Grid DCT system described conceptually in [XUASTC LDR from a JPEG Perspective](https://github.com/BinomialLLC/basis_universal/wiki/JPEG-for-ASTC).
 
