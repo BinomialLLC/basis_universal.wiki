@@ -306,7 +306,7 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 const uint32_t KTX2_KDF_DF_MODEL_XUBC7 = 170; // 0xAA, TODO - coordinate with Khronos on this
 ```
 
-The supercompression type must be KTX2_SS_XUBC7 (6).
+The supercompression type must be `KTX2_SS_XUBC7` (6).
 
 As this format is supercompressed standard BC7, the block dimensions are always 4x4.
 
