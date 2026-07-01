@@ -4,7 +4,7 @@
 - Optimized our original ASTC LDR/XUASTC LDR encoder: up to ~2x faster in WASM at higher avg. quality
 - Increased avg. quality on largest block sizes by ~0.3-1 dB in our original encoder by refining the analytical error estimation equations
 - Added an entirely new ASTC LDR/XUASTC LDR encoder: "astcf", which is substantially faster than our first encoder. It supports all 14 block sizes, single/dual planes, 2-3 subsets. This encoder uses different techniques (such as the pseudoinverse method for weight grid downsampling) than our first encoder, and has very high single subset quality. This encoder has a purposely different artifact profile vs. the original encoder.
-- Both ASTC/XUASTC encoders can now be combined together for even higher combined quality, or used individually. By default, at the default and higher effort levels, on large block sizes, we combine together both of our ASTC/XUASTC encoders for higher quality.
+- Both ASTC/XUASTC encoders can now be combined together for even higher combined quality, or used individually. At the default and higher effort levels, on large block sizes, we combine together both of our ASTC/XUASTC encoders for higher quality.
 - Added in-loop deblocking, which defaults to enabled for 10x8 or larger block sizes. The standardized reconstruction operator can be implemented in a simple GPU pixel shader (1+4 samples) or on the CPU during transcoding.
 - CPU and GPU shader deblocking support added to .KTX2/.DDS Studio WASM/WebGL tool
 - Added deblocking filter ID KTX2 key-value field, which specifies which deblocking filter should be applied
