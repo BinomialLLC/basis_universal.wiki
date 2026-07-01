@@ -1,6 +1,8 @@
 <!-- Copyright 2016-2026 Binomial LLC -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
+*Note: v2.50 has just been merged into the repo, but the documentation work for this release is still ongoing.*
+
 We gratefully acknowledge the [Sponsors and Supporters](https://github.com/BinomialLLC/basis_universal/wiki/Sponsors-and-Supporters) of this software. Without their help, this project would not exist.
 
 Unless otherwise explicitly indicated, all documents here are Copyright © 2016–2026 Binomial LLC. All rights reserved except as granted under the [Apache 2.0 license](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE). 
