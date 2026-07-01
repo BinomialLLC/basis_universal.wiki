@@ -11,7 +11,7 @@
 - ASTC/XUASTC encoder uses global optimization (Stochastic Coordinate Descent - SCD) when deblocking is enabled to optimize the output blocks taking into account the deblocking filter. SCD options are tunable in the UI or via the command line tool.
 - Many ASTC/XUASTC encoder memory optimizations.
 - UI tool now supports using the browser to load image files. It now supports (in addition to the previous .JPEG and .PNG) .WebP, .AVIF, .GIF, .BMP, .TIFF, .HEIC, .HEIF, .JXL (depending on browser support).
- 
+- C++ Emscripten wrappers now support loading QOI images, now supports transcoding from .DDS 
 - The ASTC/XUASTC/XUBC7 encoders now default to perceptually tuned colorspace weights (9,11,1,11) for higher quality on sRGB photos. Encoder profiles can set the weights to linear for other texture types such as normal maps.
 - Added GPU pixel shader deblocking WebGL, Python OpenGL and native OpenGL samples. Tested on OSX (M1), Linux (Ubuntu WSL2), and Windows x64, Windows ARM (Snapdragon X Elite), and various tablets/phones.
 - Added BC7 to ASTC LDR 4x4 latent to latent transcoder: if the BC7 2/3 subset pattern isn't ASTC compatible, we fall back to a real-time encoder
