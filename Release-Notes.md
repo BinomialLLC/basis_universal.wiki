@@ -1,6 +1,6 @@
 ## Release Notes
 
-### 7/1/2026: Merge to repo ongoing, planned release by 7/3/2026
+### 7/1/2026: Merge to repo ongoing, planned release by 7/3/2026 or earlier
 - Optimized our original ASTC LDR/XUASTC LDR encoder: up to ~2x faster in WASM at higher avg. quality
 - Increased avg. quality on largest block sizes by ~0.3-1 dB in our original encoder by refining the analytical error estimation equations
 - Added an entirely new ASTC LDR/XUASTC LDR encoder: "astcf", which is substantially faster than our first encoder. It supports all 14 block sizes, single/dual planes, 2-3 subsets. This encoder uses different techniques (such as the pseudoinverse method for weight grid downsampling) than our first encoder, and has very high single subset quality. This encoder has a purposely different artifact profile vs. the original encoder.
