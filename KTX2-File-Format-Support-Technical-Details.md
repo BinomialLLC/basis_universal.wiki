@@ -306,9 +306,13 @@ The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 const uint32_t KTX2_KDF_DF_MODEL_XUBC7 = 170; // 0xAA, TODO - coordinate with Khronos on this
 ```
 
+The supercompression type must be KTX2_SS_XUBC7 (6).
+
 As this format is supercompressed standard BC7, the block dimensions are always 4x4.
 
 The supercompression global data contains the same format seek tables as [UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate). See the `ktx2_slice_offset_len_desc_std` struct above.
+
+This supercompressed format always uses Zstd.
 
 ---
 
