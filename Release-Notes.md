@@ -13,7 +13,7 @@
 - UI tool now supports using the browser to load image files. It now supports (in addition to the previous .JPEG and .PNG) .WebP, .AVIF, .GIF, .BMP, .TIFF, .HEIC, .HEIF, .JXL (depending on browser support).
  
 - The ASTC/XUASTC/XUBC7 encoders now default to perceptually tuned colorspace weights (9,11,1,11) for higher quality on sRGB photos. Encoder profiles can set the weights to linear for other texture types such as normal maps.
-- Added GPU pixel shader deblocking Python and native samples, both using OpenGL. Tested on OSX (M1), Linux (Ubuntu WSL2), and Windows x64, Windows ARM (Snapdragon X Elite).
+- Added GPU pixel shader deblocking WebGL, Python OpenGL and native OpenGL samples. Tested on OSX (M1), Linux (Ubuntu WSL2), and Windows x64, Windows ARM (Snapdragon X Elite), and various tablets/phones.
 - Added BC7 to ASTC LDR 4x4 latent to latent transcoder: if the BC7 2/3 subset pattern isn't ASTC compatible, we fall back to a real-time encoder
 - Now uses real-time ASTC encoding when the block size is 4x4 and the effort=0 (internally uses our bc7f real time encoder which is transcoded to ASTC LDR 4x4)
 - LDR .KTX2 files can now be exported to Microsoft .DDS files. Supports cubemaps, texture arrays, mipmapping, and a variety of target formats: BC1-7, uncompressed etc.
