@@ -14,6 +14,7 @@
   - [5. UASTC HDR 6x6i (intermediate)](#5-uastc-hdr-6x6i-intermediate)
   - [6. ASTC LDR 4x4-12x12](#6-astc-ldr-4x4-12x12)
   - [7. XUASTC LDR 4x4-12x12](#7-xuastc-ldr-4x4-12x12)
+  - [8. XUBC7](#8-xuastc-ldr-4x4-12x12)
 - [DFD - Linear vs. sRGB Determination](#dfd---linear-vs-srgb-determination)
 - [DFD - REC 2020/BT2100 Color Gamut Determination](#dfd---rec-2020bt2100-color-gamut-determination)
 - [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)
