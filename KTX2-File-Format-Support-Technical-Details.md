@@ -138,7 +138,8 @@ uint32_t KTX2_SS_NONE = 0; // data is raw
 uint32_t KTX2_SS_BASISLZ = 1; // ETC1S, file must have global supercompressed data (sgd_byte_offset/sgd_byte_length must be valid)
 uint32_t KTX2_SS_ZSTANDARD = 2; // data is Zstd compressed
 uint32_t KTX2_SS_UASTC_HDR_6x6I = 4, // UASTC HDR 6x6i (assigned by Khronos in early 2026)
-uint32_t KTX2_SS_XUASTC_LDR = 5 // XUASTC LDR 4x4-12x12 (assignment in progress with Khronos as of early 2026)
+uint32_t KTX2_SS_XUASTC_LDR = 5, // XUASTC LDR 4x4-12x12 (assignment in progress with Khronos as of early 2026)
+uint32_t KTX2_SS_XUBC7 = 6 // XUBC7
 ```
 
 Basis Universal doesn't currently support supercompression ID 3 (Deflate).
@@ -293,6 +294,20 @@ Each mipmap level may use a different entropy profile. The encoder's default beh
 XUASTC LDR is our newest format. Khronos standardization efforts are ongoing as of early 2026. We have aligned the global supercompression seek tables used by XUASTC LDR to be the same as UASTC HDR 6x6i's to assist standardization. It's likely we will be also standardizing several simple deblocking pixel shaders, and also adding at least one key value field that indicates the type of deblocking to apply (if any).
 
 Note: XUASTC LDR is the "Codec". Each mipmap level has a small header which defines the exact XUASTC LDR entropy "profile" (arithmetic, hybrid, or full Zstd), and the "version" (or variant, or semantic contract) used by that mipmap level. Each mipmap level may use a different profile, and (in theory) a different version. (In practice, they'll very likely all use the same profile version.) The version field allows Binomial to signal to the transcoder exactly which semantics should be used during transcoding. Binomial will always keep transcoder compatibility with all versions whenever possible. Currently there is only a single version of XUASTC LDR for all profiles.
+
+## 8. XUBC7
+
+XUBC7 was released in basisu v2.50. 
+
+The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
+
+```
+const uint32_t KTX2_KDF_DF_MODEL_XUBC7 = 170; // 0xAA, TODO - coordinate with Khronos on this
+```
+
+As this format is supercompressed standard BC7, the block dimensions are always 4x4.
+
+The supercompression global data contains the same format seek tables as [UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate). See the `ktx2_slice_offset_len_desc_std` struct above.
 
 ---
 
