@@ -92,4 +92,5 @@ The higher level Python API's are not stable yet (we are new to Python), but the
 - [How to benchmark or directly call the UASTC LDR 4x4 functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 
 ## See Also
+- [D3D12 support for unaligned compressed textures](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/ns-d3d12-d3d12_feature_data_d3d12_options8)
 - [KTX-Software-Binomial-Fork](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork) - `btx` command line tool, used for validation and interoperability testing of .KTX2 container files containing Basis Universal codec data.
