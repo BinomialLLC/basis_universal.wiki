@@ -1,5 +1,35 @@
 ## Release Notes
 
+### 7/1/2026: Merge to repo ongoing, planned release by 7/3/2026
+- Optimized our original ASTC LDR/XUASTC LDR encoder: up to ~2x faster in WASM at higher avg. quality
+- Increased avg. quality on largest block sizes by ~0.3-1 dB in our original encoder by refining the analytical error estimation equations
+- Added an entirely new ASTC LDR/XUASTC LDR encoder: "astcf", which is substantially faster than our first encoder. It supports all 14 block sizes, single/dual planes, 2-3 subsets. This encoder uses different techniques (such as the pseudoinverse method for weight grid downsampling) than our first encoder, and has very high single subset quality. This encoder has a purposely different artifact profile vs. the original encoder.
+- Both ASTC/XUASTC encoders can now be combined together for even higher combined quality, or used individually. By default, at the default and higher effort levels, on large block sizes, we combine together both of our ASTC/XUASTC encoders for higher quality.
+- Added in-loop deblocking, which defaults to enabled for 10x8 or larger block sizes. The standardized reconstruction operator can be implemented in a simple GPU pixel shader (1+4 samples) or on the CPU during transcoding.
+- CPU and GPU shader deblocking support added to .KTX2/.DDS Studio WASM/WebGL tool
+- Added deblocking filter ID KTX2 key-value field, which specifies which deblocking filter should be applied
+- ASTC/XUASTC encoder uses global optimization (Stochastic Coordinate Descent - SCD) when deblocking is enabled to optimize the output blocks taking into account the deblocking filter. SCD options are tunable in the UI or via the command line tool.
+- Many ASTC/XUASTC encoder memory optimizations.
+- UI tool now supports using the browser to load image files. It now supports (in addition to the previous .JPEG and .PNG) .WebP, .AVIF, .GIF, .BMP, .TIFF, .HEIC, .HEIF, .JXL (depending on browser support).
+ 
+- The ASTC/XUASTC/XUBC7 encoders now default to perceptually tuned colorspace weights (9,11,1,11) for higher quality on sRGB photos. Encoder profiles can set the weights to linear for other texture types such as normal maps.
+- Added GPU pixel shader deblocking Python and native samples, both using OpenGL. Tested on OSX (M1), Linux (Ubuntu WSL2), and Windows x64, Windows ARM (Snapdragon X Elite).
+- Added BC7 to ASTC LDR 4x4 latent to latent transcoder: if the BC7 2/3 subset pattern isn't ASTC compatible, we fall back to a real-time encoder
+- Now uses real-time ASTC encoding when the block size is 4x4 and the effort=0 (internally uses our bc7f real time encoder which is transcoded to ASTC LDR 4x4)
+- LDR .KTX2 files can now be exported to Microsoft .DDS files. Supports cubemaps, texture arrays, mipmapping, and a variety of target formats: BC1-7, uncompressed etc.
+- Transcoder now supports reading and transcoding LDR .DDS files in a variety of source formats (BC1-7, many uncompressed formats) to all of our supported LDR GPU texture formats (BC1-7, ASTC LDR 4x4, ETC1, ETC2, uncompressed, PVRTC1 etc.) - supports cubemaps, texture arrays, mipmapping, DX9 or DX10 files
+Basis Universal now speaks the dominant native GPU texture container used by a huge amount of existing tooling.
+- Encoder library now supports creating standard Microsoft .DDS files in a variety of formats. .DDS files can be loaded and viewed using a variety of popular applications/tools (RenderDoc, Paint Shop Pro, Windows Explorer etc.)
+- Ported our high quality bc7e.ispc encoder to standard C++, now available for creating .DDS files
+- WebGL KTX2 testbed renamed to "Basis Universal .KTX2/.DDS Studio v2.50", UI updated, .DDS exporting, creating, and transcoding support added, channel weights added, encoding now occurs on a worker thread by default to avoid locking up the browser page. Some older versions of Safari have known WASM threading problems, so we've added a warning to the user to upgrade.
+- XUBC7 codec (absolute and residual DCT, universal) added to encoder, transcoder, Emscripten wrappers, UI, command line tool. Reuses a lot of XUASTC code so the transcoder impact was minimal. Supports lossless or lossy BC7 supercompression, transcodes near-losslessly to ASTC LDR 4x4 and other GPU texture formats.
+- .basis files now support ktx2-style key-value fields (file format is backwards compatible, i.e. no file format changes as we had this featured planned)
+- Command line tool now supports the "-test_codecs" option, which tests all codecs at a variety of settings and reports regressions
+- Added Visual Studio .natvis files so our custom containers can be previewed by the debugger in watch windows
+- bug fixes: tinyexr (UBSAN fixes - shifting), pvpngreader (found via AI audit)
+- basisu command line tool command line parsing improvements, AI audit
+- BC1-5 encoders ported to SIMD using cppspmd via a mostly automated conversion, however not currently used and may be removed.
+
 ### 3/20/2026
 - Modified our fork of the [tinydds](https://github.com/DeanoC/tiny_dds/) library so it writes .DDS files with the correct flags, so [dds-ktx](https://github.com/septag/dds-ktx) can view our .DDS files (as long as they are divisible by 4, which is a [Direct3D limitation](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)).
 - Modified emscripten WASM encoder so its compiled with a max Memory64/WASM64 heap size of 15GB. Max WASM64 texture size for compression is 16 megatexels (which currently requires a lot of RAM for XUASTC).
