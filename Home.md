@@ -87,7 +87,7 @@ The higher level Python API's are not stable yet (we are new to Python), but the
 - [.basis File Format Overview](.basis-file-format-overview)
 - [.basis File Format Forward/Backward Compatibility](.basis-Format-Forwards-and-Backwards-Compatibility)
 
-## Misc. Documents
+## Older/Misc. Documents
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
 - [How to benchmark or directly call the UASTC LDR 4x4 functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
 
