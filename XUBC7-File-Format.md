@@ -7,14 +7,14 @@ XUBC7 is a **supercompressed standard BC7** texture codec, first shipped in Basi
 
 Key properties:
 
-- **Lossless or lossy.** Endpoints, configs, and partitions are always coded exactly. At quality 100 the block weights are also coded exactly (residual DPCM), making the entire file bit-exact relative to the input BC7 blocks. At lower qualities the weight planes go through a quantized DCT, JPEG-style.
+- **Lossless or lossy.** Endpoints, configs, and partitions are always coded exactly. At quality 100 the block weights are also coded exactly (residual DPCM), making the entire file lossless relative to the input BC7 blocks. (Note: lossless here means lossless in the *decoded/texel* domain. To emit standard BC7, the encoder must sometimes swap a subset's endpoints — inverting its weights to match — to force the weight MSBs the mode/partition pattern fixes to zero, so the reconstructed block's bit pattern may legally differ from the source block's while decoding to identical texels.) At lower qualities the weight planes go through a quantized DCT, JPEG-style.
 - **Self-contained slices.** Each image (mip level/layer/face) is an independent compressed slice — no cross-slice codebooks or global state.
 - **Per-blob Zstd.** A slice is a small container of tagged byte streams ("blobs"); each blob is individually Zstd-compressed, or stored raw when Zstd wouldn't shrink it. There is no whole-slice or whole-mip-level entropy pass.
 - **Parallel encode and decode.** Images are split into 1–16 horizontal *stripes* of block rows; a per-stripe seek table lets the decoder run stripes concurrently.
 - **Optional alpha.** RGB or RGBA, flagged per slice.
 - **Deterministic decode.** All math is fixed-point integer (including the DCT), so decodes are bit-identical across platforms.
 
-This document describes the XUBC7 slice/file structure at a high level. It intentionally does not specify the bit-exact decode procedure; the normative reference is the decoder source, [transcoder/basisu_xbc7_decoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.h) and [transcoder/basisu_xbc7_decoder.inl](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.inl), which are heavily commented.
+This document describes the XUBC7 slice/file structure at a high level. It currently does not describe the low-level format (the bit-exact stream contents and decode procedure); for now the normative reference is the decoder source, [transcoder/basisu_xbc7_decoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.h) and [transcoder/basisu_xbc7_decoder.inl](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.inl), which are heavily commented.
 
 # Decoding a Mip Level at a Glance
 
@@ -25,9 +25,9 @@ Each mip level image (slice) decodes independently. The high-level flow:
 3. **Parse the blob directory.** Each blob is an independent tagged byte stream, individually Zstd-compressed or stored raw. All compressed blobs are inflated up front (into a single arena allocation in the reference decoder).
 4. **Read the header blob** (ID 0): image dimensions, DCT quality, alpha flag, stripe count. Rebuild the stripe geometry, and when `num_stripes > 1` read the stripe seek table (ID 26) so each stripe's starting position in every stream is known.
 5. **Decode each stripe** — independently, optionally in parallel. Within a stripe, walk its blocks in raster order. For every block, read **one command byte** from the commands stream (ID 1). The command says how the block is built — repeated from a neighbor, a solid color, or a full block — and therefore which of the other streams are consumed for it: config, partition, endpoint, and weight data.
-6. **Reconstruct the logical BC7 block** (mode, partition, exact endpoints and p-bits, weight indices) and pack it into a standard 16-byte BC7 block.
+6. **Reconstruct the logical BC7 block** (mode, partition, exact endpoints and p-bits, weight indices).
 
-The result is a standard BC7 texture, ready to upload or transcode.
+Each reconstructed logical block is then either packed into a standard physical 16-byte BC7 block — yielding a BC7 texture ready to upload — or handed to a transcoder for conversion to another GPU texture format.
 
 # Referenced Documents
 
@@ -117,18 +117,18 @@ The complete blob ID vocabulary as of v2.50. "Granularity" describes how entries
 | 2 | BC7BlockConfig | New-config bytes: BC7 mode (bits 0-2), mode 4/5 rotation (bits 3-4), mode 4 index selector (bit 5); bits 6-7 reserved-zero (rejected if set) | 1 byte per new-config command |
 | 3 | Partition2 | 2-subset partition indices (modes 1, 3, 7; 64 patterns) | 1 byte per 2-subset block |
 | 4 | Partition3 | 3-subset partition indices (modes 0, 2; mode 0 index must be < 16) | 1 byte per 3-subset block |
-| 5 | WeightPredictors | Joint (predictor candidate, amplitude code) byte for DCT-weight blocks; values ≥ 200 rejected | 1 byte per DCT block |
+| 5 | WeightPredictors | Joint (predictor candidate, amplitude code) byte selecting the block's weight-plane predictor; values ≥ 200 rejected | 1 byte per full-block command (both weight modes) |
 | 6 | DCCoeffsSmall | DC coefficients, 2/3-bit weight modes (magnitude lattice-coded; sign conditional). Note: the v2.50 encoder routes *all* DC values through this stream. | 1 per coded plane |
 | 7 | DCCoeffsLarge | DC coefficients, 4-bit weight modes (see note on ID 6) | 1 per coded plane |
 | 8 | ACCoeffs | AC DCT coefficients, run-length coded in zig-zag order | variable, per DCT block |
 | 9 | CoeffSigns | Raw sign bits for AC (and conditional DC) coefficients | **bit-packed** |
-| 10 | PBits | Raw endpoint p-bits (per the mode's p-bit shape) | **bit-packed** |
+| 10 | PBits | Endpoint p-bit residuals for the DPCM endpoint modes (raw-escape p-bits travel in blob 19 instead) | **bit-packed** |
 | 11-14 | EPDeltaFine R/G/B/A | Endpoint DPCM residuals, fine (≥ 6-bit) precision, one stream per channel | 1 byte per delta |
 | 15-18 | EPDeltaCoarse R/G/B/A | Endpoint DPCM residuals, coarse (< 6-bit) precision | 1 byte per delta |
 | 19 | EPRaw | Raw endpoints (the endpoint "raw escape" path) | **bit-packed** |
 | 20 | EPBlockIndex | Endpoint indexed-DPCM block references: 5-bit index into the causal offset table (top 3 bits reserved-zero) | 1 byte per reference |
 | 21 | RawWeightBits | Quantized weight indices for DPCM-weight blocks using the absolute predictor, byte-packed by bit width | byte-packed, per plane |
-| 22 | SolidRGBADeltas | Solid-block color residuals vs. the implicit neighbor-edge prediction: 4 interleaved wrapped bytes (G, R−G, B−G, A) in 8-bit pixel space | 4 bytes per solid block |
+| 22 | SolidRGBADeltas | Solid-block color residuals vs. the implicit neighbor-edge prediction: one wrapped byte per channel, in R, G, B, A order, in 8-bit pixel space | 3 (RGB) or 4 (RGBA) bytes per solid block |
 | 23-25 | DPCMWeightResid 2/3/4 | Wrapped n-bit weight-index residuals for DPCM-weight blocks with a real predictor, split by bit width | byte-packed, per plane |
 | 26 | StripeSeekTable | Per-stripe stream offsets (see Stripes); present only when `num_stripes > 1` | `num_stripes × 25 × 4` bytes |
 | 27-127 | *reserved* | Future streams (e.g. P-frame motion, temporal references, optional tables) | — |
@@ -167,7 +167,7 @@ Endpoint modes (bits 3-5):
 
 | Value | Mode | Meaning |
 |---|---|---|
-| 0 | Raw | Endpoint values and p-bits read verbatim from the raw endpoint streams (blobs 19/10). |
+| 0 | Raw | Endpoint values and p-bits read verbatim from the raw endpoint stream (blob 19). |
 | 1 | DPCM Left | Predict the endpoints from the left neighbor; code only the residuals (blobs 11-18). |
 | 2 | DPCM Up | Predict from the upper neighbor. |
 | 3 | DPCM Left-diagonal | Predict from the upper-left neighbor. |
@@ -176,7 +176,7 @@ Endpoint modes (bits 3-5):
 | 6 | DPCM Left, subset 1 | Predict from the left neighbor's *second* subset — useful when a partitioned neighbor's other half matches better. Rejected if the referenced block has fewer than 2 subsets. |
 | 7 | DPCM Up, subset 1 | Same, from the upper neighbor's second subset. |
 
-Weight mode (bit 6): `0` = the block's weight plane is coded losslessly (raw or DPCM residuals — blobs 21, 23-25); `1` = it is DCT-coded (blobs 5-9).
+Weight mode (bit 6): `0` = the block's weight plane is coded losslessly (raw or DPCM residuals — blobs 21, 23-25); `1` = it is DCT-coded (blobs 6-9). Both weight modes first consume the block's weight-predictor byte (blob 5).
 
 The command byte therefore determines which of the other blobs the block consumes — repeat and solid blocks short-circuit nearly everything.
 
@@ -186,20 +186,20 @@ A *config* is a block's structural identity: BC7 mode (all 8 modes are supported
 
 ### Endpoints — always exact
 
-Endpoints are never transformed or quantized by the codec; they are reconstructed exactly for every block. The command's endpoint mode (see the table above) selects either the **raw escape** (endpoint values and p-bits read verbatim from blobs 19/10) or **DPCM prediction** from a causal neighbor, where only the per-channel residuals are coded (blobs 11-18, split into fine/coarse streams by precision).
+Endpoints are never transformed or quantized by the codec; they are reconstructed exactly for every block. The command's endpoint mode (see the table above) selects either the **raw escape** (endpoint values and p-bits read verbatim from blob 19) or **DPCM prediction** from a causal neighbor, where only the per-channel residuals are coded (blobs 11-18, split into fine/coarse streams by precision) along with the p-bit residuals (blob 10).
 
 ### Weights — predicted, then DPCM (lossless) or DCT (lossy)
 
-The BC7 weight (selector index) plane is coded by first *predicting* it from already-decoded neighbors, then coding the residual. The predictor is chosen per block from a large candidate set: edge replications and blends, reflections, gradients, diagonal propagation, adaptive predictors (JPEG-LS-style MED, a CALIC-spirit gradient-adaptive blend, a least-squares plane fit), plus 32 generic causal block references at fixed (dx,dy) offsets — or *Absolute*, meaning no prediction at all.
+The BC7 weight (selector index) plane is coded by first *predicting* it from already-decoded neighbors, then coding the residual. The predictor is chosen per block (signaled by the predictor byte in blob 5) from a large candidate set: edge replications and blends, reflections, gradients, diagonal propagation, adaptive predictors (JPEG-LS-style MED, a CALIC-spirit gradient-adaptive blend, a least-squares plane fit), plus 32 generic causal block references at fixed (dx,dy) offsets — or *Absolute*, meaning no prediction at all.
 
 The residual is then coded one of two ways, per the command's weight mode:
 
 - **DPCM (lossless)**: wrapped weight-index residuals, byte-packed (blobs 23-25, or blob 21 for the absolute predictor).
-- **DCT (lossy)**: the 4x4 residual plane is transformed with a deterministic fixed-point DCT-II, quantized with a JPEG-style table (scaled adaptively per block from the global quality `m_dct_q` and the block's endpoint span, with a dead-zone), and coded as DC (blobs 6/7) + zig-zag run-length AC (blob 8) + raw signs (blob 9). The predictor choice for DCT blocks travels in blob 5.
+- **DCT (lossy)**: the 4x4 residual plane is transformed with a deterministic fixed-point DCT-II, quantized with a JPEG-style table (scaled adaptively per block from the global quality `m_dct_q` and the block's endpoint span, with a dead-zone), and coded as DC (blobs 6/7) + zig-zag run-length AC (blob 8) + raw signs (blob 9).
 
 This is the "absolute and residual DCT" in the release notes: a DCT block either transforms the raw weight plane (Absolute predictor — DC is unsigned by construction) or a prediction residual (signed DC).
 
-**Losslessness:** at `m_dct_q = 100` the encoder codes every block's weights with lossless DPCM, so the whole file reproduces the input BC7 blocks bit-exactly. Below 100, DCT-coded blocks are lossy (individual blocks still fall back to lossless DPCM whenever that codes smaller).
+**Losslessness:** at `m_dct_q = 100` the encoder codes every block's weights with lossless DPCM, so the whole file reproduces the input BC7 blocks exactly — in the decoded/texel domain (see the endpoint-swap note in the Intro). Below 100, DCT-coded blocks are lossy (individual blocks still fall back to lossless DPCM whenever that codes smaller).
 
 ### Solid blocks
 
