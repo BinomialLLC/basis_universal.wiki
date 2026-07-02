@@ -472,7 +472,7 @@ struct xbc7_header
 #pragma pack(pop)
 ```
 
-The remaining blobs carry the per-block command / config / partition / endpoint / weight streams that reconstruct each BC7 block. Those are internal to the XUBC7 codec and outside the scope of this container document.
+The remaining blobs carry the per-block command / config / partition / endpoint / weight streams that reconstruct each BC7 block. Those are internal to the XUBC7 codec and outside the scope of this container document — see the [XUBC7 File Format](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format) page for a high-level description of the full slice structure and blob catalog.
 
 **2 & 3. Tiny-mip slice (markers `0xB8` / `0xB9`)** — the smallest mip levels, where the blob-container overhead isn't worthwhile, are stored uncompressed with the alpha bit carried in the marker:
 
