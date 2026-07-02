@@ -222,7 +222,7 @@ The residual is then coded one of two ways, per the command's weight mode:
 - **DPCM (lossless)**: wrapped weight-index residuals, byte-packed (blobs 23-25, or blob 21 for the absolute predictor).
 - **DCT (lossy)**: the 4x4 residual plane is transformed with a deterministic fixed-point DCT-II, quantized with a JPEG-style, rotationally invariant quantization table (scaled adaptively per block from the global quality `m_dct_q` and the block's endpoint span, with a dead-zone; the very lowest AC frequencies are heavily protected), and coded as DC (blobs 6/7) + zig-zag run-length AC (blob 8) + raw signs (blob 9).
 
-This is the "absolute and residual DCT" in the release notes: a DCT block either transforms the raw weight plane (Absolute predictor — DC is unsigned by construction) or a prediction residual (signed DC).
+This is the "absolute and residual DCT" in the release notes: a DCT block either transforms the raw weight plane (Absolute predictor — DC is unsigned by construction) or a prediction residual (signed DC). Note this is a difference from the older XUASTC LDR codec, which uses only absolute DCT (transforming the raw weight grid); the residual DCT path — transforming the difference between the weight plane and a spatial prediction of it — is new in XUBC7.
 
 **Losslessness:** at `m_dct_q = 100` the encoder codes every block's weights with lossless DPCM, so the whole file reproduces the input BC7 blocks exactly — in the decoded/texel domain (see the endpoint-swap note in the Intro). Below 100, DCT-coded blocks are lossy (individual blocks still fall back to lossless DPCM whenever that codes smaller).
 
