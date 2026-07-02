@@ -4,7 +4,7 @@
 
 - [Intro](#intro)
 - [Useful External References](#useful-external-references)
-- [Khronos KTX Software Codec Support Status](#khronos-ktx-software-codec-support-status)
+- [Khronos KTX-Software Codec Support Status](#khronos-ktx-software-codec-support-status)
 - [KTX2 Validation, DFDs, and `vk_format` values](#ktx2-validation-dfds-and-vk_format-values)
 - [Basis Universal Formats](#basis-universal-formats)
   - [1. ETC1S](#1-etc1s)
@@ -149,6 +149,24 @@ The transcoder supports 2D or cubemap textures, with or without mipmaps. Array t
 
 # Basis Universal Formats
 
+The table below summarizes the KTX2 container settings for each of the 8 formats Basis Universal reads and writes. All fields are little-endian. Each format is described in detail in the sections that follow.
+
+| # | Format | `vk_format` | DFD color model | Block dims | Supercompression scheme | Alpha | Supercompression global data |
+|---|--------|-------------|-----------------|-----------|-------------------------|-------|------------------------------|
+| 1 | ETC1S | `UNDEFINED` (0) | ETC1S — 163 (0xA3) | 4x4 | BasisLZ (1) | optional | yes — compressed ETC1S codebooks |
+| 2 | UASTC LDR 4x4 | `UNDEFINED` (0) | UASTC_LDR_4X4 — 166 (0xA6) | 4x4 | Zstd (2) or None (0) | optional | none |
+| 3 | UASTC HDR 4x4 | `ASTC_4x4_SFLOAT` (1000066000) | UASTC_HDR_4X4 — 167 (0xA7) | 4x4 | Zstd (2) or None (0) | no | none |
+| 4 | ASTC HDR 6x6 | `ASTC_6x6_SFLOAT` (1000066004) | ASTC — 162 (0xA2) | 6x6 | Zstd (2) or None (0) | no | none |
+| 5 | UASTC HDR 6x6i | `UNDEFINED` (0) | UASTC_HDR_6X6_INTERMEDIATE — 168 (0xA8) | 6x6 | UASTC_HDR_6x6I (4) | no | yes — seek table |
+| 6 | ASTC LDR 4x4-12x12 | `ASTC_*_UNORM`/`_SRGB` (157–184) | ASTC — 162 (0xA2) | 4x4–12x12 | Zstd (2) or None (0) | optional | none |
+| 7 | XUASTC LDR 4x4-12x12 | `UNDEFINED` (0) | XUASTC_LDR_INTERMEDIATE — 169 (0xA9) | 4x4–12x12 | XUASTC_LDR (5) | optional | yes — seek table |
+| 8 | XUBC7 | `UNDEFINED` (0) | XUBC7 — 170 (0xAA) | 4x4 | XUBC7 (6) | optional | yes — seek table |
+
+Notes:
+- **Alpha:** "optional" means alpha presence is signaled per file — ETC1S via the DFD byte length (60 bytes = alpha), and the UASTC LDR / ASTC LDR / XUASTC LDR / XUBC7 family via the DFD `channelType` field (see [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)). "no" means the format does not carry an alpha channel.
+- **Provisional values:** DFD color models 168–170 and supercompression schemes 4–6 are Basis Universal / vendor values still being coordinated with Khronos (each such section is marked accordingly).
+- **Supercompression global data:** the seek table (`ktx2_slice_offset_len_desc_std` array) for the intermediate/supercompressed formats (5, 7, 8), the compressed codebooks for ETC1S (1), and none for the rest.
+
 ## 1. ETC1S
 
 The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
@@ -232,7 +250,7 @@ struct ktx2_slice_offset_len_desc_std
 {
     uint32_t m_slice_byte_offset; // mipmap relative offset (NOT the absolute file offset)
     uint32_t m_slice_byte_length; // byte length of this image's data
-    uint32_t m_profile; // for UASTC HDR 6x6i: first 2 bytes from the mipmap level's data (header magic+variant ID field)
+    uint32_t m_profile; // codec-specific profile/version word; interpretation depends on the format (see below)
 };
 ```
 
@@ -244,6 +262,16 @@ const uint32_t image_index =
 	layer_index * m_header.m_face_count +
 	face_index;
 ```
+
+**The `m_profile` field.** This 32-bit little-endian word is codec-specific: each of the three formats that share this seek table (UASTC HDR 6x6i, [XUASTC LDR](#7-xuastc-ldr-4x4-12x12), and [XUBC7](#8-xubc7)) packs it differently. For **UASTC HDR 6x6i**, the low 16 bits hold the stream's 16-bit signature/version marker — a copy of the first two bytes of the mipmap level's data — and the high 16 bits are 0:
+
+```
+uint32_t UASTC_6x6_HDR_SIG0 = 0xABCD; // original v1.6 stream format
+uint32_t UASTC_6x6_HDR_SIG1 = 0xABCE; // v2.0 stream format (2x2->4x4 weight grid upsampling change;
+                                      // NOT backwards compatible with older decoders)
+```
+
+So `m_profile` is `0x0000ABCD` for a v1.6-format stream or `0x0000ABCE` for a v2.0-format stream. (KTX-Software surfaces this same field as `rgbSliceType`, printed as `0xabcd` / `0xabce` — see the `ktx info` dump near the bottom of this page.) The transcoder currently reads only `m_slice_byte_offset` and `m_slice_byte_length` and **ignores `m_profile`**; the signature/version is re-read from the slice payload at decode time. The field is written for forward compatibility and for external introspection tools.
 
 The block dimension fields in the DFD must be set to 6x6.
 
@@ -286,7 +314,22 @@ The standard ASTC/XUASTC block dimensions are written into the DFD.
 
 The supercompression type must be `KTX2_SS_XUASTC_LDR` (5).
 
-The supercompression global data contains the same format seek tables as [UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate). See the `ktx2_slice_offset_len_desc_std` struct above. This structure's profile field's lowest 8 bits will be the entropy profile used (arithmetic, hybrid, or full Zstd), and the next 8 bits (starting at bit position 8 relative to the LSB) contain the profile codec variant (currently always 0x01, as there are no variants). See the `xuastc_ldr_syntax` profile enum in the [XUASTC LDR specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#xuastc-ldr-profiles-syntaxes).
+The supercompression global data contains the same format seek tables as [UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate) — see the `ktx2_slice_offset_len_desc_std` struct and the `image_index` formula in that section.
+
+**The `m_profile` field for XUASTC LDR.** XUASTC LDR packs the shared 32-bit little-endian `m_profile` word as:
+
+```
+bits  0..7  : entropy profile index = the first byte of the slice's payload
+              (the xuastc_ldr_syntax value chosen for this mipmap level):
+                  0 = cFullArith       (full arithmetic coding)
+                  1 = cHybridArithZStd (hybrid arithmetic + Zstd)
+                  2 = cFullZStd        (full Zstd)
+bits  8..15 : XUASTC LDR codec variant index ("version"), currently hardcoded to 0x01
+              (there is only one variant today)
+bits 16..31 : reserved (0)
+```
+
+i.e. the encoder computes `m_profile = payload_byte0 | (0x01 << 8)`. See the `xuastc_ldr_syntax` profile enum in the [XUASTC LDR specification](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Specification-v1.0#xuastc-ldr-profiles-syntaxes). Each mipmap level may use a different entropy profile (see below). As with the other formats sharing this seek table, the transcoder ignores `m_profile` and re-derives the entropy profile from the payload's first byte at decode time.
 
 XUASTC LDR 4x4-12x12 may have an alpha channel.
 
@@ -298,7 +341,7 @@ Note: XUASTC LDR is the "Codec". Each mipmap level has a small header which defi
 
 ## 8. XUBC7
 
-XUBC7 was released in basisu v2.50. 
+XUBC7 was released in basisu v2.50. It is supercompressed standard BC7: the transcoder decodes each block back to a standard BC7 block, and it transcodes near-losslessly to ASTC LDR 4x4 (or to the other LDR GPU texture formats we support). XUBC7 is an LDR-only format.
 
 The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 
@@ -308,17 +351,138 @@ const uint32_t KTX2_KDF_DF_MODEL_XUBC7 = 170; // 0xAA, TODO - coordinate with Kh
 
 The supercompression type must be `KTX2_SS_XUBC7` (6).
 
-As this format is supercompressed standard BC7, the block dimensions are always 4x4.
+As this format is supercompressed standard BC7, the block dimensions are always 4x4. The encoder hardcodes the DFD's texel block dimension fields to 4x4, and the transcoder ignores them for XUBC7 and always uses 4x4.
 
-The supercompression global data contains the same format seek tables as [UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate). See the `ktx2_slice_offset_len_desc_std` struct above.
+### Alpha
 
-This supercompressed format always uses Zstd.
+XUBC7 may have an alpha channel. As with UASTC LDR 4x4, ASTC LDR 4x4-12x12, and XUASTC LDR 4x4-12x12, alpha presence is signaled in the DFD's `channelType` field (see [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)): the encoder writes `KTX2_DF_CHANNEL_UASTC_RGBA` (3) if any source image has alpha, otherwise `KTX2_DF_CHANNEL_UASTC_RGB` (0), and the transcoder reads this field to set its `has_alpha` flag. The DFD `channelType` value is provided for external callers and introspection tools; the authoritative alpha flag lives **per slice** — each (level, layer, face) image carries its own alpha flag inside its own payload.
+
+Concretely, the first byte of each slice's payload is a format-dispatch marker that also carries the alpha bit:
+
+- `0xB7` — a regular blob-container slice. Alpha is taken from the slice's `xbc7_header.m_flags` field, where bit 0 is `XBC7_FLAG_HAS_ALPHA` (1). The decoder rejects any other flag bits as unknown (`if (hdr.m_flags & ~XBC7_FLAG_HAS_ALPHA) return false;`).
+- `0xB8` / `0xB9` — a "tiny mip" slice: the smallest mip levels are stored as a short marker followed by 16 raw BC7 bytes per block, with no header flags byte. Here the alpha bit rides in the marker itself: `0xB8` = no alpha, `0xB9` = has alpha.
+
+This first payload byte is exactly what the seek table's `m_profile` low 8 bits record (see below), so a given mip level's marker/alpha state is visible both in its payload and in its seek-table descriptor.
+
+### Transfer function (sRGB vs. linear)
+
+As an LDR format, the DFD's transfer function field will be either `KTX2_KHR_DF_TRANSFER_SRGB` (2) or `KTX2_KHR_DF_TRANSFER_LINEAR` (1), depending on the encoder's decode profile. See [DFD - Linear vs. sRGB Determination](#dfd---linear-vs-srgb-determination).
+
+### Supercompression global data (seek table)
+
+XUBC7 stores a seek table in the KTX2 `supercompressionGlobalData` block, using the same `ktx2_slice_offset_len_desc_std` layout as [UASTC HDR 6x6i](#5-uastc-hdr-6x6i-intermediate) and [XUASTC LDR](#7-xuastc-ldr-4x4-12x12). The transcoder needs it to locate the variable-length compressed slice for each image. It is an array with one 12-byte descriptor per KTX2 "image", where:
+
+```
+image_count = max(header.layer_count, 1) * header.face_count * header.level_count
+```
+
+The array is indexed with the same `image_index` formula given in the [UASTC HDR 6x6i section](#5-uastc-hdr-6x6i-intermediate):
+
+```
+image_index =
+    (level_index * max(header.layer_count, 1) * header.face_count) +
+    (layer_index * header.face_count) +
+    face_index;
+```
+
+Each descriptor is (all fields little-endian):
+
+```
+struct ktx2_slice_offset_len_desc_std   // 12 bytes
+{
+    uint32_t m_slice_byte_offset; // offset of this image's compressed data, RELATIVE to the start of the
+                                  // KTX2 mipmap level's data (NOT the absolute file offset)
+    uint32_t m_slice_byte_length; // compressed byte length of this image's XUBC7 slice
+    uint32_t m_profile;           // codec-specific profile/version word (see below)
+};
+```
+
+To get the absolute file offset of an image's compressed data, add its `m_slice_byte_offset` to the level index array entry's `byteOffset` for that `level_index`. The KTX2 *level index array* is a standard container structure — one 24-byte entry (`byteOffset` / `byteLength` / `uncompressedByteLength`, all little-endian `uint64`) per level, stored immediately after the header, ordered largest mip first so `level 0` is the base (full-resolution) level, with each `byteOffset` being an absolute file offset (note the *index* is largest-first, but the level *data* is physically stored smallest-mip-first in the file, so `byteOffset` values decrease as the array index increases) (see the [KTX2 specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html) and the `LevelN.byteOffset` values in the `ktx info` dumps near the end of this page). So for image *(level L, layer, face)*: `absolute_offset = levelIndex[L].byteOffset + seek_table[image_index].m_slice_byte_offset`.
+
+**The `m_profile` word for XUBC7.** The encoder packs two 8-bit fields into the low 16 bits; the high 16 bits are reserved and written as 0:
+
+```
+bits  0..7  : slice marker / profile-version byte -- a verbatim copy of the FIRST byte of this slice's
+              compressed payload:
+                  0xB7 = regular blob-container slice (alpha comes from xbc7_header.m_flags)
+                  0xB8 = tiny-mip slice, no alpha
+                  0xB9 = tiny-mip slice, has alpha
+bits  8..15 : XUBC7 codec variant index ("version"), currently hardcoded to 0x01
+              (there is only one variant today; this exists so future stream
+               revisions can be signaled without a container change)
+bits 16..31 : reserved (0)
+```
+
+i.e. the encoder computes `m_profile = payload_byte0 | (0x01 << 8)`. Because the low byte is copied straight from the first payload byte, it doubles as a per-mip marker/alpha indicator (see [Alpha](#alpha) above): a descriptor whose low byte is `0xB9` is a tiny mip with alpha, `0xB8` a tiny mip without alpha, and `0xB7` a regular slice whose alpha is stored in its `xbc7_header.m_flags`.
+
+For comparison, the other two formats that share this struct pack `m_profile` differently:
+
+| Format | `m_profile` low 16 bits |
+|---|---|
+| **XUBC7** | `payload_byte0` (marker 0xB7/0xB8/0xB9) in bits 0-7, codec variant `0x01` in bits 8-15 |
+| **XUASTC LDR** | entropy profile index (arithmetic / hybrid / Zstd) in bits 0-7, codec variant `0x01` in bits 8-15 |
+| **UASTC HDR 6x6i** | full little-endian 16-bit marker = `payload_byte0 \| (payload_byte1 << 8)` |
+
+**Transcoder behavior.** The v2.50 transcoder reads only `m_slice_byte_offset` and `m_slice_byte_length` from each descriptor and currently **ignores `m_profile`** entirely; every profile / variant / alpha decision for XUBC7 is re-derived from the slice payload itself at decode time. `m_profile` is written for forward compatibility and for external introspection tools (so a tool can report a slice's marker and codec variant without having to decode the payload).
+
+### Entropy coding / Zstd
+
+At the KTX2 container level the supercompression scheme is `KTX2_SS_XUBC7` (6), *not* `KTX2_SS_ZSTANDARD` (2). The mipmap level data is therefore NOT Zstd-decompressed as a single unit (unlike UASTC LDR 4x4). Instead, each XUBC7 slice is a self-describing container whose internal sub-blocks ("blobs") are individually Zstd-compressed, or stored raw when Zstd wouldn't shrink them (see the payload structure below). As a consequence, the per-level `uncompressedByteLength` in the level index is always 0 for XUBC7, and no mipPadding bytes are written.
+
+### Slice payload structure
+
+Each addressed slice (one KTX2 "image", located via the seek table above) is one of three payload forms, distinguished by its first byte — which is also the byte copied into the seek table's `m_profile` low 8 bits:
+
+**1. Blob-container slice (marker `0xB7`)** — the normal form. It is a tagged "blob stream": a small directory of independently-stored byte blobs, each either Zstd-compressed or stored raw (whichever is smaller — so noisy streams such as AC sign bits automatically stay raw). Serialized layout (little-endian; sizes are LEB128 varints, 7 bits/byte, high bit = continue):
+
+```
+[uint8  0xB7]              begin marker (BLOB_STREAM_MAGIC_BEGIN)
+[uint8  num_blobs]         only non-empty blobs are stored
+repeated num_blobs times:
+    [uint8 id_and_flag]    low 7 bits = blob id (< 128); high bit: 1 = Zstd-compressed, 0 = stored raw
+    if raw:        [varint size]                                  // size > 0; 'size' bytes follow
+    if compressed: [varint uncompressed_size][varint stored_size] // both > 0, stored_size < uncompressed_size
+    [blob data]
+[uint8  0x6A]              end marker (BLOB_STREAM_MAGIC_END); must land exactly on the final byte
+```
+
+The header blob (blob id `cBlobHeader = 0`) is a 7-byte `xbc7_header`:
+
+```
+#pragma pack(push, 1)
+struct xbc7_header
+{
+    uint16_t m_width_in_texels;   // LE, exact image width  (1..16384)
+    uint16_t m_height_in_texels;  // LE, exact image height (1..16384)
+    uint8_t  m_dct_q;             // global DCT quantizer, 1..100
+    uint8_t  m_flags;             // bit 0 = XBC7_FLAG_HAS_ALPHA (1); any other bit set => rejected as unknown
+    uint8_t  m_num_stripes;       // encoder stripe count (>= 1)
+};
+#pragma pack(pop)
+```
+
+The remaining blobs carry the per-block command / config / partition / endpoint / weight streams that reconstruct each BC7 block. Those are internal to the XUBC7 codec and outside the scope of this container document.
+
+**2 & 3. Tiny-mip slice (markers `0xB8` / `0xB9`)** — the smallest mip levels, where the blob-container overhead isn't worthwhile, are stored uncompressed with the alpha bit carried in the marker:
+
+```
+[uint8 marker]             0xB8 = no alpha, 0xB9 = has alpha
+[uint8 num_blocks_x]       (> 0)
+[uint8 num_blocks_y]       (> 0)
+[16 bytes per block]       standard packed BC7 blocks, raster order (exactly num_blocks_x*num_blocks_y*16 bytes)
+```
+
+A tiny-mip slice stores no exact texel dimensions and no DCT quantizer; its logical size is block-aligned (`num_blocks_x*4` by `num_blocks_y*4`), and the whole payload length is validated to be exactly `3 + num_blocks_x*num_blocks_y*16` bytes.
+
+### Key-value fields
+
+XUBC7 files carry the `KTXwriter` key-value field. Being an LDR format, they do not carry `KTXmapRange` or the HDR upconversion keys.
 
 ---
 
 # DFD - Linear vs. sRGB Determination
 
-For LDR formats, the DFD's transfer function field will be set to either LINEAR or sRGB, which indicates which ASTC LDR decoding profile was used during encoding. The HDR, it'll always be LINEAR (i.e. no transfer function).
+For LDR formats, the DFD's transfer function field will be set to either LINEAR or sRGB, which indicates which ASTC LDR decoding profile was used during encoding. For HDR, it'll always be LINEAR (i.e. no transfer function).
 
 ```
 uint32_t KTX2_KHR_DF_TRANSFER_LINEAR = 1;
@@ -360,16 +524,16 @@ Important note about the REC 2020/BT2100 flag: The ASTC HDR 6x6 and UASTC HDR 6x
 
 For ETC1S: The texture is assumed to have alpha if the DFD's length is 60 bytes (2 samples), otherwise it's assumed to be RGB only.
 
-For UASTC LDR 4x4, ASTC LDR 4x4-12x12, or XUASTC LDR 4x4-12x12, the DFD's `channelType` field (at `uint32_t` offset 7 relative to the beginning of the DFD or the initial DFD `totalSize` field, bit offset 24, 4-bits length) is interpreted to determine if the texture has alpha:
+For UASTC LDR 4x4, ASTC LDR 4x4-12x12, XUASTC LDR 4x4-12x12, or XUBC7, the DFD's `channelType` field (at `uint32_t` offset 7 relative to the beginning of the DFD or the initial DFD `totalSize` field, bit offset 24, 4-bits length) is interpreted to determine if the texture has alpha:
 
 ```
 uint32_t KTX2_DF_CHANNEL_UASTC_RGBA = 3U;
 uint32_t KTX2_DF_CHANNEL_UASTC_RRRG = 5U;
 ```
 
-If `channelType` is either of these values, it's assumed the texture has an alpha channel. See the [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf), "Section 5.6.14 KHR_DF_MODEL_UASTC" for the table of UASTC channel names.
+If `channelType` is either of these values, it's assumed the texture has an alpha channel. See the [Khronos Data Format Specification v1.4.0](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.pdf), "Section 5.6.14 KHR_DF_MODEL_UASTC" for the table of UASTC channel names. (For XUBC7, this DFD field is advisory for external callers; the authoritative alpha flag is carried per slice inside each slice's payload, and the format decoder tracks that `has_alpha` flag per decoded slice.)
  
-Our other formats don't support alpha channels.
+Our HDR formats (UASTC HDR 4x4, ASTC HDR 6x6, and UASTC HDR 6x6i) don't support alpha channels.
 
 # Key Value Fields
 
@@ -397,11 +561,11 @@ The compressor prints a warning (currently to stdout) when this rescaling occurs
 
 ## Compressor Version
 
-The key `KTXwriter` will be set to the string `Basis Universal 2.10`. The format for our library will always be "Basis Universal X.YY", where X is the major version, and YY is the minor version.
+The key `KTXwriter` will be set to the string `Basis Universal 2.50`. The format for our library will always be "Basis Universal X.YY", where X is the major version, and YY is the minor version.
 
 ## HDR Upconversion Nit Multiplier
 
-The `ldrHDRUpconversionNitMultiplier` key indicates the HDR texture was automatically upconverted from a 24-bpp SDR/LDR asset. Upconversion is performed by converting the input to linear light (undoing the sRGB transfer function), and then multiplying the normalized linear [0.0, 1.0] intensity range by typically 80–100 nits (where ~100 nits corresponds to SDR reference white).
+The `LDRUpconversionMultiplier` key indicates the HDR texture was automatically upconverted from a 24-bpp SDR/LDR asset. Upconversion is performed by converting the input to linear light (undoing the sRGB transfer function), and then multiplying the normalized linear [0.0, 1.0] intensity range by typically 80–100 nits (where ~100 nits corresponds to SDR reference white).
 
 The value is written as an ASCII decimal number, typically "100" unless changed by the user at compression time. This maps SDR white to a physically meaningful absolute luminance level.
 
