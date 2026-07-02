@@ -69,7 +69,7 @@ The total payload length must be exactly `3 + num_blocks_x*num_blocks_y*16` byte
 
 # The Blob-Stream Container (0xB7)
 
-A regular slice is a simple ("KISS") tagged-blob container: a directory of up to 128 independent byte streams, identified by a 7-bit blob ID. Serialized layout (all sizes are LEB128 varints — 7 bits per byte, high bit = continue, max 5 bytes for a uint32):
+A regular slice is a simple tagged-blob container: a directory of up to 128 independent byte streams, identified by a 7-bit blob ID. Serialized layout (all sizes are LEB128 varints — 7 bits per byte, high bit = continue, max 5 bytes for a uint32):
 
 ```
 [uint8  0xB7]              begin marker
@@ -84,6 +84,7 @@ repeated num_blobs times:
 
 Notes:
 
+- **LEB128 varints**, for readers unfamiliar with them, are variable-length unsigned integers ([LEB128](https://en.wikipedia.org/wiki/LEB128)): the value is split into 7-bit groups, least-significant group first, one group per byte, and each byte's high bit says whether another byte follows (1 = continue, 0 = this is the last byte). So values 0–127 take one byte, values up to 16,383 take two bytes, and a full 32-bit value takes at most 5 bytes. This keeps directory overhead tiny for the common case of small blob sizes.
 - **Raw vs. compressed is decided per blob by the encoder**: a blob is Zstd-compressed only if that actually shrinks it. Incompressible streams (e.g. sign bits) are automatically stored raw with no special-case flags.
 - Per-blob overhead is typically 3 bytes raw / 5 bytes compressed; a ~20-blob slice costs roughly 80 bytes of container overhead.
 - The reader **rejects** structural problems: bad begin/end markers, truncation or trailing garbage (the end marker must be the final byte), duplicate blob IDs, zero sizes, and compressed blobs whose stored size isn't strictly smaller than their uncompressed size.
@@ -190,12 +191,36 @@ Endpoints are never transformed or quantized by the codec; they are reconstructe
 
 ### Weights — predicted, then DPCM (lossless) or DCT (lossy)
 
-The BC7 weight (selector index) plane is coded by first *predicting* it from already-decoded neighbors, then coding the residual. The predictor is chosen per block (signaled by the predictor byte in blob 5) from a large candidate set: edge replications and blends, reflections, gradients, diagonal propagation, adaptive predictors (JPEG-LS-style MED, a CALIC-spirit gradient-adaptive blend, a least-squares plane fit), plus 32 generic causal block references at fixed (dx,dy) offsets — or *Absolute*, meaning no prediction at all.
+The BC7 weight (selector index) plane is coded by first *predicting* it from already-decoded neighbors, then coding the residual. The predictor is chosen per block (signaled by the predictor byte in blob 5) from a set of 50 candidates:
+
+| # | Predictor | Description |
+|---|---|---|
+| 0 | Absolute | No prediction — the "residual" is the raw weight plane itself. |
+| 1 | LeftEdge | The left block's right edge column, replicated across the block. |
+| 2 | UpperEdge | The upper block's bottom edge row, replicated down the block. |
+| 3 | LUBlend | Left + upper edges, distance-weighted blend. |
+| 4 | ReflectLeft | The left block mirrored about the shared edge. |
+| 5 | ReflectUpper | The upper block mirrored about the shared edge. |
+| 6 | LUAvg | Simple average of the left and upper edges. |
+| 7 | LUBlendStrong | Left + upper edges, squared-distance blend. |
+| 8 | Gradient | L + U − C plane gradient. |
+| 9 | GradientDamped | The plane gradient blended with LUBlend. |
+| 10 | DiagAvg | Average of the upper-left and upper-right blocks. |
+| 11 | DiagEdgeBlend | Blend between the upper-left block's right edge and the upper-right block's left edge. |
+| 12 | UpperDiagEdgeBlend | The upper edge blended with diagonal lateral structure. |
+| 13 | MED | JPEG-LS median edge detector. |
+| 14 | GAB | Gradient-adaptive blend (CALIC-spirit). |
+| 15 | PlaneFit | Least-squares plane fit through the left + upper edges. |
+| 16 | DDL | 45° diagonal-down-left propagation. |
+| 17 | DDR | 45° diagonal-down-right propagation. |
+| 18–49 | XY-delta block references | Copy the weight plane of a causal block at a fixed (dx,dy) offset, chosen from a shared 32-entry offset table. Every entry is causal by construction (dy < 0, or dy == 0 and dx < 0), so only already-decoded blocks are ever referenced. These subsume plain left/up/diagonal block copies. |
+
+The predictor byte in blob 5 jointly encodes the candidate and a 2-bit *amplitude code* (0–3) that scales the prediction: `predictor_byte = candidate + amp_code * 50` — which is why values ≥ 200 are rejected. A nonzero amplitude code with the Absolute predictor is also rejected (there is no prediction to scale).
 
 The residual is then coded one of two ways, per the command's weight mode:
 
 - **DPCM (lossless)**: wrapped weight-index residuals, byte-packed (blobs 23-25, or blob 21 for the absolute predictor).
-- **DCT (lossy)**: the 4x4 residual plane is transformed with a deterministic fixed-point DCT-II, quantized with a JPEG-style table (scaled adaptively per block from the global quality `m_dct_q` and the block's endpoint span, with a dead-zone), and coded as DC (blobs 6/7) + zig-zag run-length AC (blob 8) + raw signs (blob 9).
+- **DCT (lossy)**: the 4x4 residual plane is transformed with a deterministic fixed-point DCT-II, quantized with a JPEG-style, rotationally invariant quantization table (scaled adaptively per block from the global quality `m_dct_q` and the block's endpoint span, with a dead-zone; the very lowest AC frequencies are heavily protected), and coded as DC (blobs 6/7) + zig-zag run-length AC (blob 8) + raw signs (blob 9).
 
 This is the "absolute and residual DCT" in the release notes: a DCT block either transforms the raw weight plane (Absolute predictor — DC is unsigned by construction) or a prediction residual (signed DC).
 
