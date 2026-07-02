@@ -1,0 +1,1 @@
+Page moved [here](Transcoder-Internals-Analytical-Real-Time-Encoders-and-Transcoders).
