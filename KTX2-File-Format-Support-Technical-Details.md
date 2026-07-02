@@ -32,10 +32,6 @@ KTX™ is a trademark of [The Khronos Group Inc.](https://www.khronos.org/ktx/)
 
 The Basis Universal transcoder only supports reading compressed texture data from .KTX2 container files in the below specific formats. Our transcoder is not yet a general purpose .KTX2 reader. However, for standard ASTC LDR 4x4-12x12 (all 14 standard ASTC block sizes, UNORM or sRGB variants), and standard ASTC HDR 6x6, the transcoder fully supports ASTC LDR/HDR blocks: i.e. blocks created by our encoder or external encoders such as ARM's astcenc, Intel's ispc_texcomp, etc.
 
-**Important Note: As of 3/7/2026, KTX-Software (and the `ktx` command line tool) does not correctly pass through HDR codec related "effort" level parameters due to simple bugs, which we have pointed out.** (Specifically, they parse the `--uastc-quality` and `--uastc-hdr-6x6i-level` options, but they aren't properly hooked up to anything and are silently ignored.) We can't yet recommend using KTX-Software for any compression until these issues are fixed, but it can still be useful for basic validation of already compressed files created by our software.
-
-In the mean time, we have [forked the KTX-Software repository](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork) on GitHub. Our fork fixes these key bugs, has live security fixes merged from this repo, and will be periodically sync'd with the Khronos repo as needed. We will be maintaining this fork with v1.6 related HDR fixes, and we'll be integrating Basis Universal v2.1 with XUASTC LDR support into this forked repo very soon. At this point, we suspect we'll be maintaining this fork of KTX-Software for the foreseeable future.
-
 ---
 
 # Useful External References
@@ -60,8 +56,6 @@ ETC1S | "basis-lz"
 UASTC LDR 4x4 | "uastc" or "uastc-ldr-4x4"
 UASTC HDR 4x4 | "uastc-hdr-4x4" 
 UASTC HDR 6x6i | "uastc-hdr-6x6i"
-
-**Note, as of 3/7/2026, KTX doesn't properly pass through key HDR effort related parameters (see [above](#intro)), so we can't yet recommend using their software for any compression purposes, just basic information/validation.** However, our [fork of the KTX-Software repository](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/tree/main) fixes the problem.
 
 Our non-supercompressed ASTC formats, such as ASTC LDR 4x4-12x12 and ASTC HDR 6x6, are also supported for validation (using the `info` command) or extraction by `ktx` (using the `extract` command), although as of 2/26/2026 extracting plain ASTC HDR 6x6 isn't supported by `ktx` yet (it sounds like this feature is coming soon).
 
@@ -96,7 +90,7 @@ The `extract` command (or `extract --all`) can be used to unpack a KTX2 file to 
 
 # KTX2 Validation, DFD's, and `vk_format` values
 
-This document assumes familiarity with the KTX2 container format, Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats. The Khronos [KTX-Software](https://github.com/KhronosGroup/KTX-Software) `ktx` (or `btx` in our [fork with fixes](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork)) "info" command can be used to validate and display detailed file information about our written .KTX2 files. Alternatively, `basisu -validate file.ktx2` can be used too.
+This document assumes familiarity with the [KTX2 container format](https://www.khronos.org/ktx/), Khronos Data Format Descriptors (DFDs), and GPU block-compressed texture formats. The Khronos [KTX-Software](https://github.com/KhronosGroup/KTX-Software) `ktx` (or `btx` in our [fork with fixes](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork)) "info" command can be used to validate and display detailed file information about our written .KTX2 files. Alternatively, `basisu -validate file.ktx2` can be used too.
 
 To see exactly how the compressor creates the output KTX2 file's DFD, see [encoder/basisu_comp.cpp](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.cpp), method `basis_compressor::get_dfd()`.
 
@@ -121,7 +115,7 @@ uint32_t KTX2_FORMAT_ASTC_8x5_UNORM_BLOCK = 167, KTX2_FORMAT_ASTC_8x5_SRGB_BLOCK
 uint32_t KTX2_FORMAT_ASTC_8x6_UNORM_BLOCK = 169, KTX2_FORMAT_ASTC_8x6_SRGB_BLOCK = 170;
 uint32_t KTX2_FORMAT_ASTC_10x5_UNORM_BLOCK = 173, KTX2_FORMAT_ASTC_10x5_SRGB_BLOCK = 174;
 uint32_t KTX2_FORMAT_ASTC_10x6_UNORM_BLOCK = 175, KTX2_FORMAT_ASTC_10x6_SRGB_BLOCK = 176;
-uint32_t KTX2_FORMAT_ASTC_8x8_UNORM_BLOCK = 171, KTX2_FORMAT_ASTC_8x8_SRGB_BLOCK = 172;  // note the ASTC block size order is off in the vkFormat definitions
+uint32_t KTX2_FORMAT_ASTC_8x8_UNORM_BLOCK = 171, KTX2_FORMAT_ASTC_8x8_SRGB_BLOCK = 172;  // note the ASTC block size enum order differences between basisu and vkFormat
 uint32_t KTX2_FORMAT_ASTC_10x8_UNORM_BLOCK = 177, KTX2_FORMAT_ASTC_10x8_SRGB_BLOCK = 178;
 uint32_t KTX2_FORMAT_ASTC_10x10_UNORM_BLOCK = 179, KTX2_FORMAT_ASTC_10x10_SRGB_BLOCK = 180;
 uint32_t KTX2_FORMAT_ASTC_12x10_UNORM_BLOCK = 181, KTX2_FORMAT_ASTC_12x10_SRGB_BLOCK = 182;
