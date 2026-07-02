@@ -3,7 +3,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 
 # Intro
 
-XUBC7 is a **supercompressed standard BC7** texture codec, first shipped in Basis Universal v2.50. The decoder reconstructs standard 128-bit BC7 blocks — mode, partition, endpoints, p-bits, and per-texel weight indices — which are then either used directly (BC7-capable GPUs), transcoded near-losslessly to ASTC LDR 4x4, or quickly recompressed to the other LDR GPU texture formats. Like [XUASTC LDR](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR), it compresses the *latent structures that generate pixels* (endpoints, partitions, weight grids) rather than the pixels themselves, using prediction, DPCM, and an absolute/residual DCT over the block weight planes.
+XUBC7 is a **supercompressed standard BC7** texture codec, first shipped in Basis Universal v2.50. The decoder reconstructs [standard 128-bit BC7 blocks](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format) — mode, partition, endpoints, p-bits, and per-texel weight indices — which are then either used directly (BC7-capable GPUs), transcoded near-losslessly to ASTC LDR 4x4, or quickly recompressed to the other LDR GPU texture formats. Like [XUASTC LDR](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR), it compresses the *latent structures that generate pixels* (endpoints, partitions, weight grids) rather than the pixels themselves, using prediction, DPCM, and an absolute/residual DCT over the block weight planes.
 
 Key properties:
 
