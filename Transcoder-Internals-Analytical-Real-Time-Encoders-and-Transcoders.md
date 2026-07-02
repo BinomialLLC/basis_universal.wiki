@@ -93,4 +93,4 @@ Fast, but low quality PVRTC1 4bpp encoder for block_format::cPVRTC1_4_RGB and bl
 
 ## ASTC LDR 4x4 - Real-Time Encoding and Transcoding from BC7
 
-The transcoder library includes functions for real-time encoding ASTC LDR 4x4 blocks, and transcoding arbitrary BC7 blocks to ASTC LDR 4x4. See the `basist::bc7u::fast_pack_astc` functions in transcoder/basisu_transcoder_internal.h
+The transcoder library includes functions for real-time encoding ASTC LDR 4x4 blocks, and transcoding arbitrary BC7 blocks to ASTC LDR 4x4. See the `basist::bc7u::fast_pack_astc` functions in `transcoder/basisu_transcoder_internal.h`.
