@@ -335,7 +335,7 @@ Note: XUASTC LDR is the "Codec". Each mipmap level has a small header which defi
 
 ## 8. XUBC7
 
-XUBC7 was released in basisu v2.50. It is supercompressed standard BC7: the transcoder decodes each block back to a standard BC7 block, and it transcodes near-losslessly to ASTC LDR 4x4 (or to the other LDR GPU texture formats we support). XUBC7 is an LDR-only format.
+XUBC7 was released in basisu v2.50 (on 7/1/2026). It is supercompressed standard (i.e. full-featured) BC7: the transcoder decodes each block back to a standard BC7 block, and it transcodes near-losslessly to ASTC LDR 4x4 (or to the other LDR GPU texture formats we support). XUBC7 is an LDR-only format. XUBC7 supports the entire BC7 texture format: all modes, all mode features, single or dual plane, 2/3 subsets, and all possible partition patterns.
 
 The `vk_format` field must be `KTX2_UNDEFINED`, and the DFD color model must be:
 
