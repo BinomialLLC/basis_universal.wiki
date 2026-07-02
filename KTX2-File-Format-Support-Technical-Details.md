@@ -397,7 +397,24 @@ struct ktx2_slice_offset_len_desc_std   // 12 bytes
 };
 ```
 
-To get the absolute file offset of an image's compressed data, add its `m_slice_byte_offset` to the level index array entry's `byteOffset` for that `level_index`. The KTX2 *level index array* is a standard container structure — one 24-byte entry (`byteOffset` / `byteLength` / `uncompressedByteLength`, all little-endian `uint64`) per level, stored immediately after the header, ordered largest mip first so `level 0` is the base (full-resolution) level, with each `byteOffset` being an absolute file offset (note the *index* is largest-first, but the level *data* is physically stored smallest-mip-first in the file, so `byteOffset` values decrease as the array index increases) (see the [KTX2 specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html) and the `LevelN.byteOffset` values in the `ktx info` dumps near the end of this page). So for image *(level L, layer, face)*: `absolute_offset = levelIndex[L].byteOffset + seek_table[image_index].m_slice_byte_offset`.
+To get the absolute file offset of an image's compressed data for image *(level L, layer, face)*:
+
+```
+absolute_offset = levelIndex[L].byteOffset + seek_table[image_index].m_slice_byte_offset
+```
+
+Here `levelIndex[]` is the standard KTX2 *level index* array (see the [KTX2 specification](https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html)). It's stored immediately after the KTX2 header, and holds one 24-byte entry per mipmap level:
+
+```
+struct levelIndexEntry   // 24 bytes, one per mipmap level
+{
+    uint64_t byteOffset;             // absolute file offset of this level's data
+    uint64_t byteLength;             // total byte length of this level's data
+    uint64_t uncompressedByteLength; // 0 for XUBC7
+};
+```
+
+All fields are little-endian. The array is ordered largest mip first, so `levelIndex[0]` is the base (full-resolution) level. Note that the level *data* itself is physically stored in the file smallest mip first, so `byteOffset` values decrease as the array index increases. For concrete examples, see the `LevelN.byteOffset` values in the `ktx info` dumps near the end of this page.
 
 **The `m_profile` word for XUBC7.** The encoder packs two 8-bit fields into the low 16 bits; the high 16 bits are reserved and written as 0:
 
@@ -473,10 +490,6 @@ The remaining blobs carry the per-block command / config / partition / endpoint 
 ```
 
 A tiny-mip slice stores no exact texel dimensions and no DCT quantizer; its logical size is block-aligned (`num_blocks_x*4` by `num_blocks_y*4`), and the whole payload length is validated to be exactly `3 + num_blocks_x*num_blocks_y*16` bytes.
-
-### Key-value fields
-
-XUBC7 files carry the `KTXwriter` key-value field. Being an LDR format, they do not carry `KTXmapRange` or the HDR upconversion keys.
 
 ---
 
