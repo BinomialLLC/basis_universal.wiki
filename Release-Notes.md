@@ -28,6 +28,7 @@
 - bug fixes: tinyexr (UBSAN fixes - shifting), pvpngreader (found via AI audit)
 - basisu command line tool command line parsing improvements, AI audit
 - BC1-5 encoders ported to SIMD using cppspmd via a mostly automated conversion, however not currently used and may be removed.
+- Forked astcenc, added per-block candidate generation and XUASTC LDR support. The encoder can be optionally compiled with astcenc support, and it can be combined with our existing ASTC encoders for even higher quality. May release this in the future as time permits.
 
 ### 3/20/2026
 - Modified our fork of the [tinydds](https://github.com/DeanoC/tiny_dds/) library so it writes .DDS files with the correct flags, so [dds-ktx](https://github.com/septag/dds-ktx) can view our .DDS files (as long as they are divisible by 4, which is a [Direct3D limitation](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression)).
