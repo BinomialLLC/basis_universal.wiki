@@ -47,7 +47,7 @@ The C++ API offers direct, but lower level, access to all compressor functionali
 
 - [Compressor Definitions and Classes](Compressor-Definitions-and-Classes)
 - [Transcoder Module Definitions and Classes](Transcoder-Module-Definitions-and-Classes)
-- [Transcoder Internals: Analytical Real-time Encoders and Transcoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders-and-Transcoders) - These internal real-time GPU texture block encoders are available for use by developers for advanced use cases
+- [Transcoder Internals: Analytical Real-time Encoders and Transcoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders-and-Transcoders) - These internal real-time GPU texture block encoders/transcoders are available for use by developers for advanced use cases
 
 ## Codec Specific Articles
 
