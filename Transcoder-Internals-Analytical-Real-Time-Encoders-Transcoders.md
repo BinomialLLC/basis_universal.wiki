@@ -88,3 +88,9 @@ Internally they are used as fallback encoders for UASTC LDR 4x4 transcoding edge
 `void basist::encode_pvrtc1(block_format fmt, void* pDst_blocks, const basisu::vector2D<color32>& temp_image, uint32_t dst_num_blocks_x, uint32_t dst_num_blocks_y, bool from_alpha);`
 
 Fast, but low quality PVRTC1 4bpp encoder for block_format::cPVRTC1_4_RGB and block_format::cPVRTC1_4_RGBA formats. Quality is good enough for basic uses, especially as a fallback. Input dimensions must be powers of 2 (POT).
+
+---
+
+## ASTC LDR 4x4 - Real-Time Encoding and Transcoding from BC7
+
+The transcoder library includes functions for real-time encoding ASTC LDR 4x4 blocks, and transcoding arbitrary BC7 blocks to ASTC LDR 4x4. See the `basist::bc7u::fast_pack_astc` functions in transcoder/basisu_transcoder_internal.h
