@@ -57,8 +57,6 @@ UASTC LDR 4x4 | "uastc" or "uastc-ldr-4x4"
 UASTC HDR 4x4 | "uastc-hdr-4x4" 
 UASTC HDR 6x6i | "uastc-hdr-6x6i"
 
-**Note, as of 3/7/2026, KTX doesn't properly pass through key HDR effort related parameters (see [above](#intro)), so we can't yet recommend using their software for any compression purposes, just basic information/validation.** However, our [fork of the KTX-Software repository](https://github.com/BinomialLLC/KTX-Software-Binomial-Fork/tree/main) fixes the problem.
-
 Our non-supercompressed ASTC formats, such as ASTC LDR 4x4-12x12 and ASTC HDR 6x6, are also supported for validation (using the `info` command) or extraction by `ktx` (using the `extract` command), although as of 2/26/2026 extracting plain ASTC HDR 6x6 isn't supported by `ktx` yet (it sounds like this feature is coming soon).
 
 See the `ktx` tool's `create` command help text:
