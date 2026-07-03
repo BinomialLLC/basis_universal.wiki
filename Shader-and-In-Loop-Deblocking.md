@@ -41,6 +41,17 @@ Reference implementations of the shader, all using the same operator:
 | [webgl/shader_deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/shader_deblocking) | WebGL 2 | [Live demo here](https://binomial.biz/shader_deblocking/) |
 | [shader_deblocking (Python)](https://github.com/BinomialLLC/basis_universal/tree/master/python/shader_deblocking) | Python + OpenGL | The original testbed; also supports raw PNG input for experimentation |
 
+# Screenshots
+
+## GPU shader deblocking filter enabled (8x pixel zoom):
+<img width="1902" height="1265" alt="image" src="https://github.com/user-attachments/assets/b6971883-f940-457d-befc-dc644b306347" />
+
+## Same texture, with the deblocking filter disabled:
+<img width="1898" height="1260" alt="image" src="https://github.com/user-attachments/assets/8b47a4dc-56ed-43bc-aa49-585b86835564" />
+
+## D3D 11 deblocking example with block edge weight visualization enabled:
+<img width="804" height="596" alt="image" src="https://github.com/user-attachments/assets/9592c3df-d160-4f6b-9625-b18ceab815db" />
+
 # What Is In-Loop Deblocking?
 
 A quick tour of reconstruction operators, for context. Every lossy block-based codec defines *decoding* as a fixed reconstruction procedure: bits in, pixels out. The interesting design question is what else runs as part of that procedure.
