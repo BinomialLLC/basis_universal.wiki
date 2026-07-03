@@ -128,6 +128,15 @@ Two independent 3-tap box filters — one per axis — each blended against the 
 
 There's also a debug visualization path (`const0.y`): output `edgeWeight` as grayscale, which draws the block lattice on screen. In the samples this is the `2` key — zoom out and watch the lattice rescale as coarser mips take over; it's the fastest way to convince yourself the effective-mip-space math is working.
 
+# The .KTX2/.DDS Studio Variant (2D, CPU-Exact)
+
+The [.KTX2/.DDS Studio](https://github.com/BinomialLLC/basis_universal/tree/master/webgl/ktx2_studio) WebGL tool also supports shader deblocking — see its [renderer.js](https://github.com/BinomialLLC/basis_universal/blob/master/webgl/ktx2_studio/renderer.js) — but it is the *2D viewer* variant, with two deliberate differences from the 3D sample shader walked through above:
+
+- **No mipmaps.** The Studio views a single level at a time, so its shader skips the effective-mip-level recovery entirely (no derivative/LOD math) and evaluates the block lattice directly in the viewed level's texel space.
+- **1.0 texel falloff.** It uses the tighter 2D falloff radius, and as a result it **100% accurately implements what the CPU deblocking filter does** during transcoding — the Studio's on-screen result is the transcoder's output, texel for texel.
+
+The 3D sample shader on this page purposely differs on both counts: it uses a slightly wider falloff (1.5 vs. 1.0 texels), because that looks better when texture mapping 3D objects, and it takes mipmapping into account (the effective-mip-space math of Stage 1). Use the Studio/CPU variant for flat, single-level 2D viewing where matching the CPU filter exactly matters; use the 3D variant for anything rendered in a scene.
+
 # Two Ways to Deblock
 
 **On the GPU, at sample time (preferred).** The shader above. No transcode-time cost, no extra memory, and it runs in exactly the space the hardware samples. This works regardless of the GPU storage format — BC7, ETC, or even uncompressed RGBA — because the block artifacts are baked into the content by the original encode.
