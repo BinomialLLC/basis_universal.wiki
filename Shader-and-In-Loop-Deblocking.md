@@ -46,7 +46,7 @@ In-loop deblocking makes usable — even *rescues* — the largest ASTC block si
 | **12x10** | **1.07 bpp** | **7.5x smaller** |
 | **12x12** | **0.89 bpp** | **9x smaller** |
 
-And this isn't just a visual-quality story. Because these are the texture's *native GPU* sizes, the savings apply everywhere at once: **less GPU memory**, **less memory bandwidth** every time the texture is sampled, and (after supercompression) **smaller downloads**. A 12x12 texture occupies 9x less VRAM and moves 9x less data through the sampler than the same texture at 4x4 — deblocking is what makes that trade actually look good.
+And this isn't just a visual-quality story. Because these are the texture's *native GPU* sizes, the savings apply everywhere at once: **less GPU memory**, **less memory bandwidth** every time the texture is sampled, and (after supercompression) **smaller downloads**. A 12x12 texture occupies 9x less VRAM and moves 9x less data through the sampler than the same texture at 4x4 — deblocking is what makes that trade actually look good. Larger blocks also mean *fewer* blocks for the same image, so decompression and transcoding run faster too — much of the cost is per-block processing overhead, and a 12x12 encode has 9x fewer blocks to churn through than a 4x4 one.
 
 This page explains what in-loop deblocking is, walks through the reference GLSL pixel shader section by section, and covers the integration rules and gotchas. It's written for graphics developers who know shaders, basic filtering theory, and roughly how JPEG works — no codec expertise assumed.
 
