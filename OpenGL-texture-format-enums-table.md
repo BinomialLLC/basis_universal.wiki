@@ -2,9 +2,7 @@ Here's a table of the OpenGL texture format / internal-format enums the command 
 
 The transcoder supports all of these GPU texture formats, and the encoder library has code to decompress all of them.
 
-**sRGB note:** The rows below show the *linear* GL enums, which is what the CLI writes by default. When the KTX1 writer is invoked with its sRGB flag set, the sRGB-capable formats switch to their sRGB enums: LDR ASTC uses `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_WxH_KHR` (0x93D0-0x93DD), BC1 0x8C4C, BC3 0x8C4F, BC7 0x8E8D, ETC2 RGB/RGBA 0x9275/0x9279, and PVRTC1 RGB/RGBA 0x8A55/0x8A57. HDR formats never use sRGB enums.
-
-For its own ETC1S and UASTC LDR 4x4 output, the CLI deliberately writes the linear enums even for sRGB content. An sRGB internal format tells the reader (a GPU sampler, or a tool like astcenc) to convert the texels from sRGB to linear as they are read — but the stored bytes are already sRGB-encoded, so that conversion would alter them. The linear label makes readers return the stored bytes verbatim.
+**sRGB note:** The rows below show the *linear* GL enums, which is what the CLI writes by default. When the KTX1 writer is invoked with its sRGB flag set, the sRGB-capable formats switch to their sRGB enums: LDR ASTC uses `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_WxH_KHR` (0x93D0-0x93DD), BC1 0x8C4C, BC3 0x8C4F, BC7 0x8E8D, ETC2 RGBA 0x9279, and PVRTC1 RGB/RGBA 0x8A55/0x8A57. HDR formats never use sRGB enums.
 
 ## LDR compressed formats
 
@@ -49,7 +47,7 @@ Linear enums shown; the sRGB equivalents are the 0x93D0-0x93DD range in the same
 
 ## HDR compressed formats
 
-HDR formats are written with linear ASTC/BPTC enums (sRGB does not apply to HDR). Note BC6H uses the **unsigned** BPTC float enum. (Per the GL spec, BC6H's base internal format is GL_RGB; the KTX1 writer currently emits GL_RGBA as the base format for all three HDR rows.)
+HDR formats are written with linear ASTC/BPTC enums (sRGB does not apply to HDR). Note the HDR ASTC rows use the *same* GL enum values as the LDR ASTC rows above — GL defines no separate ASTC HDR tokens; the HDR-ness is a property of the block data itself. Also note BC6H uses the **unsigned** BPTC float enum. (Per the GL spec, BC6H's base internal format is GL_RGB; the KTX1 writer currently emits GL_RGBA as the base format for all three HDR rows.)
 
 | transcoder_texture_format | GL internal format | GL base internal format |
 | :------------------------ | :-----------------------------: | -----------------: |
@@ -64,6 +62,6 @@ The following uncompressed / raster `transcoder_texture_format`s are not support
 - **LDR raster:** cTFRGBA32, cTFRGB565, cTFBGR565, cTFRGBA4444
 - **HDR raster:** cTFRGB_HALF, cTFRGBA_HALF, cTFRGB_9E5
 
-(For reference, the natural GL internal-format enums for these would be GL_RGBA8 0x8058 / GL_RGB565 0x8D62 / GL_RGBA4 0x8056 / GL_RGB16F 0x881B / GL_RGBA16F 0x881A / GL_RGB9_E5 0x8C3D — but the encoder does not emit these to KTX1.)
+(For reference, the natural GL internal-format enums for these would be GL_RGBA8 0x8058 / GL_RGB565 0x8D62 / GL_RGBA4 0x8056 / GL_RGB16F 0x881B / GL_RGBA16F 0x881A / GL_RGB9_E5 0x8C3D — but the encoder does not emit these to KTX1. cTFBGR565 has no distinct GL enum: GL defines no sized internal format for the byte-swapped B-in-high-bits 565 layout.)
 
 Also note: `cTFBC7_ALT` (= 7) is a legacy alias of `cTFBC7_RGBA` and is not a distinct format.
