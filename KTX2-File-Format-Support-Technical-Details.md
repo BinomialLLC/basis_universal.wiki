@@ -351,12 +351,12 @@ As this format is supercompressed standard BC7, the block dimensions are always 
 
 XUBC7 may have an alpha channel. As with UASTC LDR 4x4, ASTC LDR 4x4-12x12, and XUASTC LDR 4x4-12x12, alpha presence is signaled in the DFD's `channelType` field (see [DFD - Alpha Channel Determination](#dfd---alpha-channel-determination)): the encoder writes `KTX2_DF_CHANNEL_UASTC_RGBA` (3) if any source image has alpha, otherwise `KTX2_DF_CHANNEL_UASTC_RGB` (0), and the transcoder reads this field to set its `has_alpha` flag. The DFD `channelType` value is provided for external callers and introspection tools; the authoritative alpha flag lives **per slice** — each (level, layer, face) image carries its own alpha flag inside its own payload.
 
-Concretely, the first byte of each slice's payload is a format-dispatch marker that also carries the alpha bit:
+Additionally, the first byte of each slice's payload is a format-dispatch marker that (for the smallest or "tiny" mipmap levels) also carries the alpha bit:
 
 - `0xB7` — a regular blob-container slice. Alpha is taken from the slice's `xbc7_header.m_flags` field, where bit 0 is `XBC7_FLAG_HAS_ALPHA` (1). The decoder rejects any other flag bits as unknown (`if (hdr.m_flags & ~XBC7_FLAG_HAS_ALPHA) return false;`).
 - `0xB8` / `0xB9` — a "tiny mip" slice: the smallest mip levels are stored as a short marker followed by 16 raw BC7 bytes per block, with no header flags byte. Here the alpha bit rides in the marker itself: `0xB8` = no alpha, `0xB9` = has alpha.
 
-This first payload byte is exactly what the seek table's `m_profile` low 8 bits record (see below), so a given mip level's marker/alpha state is visible both in its payload and in its seek-table descriptor.
+This first payload byte is exactly what the seek table's `m_profile` low 8 bits record (see below).
 
 ### Transfer function (sRGB vs. linear)
 
