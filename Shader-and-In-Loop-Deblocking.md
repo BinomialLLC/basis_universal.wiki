@@ -64,7 +64,7 @@ Reference implementations of the shader, all using the same operator:
 ## GPU shader deblocking filter enabled, supercompressed ASTC 12x12 (quality 80, effort 6, 4x pixel zoom):
 <img width="1902" height="1265" alt="image" src="https://github.com/user-attachments/assets/b6971883-f940-457d-befc-dc644b306347" />
 
-## Same texture, with the deblocking filter disabled:
+## The same ASTC 12x12 texture, but with the GPU deblocking filter disabled:
 <img width="1898" height="1260" alt="image" src="https://github.com/user-attachments/assets/8b47a4dc-56ed-43bc-aa49-585b86835564" />
 
 ## D3D 11 deblocking example with block edge weight visualization enabled:
