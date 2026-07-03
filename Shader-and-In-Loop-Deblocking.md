@@ -4,6 +4,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 # Table of Contents
 
 - [Intro](#intro)
+  - [Why this matters](#why-this-matters)
 - [Screenshots](#screenshots)
 - [What Is In-Loop Deblocking?](#what-is-in-loop-deblocking)
 - [The Reconstruction Operator](#the-reconstruction-operator)
@@ -30,6 +31,22 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 *Block boundaries are predictable.*
 
 Large ASTC/XUASTC block sizes (8x8 through 12x12) reach very low bitrates — down to ~0.89 bpp — but block-boundary seams become increasingly visible beyond roughly 6x6. Basis Universal addresses this with a small, standardized deblocking reconstruction operator that smooths block-boundary seams at sample time, making the largest block sizes (and therefore the lowest bitrates and lowest VRAM consumption) practical.
+
+## Why this matters
+
+In-loop deblocking makes usable — even *rescues* — the largest ASTC block sizes, which are typically unused or ignored by developers because of their block artifacts: **10x8, 10x10, 12x10, and 12x12**. These block sizes are extremely valuable if they can be made usable, because they achieve the lowest bitrates ASTC offers (every ASTC block is 128 bits, so bpp = 128 / block area):
+
+| ASTC block size | Bits per texel | vs. 4x4 |
+|---|---|---|
+| 4x4 | 8.00 bpp | 1x |
+| 6x6 | 3.56 bpp | 2.25x smaller |
+| 8x8 | 2.00 bpp | 4x smaller |
+| **10x8** | **1.60 bpp** | **5x smaller** |
+| **10x10** | **1.28 bpp** | **6.25x smaller** |
+| **12x10** | **1.07 bpp** | **7.5x smaller** |
+| **12x12** | **0.89 bpp** | **9x smaller** |
+
+And this isn't just a visual-quality story. Because these are the texture's *native GPU* sizes, the savings apply everywhere at once: **less GPU memory**, **less memory bandwidth** every time the texture is sampled, and (after supercompression) **smaller downloads**. A 12x12 texture occupies 9x less VRAM and moves 9x less data through the sampler than the same texture at 4x4 — deblocking is what makes that trade actually look good.
 
 This page explains what in-loop deblocking is, walks through the reference GLSL pixel shader section by section, and covers the integration rules and gotchas. It's written for graphics developers who know shaders, basic filtering theory, and roughly how JPEG works — no codec expertise assumed.
 
@@ -76,7 +93,7 @@ Per sample, the operator:
 
 ## Why a 5-tap kernel?
 
-We could have chosen a wider kernel — video codecs use longer, adaptive filters — but the 1+4 tap cross is the simplest kernel that proved **robust in both 3D and 2D**: it behaves well under bilinear/trilinear filtering, mipmapping, minification, and oblique viewing angles in 3D scenes, and equally well in flat 2D viewers with no mipmapping at all. It is also extremely cheap: one texture fetch for interior texels, five near a seam, no data-dependent branching around the fetches, and a handful of ALU ops. Wider kernels bought little visible quality on GPU texture content while costing taps, complexity, and temporal-stability risk. Since the encoder optimizes against whatever operator is standardized, a simple operator the encoder fully models beats a fancy one it can't.
+We could have chosen a wider kernel — video codecs use longer, adaptive filters — but the 1+4 tap cross is the simplest kernel that proved **robust in both 3D and 2D**: it behaves well under bilinear/trilinear filtering, mipmapping, minification, and oblique viewing angles in 3D scenes, and equally well in flat 2D viewers with no mipmapping at all. It is also extremely cheap: conceptually a single tap for interior texels and five near a seam — though in practice the reference shader issues all five fetches unconditionally, since implicit-derivative `texture()` calls must stay outside divergent flow (see Stage 3). The four neighbor taps are adjacent texels and overwhelmingly cache-resident, and the rest is a handful of ALU ops. Wider kernels bought little visible quality on GPU texture content while costing taps, complexity, and temporal-stability risk. Since the encoder optimizes against whatever operator is standardized, a simple operator the encoder fully models beats a fancy one it can't.
 
 The filter's falloff radius (how many texels from a boundary the blending ramp extends) is a tolerance, not a codec constant: **1.0 texel** suits flat 2D viewers; **1.5 texels** is more stable under minification and oblique angles, and is what the 3D samples use.
 
