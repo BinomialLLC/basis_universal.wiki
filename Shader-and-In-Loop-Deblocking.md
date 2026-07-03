@@ -43,7 +43,7 @@ Reference implementations of the shader, all using the same operator:
 
 # Screenshots
 
-## GPU shader deblocking filter enabled (8x pixel zoom):
+## GPU shader deblocking filter enabled, supercompressed ASTC 12x12 (quality 80, effort 6, 4x pixel zoom):
 <img width="1902" height="1265" alt="image" src="https://github.com/user-attachments/assets/b6971883-f940-457d-befc-dc644b306347" />
 
 ## Same texture, with the deblocking filter disabled:
