@@ -1,6 +1,29 @@
 # Shader and In-Loop Deblocking
 Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted under the [Apache 2.0 LICENSE](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE). Also see our [NOTICE file](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE). If you modify the Basis Universal source code, specifications, or wiki documents and redistribute the files, you must cause any modified files to carry prominent notices stating that you changed the files (see Apache 2.0 §4(b)).
 
+# Table of Contents
+
+- [Intro](#intro)
+- [What Is In-Loop Deblocking?](#what-is-in-loop-deblocking)
+- [The Reconstruction Operator](#the-reconstruction-operator)
+  - [Why a 5-tap kernel?](#why-a-5-tap-kernel)
+- [The Reference GLSL Shader](#the-reference-glsl-shader)
+  - [Stage 1: Recover the effective mip level](#stage-1-recover-the-effective-mip-level)
+  - [Stage 2: Locate the sample in the block lattice](#stage-2-locate-the-sample-in-the-block-lattice)
+  - [Stage 3: The five taps](#stage-3-the-five-taps)
+  - [Stage 4: Edge proximity weights](#stage-4-edge-proximity-weights)
+  - [Stage 5: Filter and blend](#stage-5-filter-and-blend)
+- [The .KTX2/.DDS Studio Variant (2D, CPU-Exact)](#the-ktx2dds-studio-variant-2d-cpu-exact)
+- [Two Ways to Deblock](#two-ways-to-deblock)
+- [Gotchas](#gotchas)
+- [The DeblockFilterID KTX2 Key](#the-deblockfilterid-ktx2-key)
+- [Controlling Deblocking](#controlling-deblocking)
+  - [Transcoder decode flags](#transcoder-decode-flags)
+  - [Command line (basisu tool)](#command-line-basisu-tool)
+  - [A useful recipe](#a-useful-recipe)
+- [Future Directions](#future-directions)
+- [Related Pages](#related-pages)
+
 # Intro
 
 *Block boundaries are predictable.*
@@ -26,6 +49,8 @@ A quick tour of reconstruction operators, for context. Every lossy block-based c
 - **Modern video codecs (H.264, HEVC, AV1)** moved the [deblocking filter](https://grokipedia.com/page/Deblocking_filter) *inside the coding loop* (H.263 Annex J offered an optional in-loop deblocking mode back in 1998; H.264/AVC made the loop filter a mandatory part of the baseline decode — see also [Wikipedia](https://en.wikipedia.org/wiki/Deblocking_filter)): the filter is part of the standardized decode, and — crucially — the encoder reconstructs frames *through* the filter when making its rate/distortion decisions. The encoder and decoder agree on the exact reconstruction operator, so the encoder can deliberately spend fewer bits on block-boundary fidelity, knowing the filter will smooth the seams. That agreement is what "in-loop" means, and it's a large part of why these codecs look so much better than their still-image ancestors at the same bitrate.
 
 Basis Universal applies the same idea to GPU texture sampling. When deblocking is enabled at compression time, the encoder globally optimizes the output blocks (using Stochastic Coordinate Descent) *with this exact deblocking operator in the loop* — it evaluates candidate encodings by what they look like after the filter runs. The filter is therefore the decoder half of the codec, not an optional beautification pass. Content compressed with deblocking awareness should be sampled with the deblocking filter applied, and the KTX2 file records this expectation (see [DeblockFilterID](#the-deblockfilterid-ktx2-key) below).
+
+(An aside: we are frankly surprised that the IHVs who have shipped ASTC hardware haven't added deblocking support to their texture samplers. In-loop deblocking has been standard practice in the video and image compression worlds for decades — the largest ASTC block sizes would be far more usable with even simple hardware filtering at sample time.)
 
 The texture twist that makes this practical: unlike a video decoder, a GPU samples textures with fixed-function hardware, so the filter can't run "in the decoder." Instead it runs in one of two places — on the CPU while transcoding, or (preferably) in the pixel shader at sample time. And unlike video, the block lattice of a texture is *entirely predictable* from the sample position: a shader always knows exactly how far the current sample is from a block boundary, with no signaling.
 
@@ -110,7 +135,7 @@ float vertWeight  = max(topProx, bottomProx);
 float edgeWeight  = max(horizWeight, vertWeight);
 ```
 
-Each weight ramps linearly from 1 exactly on a boundary down to 0 at `falloff` texels away. Horizontal and vertical proximity are kept separate, because a sample near a vertical seam should only be filtered horizontally (across the seam) and vice versa. The smooth ramp is what makes the filter temporally stable: as a sample position slides toward a seam under motion or magnification, the filtering fades in continuously instead of popping.
+Each weight ramps linearly from 1 exactly on a boundary down to 0 at `falloff` texels away. Horizontal and vertical proximity are kept separate, because a sample near a vertical seam should only be filtered horizontally (across the seam) and vice versa. The smooth ramp is what makes the filter temporally stable: as a sample position slides toward a seam under motion or magnification, the filtering fades in continuously instead of popping. Note also that the filter is NOT gated or driven by the content itself — the weights depend purely on the sample's position within the block lattice, never on the sampled colors. A content-adaptive filter (like the edge-strength decisions in video deblocking) can flicker as content changes from frame to frame; this one cannot, which makes it even more temporally stable.
 
 ## Stage 5: Filter and blend
 
@@ -135,18 +160,20 @@ The [.KTX2/.DDS Studio](https://github.com/BinomialLLC/basis_universal/tree/mast
 - **No mipmaps.** The Studio views a single level at a time, so its shader skips the effective-mip-level recovery entirely (no derivative/LOD math) and evaluates the block lattice directly in the viewed level's texel space.
 - **1.0 texel falloff.** It uses the tighter 2D falloff radius, and as a result it **100% accurately implements what the CPU deblocking filter does** during transcoding — the Studio's on-screen result is the transcoder's output, texel for texel.
 
-The 3D sample shader on this page purposely differs on both counts: it uses a slightly wider falloff (1.5 vs. 1.0 texels), because that looks better when texture mapping 3D objects, and it takes mipmapping into account (the effective-mip-space math of Stage 1). Use the Studio/CPU variant for flat, single-level 2D viewing where matching the CPU filter exactly matters; use the 3D variant for anything rendered in a scene.
+The 3D sample shader on this page purposely differs on both counts: it uses a slightly wider falloff (1.5 vs. 1.0 texels), which reduces the edge seams more strongly than 1.0 — under the distortions of 3D texture mapping (minification, oblique viewing angles, bilinear/trilinear blending) the extra smoothing width is what keeps the seams suppressed — and it takes mipmapping into account (the effective-mip-space math of Stage 1). Use the Studio/CPU variant for flat, single-level 2D viewing where matching the CPU filter exactly matters; use the 3D variant for anything rendered in a scene.
 
 # Two Ways to Deblock
 
 **On the GPU, at sample time (preferred).** The shader above. No transcode-time cost, no extra memory, and it runs in exactly the space the hardware samples. This works regardless of the GPU storage format — BC7, ETC, or even uncompressed RGBA — because the block artifacts are baked into the content by the original encode.
 
-**On the CPU, during transcoding.** When transcoding ASTC/XUASTC LDR to *other* LDR formats (BC7, ETC1, raw pixels, etc.), the transcoder can apply the same operator on the CPU: each mip level is decompressed to memory, deblocked, then packed to the output format with the real-time encoders (bc7f, etc1f, ...). By default — when the caller passes neither deblocking decode flag — the KTX2 transcoder consults the file's [DeblockFilterID](#the-deblockfilterid-ktx2-key) field to decide whether to deblock; passing `cDecodeFlagsNoDeblockFiltering` or `cDecodeFlagsForceDeblockFiltering` overrides the file's field. (At encode time, deblocking awareness defaults to the largest block sizes — block area of 80 texels or more, i.e. **10x8, 10x10, 12x10, and 12x12**, `BASISU_DEBLOCKING_BLOCK_SIZE_THRESHOLD` in [basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h) — but can be enabled on all block sizes via compressor parameters.) Note CPU deblocking temporarily decompresses a whole mip level (the non-deblocking pipeline only ever decodes a few block rows at a time), so disable it if that transient memory matters.
+The runtime cost is lower than it looks. The 4 extra filter taps are only one texel away from the center sample, so they are very likely to fall inside the GPU's texture cache, and the handful of ALU ops is likely to be essentially free on ASTC devices: large-block ASTC textures save large amounts of memory bandwidth versus smaller block sizes. If the alternative to deblocking is shipping the texture at 2x-4x (or more) the memory bandwidth, deblocking wins.
+
+**On the CPU, during transcoding.** When transcoding ASTC/XUASTC LDR to *other* LDR formats (BC7, ETC1, raw pixels, etc.), the transcoder can apply the same operator on the CPU: each mip level is decompressed to memory, deblocked, then packed to the output format with the real-time encoders (bc7f, etc1f, ...). By default — when the caller passes neither deblocking decode flag — the KTX2 transcoder consults the file's [DeblockFilterID](#the-deblockfilterid-ktx2-key) field to decide whether to deblock; passing `cDecodeFlagsNoDeblockFiltering` or `cDecodeFlagsForceDeblockFiltering` overrides the file's field. At encode time, the encoder uses SCD (Stochastic Coordinate Descent) to optimize the output blocks for the deblocking filter when deblocking is enabled — by default on 10x8 or larger ASTC block sizes, i.e. a block area of 80 texels or more: **10x8, 10x10, 12x10, and 12x12** (`BASISU_DEBLOCKING_BLOCK_SIZE_THRESHOLD` in [basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h)) — unless the user overrides this behavior, either disabling it completely or turning it on for all block sizes. Note CPU deblocking temporarily decompresses a whole mip level (the non-deblocking pipeline only ever decodes a few block rows at a time), so disable it if that transient memory matters.
 
 # Gotchas
 
-- **Never deblock twice.** Exactly one of the two modes should run. If your pixel shader performs the deblocking, you MUST disable the transcoder's CPU deblocking by passing `cDecodeFlagsNoDeblockFiltering` at transcode time — otherwise the image is filtered twice (once on the CPU into the GPU texture, then again in the shader), visibly over-blurring every seam. All four samples do this.
-- **The block size is a property of the encoded SOURCE, not the GPU format.** Transcoding changes the container, not the artifact lattice: an 8x8 XUASTC source transcoded to BC7 (4x4 storage) still carries seams on the 8x8 source grid, and the shader must filter at 8x8. Always feed `texSize.zw` from the KTX2 header (`ktx2_transcoder::get_block_width()`/`get_block_height()`), never from the transcode target. Get this wrong and the filtering won't line up with the actual artifacts.
+- **Never deblock twice.** Exactly one of the two modes should run. If your pixel shader performs the deblocking, you MUST disable the transcoder's CPU deblocking by passing `cDecodeFlagsNoDeblockFiltering` at transcode time — otherwise the image is filtered twice (once on the CPU into the GPU texture, then again in the shader), visibly over-blurring every seam. All four samples do this. (Note CPU deblocking can only occur when transcoding to a *non-ASTC* format — an ASTC-to-ASTC transcode passes the compressed blocks through untouched, so there is nothing for the CPU to filter; "deblocking" ASTC into ASTC would make no sense. When the GPU texture *is* ASTC, the pixel shader is the only place deblocking can happen.)
+- **The block size is a property of the encoded SOURCE format, not the GPU format the source is transcoded to.** Transcoding changes the container, not the artifact lattice: an 8x8 XUASTC source transcoded to BC7 (4x4 storage) still carries seams on the 8x8 source grid, and the shader must filter at 8x8. Always feed `texSize.zw` from the KTX2 header (`ktx2_transcoder::get_block_width()`/`get_block_height()`), never from the transcode target. Get this wrong and the filtering won't line up with the actual artifacts.
 - **Keep the taps outside divergent control flow** (Stage 3 above) — implicit-derivative fetches inside a non-uniform branch are undefined behavior that happens to work on some drivers and not others.
 - **Pick the falloff for your use case**: 1.0 for flat 2D UI/viewers, 1.5 for 3D. It's a tolerance; the codec doesn't require an exact value.
 - **`maxLod` must match the mip chain you actually uploaded** (levels − 1). If you upload only the base level, `maxLod = 0` correctly collapses the lattice math to mip 0.
@@ -175,18 +202,25 @@ Passing **either** flag causes the transcoder to ignore the KTX2 file's `Deblock
 
 Transcode-time (unpack/validate): `-transcode_no_deblocking` (alias `-transcode_disable_deblocking`) and `-transcode_force_deblocking`.
 
-Encode-time, XUASTC LDR only — controls deblocking awareness (SCD) and/or the filter applied during compression (default `-xuastc_deblocking_largest`; each flag also has a `-xuastc_ldr_*` alias):
+Encode-time, XUASTC LDR/ASTC LDR only — controls deblocking awareness (SCD) and/or the filter applied during compression (default `-xuastc_deblocking_largest`; each flag also has a `-xuastc_ldr_*` alias):
 
 - `-xuastc_no_deblocking` — disable both SCD and filtering.
 - `-xuastc_deblocking_largest` — SCD + filtering only on the largest block sizes (default).
 - `-xuastc_deblocking_all` — SCD + filtering on all block sizes.
 - `-xuastc_deblocking_scd_no_filtering` — SCD only, no filtering.
 - `-xuastc_deblocking_no_scd_filtering_largest` / `_all` — filtering without SCD.
-- `-xuastc_deblocking_num_passes X` — number of deblocking filter passes.
+- `-xuastc_deblocking_num_passes X` — number of deblocking SCD filter passes (by default the number of passes is derived from the effort setting).
 
 ## A useful recipe
 
 For XUASTC LDR targeting a non-ASTC format such as BC7, very low Weight Grid DCT quality factors (1-15) become usable if you force adaptive deblocking on all block sizes (`cDecodeFlagsForceDeblockFiltering`). Deblocking is what permits the very lowest bitrates — or the largest block sizes — to become practical.
+
+# Future Directions
+
+Two likely evolutions of this approach:
+
+- **Wider kernels.** The 5-tap cross was chosen as the simplest operator that is robust in both 2D and 3D, but nothing prevents standardizing wider or shaped kernels for content that benefits from stronger seam suppression. The `DeblockFilterID` mechanism already identifies which reconstruction operator the content was encoded against (ID 1 = the 5-tap kernel on this page), so new kernels can be added without breaking existing content — each ID pins down exactly one operator for the encoder to optimize against.
+- **Encoder-supplied edge metadata.** The current filter is deliberately content-blind (see Stage 4), which buys temporal stability — but it also means a *real* image edge that happens to land on a block boundary gets smoothed like a coding seam. The encoder, unlike the shader, can see the original image and knows which block edges carry genuine content. A future variant could have the encoder supply compact per-edge metadata that disables (or attenuates) filtering on those edges, preventing over-blurring of real edges while keeping the filter position-driven and flicker-free at runtime — the decisions are made once, offline, by the encoder, not per frame by inspecting sampled colors.
 
 # Related Pages
 
