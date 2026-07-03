@@ -2,7 +2,9 @@ Here's a table of the OpenGL texture format / internal-format enums the command 
 
 The transcoder supports all of these GPU texture formats, and the encoder library has code to decompress all of them.
 
-**sRGB note:** The rows below show the *linear* GL enums, which is what the CLI's transcode/unpack path writes by default — for its own ETC1S and UASTC LDR 4x4 output the CLI deliberately writes linear enums even for sRGB content, so readers (e.g. astcenc) sample the stored sRGB-encoded bytes verbatim rather than double-decoding. When the KTX1 writer is invoked with its sRGB flag set, the sRGB-capable formats switch to their sRGB enums: LDR ASTC uses `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_WxH_KHR` (0x93D0-0x93DD), BC1 0x8C4C, BC3 0x8C4F, BC7 0x8E8D, ETC2 RGB/RGBA 0x9275/0x9279, and PVRTC1 RGB/RGBA 0x8A55/0x8A57. HDR formats never use sRGB enums.
+**sRGB note:** The rows below show the *linear* GL enums, which is what the CLI writes by default. When the KTX1 writer is invoked with its sRGB flag set, the sRGB-capable formats switch to their sRGB enums: LDR ASTC uses `GL_COMPRESSED_SRGB8_ALPHA8_ASTC_WxH_KHR` (0x93D0-0x93DD), BC1 0x8C4C, BC3 0x8C4F, BC7 0x8E8D, ETC2 RGB/RGBA 0x9275/0x9279, and PVRTC1 RGB/RGBA 0x8A55/0x8A57. HDR formats never use sRGB enums.
+
+For its own ETC1S and UASTC LDR 4x4 output, the CLI deliberately writes the linear enums even for sRGB content. An sRGB internal format tells the reader (a GPU sampler, or a tool like astcenc) to convert the texels from sRGB to linear as they are read — but the stored bytes are already sRGB-encoded, so that conversion would alter them. The linear label makes readers return the stored bytes verbatim.
 
 ## LDR compressed formats
 
