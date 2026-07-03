@@ -101,7 +101,7 @@ KTX2_SS_XUASTC_LDR = 5 // XUASTC LDR 4x4-12x12 (not in KTX-Software yet as of 2/
 
 - In transcoder/basisu_transcoder.cpp, function `basisu_transcoder_init()`, there is a call to `astc_helpers::init_tables(false)` (line ~2044). This should be `true`, or transcoding UASTC HDR 6x6i could fail accessing an empty ASTC rank table, if the transcoder module is compiled and used alone without the encoder present. (The encoder does call `astc_helpers::init_tables(true)`, which hid the problem.) Alternatively, you can call `astc_helpers::init_tables(true)` after initializing the transcoder. (We intended this fix to be backported to the v1.6 repo while it was live, but it somehow got lost in the rush to v2.0.) This issue was fixed in the initial v2.0 release. (Thanks to Khronos for the report.)
 
-### 2/10/2026: Added [Shader deblocking OpenGL sample](https://github.com/BinomialLLC/basis_universal/blob/master/shader_deblocking/README.md)
+### 2/10/2026: Added [Shader deblocking OpenGL sample](https://github.com/BinomialLLC/basis_universal/blob/master/shader_deblocking_glfw/README.md)
 
 ### 2/4/2026: Minor additions
 - Added "khronos/CMakeLists.txt" file, specifically for isolated [KTX-Software](https://github.com/KhronosGroup/KTX-Software) build usage

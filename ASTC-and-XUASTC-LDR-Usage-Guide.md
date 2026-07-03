@@ -48,7 +48,7 @@ You can use any of the [14 ASTC block sizes](https://github.com/BinomialLLC/basi
 
 `basisu -xuastc_arith -xuastc_ldr_8x8 -quality 60 -effort 7 input.png`
 
-See our simple [pixel shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) sample for how to filter block artifacts during sampling, which allows larger ASTC block sizes (i.e. lower bitrates and lower VRAM consumption) to be much more useable. The shader is fully compatible with mipmapping. Virtually any graphics programmer who understands shaders can integrate this ~95 line shader into their engine.
+See our simple [pixel shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking_glfw) sample for how to filter block artifacts during sampling, which allows larger ASTC block sizes (i.e. lower bitrates and lower VRAM consumption) to be much more useable. The shader is fully compatible with mipmapping. Virtually any graphics programmer who understands shaders can integrate this ~95 line shader into their engine.
 
 - For tangent space RGB normal maps:
 
@@ -85,9 +85,9 @@ XUASTC is a [psychovisual](https://grokipedia.com/page/Image_compression#lossy-c
 
 **Both ASTC and XUASTC images and textures (*in any block size*) can be transcoded to any other supported LDR texture format (i.e. BC1-7, ETC1, PVRTC1, etc.) or plain raster images (RGBA32 etc.).** (The key exception: when transcoding to ASTC LDR, the output GPU texture's block size must match the source file's ASTC/XUASTC block size in our APIs.) When adaptive deblocking is not being used, the ASTC/XUASTC transcoding pipeline only decodes to temporarily allocated memory the minimum amount of texture block rows it needs to pack to the output texture.
 
-Adaptive deblocking is supported, and enabled by default, on the larger block sizes (beyond 8x6) when transcoding to other LDR formats or images. Adaptive deblocking can be either fully disabled, or enabled on all block sizes, using [transcoder flags](#transcoder-decode-flags). For extra performance, solid color and one subset XUASTC blocks are by default transcoded directly to BC7 blocks at 4x4, 6x6, and 8x6 block sizes, which can also be disabled using transcoder flags for a slight gain in overall PSNR. Additionally, transcoder flags can enable slightly higher quality but slower non-analytical transcoding to BC7.
+Adaptive deblocking is supported, and enabled by default, on the largest block sizes (10x8 and larger) when transcoding to other LDR formats or images. Adaptive deblocking can be either fully disabled, or enabled on all block sizes, using [transcoder flags](#transcoder-decode-flags). For extra performance, solid color and one subset XUASTC blocks are by default transcoded directly to BC7 blocks at 4x4, 6x6, and 8x6 block sizes, which can also be disabled using transcoder flags for a slight gain in overall PSNR. Additionally, transcoder flags can enable slightly higher quality but slower non-analytical transcoding to BC7.
 
-When adaptive deblocking is used, each mipmap level is decompressed into memory temporarily, deblocked, and then packed to the output format using real-time encoders such as bc7f, etc1f, etc. If this temporary memory consumption isn't acceptable, you can disable automatic deblocking completely using a transcoder flag. (It's possible to stream the deblocking pass into a pipeline to minimize the memory consumption, at greater complexity, but our next focus is [pixel shader-based deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking).)
+When adaptive deblocking is used, each mipmap level is decompressed into memory temporarily, deblocked, and then packed to the output format using real-time encoders such as bc7f, etc1f, etc. If this temporary memory consumption isn't acceptable, you can disable automatic deblocking completely using a transcoder flag. (It's possible to stream the deblocking pass into a pipeline to minimize the memory consumption, at greater complexity, but our next focus is [pixel shader-based deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking_glfw).)
 
 Typically, `basisu` command line tool options directly correspond to individual C/C++ library compressor setting member variables, or JavaScript/Python API parameters.
 
@@ -127,9 +127,9 @@ In ASTC/XUASTC mode all 14 standard ASTC block sizes are fully supported through
 - **Large block sizes**: 10x5, 10x6, 8x8, 10x8, 10x10, 12x10, 12x12  
    ASTC VRAM usage: 2.56 bpp-0.89 bpp  
 
-The default ASTC/XUASTC transcoder behavior is to adaptively deblock the large block sizes when transcoding to *other* LDR texture/pixel formats like BC7 etc. (This behavior can be overridden using a transcoder flag.) 
+The default ASTC/XUASTC transcoder behavior is to adaptively deblock the largest block sizes (10x8 and larger) when transcoding to *other* LDR texture/pixel formats like BC7 etc. (This behavior can be overridden using a transcoder flag.) 
 
-For directly sampling an ASTC texture with a deblocking filter in a simple pixel shader, see our [shader_deblocking](https://github.com/BinomialLLC/basis_universal/blob/master/shader_deblocking/README.md) demo. This shader is compatible with mipmapping, bilinear and trilinear filtering. It's compatible with any ASTC block size, but was designed with the large block sizes in mind.
+For directly sampling an ASTC texture with a deblocking filter in a simple pixel shader, see our [shader_deblocking](https://github.com/BinomialLLC/basis_universal/blob/master/shader_deblocking_glfw/README.md) demo. This shader is compatible with mipmapping, bilinear and trilinear filtering. It's compatible with any ASTC block size, but was designed with the large block sizes in mind.
 
 Available Supercompression Modes
 --------------------------------

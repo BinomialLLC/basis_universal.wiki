@@ -76,7 +76,7 @@ basisu -basis -tex_type video -multifile_printf "pic%04u.png" -multifile_num 286
 
 The `-resample_factor .5` option, which resamples each input frame to half size, can be useful for testing.
 
-The Zstd profile is recommended. The arithmetic profile is likely too slow at usable resolutions for real-time decoding without using threads to decode multiple frames in parallel. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead, but this can be disabled using the `cDecodeFlagsNoDeblockFiltering` transcoder decode flag). For ASTC usage on large block sizes, GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking) may be useful. 
+The Zstd profile is recommended. The arithmetic profile is likely too slow at usable resolutions for real-time decoding without using threads to decode multiple frames in parallel. XUASTC LDR transcodes most rapidly to ASTC. If it has to transcode to BC7, that's additional overhead, and be aware that by default the transcoder will deblock going to BC7 and other LDR formats (even more overhead, but this can be disabled using the `cDecodeFlagsNoDeblockFiltering` transcoder decode flag). For ASTC usage on large block sizes, GPU [shader deblocking](https://github.com/BinomialLLC/basis_universal/tree/master/shader_deblocking_glfw) may be useful. 
 
 The larger the block size, the faster the transcoding and the lower the overall bitrate. The very largest ASTC block sizes (8x6 or beyond) are probably the most useful for Texture Video.
 

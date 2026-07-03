@@ -23,7 +23,7 @@ Reference implementations of the shader, all using the same operator:
 A quick tour of reconstruction operators, for context. Every lossy block-based codec defines *decoding* as a fixed reconstruction procedure: bits in, pixels out. The interesting design question is what else runs as part of that procedure.
 
 - **JPEG** has no deblocking in its decode contract. Any deblocking you've seen applied to JPEG is a *post-process* — decoder-side guesswork, bolted on after the fact. The encoder knows nothing about it, so it can't spend bits assuming the filter will clean anything up, and the filter can't distinguish a coding seam from real image content that happens to sit on an 8x8 boundary.
-- **Modern video codecs (H.264, HEVC, AV1)** moved the [deblocking filter](https://grokipedia.com/page/Deblocking_filter) *inside the coding loop* (first standardized as a normative in-loop filter in H.264/AVC — see also [Wikipedia](https://en.wikipedia.org/wiki/Deblocking_filter)): the filter is part of the standardized decode, and — crucially — the encoder reconstructs frames *through* the filter when making its rate/distortion decisions. The encoder and decoder agree on the exact reconstruction operator, so the encoder can deliberately spend fewer bits on block-boundary fidelity, knowing the filter will smooth the seams. That agreement is what "in-loop" means, and it's a large part of why these codecs look so much better than their still-image ancestors at the same bitrate.
+- **Modern video codecs (H.264, HEVC, AV1)** moved the [deblocking filter](https://grokipedia.com/page/Deblocking_filter) *inside the coding loop* (H.263 Annex J offered an optional in-loop deblocking mode back in 1998; H.264/AVC made the loop filter a mandatory part of the baseline decode — see also [Wikipedia](https://en.wikipedia.org/wiki/Deblocking_filter)): the filter is part of the standardized decode, and — crucially — the encoder reconstructs frames *through* the filter when making its rate/distortion decisions. The encoder and decoder agree on the exact reconstruction operator, so the encoder can deliberately spend fewer bits on block-boundary fidelity, knowing the filter will smooth the seams. That agreement is what "in-loop" means, and it's a large part of why these codecs look so much better than their still-image ancestors at the same bitrate.
 
 Basis Universal applies the same idea to GPU texture sampling. When deblocking is enabled at compression time, the encoder globally optimizes the output blocks (using Stochastic Coordinate Descent) *with this exact deblocking operator in the loop* — it evaluates candidate encodings by what they look like after the filter runs. The filter is therefore the decoder half of the codec, not an optional beautification pass. Content compressed with deblocking awareness should be sampled with the deblocking filter applied, and the KTX2 file records this expectation (see [DeblockFilterID](#the-deblockfilterid-ktx2-key) below).
 
@@ -146,7 +146,7 @@ There's also a debug visualization path (`const0.y`): output `edgeWeight` as gra
 
 Basis Universal writes a `DeblockFilterID` key/value into `.KTX2` files, readable via `ktx2_transcoder::get_deblocking_filter_index()`. The value is ASCII **"0"** or **"1"**:
 
-- **"0"** — the content was not compressed with deblocking awareness.
+- **"0"** — the content was not compressed with deblocking awareness. (In practice the encoder simply omits the key in this case; a missing key reads back as 0.)
 - **"1"** — the content was compressed in-loop against the 5-tap reconstruction operator described on this page, and viewers/engines should apply that filter by default when sampling (users can still toggle it).
 
 All four samples honor this contract: they auto-enable the GPU shader when the ID is 1, capture that as the reset default, and pass `cDecodeFlagsNoDeblockFiltering` at transcode time.
@@ -160,7 +160,7 @@ Note: this key will likely be changing names as this deblocking approach is stan
 - `cDecodeFlagsNoDeblockFiltering` — disable all adaptive CPU deblocking (faster, less temporary memory; required when a GPU shader deblocks instead).
 - `cDecodeFlagsForceDeblockFiltering` — always deblock, even on block sizes smaller than 10x8.
 
-Passing **either** flag causes the transcoder to ignore the KTX2 file's `DeblockFilterID` field; when neither is passed, the transcoder uses that field (written by the encoder) to decide whether CPU deblocking occurs.
+Passing **either** flag causes the transcoder to ignore the KTX2 file's `DeblockFilterID` field; when neither is passed, the KTX2 transcoder uses that field (written by the encoder) to decide whether CPU deblocking occurs.
 
 ## Command line (basisu tool)
 
@@ -182,5 +182,5 @@ For XUASTC LDR targeting a non-ASTC format such as BC7, very low Weight Grid DCT
 # Related Pages
 
 - [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide) — block-size selection, transcoding behavior, decode flags in context
-- [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details) — where the deblocking filter ID lives in the container
+- [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details) — how our formats are stored in the KTX2 container
 - [XUASTC LDR](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR) — the codec this filter most benefits
