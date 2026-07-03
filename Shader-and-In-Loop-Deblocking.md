@@ -4,6 +4,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 # Table of Contents
 
 - [Intro](#intro)
+- [Screenshots](#screenshots)
 - [What Is In-Loop Deblocking?](#what-is-in-loop-deblocking)
 - [The Reconstruction Operator](#the-reconstruction-operator)
   - [Why a 5-tap kernel?](#why-a-5-tap-kernel)
