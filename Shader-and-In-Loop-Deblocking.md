@@ -61,9 +61,9 @@ A quick tour of reconstruction operators, for context. Every lossy block-based c
 
 Basis Universal applies the same idea to GPU texture sampling. When deblocking is enabled at compression time, the encoder globally optimizes the output blocks (using Stochastic Coordinate Descent) *with this exact deblocking operator in the loop* — it evaluates candidate encodings by what they look like after the filter runs. The filter is therefore the decoder half of the codec, not an optional beautification pass. Content compressed with deblocking awareness should be sampled with the deblocking filter applied, and the KTX2 file records this expectation (see [DeblockFilterID](#the-deblockfilterid-ktx2-key) below).
 
-(An aside: we are frankly surprised that the IHVs who have shipped ASTC hardware haven't added deblocking support to their texture samplers. In-loop deblocking has been standard practice in the video and image compression worlds for decades — the largest ASTC block sizes would be far more usable if the texture sampler applied even a simple hardware deblocking filter at sample time.)
-
 The texture twist that makes this practical: unlike a video decoder, a GPU samples textures with fixed-function hardware, so the filter can't run "in the decoder." Instead it runs in one of two places — on the CPU while transcoding, or (preferably) in the pixel shader at sample time. And unlike video, the block lattice of a texture is *entirely predictable* from the sample position: a shader always knows exactly how far the current sample is from a block boundary, with no signaling.
+
+(An aside: we are frankly surprised that the IHVs who have shipped ASTC hardware haven't added deblocking support to their texture samplers. In-loop deblocking has been standard practice in the video and image compression worlds for decades — the largest ASTC block sizes would be far more usable if the texture sampler applied even a simple hardware deblocking filter at sample time.)
 
 # The Reconstruction Operator
 
