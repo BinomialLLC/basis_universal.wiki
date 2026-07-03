@@ -407,7 +407,6 @@ The ASTC LDR transcoder (which fully supports the entire ASTC format, not just t
 - `cDecodeFlagsTranscodeAlphaDataToOpaqueFormats`: Transcode the alpha channel to the output instead of RGB.
 - `cDecodeFlagsHighQuality`: Prefer higher quality real-time block encoders. For BC7F, this disables fully analytical mode. Also disables direct BC7 transcoding (which is individually disabled via the `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding` flag).
 - `cDecodeFlagsNoDeblockFiltering`: Disable all adaptive deblocking (faster, less temporary memory on large block sizes when transcoding to other formats/raw pixels)
-- `cDecodeFlagsStrongerDeblockFiltering`: Use stronger deblocking filter coefficients
 - `cDecodeFlagsForceDeblockFiltering`: Always use deblock filter, even on small/medium block sizes (by default only large block sizes are deblocked).
 - `cDecodeFlagXUASTCLDRDisableFastBC7Transcoding`: Disable direct XUASTC->BC7 block transcoding (slightly higher quality, but slower)
 
@@ -417,7 +416,7 @@ These same decode flags are also available to JavaScript users: see `transcode_u
 
 They are also available via the pure C API: See the `bt_ktx2_transcode_image_level()` function in [encoder/basisu_wasm_transcoder_api.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_wasm_transcoder_api.h), parameter `decode_flags`.
 
-In XUASTC LDR 4x4 specifically, if you're targeting a non-ASTC format such as BC7: You can use very low Weight Grid DCT quality factors (1-15) if you force adaptive deblocking on all block sizes (which includes 4x4), and also enable stronger deblocking. (Deblocking permits the very lowest bitrates, or the largest block sizes, to become useable, but is currently only available when transcoding to a format other than ASTC.)
+In XUASTC LDR 4x4 specifically, if you're targeting a non-ASTC format such as BC7: You can use very low Weight Grid DCT quality factors (1-15) if you force adaptive deblocking on all block sizes (which includes 4x4). (Deblocking permits the very lowest bitrates, or the largest block sizes, to become useable, but is currently only available when transcoding to a format other than ASTC.)
 
 ---
 

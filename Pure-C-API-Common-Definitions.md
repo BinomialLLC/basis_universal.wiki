@@ -421,7 +421,6 @@ to `bt_ktx2_transcode_image_level()`.
 #define DECODE_FLAGS_HIGH_QUALITY 32
 #define DECODE_FLAGS_NO_ETC1S_CHROMA_FILTERING 64
 #define DECODE_FLAGS_NO_DEBLOCK_FILTERING 128
-#define DECODE_FLAGS_STRONGER_DEBLOCK_FILTERING 256
 #define DECODE_FLAGS_FORCE_DEBLOCK_FILTERING 512
 #define DECODE_FLAGS_XUASTC_LDR_DISABLE_FAST_BC7_TRANSCODING 1024
 ```
@@ -434,8 +433,8 @@ to `bt_ktx2_transcode_image_level()`.
 | `OUTPUT_HAS_ALPHA_INDICES`                     | 16    | Internal hint flag that the output buffer layout includes alpha index data. |       
 | `HIGH_QUALITY`                                 | 32    | Prefer higher-quality (but slower) transcode paths when available.                       |
 | `NO_ETC1S_CHROMA_FILTERING`                    | 64    | Disable chroma filtering during ETC1S transcoding (currently impacts only BC7 target).          |
-| `NO_DEBLOCK_FILTERING`                         | 128   | Disable deblocking filter on ASTC LDR/XUASTC LDR transcoded output.                       |             
-| `STRONGER_DEBLOCK_FILTERING`                   | 256   | Apply a stronger deblocking filter (ASTC LDR/XUASTC LDR only).                                         | `FORCE_DEBLOCK_FILTERING`                      | 512   | Force deblocking filter even in cases where it is normally skipped (ASTC LDR/XUASTC LDR).|
+| `NO_DEBLOCK_FILTERING`                         | 128   | Disable deblocking filter on ASTC LDR/XUASTC LDR transcoded output. Overrides the KTX2 file's DeblockFilterID field. |
+| `FORCE_DEBLOCK_FILTERING`                      | 512   | Force deblocking filter even in cases where it is normally skipped (ASTC LDR/XUASTC LDR). Overrides the KTX2 file's DeblockFilterID field. |
 | `XUASTC_LDR_DISABLE_FAST_BC7_TRANSCODING`      | 1024  | Disable the accelerated XUASTC → BC7 transcode path (for debugging or compatibility).    |
 
 ---
