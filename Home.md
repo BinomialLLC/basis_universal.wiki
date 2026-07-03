@@ -9,11 +9,6 @@ Unless otherwise explicitly indicated, all documents here are Copyright © 2016�
 
 Here are the [Release Notes](Release-Notes).
 
-## Legal
-- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - The LICENSE covering our source code, specs and wiki documents (unless otherwise indicated). The source code LICENSE file (also Apache 2.0) is in the main repo [here](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
-- [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE) - Our NOTICE file, provided in accordance with the Apache License, Version 2.0 (§4(d))
-- Other [Legal/IP/License Information](Legal-IP-License-Information) - GPU Texture Formats, Zstd, etc.
-
 ## Conceptual Architecture: GPU Textures are Infrastructure
 
 - [The Three Generations of GPU Texture Distribution](The-Three-Generations-of-GPU-Texture-Distribution)
@@ -91,6 +86,11 @@ The higher level Python API's are not stable yet (we are new to Python), but the
 ## Older/Misc. Documents
 - [Using Basis Universal to decompress any supported GPU texture format](Using-Basis-Universal-to-decompress-any-supported-GPU-texture-format)
 - [How to benchmark or directly call the UASTC LDR 4x4 functions without using .basis](How-to-benchmark-or-directly-call-the-UASTC-functions-without-using-.basis)
+
+## Legal
+- [LICENSE](https://github.com/BinomialLLC/basis_universal/wiki/LICENSE) - The LICENSE covering our source code, specs and wiki documents (unless otherwise indicated). The source code LICENSE file (also Apache 2.0) is in the main repo [here](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE).
+- [NOTICE](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE) - Our NOTICE file, provided in accordance with the Apache License, Version 2.0 (§4(d))
+- Other [Legal/IP/License Information](Legal-IP-License-Information) - GPU Texture Formats, Zstd, etc.
 
 ## See Also
 - [D3D12 support for unaligned compressed textures](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/ns-d3d12-d3d12_feature_data_d3d12_options8)
