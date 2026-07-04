@@ -82,6 +82,8 @@ With no `-quality` setting (or `-quality 100`), and RDO disabled (the default), 
 
 `-quality X` with X in [1,99] enables lossy Weight Grid DCT: **perceptually structured distortion** in the frequency domain, applied to the BC7 per-texel weights (similar in spirit to the XUASTC LDR codec's Weight Grid DCT — see [that guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide) for background). Lower quality values give smaller files at lower quality. `-quality 100` (or leaving it unset) disables DCT.
 
+Note that XUBC7's Weight Grid DCT is stronger than XUASTC's: unlike XUASTC, XUBC7 supports both *absolute* DCT (transforming the weights directly) and *residual* DCT (transforming the weights' residuals against a per-block predictor), choosing the best option per block.
+
 Like JPEG and XUASTC LDR, DCT shapes distortion in the frequency domain, making pixel-wise error metrics (PSNR, MSE) unreliable for quality evaluation — perceptual metrics like [SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2) are recommended.
 
 ### RDO
