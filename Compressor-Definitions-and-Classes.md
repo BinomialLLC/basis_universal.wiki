@@ -66,7 +66,7 @@ Also see the C++ [transcoder module API](Transcoder-Module-Definitions-and-Class
 
 The transcoder module also includes numerous other useful features, such as a number of fast real-time [analytical GPU texture block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders-and-Transcoders).
 
-For LDR content, XUASTC LDR (particularly with larger block sizes such as 8x8 or 12x12) generally produces the smallest files overall. ETC1S can still be competitive for simpler texture video content, but even then XUASTC LDR 12x12 can beat it — even without skip blocks/conditional replenishment. The newer XUBC7 codec using aggressive RDO/DCT settings competes very well vs. XUASTC LDR 4x4.
+For LDR content, XUASTC LDR (particularly with larger block sizes such as 8x8 or 12x12) generally produces the smallest files overall. ETC1S can still be competitive for simpler texture video content, but even then XUASTC LDR 12x12 can beat it. The newer XUBC7 codec using aggressive RDO/DCT settings competes very well vs. XUASTC LDR 4x4.
 
 The Basis Universal encoder library and transcoder do not use or handle C++ exceptions. The codebase does not explicitly throw or catch exceptions. Exceptions are not part of the library’s supported error-handling model; if one occurs while executing library code, it will propagate to the caller.
 
