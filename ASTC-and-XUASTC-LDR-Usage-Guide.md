@@ -325,7 +325,7 @@ The XUASTC->BC7 transcoder supports a faster direct path to BC7 for 4x4, 6x6 and
 
 ### Encoder Channel Weights
 
-- `-weights X Y Z W`: Set unsigned integer channel error weights. Defaults are 1,1,1,1. Useful to favor certain channels during compression. Weights must be between [1,256]. For alpha textures, setting the alpha channel weight above 1 can be quite useful.
+- `-weights X Y Z W` (also `-xuastc_weights`, `-xuastc_ldr_weights`): Set unsigned integer channel error weights. The defaults are 9,11,1,11 (Rec. 709-like sRGB/perceptual weights); the `-linear` and `-normal_map` presets reset them to 1,1,1,1. Useful to favor certain channels during compression. Weights must be between [1,1024]. For alpha textures, setting the alpha channel weight above 1 can be quite useful. (These same weights also drive XUBC7 encoding and .DDS file creation — see `m_ldr_channel_weights` below.)
 
 ### Windowed RDO Control
 
@@ -388,7 +388,7 @@ The default profile is Zstd, except for mipmaps with less than 64 blocks, which 
 
 ### RGBA Channel Weights
 
-- `m_xuastc_ldr_channel_weights[4]`: controls the encoder's RGBA channel weights.
+- `m_ldr_channel_weights[4]`: controls the encoder's RGBA channel weights (shared with XUBC7 and .DDS creation; previously named `m_xuastc_ldr_channel_weights`).
 
 ### Windowed RDO Control
 
