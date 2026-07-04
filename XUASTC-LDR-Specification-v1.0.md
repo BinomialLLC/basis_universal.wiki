@@ -97,8 +97,7 @@ XUASTC LDR does not include these specific (and **only these specific**) ASTC LD
 * **Dual Plane modes: 1 subset only**  
 The extra weight plane places too much pressure on the other block metadata, and these low-utility configs are not supported by any popular or strong encoder. 
 * **CEM's 1 and 5 unused: L base+offset, L+A base+offset**  
-The L/L+A base+offset variants don't add enough PSNR gain to justify the added complexity and increased tanscoder size. All other LDR CEM's are included, including CEM's 0 (L direct) and 4 (L+A direct). (As a side note: [other ASTC encoders don't use the base+offset CEM variants much](https://github.com/ARM-software/astc-encoder/issues/572).)
-Note ARM's `astcenc` encoder doesn't utilize the L base+offset CEM at all.
+The L/L+A base+offset variants don't add enough PSNR gain to justify the added complexity and increased tanscoder size. All other LDR CEM's are included, including CEM's 0 (L direct) and 4 (L+A direct). Note, as far as we can tell, ARM's `astcenc` encoder doesn't utilize the L base+offset CEM. (See [this PR](https://github.com/ARM-software/astc-encoder/issues/572).)
 * **1-3 subsets included, but 4 subsets excluded**  
 Most encoders very rarely use 4 subsets (less than ~.4% of blocks), because 4 individual endpoint pairs place high pressure on the other block metadata.
 * **For 2-3 subsets, all CEM indices must be equal**  
