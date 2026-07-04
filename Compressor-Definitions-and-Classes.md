@@ -88,7 +88,7 @@ The compressor supports these major codec categories, all selected via `set_form
 | **UASTC LDR 4x4** | LDR | 8 bpp | `cUASTC_LDR_4x4` | High quality LDR, transcodes cleanly to BC7/ASTC 4x4. Optional RDO post-process + KTX2 Zstd. |
 | **ASTC LDR 4x4-12x12** | LDR | 8-0.89 bpp | `cASTC_LDR_4x4` … `cASTC_LDR_12x12` | Fully standard ASTC output — zero transcode cost on ASTC devices, still transcodable to all other LDR formats. Optional windowed RDO + KTX2 Zstd. |
 | **XUASTC LDR 4x4-12x12** | LDR | 8-0.89 bpp | `cXUASTC_LDR_4x4` … `cXUASTC_LDR_12x12` | The flagship LDR codec: supercompressed ASTC with optional Weight Grid DCT for large bitrate savings. Built-in entropy coding (Zstd/arithmetic/hybrid profiles). |
-| **XUBC7** | LDR | 8 bpp (BC7) | `cXUBC7` | New in v2.50: supercompressed BC7. Lossless by default (relative to the encoded BC7 blocks); optional Weight Grid DCT and RDO. See the [XUBC7 members](#member-variables--xubc7-specific). |
+| **XUBC7** | LDR | 8 bpp (BC7) | `cXUBC7` | New in v2.50: supercompressed BC7. Lossless by default (relative to the encoded BC7 blocks); optional Weight Grid DCT and RDO. Fast direct transcoding to BC7, and also transcodes to the other LDR formats. See the [XUBC7 members](#member-variables--xubc7-specific). |
 | **UASTC HDR 4x4** | HDR | 8 bpp | `cUASTC_HDR_4x4` | High quality HDR, transcodes to BC6H, ASTC HDR 4x4, RGB9E5, or half-float rasters. |
 | **ASTC HDR 6x6** | HDR | 3.56 bpp | `cASTC_HDR_6x6` | Lower-bitrate HDR, standard ASTC HDR 6x6 output. |
 | **UASTC HDR 6x6i** ("GPU Photo") | HDR | 3.56 bpp | `cUASTC_HDR_6x6_INTERMEDIATE` | ASTC HDR 6x6 in a custom intermediate format with RDO, for smaller files. Same transcode targets as UASTC HDR 4x4. |
@@ -953,6 +953,15 @@ Optional pre-compression sharpening (somewhat experimental), using a Difference 
 
 Selects which ASTC LDR block encoder(s) the compressor uses, from `enum class xuastc_ldr_astc_comp_selection`: `cAuto` (0, the default — automatically selects/merges encoders depending on the effort level), `cBasisU` (the original basisu ASTC/XUASTC encoder, always available), `cASTCF` (the new ASTC encoder), `cBasisU_and_ASTCF` (merge both when possible), plus the ASTCENC variants `cASTCENC`, `cBasisU_and_ASTCENC`, and `cUseAll`.
 
+In `cAuto` mode (the default), the encoder selection depends on the effort level, block size, and alpha:
+
+- **Effort 0:** ASTCF only — except at 4x4 block size, which switches to a special fast path (bc7f→ASTC LDR 4x4 transcoding).
+- **Effort 1-2:** ASTCF only.
+- **Effort 3 (the default):** ASTCF, plus the basisu encoder's candidates are merged in when the block area exceeds 64 texels (i.e. 10x8 and larger) *or* any source image has alpha.
+- **Effort 4 and higher:** ASTCF with the basisu encoder's candidates always merged in.
+
+`cAuto` never enables ASTCENC.
+
 **Note:** selecting between the basisu and ASTCF encoders is fully supported. For the **ASTCENC** options: we have an experimental fork of [astcenc](https://github.com/ARM-software/astc-encoder) that we optionally support as a candidate generator, but it has not been released yet. These options require the library to be compiled with `BASISU_SUPPORT_ASTCENC`, and have known quality issues with alpha blocks as of 4/2026.
 
 ---
@@ -982,7 +991,11 @@ Note this codec supports two different categories of lossy compression, which ca
 
 **Channel weights:** XUBC7 consumes the shared `m_ldr_channel_weights[4]` (see [Codec Format & Quality](#member-variables--codec-format--quality)). Note the default weights are the perceptual `{9,11,1,11}` values. The weights are **always** used by the XUBC7 encoder when it evaluates block candidates against the original pixels during supercompression, regardless of the BC7 base encoder. The base encoders themselves differ: `bc7f` (the default) supports neither channel weights nor perceptual metrics; `bc7e_scalar` supports either — `m_perceptual` `true` (the default) selects its built-in perceptual error mode (ignoring the weights), `false` makes it run linear and honor the weights.
 
+**Transcode targets:** XUBC7's natural target is BC7 (a fast direct path — the file *contains* supercompressed BC7 data), but like the other codecs it can also be transcoded to the other supported LDR formats: ASTC LDR 4x4, BC1, BC3, BC4, BC5, ETC1, ETC2 RGBA, EAC R11/RG11, PVRTC1 RGB/RGBA, and the uncompressed raster formats (RGBA32, RGB565, BGR565, RGBA4444).
+
 **KTX2 output:** XUBC7 has built-in compression, so the KTX2 Zstd settings (`m_ktx2_uastc_supercompression`, `m_ktx2_zstd_supercompression_level`) do not apply — XUBC7 .KTX2 files use their own supercompression scheme (`KTX2_SS_XUBC7`).
+
+For the XUBC7 file format itself (the blob structure inside the supercompressed data), see [XUBC7 File Format](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format). For XUBC7's KTX2 container details (DFD, seek tables, etc.), see [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
 
 ---
 
@@ -2453,3 +2466,6 @@ static bool encode_etc1s_cubemap()
 
 - [Transcoder Module Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Module-Definitions-and-Classes)
 - [Pure C API Compression](https://github.com/BinomialLLC/basis_universal/wiki/Pure-C-API-Compression) — layered directly on top of this C++ API; useful as a simpler reference
+- [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide)
+- [XUBC7 File Format](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format)
+- [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details)
