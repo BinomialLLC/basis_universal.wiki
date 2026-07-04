@@ -7,12 +7,13 @@ If you're upgrading existing code that uses the C++ compressor API directly, be 
 - **The LDR per-channel error weights now default to *perceptual* values (9,11,1,11), NOT linear (1,1,1,1) as in earlier releases.** These weights drive the ASTC/XUASTC LDR and XUBC7 encoders and .DDS file creation. If you're compressing linear content (normal maps etc.), you must now call [`set_ldr_srgb_channel_weights(false)`](#void-set_ldr_srgb_channel_weightsbool-srgb_flag) to restore linear weights — calling `set_srgb_options(false)` alone does *not* reset them. (The command line tool's `-linear` and `-normal_map` presets handle both.)
 - **`m_mip_srgb` now defaults to `true`** (previously `false`): auto-generated mipmaps for LDR content are now filtered in linear space by default, matching the defaults of `m_perceptual` and `m_ktx2_and_basis_srgb_transfer_function`. Set it to `false` (ideally via `set_srgb_options(false)`) for linear content. This changes the mipmap output of existing programs that never set it.
 - **Renames** (behavior unchanged): `m_xuastc_ldr_channel_weights` → `m_ldr_channel_weights` (the weights are no longer XUASTC/ASTC specific), and `m_ktx2_key_values` → `m_key_values` (key-values apply to .basis output too). The legacy method `set_xuastc_ldr_srgb_channel_weights()` still exists and forwards to the new `set_ldr_srgb_channel_weights()`.
-- **New XUBC7 codec** (supercompressed BC7, selected via `set_format_mode(basist::basis_tex_format::cXUBC7)`) — its parameters will be documented on a dedicated page.
+- **New XUBC7 codec** (supercompressed BC7, selected via `set_format_mode(basist::basis_tex_format::cXUBC7)`) — see the [XUBC7 members](#member-variables--xubc7-specific) and the [lossless](#xubc7-lossless)/[lossy](#xubc7-lossy) code examples below. A dedicated XUBC7 command line usage guide page is planned.
 - **New XUASTC/ASTC LDR encoder options**: SCD/deblocking control ([`m_xuastc_ldr_deblocking_mode`](#paramint-m_xuastc_ldr_deblocking_mode) — note SCD + deblock filtering is ON by default for 10x8 and larger block sizes, and writes a `DeblockFilterID` key to the output file), pre-compression sharpening (`m_xuastc_ldr_sharpen_mode`/`_amount`), ASTC block encoder selection (`m_xuastc_ldr_astc_comp_selection`), and more — see the [XUASTC / ASTC LDR members](#member-variables--xuastc--astc-ldr-specific).
 
 # Table of Contents 
 
 - [Intro](#intro)
+- [Codec Overview](#codec-overview)
 - [Valid HDR Inputs](#valid-hdr-inputs)
 - [Debug Output](#debug-output)
 - [Compressor Global Initialization](#compressor-global-initialization)
@@ -28,6 +29,7 @@ If you're upgrading existing code that uses the C++ compressor API directly, be 
     - [Member Variables — UASTC LDR 4x4 Specific](#member-variables--uastc-ldr-4x4-specific)
     - [Member Variables — UASTC HDR / ASTC HDR Specific](#member-variables--uastc-hdr--astc-hdr-specific)
     - [Member Variables — XUASTC / ASTC LDR Specific](#member-variables--xuastc--astc-ldr-specific)
+    - [Member Variables — XUBC7 Specific](#member-variables--xubc7-specific)
     - [Member Variables — LDR→HDR Upconversion](#member-variables--ldrhdr-upconversion)
     - [Member Variables — Input Sources](#member-variables--input-sources)
     - [Member Variables — Resampling](#member-variables--resampling)
@@ -44,6 +46,8 @@ If you're upgrading existing code that uses the C++ compressor API directly, be 
   - [UASTC HDR 6x6i](#uastc-hdr-6x6i)
   - [ASTC LDR 4x4-12x12](#astc-ldr-4x4-12x12)
   - [XUASTC LDR 4x4-12x12](#xuastc-ldr-4x4-12x12)
+  - [XUBC7 (Lossless)](#xubc7-lossless)
+  - [XUBC7 (Lossy)](#xubc7-lossy)
   - [ETC1S Texture Video](#etc1s-texture-video)
   - [XUASTC LDR Texture Video](#xuastc-ldr-texture-video)
   - [UASTC HDR 6x6i Texture Array with Custom Mipmaps](#uastc-hdr-6x6i-texture-array-with-custom-mipmaps)
@@ -71,6 +75,27 @@ For LDR content, XUASTC LDR (particularly with larger block sizes such as 8x8 or
 The Basis Universal encoder library and transcoder do not use or handle C++ exceptions. The codebase does not explicitly throw or catch exceptions. Exceptions are not part of the library’s supported error-handling model; if one occurs while executing library code, it will propagate to the caller.
 
 **Important: The Basis Universal encoder and transcoder libraries must be compiled with `-fno-strict-aliasing` (MSVC's default, and also the Linux kernel). It should also work without this option, but we do not test with it.**
+
+---
+
+# Codec Overview
+
+The compressor supports these major codec categories, all selected via `set_format_mode()` or `set_format_mode_and_quality_effort()` using a `basist::basis_tex_format` value:
+
+| Codec | LDR/HDR | GPU bpp (output block size) | `basis_tex_format` value(s) | Summary |
+|-------|---------|------------------------------|------------------------------|---------|
+| **ETC1S** | LDR | 4 bpp-class targets (ETC1, BC1, etc.) | `cETC1S` | The original Basis codec: smallest files via global codebooks, lower quality ceiling. Transcodes to the widest set of targets. Good for texture video. |
+| **UASTC LDR 4x4** | LDR | 8 bpp | `cUASTC_LDR_4x4` | High quality LDR, transcodes cleanly to BC7/ASTC 4x4. Optional RDO post-process + KTX2 Zstd. |
+| **ASTC LDR 4x4-12x12** | LDR | 8-0.89 bpp | `cASTC_LDR_4x4` … `cASTC_LDR_12x12` | Fully standard ASTC output — zero transcode cost on ASTC devices, still transcodable to all other LDR formats. Optional windowed RDO + KTX2 Zstd. |
+| **XUASTC LDR 4x4-12x12** | LDR | 8-0.89 bpp | `cXUASTC_LDR_4x4` … `cXUASTC_LDR_12x12` | The flagship LDR codec: supercompressed ASTC with optional Weight Grid DCT for large bitrate savings. Built-in entropy coding (Zstd/arithmetic/hybrid profiles). |
+| **XUBC7** | LDR | 8 bpp (BC7) | `cXUBC7` | New in v2.50: supercompressed BC7. Lossless by default (relative to the encoded BC7 blocks); optional Weight Grid DCT and RDO. See the [XUBC7 members](#member-variables--xubc7-specific). |
+| **UASTC HDR 4x4** | HDR | 8 bpp | `cUASTC_HDR_4x4` | High quality HDR, transcodes to BC6H, ASTC HDR 4x4, RGB9E5, or half-float rasters. |
+| **ASTC HDR 6x6** | HDR | 3.56 bpp | `cASTC_HDR_6x6` | Lower-bitrate HDR, standard ASTC HDR 6x6 output. |
+| **UASTC HDR 6x6i** ("GPU Photo") | HDR | 3.56 bpp | `cUASTC_HDR_6x6_INTERMEDIATE` | ASTC HDR 6x6 in a custom intermediate format with RDO, for smaller files. Same transcode targets as UASTC HDR 4x4. |
+
+Note: all GPU texture codecs are inherently lossy relative to the original source image — "lossless" above refers to the supercompression layer applied on top of the encoded GPU texture data.
+
+Each codec has a complete working [code example below](#code-examples).
 
 ---
 
@@ -288,7 +313,7 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `m_tex_type` | `basist::basis_texture_type` | `basist::cBASISTexType2D` | Texture type (2D, array, cubemap, video) |
-| `m_quality_level` | `int` | `-1` | Unified quality level for ETC1S / XUASTC LDR |
+| `m_quality_level` | `int` | `-1` | Unified quality level for ETC1S / XUASTC LDR / XUBC7 |
 | `m_perceptual` | `bool_param<true>` | `true` | Perceptual sRGB colorspace metrics vs. linear |
 | `m_ldr_channel_weights[4]` | `uint32_t[4]` | `{9,11,1,11}` | Per-channel error weights (shared by ASTC/XUASTC LDR, XUBC7, and .DDS creation) |
 | `m_uastc` | `bool_param<false>` | `false` | (legacy) `true` for any non-ETC1S format |
@@ -357,6 +382,16 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `m_ls_thresh_alpha_psnr` | `param<float>` | `0.75` | Lossy supercompression threshold alpha PSNR |
 | `m_ls_thresh_edge_psnr` | `param<float>` | `1.0` | Lossy supercompression edge threshold PSNR |
 | `m_ls_thresh_edge_alpha_psnr` | `param<float>` | `0.5` | Lossy supercompression edge threshold alpha PSNR |
+
+#### XUBC7 Specific
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `m_xubc7_effort_level` | `param<int>` | `3` | Effort level [0,10] |
+| `m_xubc7_rdo_level` | `param<int>` | `0` (off) | RDO level [0,100] |
+| `m_xubc7_num_stripes` | `param<int>` | `8` | Desired encode stripes [1,16] (decode parallelism vs. size) |
+| `m_xubc7_encoder` | `param<int>` | `cBC7F` (0) | BC7 base encoder: bc7f (fast) or bc7e_scalar (higher quality) |
+| `m_xubc7_bc7e_scalar_level` | `param<int>` | `2` | bc7e_scalar quality level [0,6] |
 
 #### LDR to HDR Upconversion
 
@@ -503,6 +538,8 @@ Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, a
 
 For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set to (2,3,1), otherwise they are set to (1,1,1). If `m_perceptual` is `true`, it is possible to customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` member variables to the desired RG weights (B is always 1.0).
 
+For XUBC7: if the `bc7e_scalar` base encoder is enabled (`m_xubc7_encoder` set to `cBC7E_Scalar`), `m_perceptual` causes that encoder to use its built-in perceptual error metrics instead of linear — and when perceptual, it ignores the `m_ldr_channel_weights`. The default `bc7f` base encoder ignores `m_perceptual` and always honors the channel weights. See the [XUBC7 members](#member-variables--xubc7-specific).
+
 </details>
 
 <details>
@@ -563,9 +600,11 @@ This setting impacts the number of source images expected by the compressor. For
 
 This member variable was previously named `m_etc1s_quality_level`. It was renamed because it's no longer ETC1S specific.
 
-The `m_quality_level` member variable allows the developer to directly set the ETC1S or XUASTC LDR quality levels. It defaults to -1. It's recommended to use the method `set_format_mode_and_quality_effort()` (see above) to set the codec quality level, instead of directly manipulating this member variable.
+The `m_quality_level` member variable allows the developer to directly set the ETC1S, XUASTC LDR, or XUBC7 quality levels. It defaults to -1. It's recommended to use the method `set_format_mode_and_quality_effort()` (see above) to set the codec quality level, instead of directly manipulating this member variable.
 
 **ETC1S:** this parameter ranges from [1,255] or [`BASISU_QUALITY_MIN`, `BASISU_QUALITY_MAX`]. (Note 0 is also a valid ETC1S quality level setting, but for all practical purposes it's the same as 1.) If `m_quality_level` is -1, manually set codebook sizes (controlled by the `m_etc1s_max_endpoint_clusters` and `m_etc1s_max_selector_clusters` member variables, which both default to 0 after construction) will be used instead.
+
+**XUBC7:** this parameter controls the Weight Grid DCT quality, ranging [1,100]. -1 (the default) or 100 = no DCT, i.e. **lossless** weight coding; [1,99] enables lossy DCT. See the [XUBC7 members](#member-variables--xubc7-specific).
 
 **XUASTC LDR:** this parameter, which controls the Weight Grid DCT's quantization table, ranges from [1,100] or [`BASISU_XUASTC_QUALITY_MIN`, `BASISU_XUASTC_QUALITY_MAX`]. (Note 0 is also a valid setting, but it'll be the same quality as 1.) If `m_quality_level` is -1, Weight Grid DCT will be disabled, otherwise it'll be enabled if `m_xuastc_ldr_use_dct` is also enabled. This parameter is a libjpeg-style DCT quality setting, where values 90 or above are very high quality, values 75 or higher are average quality, and lower values are progressively worse quality. Values below ~30 (depending on the content and XUASTC LDR block size) may be unusable without some sort of deblocking.
 
@@ -928,6 +967,44 @@ param<float> m_ls_thresh_alpha_psnr;        // default 0.75
 param<float> m_ls_thresh_edge_psnr;         // default 1.0
 param<float> m_ls_thresh_edge_alpha_psnr;   // default 0.5
 ```
+
+---
+
+### Member Variables — XUBC7 Specific
+
+XUBC7 is v2.50's supercompressed BC7 codec. It's selected via `set_format_mode(basist::basis_tex_format::cXUBC7)` (or `set_format_mode_and_quality_effort()`) — it is *not* reachable through the legacy member variables. The `is_xubc7()` helper method reports whether XUBC7 mode is active.
+
+**Quality/lossless control:** XUBC7 uses the shared `m_quality_level` member (set via the unified `quality` parameter). `-1` (the default) or `100` = **lossless** weight coding; `[1,99]` enables lossy Weight Grid DCT (lower = smaller files, lower quality). So a default XUBC7 encode is lossless.
+
+**Channel weights:** XUBC7 consumes the shared `m_ldr_channel_weights[4]` (see [Codec Format & Quality](#member-variables--codec-format--quality)). Note the default weights are the perceptual `{9,11,1,11}` values. With the default `bc7f` base encoder the weights always apply; with `bc7e_scalar`, `m_perceptual` (default `true`) selects the encoder's built-in perceptual error mode, which *ignores* the weights — set `m_perceptual` to `false` to make `bc7e_scalar` honor them.
+
+**KTX2 output:** XUBC7 has built-in compression, so the KTX2 Zstd settings (`m_ktx2_uastc_supercompression`, `m_ktx2_zstd_supercompression_level`) do not apply — XUBC7 .KTX2 files use their own supercompression scheme (`KTX2_SS_XUBC7`).
+
+---
+
+#### `param<int> m_xubc7_effort_level`
+
+Encoder effort/speed knob, [0,10]: 0 = fastest, 10 = slowest/best (9 is the usual practical max). Defaults to 3 (a balanced speed/quality point, NOT the full search). Currently controls how many weight-grid predictors the per-block DCT and DPCM sweeps evaluate — the DCT predictor search (quality < 100) is the dominant encode cost.
+
+---
+
+#### `param<int> m_xubc7_rdo_level`
+
+Rate-distortion optimization level, [0,100]. Defaults to 0 (RDO disabled). Higher values allow progressively larger per-block quality drops in exchange for smaller files.
+
+---
+
+#### `param<int> m_xubc7_num_stripes`
+
+The desired number of encode stripes, [1,16], default 8. More stripes = more decode (transcode) parallelism, but slightly larger files. The stripe count is re-clamped per image based on its size. Use 1 for the maximum compression ratio.
+
+---
+
+#### `param<int> m_xubc7_encoder` and `param<int> m_xubc7_bc7e_scalar_level`
+
+Selects the BC7 base encoder that packs the initial blocks, from `enum class xbc7::bc7_encoder_type`: `cBC7F` (0, the default — the fast built-in real-time packer) or `cBC7E_Scalar` (1 — a higher-quality but slower scalar bc7e encoder).
+
+`m_xubc7_bc7e_scalar_level` sets the bc7e_scalar quality level, [0,6], default 2 (only used when `m_xubc7_encoder` is `cBC7E_Scalar`). Higher = slower/better.
 
 ---
 
@@ -1824,6 +1901,166 @@ static bool encode_xuastc_ldr_6x6()
     params.m_create_ktx2_file = true;
     params.m_write_output_basis_or_ktx2_files = true;
     params.m_out_filename = "test_xuastc_ldr_6x6.ktx2";
+
+    // Enable automatic mipmap generation.
+    params.m_mip_gen = true;
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## XUBC7 (Lossless)
+
+This example compresses an LDR image to a lossless XUBC7 (supercompressed BC7) .KTX2 file (with automatic mipmap generation) using the C++ API directly. XUBC7 defaults to lossless mode: pass -1 (or 100) as the unified quality parameter.
+
+```cpp
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
+
+using namespace basisu;
+
+static bool encode_xubc7_lossless()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
+
+    const uint32_t W = 256, H = 256;
+
+    image img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? 255 : 0);
+
+    basis_compressor_params params;
+
+    // Set the format to XUBC7 using the recommended unified method.
+    // Unified quality: -1 or 100 = lossless (the default), [1,99] = lossy Weight Grid DCT. Unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cXUBC7, -1, 3);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    // (XUBC7 reads these weights.)
+    params.set_ldr_srgb_channel_weights(true);
+
+    // Optional XUBC7-specific settings (defaults shown):
+    //params.m_xubc7_rdo_level = 0;      // [0,100], 0 = no RDO
+    //params.m_xubc7_num_stripes = 8;    // [1,16], decode parallelism vs. size (1 = max ratio)
+    //params.m_xubc7_encoder = (int)basisu::xbc7::bc7_encoder_type::cBC7F; // or cBC7E_Scalar
+
+    // Provide the LDR source image.
+    params.m_source_images.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_xubc7_lossless.ktx2";
+
+    // Enable automatic mipmap generation.
+    params.m_mip_gen = true;
+
+    // Create a job pool. A job pool MUST always be created, even if threading is disabled.
+    // num_total_threads is the TOTAL thread count: 1 = calling thread only, 7 = calling thread + 6 extra.
+    const uint32_t NUM_THREADS = 7;
+    job_pool jp(NUM_THREADS);
+    params.m_pJob_pool = &jp;
+    params.m_multithreading = true; // only affects ETC1S; other codecs use the job pool directly
+
+    // Initialize and run the compressor.
+    basis_compressor comp;
+    if (!comp.init(params))
+        return false;
+
+    basisu::basis_compressor::error_code ec = comp.process();
+    if (ec != basisu::basis_compressor::cECSuccess)
+        return false;
+
+    return true;
+}
+```
+
+---
+
+## XUBC7 (Lossy)
+
+This example compresses an LDR image to a lossy XUBC7 .KTX2 file. Passing a unified quality value in [1,99] enables the lossy Weight Grid DCT (lower quality = smaller files).
+
+```cpp
+// Include path is relative to the project's root directory.
+#include "encoder/basisu_comp.h"
+
+using namespace basisu;
+
+static bool encode_xubc7_lossy()
+{
+    // basisu_encoder_init() MUST have been called before this point.
+    basisu_encoder_init();
+
+    // Globally allow codec debug printfs    
+    basisu::enable_debug_printf(true);
+
+    const uint32_t W = 256, H = 256;
+
+    image img(W, H);
+    for (uint32_t y = 0; y < H; y++)
+        for (uint32_t x = 0; x < W; x++)
+            img(x, y).set(((x ^ y) & 1) ? 255 : 0);
+
+    basis_compressor_params params;
+
+    // Set the format to XUBC7 using the recommended unified method.
+    // Unified quality [1,99] enables lossy Weight Grid DCT (100 or -1 = lossless). Unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cXUBC7, 75, 3);
+
+    // Input is sRGB.
+    params.set_srgb_options(true);
+
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    // (XUBC7 reads these weights.)
+    params.set_ldr_srgb_channel_weights(true);
+
+    // Optionally also enable RDO for even smaller files (0 = off, the default):
+    //params.m_xubc7_rdo_level = 25; // [0,100]
+
+    // Provide the LDR source image.
+    params.m_source_images.push_back(img);
+
+    // Enable debug/status output and statistics.
+    params.m_debug = true;
+    params.m_status_output = true;
+    params.m_compute_stats = true;
+
+    // Write a .KTX2 file to disk.
+    params.m_create_ktx2_file = true;
+    params.m_write_output_basis_or_ktx2_files = true;
+    params.m_out_filename = "test_xubc7_lossy.ktx2";
 
     // Enable automatic mipmap generation.
     params.m_mip_gen = true;
