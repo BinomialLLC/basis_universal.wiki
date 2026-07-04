@@ -119,5 +119,5 @@ At large scale, Gen 2 becomes increasingly difficult to sustain.
 
 XUASTC LDR covers ASTC (and BC7 with latent to latent transcoding or [bc7f](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders)), and we doubt many (if any) developers will consider writing their own system for all 14 block sizes. The sheer complexity of ASTC itself is a big barrier.
 
-For the BC7 latent domain, we built it ourselves: [XUBC7](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Usage-Guide), shipped in v2.50.
+For the lossless and lossy BC7 latent domain, we built it ourselves: [XUBC7](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Usage-Guide), shipped in v2.50.
 
