@@ -55,7 +55,7 @@ HDR formats are written with linear ASTC/BPTC enums (sRGB does not apply to HDR)
 | cTFASTC_HDR_4x4_RGBA | GL_COMPRESSED_RGBA_ASTC_4x4_KHR (0x93B0) | GL_RGBA (0x1908) |
 | cTFASTC_HDR_6x6_RGBA | GL_COMPRESSED_RGBA_ASTC_6x6_KHR (0x93B4) | GL_RGBA (0x1908) |
 
-## Formats that cannot be written to .KTX (KTX1)
+## Formats that cannot (currently) be written to .KTX (KTX1)
 
 The following uncompressed / raster `transcoder_texture_format`s are not supported by the KTX1 writer and are skipped by the CLI's KTX output path. The CLI writes these as .PNG (LDR) or .EXR (HDR) raster images instead:
 
