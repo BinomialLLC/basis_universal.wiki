@@ -82,13 +82,15 @@ With no `-quality` setting (or `-quality 100`), and RDO disabled (the default), 
 
 `-quality X` with X in [1,99] enables lossy Weight Grid DCT: **perceptually structured distortion** in the frequency domain, applied to the BC7 per-texel weights (similar in spirit to the XUASTC LDR codec's Weight Grid DCT — see [that guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide) for background). Lower quality values give smaller files at lower quality. `-quality 100` (or leaving it unset) disables DCT.
 
-Note that XUBC7's Weight Grid DCT is stronger than XUASTC's: unlike XUASTC, XUBC7 supports both *absolute* DCT (transforming the weights directly) and *residual* DCT (transforming the weights' residuals against a per-block predictor), choosing the best option per block.
+Note that XUBC7's Weight Grid DCT is stronger than XUASTC's: unlike XUASTC, XUBC7 supports both *absolute* DCT (transforming the weights directly) and *residual* DCT (transforming the weights' residuals against a per-block predictor), choosing the best option per block. Additionally, XUBC7's DCT quantization matrix has been heavily tuned vs. XUASTC's (which was essentially JPEG's): XUBC7's is radially symmetric, and the very lowest frequencies are strongly protected. Together these allow XUBC7's lower DCT quality levels to remain more usable at the lowest settings vs. XUASTC.
 
 Like JPEG and XUASTC LDR, DCT shapes distortion in the frequency domain, making pixel-wise error metrics (PSNR, MSE) unreliable for quality evaluation — perceptual metrics like [SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2) are recommended.
 
 ### RDO
 
 `-xubc7_rdo_level X`, [0,100], enables block-level RDO: **perceptually unstructured distortion**, permitting bounded per-block quality drops (e.g. reusing nearby block data) in exchange for smaller files. 0 (the default) disables RDO; [1,100] enables it, with 100 the most aggressive setting.
+
+Additionally, when RDO is enabled (and Weight Grid DCT is active), the encoder can truncate a block's AC coefficients if doing so results in a low enough PSNR drop — a simple variant of [Trellis quantization](https://grokipedia.com/page/Trellis_quantization).
 
 DCT and RDO are independent — each can be enabled or disabled relative to the other, or combined for the smallest files.
 
@@ -120,7 +122,7 @@ Enables XUBC7 mode. This is the only selector — XUBC7 has no block size option
 
 Enables lossy Weight Grid DCT and sets the DCT quality level, [1,100]. Higher = better quality, but higher bitrate. **100 = lossless (no DCT)**, which is also the behavior when `-quality` isn't specified at all — so a plain `-xubc7` encode is lossless.
 
-**Important: use `-quality`, not the legacy `-q` option.** For XUBC7, `-q` prints a warning and is not recommended — worse, `-q` values below 100 still **silently enable lossy DCT** (the value is clamped to the [1,100] DCT quality range), so a user reaching for the old ETC1S-style `-q 128` gets lossless, but `-q 50` quietly produces lossy output. Use `-quality` to be explicit.
+**Important: use `-quality`, not the legacy `-q` option.** For XUBC7, `-q` prints a warning and is not recommended.
 
 - `-effort X`: The primary unified "effort" option, controlling encoding time vs. compression ratio. Must be between [0,10]. Default is 3. Higher values = slower encoding but better compression (the encoder evaluates more weight-grid predictors per block — the dominant encode cost when DCT is enabled). 9 is the usual practical maximum; 10 exists for very high core counts.
 
