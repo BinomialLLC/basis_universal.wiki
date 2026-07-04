@@ -4,8 +4,8 @@
 |-----|------|-----------------|------------------------------------------|
 | 1 - Prehistoric | Raw GPU blocks | None | ~8 bpp |
 | 2 - Past | Distorted GPU blocks | LZ Decompress or CRN transcode | ~4–7 bpp |
-| 3 - Now | Portable latent | Codec Transcode + SSD Cache | ~1.5–3 bpp (0.35–2 at larger block sizes) |
-| Future | Portable latent | GPU Hardware Codec Transcode | ~1.5–3 bpp (0.35–2 at larger block sizes) |
+| 3 - Now | Portable latent | Codec Transcode + SSD Cache | ~1.15–3 bpp (0.35–2 at larger block sizes) |
+| Future | Portable latent | GPU Hardware Codec Transcode | ~1.15–3 bpp (0.35–2 at larger block sizes) |
 
 ---
 
@@ -63,7 +63,8 @@ Source → Portable latent
 ```
 
 - 2019: Basis Universal ETC1S, UASTC LDR/HDR, formalizes portable texture intermediates. Standardized by Khronos.
-- 2026: Basis Universal v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR).
+- 2026: Basis Universal v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR), which uses absolute Weight Grid DCT.
+- 7/2026: Basis Universal v2.5 introduces the [XUBC7 codec](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format), which uses both residual and absolute Weight Grid DCT.
 - Distribution format ≠ Execution format. Signal → Texture IR → GPU blocks.
 - GPU blocks treated as derived artifacts.
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT). Psychovisual optimization.
@@ -118,4 +119,3 @@ At large scale, Gen 2 becomes increasingly difficult to sustain.
 
 XUASTC LDR covers ASTC (and BC7 with latent to latent transcoding or [bc7f](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders)), and we doubt many (if any) developers will consider writing their own system for all 14 block sizes. The sheer complexity of ASTC itself is a big barrier.
 
-However, latent domain BC7 with DCT is likely inevitable now. (Who will do "XBC7" first?) BC7 has weight grids, too. It's essentially a stripped-down ASTC. Binomial could do it, but we already have XUASTC LDR and [bc7f](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders) (our constant time full-format real-time BC7 encoder), and ASTC is now the dominant format with billions of shipped hardware decoders.
