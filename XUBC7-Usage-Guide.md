@@ -59,13 +59,15 @@ Intro
 
 XUBC7, new in Basis Universal v2.50, is a supercompressed BC7 codec: the encoder first packs the input image to BC7 blocks using a real-time BC7 encoder, then losslessly (or lossily) supercompresses that BC7 texture data. On the transcoding side, XUBC7's natural target is BC7 — a fast direct path, since the file *contains* supercompressed BC7 data — but like the other codecs in the system it can also be transcoded to the other supported LDR texture formats or raster images (see [Transcoding](#transcoding) below).
 
-The output GPU texture is always 4x4 BC7 (8 bits/texel before supercompression), with or without alpha.
+The data stored inside the file is always 4x4 BC7 (8 bits/texel before supercompression), with or without alpha. What the *output* GPU texture is depends on which format you transcode to — the most natural target (least overhead, no additional loss) is naturally BC7 itself. The next most natural target is ASTC LDR 4x4, because most BC7 blocks can be converted using direct latent-to-latent transcoding (converting the block parameters directly, without texel-wise recompression; BC7 2/3 subset blocks whose partition pattern isn't losslessly transcodable to ASTC fall back to real-time repacking).
 
 By default XUBC7 losslessly compresses the encoded BC7 texture data — a default XUBC7 encode is lossless relative to the BC7 encoding. (Like all GPU texture codecs, the BC7 encoding itself is of course lossy relative to the original source image.) Two optional and independent categories of lossy compression are available for smaller files: **structured distortion** in the frequency domain via Weight Grid DCT, and/or **unstructured distortion** at the block level via RDO.
 
 Low-level details on the XUBC7 file format (the blob structure inside the supercompressed data) are documented in [XUBC7 File Format](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format). XUBC7's KTX2 container details (DFD, seek tables, supercompression scheme) are documented in [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
 
 In compression performance, XUBC7 using aggressive RDO/DCT settings competes very well vs. XUASTC LDR 4x4.
+
+**When to choose XUBC7:** if your primary GPU target is BC7 (desktop Direct3D/OpenGL/Vulkan, consoles), XUBC7 is the natural choice — transcoding to BC7 is a fast direct path with no block recompression, so there's no transcode-time quality loss on your main target. If your primary target is ASTC hardware (mobile), [XUASTC LDR](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide) is the better fit for the same reason (and offers larger block sizes for lower bitrates).
 
 Note: Under Direct3D, the first/largest mipmap level's dimensions for BCn compressed textures [must be a multiple of 4 texels](https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression) (unless [`D3D12_FEATURE_DATA_D3D12_OPTIONS8::UnalignedBlockTexturesSupported` is true](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/ns-d3d12-d3d12_feature_data_d3d12_options8) in D3D 12). This is not a constraint of Basis Universal or WebGPU/Metal/OpenGL/WebGL/Vulkan, but if you're creating mipmapped content that targets BC7 under Direct3D, it's recommended you ensure the texture dimensions are a multiple of 4 before compression.
 
@@ -144,7 +146,7 @@ More stripes = more encode/decode (transcode) parallelism, but slightly larger f
 
 - `-weights X Y Z W` (also `-xuastc_weights`, `-xuastc_ldr_weights`): Set unsigned integer per-channel (RGBA) error weights, each in [1,1024]. Despite the alias names, these weights apply to XUBC7 too — they're used whenever the encoder evaluates block candidates against the original pixels.
 
-The defaults are 9,11,1,11 (Rec. 709-like sRGB/perceptual weights). The `-linear` and `-normal_map` presets reset them to 1,1,1,1 — **use one of these presets (or `-weights 1 1 1 1`) for normal maps and other linear content**.
+The defaults are 9,11,1,11 (Rec. 709-like sRGB/perceptual weights). The `-linear` and `-normal_map` presets reset them to 1,1,1,1 — **use one of these presets (or `-weights 1 1 1 1`) for normal maps and other linear content**. For textures with important alpha content, setting the alpha (4th) weight above the others can be quite useful.
 
 Note the base encoders differ in weight support: `bc7f` (the default) supports neither channel weights nor perceptual metrics itself (the weights still steer the supercompression stage); `bc7e_scalar` supports either — in perceptual mode (the sRGB default) it uses its own perceptual metrics and ignores the weights, in linear mode it honors them.
 
@@ -183,7 +185,9 @@ Transcoding
 
 XUBC7's natural transcode target is **BC7**: the file contains supercompressed BC7 data, so transcoding to BC7 is a fast direct path with no block recompression.
 
-Like the other codecs, XUBC7 files can also be transcoded to the other supported LDR formats: ASTC LDR 4x4, BC1, BC3, BC4, BC5, ETC1, ETC2 RGBA, ETC2 EAC R11/RG11, PVRTC1 RGB/RGBA, and the uncompressed raster pixel formats (RGBA32, RGB565, BGR565, RGBA4444). (These paths decode the BC7 data to texels and re-encode using the transcoder's real-time block encoders, so they're slower than the direct BC7 path and quality is bounded by the intermediate BC7 encoding.)
+The next most natural target is **ASTC LDR 4x4**: most BC7 blocks can be converted to ASTC LDR 4x4 using direct latent-to-latent transcoding — the BC7 block parameters are converted directly to ASTC block parameters, without texel-wise recompression. The exception: if a BC7 2/3 subset block uses a partition pattern that isn't losslessly transcodable to ASTC, the transcoder unpacks that BC7 block to texels and packs it to ASTC LDR 4x4 in real-time.
+
+Like the other codecs, XUBC7 files can also be transcoded to the other supported LDR formats: BC1, BC3, BC4, BC5, ETC1, ETC2 RGBA, ETC2 EAC R11/RG11, PVRTC1 RGB/RGBA, and the uncompressed raster pixel formats (RGBA32, RGB565, BGR565, RGBA4444). (These paths decode the BC7 data to texels and re-encode using the transcoder's real-time block encoders, so they're slower than the direct paths and quality is bounded by the intermediate BC7 encoding.)
 
 XUBC7 mipmap levels have seek tables in the KTX2 file (the same `ktx2_slice_offset_len_desc_std` mechanism as XUASTC LDR), so individual mipmap levels can be transcoded without processing the whole file. See [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details).
 
