@@ -185,7 +185,7 @@ The rate vs. distortion tradeoff can be controlled via two primary features, bey
 
 ### Weight Grid DCT
 
-XUASTC only: **Perceptually structured distortion** using ASTC Weight Grid DCT (Discrete Cosine Transform) combined with JPEG's standard luminance quantization table applied independently to each ASTC weight plane for large reductions in bitrate. `-quality X` controls the amount of perceptual quantization allowed, where X ranges from 1 (lowest quality) to 99 (100=DCT disabled). Typical useable settings are roughly 12-99. The lowest useable setting is highly content dependent.
+XUASTC only: **Perceptually structured distortion** using ASTC Weight Grid DCT (Discrete Cosine Transform) combined with JPEG's standard luminance quantization table (for AC coefficients) applied independently to each ASTC weight plane for large reductions in bitrate. `-quality X` controls the amount of perceptual quantization allowed, where X ranges from 1 (lowest quality) to 99 (100=DCT disabled). Typical useable settings are roughly 12-99. The lowest useable setting is highly content dependent.
 
 At larger block sizes, higher `-effort X` settings are recommended to allow the encoder to explore more of the XUASTC latent space (for higher quality).
 
