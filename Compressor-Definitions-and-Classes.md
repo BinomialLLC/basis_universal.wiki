@@ -538,7 +538,7 @@ Some codecs, such as UASTC LDR 4x4, ASTC LDR 4x4-12, and XUASTC LDR 4x4-12x12, a
 
 For UASTC HDR 4x4: If `m_perceptual` is `true` the RGB channel weights are set to (2,3,1), otherwise they are set to (1,1,1). If `m_perceptual` is `true`, it is possible to customize the channel weights directly by setting `m_uastc_hdr_4x4_options.m_r_err_scale` and `m_uastc_hdr_4x4_options.m_g_err_scale` member variables to the desired RG weights (B is always 1.0).
 
-For XUBC7: if the `bc7e_scalar` base encoder is enabled (`m_xubc7_encoder` set to `cBC7E_Scalar`), `m_perceptual` causes that encoder to use its built-in perceptual error metrics instead of linear — and when perceptual, it ignores the `m_ldr_channel_weights`. The default `bc7f` base encoder ignores `m_perceptual` and always honors the channel weights. See the [XUBC7 members](#member-variables--xubc7-specific).
+For XUBC7: the `m_ldr_channel_weights` are **always** used by the XUBC7 encoder when it evaluates block candidates against the original pixels during supercompression, regardless of which BC7 base encoder is selected. The base encoders themselves differ: `bc7f` (the default) supports neither channel weights nor perceptual metrics, while `bc7e_scalar` supports either — if `m_perceptual` is `true` it uses its built-in perceptual error metrics (ignoring the channel weights), otherwise it runs linear and honors the channel weights. See the [XUBC7 members](#member-variables--xubc7-specific).
 
 </details>
 
@@ -976,7 +976,7 @@ XUBC7 is v2.50's supercompressed BC7 codec. It's selected via `set_format_mode(b
 
 **Quality/lossless control:** XUBC7 uses the shared `m_quality_level` member (set via the unified `quality` parameter). `-1` (the default) or `100` = **lossless** weight coding; `[1,99]` enables lossy Weight Grid DCT (lower = smaller files, lower quality). So a default XUBC7 encode is lossless.
 
-**Channel weights:** XUBC7 consumes the shared `m_ldr_channel_weights[4]` (see [Codec Format & Quality](#member-variables--codec-format--quality)). Note the default weights are the perceptual `{9,11,1,11}` values. With the default `bc7f` base encoder the weights always apply; with `bc7e_scalar`, `m_perceptual` (default `true`) selects the encoder's built-in perceptual error mode, which *ignores* the weights — set `m_perceptual` to `false` to make `bc7e_scalar` honor them.
+**Channel weights:** XUBC7 consumes the shared `m_ldr_channel_weights[4]` (see [Codec Format & Quality](#member-variables--codec-format--quality)). Note the default weights are the perceptual `{9,11,1,11}` values. The weights are **always** used by the XUBC7 encoder when it evaluates block candidates against the original pixels during supercompression, regardless of the BC7 base encoder. The base encoders themselves differ: `bc7f` (the default) supports neither channel weights nor perceptual metrics; `bc7e_scalar` supports either — `m_perceptual` `true` (the default) selects its built-in perceptual error mode (ignoring the weights), `false` makes it run linear and honor the weights.
 
 **KTX2 output:** XUBC7 has built-in compression, so the KTX2 Zstd settings (`m_ktx2_uastc_supercompression`, `m_ktx2_zstd_supercompression_level`) do not apply — XUBC7 .KTX2 files use their own supercompression scheme (`KTX2_SS_XUBC7`).
 
