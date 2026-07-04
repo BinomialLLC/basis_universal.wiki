@@ -1021,7 +1021,7 @@ Rate-distortion optimization level, [0,100]. Defaults to 0 (RDO disabled). Highe
 
 #### `param<int> m_xubc7_num_stripes`
 
-The desired number of encode stripes, [1,16], default 8. More stripes = more decode (transcode) parallelism, but slightly larger files. The stripe count is re-clamped per image based on its size. Use 1 for the maximum compression ratio.
+The desired number of encode stripes, [1,16], default 8. More stripes = more decode (transcode) parallelism, but slightly larger files. The stripe count is re-clamped per image based on its size. Use 1 for the maximum compression ratio. (Note the transcoding API does not currently expose XUBC7's transcoder parallelism feature — the stripes are in the files today, so existing content will benefit once the API exposes it.)
 
 ---
 

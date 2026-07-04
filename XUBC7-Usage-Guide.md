@@ -132,11 +132,15 @@ The effort level also has side effects at the extremes: effort <= 1 switches the
 
 - `-xubc7_rdo_level X` (also `-xubc7_rdo`): Sets the RDO level, [0,100]. Default is 0 (no RDO). Higher values permit progressively larger per-block quality drops in exchange for smaller files; 100 is the most aggressive setting.
 
+The RDO level maps linearly to the maximum allowed per-block PSNR drops: the general RDO passes (BC7 alternate-pack, endpoint-DPCM, and AC-coefficient truncation) are allowed up to `(level/100) * 10` dB per block, and the block-reuse passes (repeat/solid) up to `(level/100) * 4` dB. For example, `-xubc7_rdo_level 25` allows up to 2.5 dB drops in the general passes and 1 dB for block reuse; level 100 allows up to 10 dB and 4 dB respectively.
+
 ### Encode Stripes
 
 - `-xubc7_num_stripes X` (also `-xubc7_stripes`): Sets the desired number of encode stripes, [1,16]. Default is 8.
 
 More stripes = more encode/decode (transcode) parallelism, but slightly larger files. Use `-xubc7_stripes 1` for the maximum compression ratio. The stripe count is automatically re-clamped per image based on its size.
+
+Note: the transcoding API does not currently expose XUBC7's transcoder parallelism feature — the stripes are in the files today, so existing content will benefit once the API exposes it.
 
 ### BC7 Base Encoder Selection
 
@@ -175,7 +179,7 @@ Note the KTX2 Zstandard options (`-ktx2_zstandard_level`, `-ktx2_no_zstandard`) 
 ### Gotchas
 
 - Always supply a numeric value immediately after each value-taking option. A missing value (e.g. `-xubc7_rdo_level -etc1s`) will silently consume the next option as its argument.
-- Don't confuse `-xubc7_bc7e_scalar_level` with `-dds_bc7e_scalar_level` — the latter belongs to the separate `-dds` .DDS export path, not XUBC7 output.
+- Don't confuse `-xubc7_bc7e_scalar_level` with `-dds_bc7e_scalar_level` — the latter belongs to the separate `-dds` .DDS export/creation path, not XUBC7 output.
 
 C++ Encoder API Parameters
 --------------------------
@@ -200,7 +204,7 @@ More Tips and Low-Level System Notes
 
 - **The default mode is lossless.** A plain `basisu -xubc7 input.png` losslessly supercompresses the BC7 texture data. To trade quality for smaller files, add `-quality` (DCT), `-xubc7_rdo_level` (RDO), or both.
 - **The base BC7 encoding sets the quality ceiling.** In lossless mode the output quality is exactly the base encoder's quality — so if quality matters more than encode speed, use `-xubc7_bc7e_scalar_level 4` (or higher) to improve the ceiling.
-- **Stripes trade decode parallelism for size.** The default of 8 stripes allows multi-threaded transcoding of each mipmap level. Content pipelines that only care about the final file size can use `-xubc7_stripes 1`.
+- **Stripes trade decode parallelism for size.** The default of 8 stripes enables multi-threaded transcoding of each mipmap level (not yet exposed via the transcoding API — but stripes written today will benefit when it is). Content pipelines that only care about the final file size can use `-xubc7_stripes 1`.
 - **Deblocking doesn't apply to XUBC7.** The adaptive deblocking machinery (CPU and shader) exists for the large ASTC block sizes; XUBC7 is always 4x4 BC7, so there's nothing to deblock.
 - Texture arrays, cubemaps, and texture video all work with XUBC7 like the other codecs (`-tex_type` options).
 
