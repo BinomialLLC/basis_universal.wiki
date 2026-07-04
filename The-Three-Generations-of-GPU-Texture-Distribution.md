@@ -64,7 +64,7 @@ Source → Portable latent
 
 - 2019+: Basis Universal ETC1S, UASTC LDR/HDR, formalizes portable texture intermediates. Standardized by Khronos.
 - 2026: Basis Universal v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR), which uses absolute Weight Grid DCT.
-- 7/2026: Basis Universal v2.5 introduces the [XUBC7 codec](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format), which uses both residual and absolute Weight Grid DCT.
+- 7/2026: Basis Universal v2.50 introduces the [XUBC7 codec](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format), which uses both residual and absolute Weight Grid DCT.
 - Distribution format ≠ Execution format. Signal → Texture IR → GPU blocks.
 - GPU blocks treated as derived artifacts.
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT). Psychovisual optimization.
@@ -119,5 +119,5 @@ At large scale, Gen 2 becomes increasingly difficult to sustain.
 
 XUASTC LDR covers ASTC (and BC7 with latent to latent transcoding or [bc7f](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders)), and we doubt many (if any) developers will consider writing their own system for all 14 block sizes. The sheer complexity of ASTC itself is a big barrier.
 
-For the BC7 latent domain, we built it ourselves: [XUBC7](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Usage-Guide), shipped in v2.5.
+For the BC7 latent domain, we built it ourselves: [XUBC7](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Usage-Guide), shipped in v2.50.
 
