@@ -988,6 +988,8 @@ Note this codec supports two different categories of lossy compression, which ca
 
 #### `param<int> m_xubc7_effort_level`
 
+Note this is a low-level parameter — developers are recommended to set the XUBC7 effort and quality levels using the `set_format_mode_and_quality_effort()` helper method instead of manipulating this member directly.
+
 Encoder effort/speed knob, [0,10]: 0 = fastest, 10 = slowest/best (9 is the usual practical max). Defaults to 3 (a balanced speed/quality point, NOT the full search). Primarily controls how many weight-grid predictors the per-block DCT and DPCM sweeps evaluate — the DCT predictor search (quality < 100) is the dominant encode cost.
 
 The effort level also has three side effects in the encode path:
