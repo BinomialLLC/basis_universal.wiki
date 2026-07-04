@@ -64,7 +64,7 @@ Compression functionality lives in the `basisu` namespace, and transcoder functi
 
 Also see the C++ [transcoder module API](Transcoder-Module-Definitions-and-Classes) reference. The [compression C API](Pure-C-API-Compression) may also be a useful reference, as it's layered directly on top of this C++ API.
 
-The transcoder module also includes numerous other useful features, such as a number of fast real-time [analytical GPU texture block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders).
+The transcoder module also includes numerous other useful features, such as a number of fast real-time [analytical GPU texture block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders-and-Transcoders).
 
 For LDR content, XUASTC LDR (particularly with larger block sizes such as 8x8 or 12x12) generally produces the smallest files overall. ETC1S can still be competitive for simpler texture video content, but even then XUASTC LDR 12x12 can beat it — even without skip blocks or conditional replenishment.
 
