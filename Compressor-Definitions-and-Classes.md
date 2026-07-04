@@ -93,7 +93,7 @@ The compressor supports these major codec categories, all selected via `set_form
 | **ASTC HDR 6x6** | HDR | 3.56 bpp | `cASTC_HDR_6x6` | Lower-bitrate HDR, standard ASTC HDR 6x6 output. |
 | **UASTC HDR 6x6i** ("GPU Photo") | HDR | 3.56 bpp | `cUASTC_HDR_6x6_INTERMEDIATE` | ASTC HDR 6x6 in a custom intermediate format with RDO, for smaller files. Same transcode targets as UASTC HDR 4x4. |
 
-Note: all GPU texture codecs are inherently lossy relative to the original source image — "lossless" above refers to the supercompression layer applied on top of the encoded GPU texture data.
+Note: GPU texture codecs are typically lossy relative to the original source image — "lossless" above refers to the supercompression layer applied on top of the encoded GPU texture data.
 
 Each codec has a complete working [code example below](#code-examples).
 
