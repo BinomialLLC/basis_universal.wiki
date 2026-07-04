@@ -121,7 +121,7 @@ These macros, located in [`encoder/basisu_comp.h`](https://github.com/BinomialLL
 
 ## Constants
 
-The following constants, referenced throughout the `basis_compressor_params` documentation, define default values, ranges, and limits used by the compressor. They are located in various encoder headers.
+The following constants, referenced throughout the `basis_compressor_params` documentation, define default values, ranges, and limits used by the compressor. They are located in various encoder and transcoder headers.
 
 ### General
 
@@ -900,7 +900,7 @@ If `true`, quality at low DCT quality factors is greatly improved — at the cos
 
 #### `param<int> m_xuastc_ldr_sharpen_mode` and `param<float> m_xuastc_ldr_sharpen_amount`
 
-Optional pre-compression sharpening, using a Difference of Gaussians based unsharp masking approach applied to **all** mipmap levels (including mip 0) before any compression. Note all PSNR statistics will be computed against the post-sharpened images. Sharpening is disabled by default.
+Optional pre-compression sharpening (somewhat experimental), using a Difference of Gaussians based unsharp masking approach applied to **all** mipmap levels (including mip 0) before any compression. Note the encoder's *internal* metrics are computed against the post-sharpened images, but the top-level compressor statistics (`m_compute_stats`) compare against the original *unsharpened* source images — so reported PSNR will read lower when sharpening is enabled. Sharpening is disabled by default.
 
 `m_xuastc_ldr_sharpen_mode` values from `enum class xuastc_ldr_sharpen_mode`: `cDisabled` (0, the default), `cOnlyLargestBlocks` (1 — only sharpen 10x8 or larger block sizes), `cAllBlockSizes` (2).
 
@@ -1133,6 +1133,8 @@ Sets the type of KTX2 supercompression to apply for those codecs which support i
 
 Set to `basist::KTX2_SS_ZSTANDARD` or `basist::KTX2_SS_NONE` (the default).
 
+Note this setting does not apply to XUASTC LDR or XUBC7 — those codecs have their own built-in compression, so wrapping their output in KTX2 Zstd would be pointless (their KTX2 files use their own supercompression scheme values instead).
+
 ---
 
 #### `basist::key_value_vec m_key_values`
@@ -1350,13 +1352,14 @@ static bool encode_etc1s()
     basis_compressor_params params;
 
     // Set the format to ETC1S using the recommended unified method.
-    // Quality [1,100], unified effort [0,10].
+    // Unified quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cETC1S, 75, 3);
 
     // Use perceptual colorspace error metrics.
     params.set_srgb_options(true);
 
     // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    // (The LDR channel weights don't affect ETC1S - only the ASTC/XUASTC LDR and XUBC7 codecs read them. Shown for template consistency.)
     params.set_ldr_srgb_channel_weights(true);
 
     // Provide the LDR source image.
@@ -1429,6 +1432,7 @@ static bool encode_uastc_ldr_4x4()
     params.set_srgb_options(true);
 
     // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    // (The LDR channel weights don't affect UASTC LDR 4x4 - only the ASTC/XUASTC LDR and XUBC7 codecs read them. Shown for template consistency.)
     params.set_ldr_srgb_channel_weights(true);
 
     // Provide the LDR source image.
@@ -1509,6 +1513,7 @@ static bool encode_uastc_hdr_4x4()
     params.set_srgb_options(true);
 
     // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    // (The LDR channel weights have no effect on the HDR codecs - this call is shown for template consistency.)
     params.set_ldr_srgb_channel_weights(true);
 
     // Provide the HDR source image.
@@ -1581,6 +1586,7 @@ static bool encode_astc_hdr_6x6()
     params.set_srgb_options(false);
 
     // Also select the matching linear (1,1,1,1) LDR per-channel error weights.
+    // (The LDR channel weights have no effect on the HDR codecs - this call is shown for template consistency.)
     params.set_ldr_srgb_channel_weights(false);
 
     // Provide the HDR source image.
@@ -1653,6 +1659,7 @@ static bool encode_uastc_hdr_6x6i()
     params.set_srgb_options(false);
 
     // Also select the matching linear (1,1,1,1) LDR per-channel error weights.
+    // (The LDR channel weights have no effect on the HDR codecs - this call is shown for template consistency.)
     params.set_ldr_srgb_channel_weights(false);
 
     // Provide the HDR source image.
@@ -1718,8 +1725,8 @@ static bool encode_astc_ldr_6x6()
     basis_compressor_params params;
 
     // Set the format to ASTC LDR 6x6 using the recommended unified method.
-    // Unified quality [1,100], unified effort [0,10].
-    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cASTC_LDR_6x6, 75, 3);
+    // Note plain ASTC LDR has no unified 'quality' parameter (pass -1) - it doesn't currently support RDO via this API. Unified effort [0,10].
+    params.set_format_mode_and_quality_effort(basist::basis_tex_format::cASTC_LDR_6x6, -1, 3);
 
     // Input is sRGB.
     params.set_srgb_options(true);
@@ -1878,6 +1885,7 @@ static bool encode_etc1s_texture_video()
     params.set_srgb_options(true);
 
     // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    // (The LDR channel weights don't affect ETC1S - only the ASTC/XUASTC LDR and XUBC7 codecs read them. Shown for template consistency.)
     params.set_ldr_srgb_channel_weights(true);
 
     // Create the frames to compress.
@@ -2038,6 +2046,7 @@ static bool encode_uastc_hdr_6x6i_array_custom_mipmap()
     params.set_srgb_options(false);
 
     // Also select the matching linear (1,1,1,1) LDR per-channel error weights.
+    // (The LDR channel weights have no effect on the HDR codecs - this call is shown for template consistency.)
     params.set_ldr_srgb_channel_weights(false);
 
     // Create the array slices, each with a full custom mipmap chain.
@@ -2138,6 +2147,7 @@ static bool encode_etc1s_cubemap()
     params.set_srgb_options(true);
 
     // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    // (The LDR channel weights don't affect ETC1S - only the ASTC/XUASTC LDR and XUBC7 codecs read them. Shown for template consistency.)
     params.set_ldr_srgb_channel_weights(true);
 
     // Standard cubemap face order: +X, -X, +Y, -Y, +Z, -Z.
