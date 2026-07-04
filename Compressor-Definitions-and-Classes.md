@@ -251,6 +251,7 @@ Controls KTX2 supercompression via `m_ktx2_uastc_supercompression`. Located in t
 | `KTX2_SS_DEFLATE` | `3` | Deflate (currently unsupported) |
 | `KTX2_SS_UASTC_HDR_6x6I` | `4` | UASTC HDR 6x6i (assigned by Khronos, in KTX-Software as of 2/19/2026) |
 | `KTX2_SS_XUASTC_LDR` | `5` | XUASTC LDR 4x4–12x12 (coordinated with Khronos, not yet in KTX-Software as of 2/19/2026) |
+| `KTX2_SS_XUBC7` | `6` | XUBC7 (coordinated with Khronos, not yet in KTX-Software as of 2/19/2026) |
 
 ### `enum class basist::astc_ldr_t::xuastc_ldr_syntax`
 
@@ -306,6 +307,7 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `is_etc1s()` | Returns `true` if format is ETC1S |
 | `is_uastc_ldr_4x4()` | Returns `true` if format is UASTC LDR 4x4 |
 | `is_uastc_hdr_4x4()` | Returns `true` if format is UASTC HDR 4x4 |
+| `is_xubc7()` | Returns `true` if format is XUBC7 |
 | `get_format_mode()` | Returns current `basis_tex_format` |
 
 #### Codec Format & Quality
@@ -574,9 +576,9 @@ The older `set_xuastc_ldr_srgb_channel_weights()` method still exists and simply
 
 ---
 
-#### `bool is_etc1s() const`, `bool is_uastc_ldr_4x4() const`, `bool is_uastc_hdr_4x4() const`
+#### `bool is_etc1s() const`, `bool is_uastc_ldr_4x4() const`, `bool is_uastc_hdr_4x4() const`, `bool is_xubc7() const`
 
-Simple helper methods that determine which codec mode is active by querying the legacy member variables. `is_etc1s()` checks `m_uastc` only. `is_uastc_ldr_4x4()` checks `m_uastc`, `m_hdr`, and `m_xuastc_or_astc_ldr_basis_tex_format`. `is_uastc_hdr_4x4()` checks `m_uastc`, `m_hdr`, and `m_hdr_mode`. These exist because the legacy member variable combinations are easy to get wrong.
+Simple helper methods that determine which codec mode is active by querying the legacy member variables. `is_etc1s()` checks `m_uastc` only. `is_uastc_ldr_4x4()` checks `m_uastc`, `m_hdr`, and `m_xuastc_or_astc_ldr_basis_tex_format`. `is_uastc_hdr_4x4()` checks `m_uastc`, `m_hdr`, and `m_hdr_mode`. `is_xubc7()` checks `m_uastc` and the format mode set by `set_format_mode()`. These exist because the legacy member variable combinations are easy to get wrong.
 
 ---
 
@@ -604,7 +606,7 @@ The `m_quality_level` member variable allows the developer to directly set the E
 
 **ETC1S:** this parameter ranges from [1,255] or [`BASISU_QUALITY_MIN`, `BASISU_QUALITY_MAX`]. (Note 0 is also a valid ETC1S quality level setting, but for all practical purposes it's the same as 1.) If `m_quality_level` is -1, manually set codebook sizes (controlled by the `m_etc1s_max_endpoint_clusters` and `m_etc1s_max_selector_clusters` member variables, which both default to 0 after construction) will be used instead.
 
-**XUBC7:** this parameter controls the Weight Grid DCT quality, ranging [1,100]. -1 (the default) or 100 = no DCT, i.e. **lossless** weight coding; [1,99] enables lossy DCT. See the [XUBC7 members](#member-variables--xubc7-specific).
+**XUBC7:** this parameter controls the Weight Grid DCT quality, ranging [1,100]. -1 (the default) or 100 = no DCT, i.e. the encoded BC7 texture data is **losslessly** supercompressed; [1,99] enables lossy DCT. See the [XUBC7 members](#member-variables--xubc7-specific).
 
 **XUASTC LDR:** this parameter, which controls the Weight Grid DCT's quantization table, ranges from [1,100] or [`BASISU_XUASTC_QUALITY_MIN`, `BASISU_XUASTC_QUALITY_MAX`]. (Note 0 is also a valid setting, but it'll be the same quality as 1.) If `m_quality_level` is -1, Weight Grid DCT will be disabled, otherwise it'll be enabled if `m_xuastc_ldr_use_dct` is also enabled. This parameter is a libjpeg-style DCT quality setting, where values 90 or above are very high quality, values 75 or higher are average quality, and lower values are progressively worse quality. Values below ~30 (depending on the content and XUASTC LDR block size) may be unusable without some sort of deblocking.
 
@@ -974,7 +976,7 @@ param<float> m_ls_thresh_edge_alpha_psnr;   // default 0.5
 
 XUBC7 is v2.50's supercompressed BC7 codec. It's selected via `set_format_mode(basist::basis_tex_format::cXUBC7)` (or `set_format_mode_and_quality_effort()`) — it is *not* reachable through the legacy member variables. The `is_xubc7()` helper method reports whether XUBC7 mode is active.
 
-**Quality/lossless control:** XUBC7 uses the shared `m_quality_level` member (set via the unified `quality` parameter). `-1` (the default) or `100` = **lossless** weight coding; `[1,99]` enables lossy Weight Grid DCT (lower = smaller files, lower quality). So a default XUBC7 encode is lossless.
+**Quality/lossless control:** XUBC7 uses the shared `m_quality_level` member (set via the unified `quality` parameter). `-1` (the default) or `100` = **lossless** supercompression of the encoded BC7 texture data; `[1,99]` enables lossy Weight Grid DCT (lower = smaller files, lower quality). So a default XUBC7 encode losslessly compresses the BC7 data.
 
 **Channel weights:** XUBC7 consumes the shared `m_ldr_channel_weights[4]` (see [Codec Format & Quality](#member-variables--codec-format--quality)). Note the default weights are the perceptual `{9,11,1,11}` values. The weights are **always** used by the XUBC7 encoder when it evaluates block candidates against the original pixels during supercompression, regardless of the BC7 base encoder. The base encoders themselves differ: `bc7f` (the default) supports neither channel weights nor perceptual metrics; `bc7e_scalar` supports either — `m_perceptual` `true` (the default) selects its built-in perceptual error mode (ignoring the weights), `false` makes it run linear and honor the weights.
 
@@ -984,7 +986,13 @@ XUBC7 is v2.50's supercompressed BC7 codec. It's selected via `set_format_mode(b
 
 #### `param<int> m_xubc7_effort_level`
 
-Encoder effort/speed knob, [0,10]: 0 = fastest, 10 = slowest/best (9 is the usual practical max). Defaults to 3 (a balanced speed/quality point, NOT the full search). Currently controls how many weight-grid predictors the per-block DCT and DPCM sweeps evaluate — the DCT predictor search (quality < 100) is the dominant encode cost.
+Encoder effort/speed knob, [0,10]: 0 = fastest, 10 = slowest/best (9 is the usual practical max). Defaults to 3 (a balanced speed/quality point, NOT the full search). Primarily controls how many weight-grid predictors the per-block DCT and DPCM sweeps evaluate — the DCT predictor search (quality < 100) is the dominant encode cost.
+
+The effort level also has three side effects in the encode path:
+
+- Effort >= 3 combined with DCT quality >= 90 (which includes the lossless default) enables an extra pass that exhaustively re-optimizes each block's weights for bc7f's endpoints after the base pack (endpoints/config unchanged, so quality only holds or improves).
+- Effort <= 1 switches the bc7f base packer to its faster default flags.
+- Effort 10 switches the bc7f base packer to slower, non-analytical flags for slightly higher base quality.
 
 ---
 
