@@ -1,4 +1,14 @@
-This documentation is based on Basis Universal v2.10.
+This documentation is based on Basis Universal v2.50.
+
+# What's New/Changed in v2.50 — Developer Gotchas
+
+If you're upgrading existing code that uses the C++ compressor API directly, be aware of these v2.50 changes:
+
+- **The LDR per-channel error weights now default to *perceptual* values (9,11,1,11), NOT linear (1,1,1,1) as in earlier releases.** These weights drive the ASTC/XUASTC LDR and XUBC7 encoders and .DDS file creation. If you're compressing linear content (normal maps etc.), you must now call [`set_ldr_srgb_channel_weights(false)`](#void-set_ldr_srgb_channel_weightsbool-srgb_flag) to restore linear weights — calling `set_srgb_options(false)` alone does *not* reset them. (The command line tool's `-linear` and `-normal_map` presets handle both.)
+- **`m_mip_srgb` now defaults to `true`** (previously `false`): auto-generated mipmaps for LDR content are now filtered in linear space by default, matching the defaults of `m_perceptual` and `m_ktx2_and_basis_srgb_transfer_function`. Set it to `false` (ideally via `set_srgb_options(false)`) for linear content. This changes the mipmap output of existing programs that never set it.
+- **Renames** (behavior unchanged): `m_xuastc_ldr_channel_weights` → `m_ldr_channel_weights` (the weights are no longer XUASTC/ASTC specific), and `m_ktx2_key_values` → `m_key_values` (key-values apply to .basis output too). The legacy method `set_xuastc_ldr_srgb_channel_weights()` still exists and forwards to the new `set_ldr_srgb_channel_weights()`.
+- **New XUBC7 codec** (supercompressed BC7, selected via `set_format_mode(basist::basis_tex_format::cXUBC7)`) — its parameters will be documented on a dedicated page.
+- **New XUASTC/ASTC LDR encoder options**: SCD/deblocking control ([`m_xuastc_ldr_deblocking_mode`](#paramint-m_xuastc_ldr_deblocking_mode) — note SCD + deblock filtering is ON by default for 10x8 and larger block sizes, and writes a `DeblockFilterID` key to the output file), pre-compression sharpening (`m_xuastc_ldr_sharpen_mode`/`_amount`), ASTC block encoder selection (`m_xuastc_ldr_astc_comp_selection`), and more — see the [XUASTC / ASTC LDR members](#member-variables--xuastc--astc-ldr-specific).
 
 # Table of Contents 
 
@@ -103,8 +113,8 @@ This function is globally mutexed (with `std::mutex`).
 These macros, located in [`encoder/basisu_comp.h`](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h), define the library's version:
 
 ```
-#define BASISU_LIB_VERSION 210
-#define BASISU_LIB_VERSION_STRING "2.10"
+#define BASISU_LIB_VERSION 250
+#define BASISU_LIB_VERSION_STRING "2.50"
 ```
 
 ---
@@ -267,6 +277,7 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `set_format_mode_and_quality_effort()` | Sets codec format + quality + effort |
 | `set_srgb_options()` | Sets sRGB-related options as a group (also call `set_ldr_srgb_channel_weights()`) |
 | `set_ldr_srgb_channel_weights()` | Sets the LDR channel weights to sRGB/perceptual or linear values (also call `set_srgb_options()`) |
+| `set_xuastc_ldr_srgb_channel_weights()` | Legacy name — forwards to `set_ldr_srgb_channel_weights()` |
 | `is_etc1s()` | Returns `true` if format is ETC1S |
 | `is_uastc_ldr_4x4()` | Returns `true` if format is UASTC LDR 4x4 |
 | `is_uastc_hdr_4x4()` | Returns `true` if format is UASTC HDR 4x4 |
@@ -334,6 +345,12 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `m_xuastc_ldr_force_disable_rgb_dual_plane` | `bool_param<false>` | `false` | Disable RGB dual plane |
 | `m_xuastc_ldr_syntax` | `param<int>` | `cFullZStd` (2) | Syntax mode (speed vs. ratio) |
 | `m_xuastc_ldr_blurring` | `bool_param<false>` | `false` | Experimental blurring (very slow) |
+| `m_xuastc_ldr_deblocking_mode` | `param<int>` | `cUseSCDAndFilteringOnlyLargestBlocks` (1) | SCD + deblocking filter control during encoding |
+| `m_xuastc_ldr_num_deblocking_passes` | `param<uint32_t>` | `256` (automatic) | Number of SCD passes [2,256] |
+| `m_xuastc_ldr_heavy_subset_usage` | `bool_param<false>` | `false` | Improves low-DCT-quality encodes (experimental) |
+| `m_xuastc_ldr_sharpen_mode` | `param<int>` | `cDisabled` (0) | Pre-compression unsharp-mask sharpening mode |
+| `m_xuastc_ldr_sharpen_amount` | `param<float>` | `1.1` | Sharpening strength [0,10] |
+| `m_xuastc_ldr_astc_comp_selection` | `param<int>` | `cAuto` (0) | ASTC block encoder selection |
 | `m_ls_min_psnr` | `param<float>` | `35.0` | Lossy supercompression min PSNR |
 | `m_ls_min_alpha_psnr` | `param<float>` | `38.0` | Lossy supercompression min alpha PSNR |
 | `m_ls_thresh_psnr` | `param<float>` | `1.5` | Lossy supercompression threshold PSNR |
@@ -376,7 +393,7 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `m_mip_gen` | `bool_param<false>` | `false` | Enable automatic mipmap generation |
 | `m_mip_scale` | `param<float>` | `1.0` | Filter kernel scale (<1.0 sharpens, >1.0 blurs) |
 | `m_mip_filter` | `std::string` | `"kaiser"` | Mipmap filter name |
-| `m_mip_srgb` | `bool_param<false>` | `false` | Convert sRGB→linear before filtering, then back (use `set_srgb_options()`) |
+| `m_mip_srgb` | `bool_param<true>` | `true` | Convert sRGB→linear before filtering, then back (use `set_srgb_options()`) |
 | `m_mip_premultiplied` | `bool_param<true>` | `true` | Premultiplied alpha mips (not currently supported) |
 | `m_mip_renormalize` | `bool_param<false>` | `false` | Renormalize mip texels to unit length (for tangent space normal maps) |
 | `m_mip_wrapping` | `bool_param<true>` | `true` | Assume wrap UV addressing; if `false`, clamp |
@@ -391,7 +408,7 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `m_write_output_basis_or_ktx2_files` | `bool_param<false>` | `false` | Write output file(s) to disk |
 | `m_create_ktx2_file` | `bool_param<false>` | `false` | Also generate KTX2 output |
 | `m_ktx2_uastc_supercompression` | `basist::ktx2_supercompression` | `KTX2_SS_NONE` | KTX2 supercompression type |
-| `m_ktx2_key_values` | `basist::ktx2_transcoder::key_value_vec` | — | Custom KTX2 key-value entries |
+| `m_key_values` | `basist::key_value_vec` | — | Custom key-value entries (.basis or KTX2) |
 | `m_ktx2_zstd_supercompression_level` | `param<int>` | `6` | Zstd supercompression level |
 | `m_ktx2_and_basis_srgb_transfer_function` | `bool_param<true>` | `true` | sRGB vs. linear transfer function in output DFD |
 
@@ -502,7 +519,7 @@ The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srg
 <details>
 <summary><strong>Details on <code>m_mip_srgb</code></strong></summary>
 
-`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set by the developer.** This default exists for backwards API compatibility with older code that uses the C++ API directly — changing it to `true` would alter the output of existing programs that don't explicitly set it. It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
+`m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter now defaults to `true`**, matching the defaults of `m_perceptual` and `m_ktx2_and_basis_srgb_transfer_function`. (In earlier releases it defaulted to `false` for backwards API compatibility — set it to `false` for linear content.) It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
 
 </details>
 
@@ -578,6 +595,7 @@ They exist for backwards API compatibility with older code, which manipulates th
 By default the library generates LDR ETC1S data. The rules are:
 
 - If `m_uastc` is `false` you get ETC1S (the default).
+- If the format mode (set via `set_format_mode()`) is `cXUBC7`, we generate XUBC7 data (lossy or lossless supercompressed 8bpp BC7). XUBC7 is only reachable through the `set_format_mode*()` methods, not through the legacy member variables.
 - If `m_uastc` is `true`, and `m_hdr` is not `true`, and `m_xuastc_or_astc_ldr_basis_tex_format == -1`, we generate UASTC LDR 4x4 data (8bpp with or without RDO).
 - If `m_uastc` is `true`, and `m_hdr` is not `true`, and `m_xuastc_or_astc_ldr_basis_tex_format != -1`, we generate XUASTC 4x4-12x12 or ASTC 4x4-12x12 LDR data, controlled by `m_xuastc_or_astc_ldr_basis_tex_format`.
 - If `m_uastc` is `true` and `m_hdr` is `true`, we generate 4x4 or 6x6 HDR data, controlled by `m_hdr_mode`.
@@ -853,6 +871,51 @@ Experimental blurring option. Not recommended, very slow. Defaults to `false`.
 
 ---
 
+#### `param<int> m_xuastc_ldr_deblocking_mode`
+
+Controls SCD (Stochastic Coordinate Descent — the encoder optimizing directly against the deblocking filter) and whether a deblocking filter is applied during encoding. Values from `enum class xuastc_ldr_deblocking_mode`:
+
+- `cDisabled` (0): no SCD, no deblocking filter; no deblocking filter ID is written to the output .KTX2/.basis file
+- `cUseSCDAndFilteringOnlyLargestBlocks` (1): SCD + deblocking filter on 10x8 or larger block sizes — **the default**
+- `cUseSCDAndFilteringAllBlockSizes` (2): SCD + deblocking filter on all block sizes (not recommended — will overblur smaller blocks)
+- `cUseSCDNoFiltering` (3): SCD enabled, but no filtering, all block sizes
+- `cNoSCDButEnableFilteringOnLargestBlocks` (4): SCD disabled, but filtering enabled on the larger block sizes; writes a deblocking filter ID to the output file
+- `cNoSCDButEnableFilteringOnAllBlocks` (5): SCD disabled, but filtering enabled on all block sizes; writes a deblocking filter ID to the output file
+
+Also see the [Shader and In-Loop Deblocking](https://github.com/BinomialLLC/basis_universal/wiki/Shader-and-In-Loop-Deblocking) page.
+
+---
+
+#### `param<uint32_t> m_xuastc_ldr_num_deblocking_passes`
+
+Controls the number of SCD passes, [2,256]. The default of 256 means automatic: the number of passes is derived from the effort setting.
+
+---
+
+#### `bool_param<false> m_xuastc_ldr_heavy_subset_usage`
+
+If `true`, quality at low DCT quality factors is greatly improved — at the cost of slower encoding and a higher bitrate. Experimental. Defaults to `false`.
+
+---
+
+#### `param<int> m_xuastc_ldr_sharpen_mode` and `param<float> m_xuastc_ldr_sharpen_amount`
+
+Optional pre-compression sharpening, using a Difference of Gaussians based unsharp masking approach applied to **all** mipmap levels (including mip 0) before any compression. Note all PSNR statistics will be computed against the post-sharpened images. Sharpening is disabled by default.
+
+`m_xuastc_ldr_sharpen_mode` values from `enum class xuastc_ldr_sharpen_mode`: `cDisabled` (0, the default), `cOnlyLargestBlocks` (1 — only sharpen 10x8 or larger block sizes), `cAllBlockSizes` (2).
+
+`m_xuastc_ldr_sharpen_amount` ranges [0,10] and defaults to `BASISU_XUASTC_LDR_DEFAULT_SHARPEN_AMOUNT` (1.1). The higher the value, the more sharpening, but also the more likely it is to introduce artifacts.
+
+---
+
+#### `param<int> m_xuastc_ldr_astc_comp_selection`
+
+Selects which ASTC LDR block encoder(s) the compressor uses, from `enum class xuastc_ldr_astc_comp_selection`: `cAuto` (0, the default — automatically selects/merges encoders depending on the effort level), `cBasisU` (the original basisu ASTC/XUASTC encoder, always available), `cASTCF` (the new ASTC encoder), `cBasisU_and_ASTCF` (merge both when possible), plus the ASTCENC variants `cASTCENC`, `cBasisU_and_ASTCENC`, and `cUseAll`.
+
+**Note:** selecting between the basisu and ASTCF encoders is fully supported. For the **ASTCENC** options: we have an experimental fork of [astcenc](https://github.com/ARM-software/astc-encoder) that we optionally support as a candidate generator, but it has not been released yet. These options require the library to be compiled with `BASISU_SUPPORT_ASTCENC`, and have known quality issues with alpha blocks as of 4/2026.
+
+---
+
 #### Lossy Supercompression PSNR Threshold Parameters
 
 These `param<float>` variables control the XUASTC lossy supercompression (also known as windowed or bounded RDO) quality thresholds:
@@ -1009,7 +1072,7 @@ The following parameters control the automatic mipmap generator:
 bool_param<false> m_mip_gen;
 param<float> m_mip_scale; // scales the filter kernel: <1.0 sharpens, >1.0 blurs. Slightly sharpening (e.g. ~0.9) can be useful for textures.
 std::string m_mip_filter;
-bool_param<false> m_mip_srgb; // if true, LDR images are converted sRGB→linear before filtering, then back to sRGB. Recommended to use set_srgb_options() instead.
+bool_param<true> m_mip_srgb; // if true (the default), LDR images are converted sRGB→linear before filtering, then back to sRGB. Recommended to use set_srgb_options() instead.
 bool_param<true> m_mip_premultiplied; // not currently supported, but you can filter the mipmaps yourself and pass them in as .DDS or into member variables
 bool_param<false> m_mip_renormalize; // if true, each mip texel is renormalized to approximately unit length (for tangent space normal maps)
 bool_param<true> m_mip_wrapping; // if true, assumes wrap UV addressing; if false, assumes clamp
@@ -1072,9 +1135,9 @@ Set to `basist::KTX2_SS_ZSTANDARD` or `basist::KTX2_SS_NONE` (the default).
 
 ---
 
-#### `basist::ktx2_transcoder::key_value_vec m_ktx2_key_values`
+#### `basist::key_value_vec m_key_values`
 
-This member variable allows the developer to insert custom key-value entries into the output KTX2 file.
+This member variable allows the developer to insert custom key-value entries into the output .basis or KTX2 file. (This member was previously named `m_ktx2_key_values`.)
 
 ---
 
@@ -1242,6 +1305,18 @@ Returns a reference to a `uint8_t` dynamic array containing the output .basis fi
 ### `const uint8_vec& get_output_ktx2_file()`
 
 Returns a reference to a `uint8_t` dynamic array containing the output .KTX2 file data, which is valid if `process()` succeeds and KTX2 output file generation was enabled by setting the `m_create_ktx2_file` parameter to `true`.
+
+---
+
+### `error_code process_source_images()`
+
+New in v2.50. A special-purpose alternative to `process()`: it runs *only* the source image loading/preparation prefix of the pipeline (reading .DDS sources, picking the format mode, reading/preparing the source images including mipmap generation and texture array/cubemap layout, then validating), and stops before any block extraction, encoding, or file output.
+
+This method exists for the library's .DDS creation code: the existing `basis_compressor` class does the source file processing, then the .DDS writer takes over to compress and create the output .DDS file externally. Most developers won't need to call it directly.
+
+`init()` must have been called first (identical contract to `process()`), and like `process()` it may only be called once per `init()` — to retry after a failure, call `init()` again.
+
+After success, the prepared slices and metadata can be inspected via accessors on `basis_compressor` (`get_slice_images()`, `get_slice_descs()`, `get_fmt_mode()`, etc. — see [encoder/basisu_comp.h](https://github.com/BinomialLLC/basis_universal/blob/master/encoder/basisu_comp.h) for the full list and their contracts).
 
 ---
 
@@ -1796,7 +1871,7 @@ static bool encode_etc1s_texture_video()
     basis_compressor_params params;
 
     // Set the format to ETC1S using the recommended unified method.
-    // Quality [1,255], unified effort [0,10].
+    // Unified quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cETC1S, 100, 3);
 
     // Input is sRGB.
@@ -2056,7 +2131,7 @@ static bool encode_etc1s_cubemap()
     basis_compressor_params params;
 
     // Set the format to ETC1S using the recommended unified method.
-    // Quality [1,255], unified effort [0,10].
+    // Unified quality [1,100], unified effort [0,10].
     params.set_format_mode_and_quality_effort(basist::basis_tex_format::cETC1S, 75, 3);
 
     // Input is sRGB.
