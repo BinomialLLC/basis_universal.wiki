@@ -64,6 +64,7 @@ Source → Portable latent
 
 - 2019: Basis Universal ETC1S, UASTC LDR/HDR, formalizes portable texture intermediates. Standardized by Khronos.
 - 2026: Basis Universal v2.0 introduces [XUASTC LDR codec](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR).
+- 7/2026: Basis Universal v2.5 introduces the [XUBC7 codec](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format)
 - Distribution format ≠ Execution format. Signal → Texture IR → GPU blocks.
 - GPU blocks treated as derived artifacts.
 - Transform-domain parameter modeling (structured/perceptually lossless distortion via DCT). Psychovisual optimization.
