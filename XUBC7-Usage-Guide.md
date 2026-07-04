@@ -84,7 +84,7 @@ Like JPEG and XUASTC LDR, DCT shapes distortion in the frequency domain, making 
 
 ### RDO
 
-`-xubc7_rdo_level X` with X in [1,100] enables block-level RDO: **perceptually unstructured distortion**, permitting bounded per-block quality drops (e.g. reusing nearby block data) in exchange for smaller files. 0 (the default) disables RDO; 100 is the most aggressive setting.
+`-xubc7_rdo_level X`, [0,100], enables block-level RDO: **perceptually unstructured distortion**, permitting bounded per-block quality drops (e.g. reusing nearby block data) in exchange for smaller files. 0 (the default) disables RDO; [1,100] enables it, with 100 the most aggressive setting.
 
 DCT and RDO are independent — each can be enabled or disabled relative to the other, or combined for the smallest files.
 
@@ -116,7 +116,7 @@ Enables XUBC7 mode. This is the only selector — XUBC7 has no block size option
 
 Enables lossy Weight Grid DCT and sets the DCT quality level, [1,100]. Higher = better quality, but higher bitrate. **100 = lossless (no DCT)**, which is also the behavior when `-quality` isn't specified at all — so a plain `-xubc7` encode is lossless.
 
-**Important: use `-quality`, not the legacy `-q` option.** For XUBC7, `-q` prints a warning and is not recommended (most of its [1,255] range collapses to lossless anyway).
+**Important: use `-quality`, not the legacy `-q` option.** For XUBC7, `-q` prints a warning and is not recommended — worse, `-q` values below 100 still **silently enable lossy DCT** (the value is clamped to the [1,100] DCT quality range), so a user reaching for the old ETC1S-style `-q 128` gets lossless, but `-q 50` quietly produces lossy output. Use `-quality` to be explicit.
 
 - `-effort X`: The primary unified "effort" option, controlling encoding time vs. compression ratio. Must be between [0,10]. Default is 3. Higher values = slower encoding but better compression (the encoder evaluates more weight-grid predictors per block — the dominant encode cost when DCT is enabled). 9 is the usual practical maximum; 10 exists for very high core counts.
 
@@ -134,7 +134,7 @@ More stripes = more encode/decode (transcode) parallelism, but slightly larger f
 
 ### BC7 Base Encoder Selection
 
-- `-xubc7_bc7f`: Use the `bc7f` real-time BC7 base encoder (the default) — fast, analytical.
+- `-xubc7_bc7f`: Use the `bc7f` real-time BC7 base encoder (the default) — fast; runs with partially analytical packing flags by default (see the effort side effects above).
 
 - `-xubc7_bc7e_scalar` (also `-xubc7_bc7e`): Use the `bc7e_scalar` base encoder (based on bc7e.ispc) — slower, but higher base BC7 quality.
 
