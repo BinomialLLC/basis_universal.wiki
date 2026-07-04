@@ -265,7 +265,8 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `set_format_mode()` | Sets desired codec and block size |
 | `set_format_mode_and_effort()` | Sets codec format + effort level |
 | `set_format_mode_and_quality_effort()` | Sets codec format + quality + effort |
-| `set_srgb_options()` | Sets sRGB-related options as a group |
+| `set_srgb_options()` | Sets sRGB-related options as a group (also call `set_ldr_srgb_channel_weights()`) |
+| `set_ldr_srgb_channel_weights()` | Sets the LDR channel weights to sRGB/perceptual or linear values (also call `set_srgb_options()`) |
 | `is_etc1s()` | Returns `true` if format is ETC1S |
 | `is_uastc_ldr_4x4()` | Returns `true` if format is UASTC LDR 4x4 |
 | `is_uastc_hdr_4x4()` | Returns `true` if format is UASTC HDR 4x4 |
@@ -278,6 +279,7 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `m_tex_type` | `basist::basis_texture_type` | `basist::cBASISTexType2D` | Texture type (2D, array, cubemap, video) |
 | `m_quality_level` | `int` | `-1` | Unified quality level for ETC1S / XUASTC LDR |
 | `m_perceptual` | `bool_param<true>` | `true` | Perceptual sRGB colorspace metrics vs. linear |
+| `m_ldr_channel_weights[4]` | `uint32_t[4]` | `{9,11,1,11}` | Per-channel error weights (shared by ASTC/XUASTC LDR, XUBC7, and .DDS creation) |
 | `m_uastc` | `bool_param<false>` | `false` | (legacy) `true` for any non-ETC1S format |
 | `m_hdr` | `bool_param<false>` | `false` | (legacy) `true` for HDR modes |
 | `m_hdr_mode` | `hdr_modes` | `cUASTC_HDR_4X4` | (legacy) Selects HDR sub-mode |
@@ -331,7 +333,6 @@ The compressor will distribute parallel tasks to the supplied job pool object. M
 | `m_xuastc_ldr_force_disable_subsets` | `bool_param<false>` | `false` | Disable 2-3 subset usage |
 | `m_xuastc_ldr_force_disable_rgb_dual_plane` | `bool_param<false>` | `false` | Disable RGB dual plane |
 | `m_xuastc_ldr_syntax` | `param<int>` | `cFullZStd` (2) | Syntax mode (speed vs. ratio) |
-| `m_xuastc_ldr_channel_weights[4]` | `uint32_t[4]` | `{1,1,1,1}` | Per-channel error weights |
 | `m_xuastc_ldr_blurring` | `bool_param<false>` | `false` | Experimental blurring (very slow) |
 | `m_ls_min_psnr` | `param<float>` | `35.0` | Lossy supercompression min PSNR |
 | `m_ls_min_alpha_psnr` | `param<float>` | `38.0` | Lossy supercompression min alpha PSNR |
@@ -468,6 +469,8 @@ Note: `m_ktx2_and_basis_srgb_transfer_function` used to be named `m_ktx2_srgb_tr
 
 This is the recommended way to tell the compressor that the input is sRGB (photographic) or linear content.
 
+**Important — this method does *not* set the LDR per-channel error weights (`m_ldr_channel_weights`).** You'll have to set the channel weights yourself, as needed for linear vs. sRGB content, using [`set_ldr_srgb_channel_weights()`](#void-set_ldr_srgb_channel_weightsbool-srgb_flag) (see below). **Be warned that the channel weights now default to *perceptual* (Rec. 709-like, 9,11,1,11) weights, NOT linear (1,1,1,1) weights as in earlier releases** — so developers compressing linear content (such as normal maps) who only call `set_srgb_options(false)` will silently get perceptual weights unless they also call `set_ldr_srgb_channel_weights(false)`.
+
 The sRGB flags are interpreted differently (or even ignored, as the input is assumed to be linear) in HDR modes. See the upcoming details and also the code remarks in the [HDR examples below](#uastc-hdr-4x4).
 
 <details>
@@ -502,6 +505,18 @@ The ASTC LDR 4x4-12x12 and XUASTC LDR 4x4-12x12 codecs use `m_ktx2_and_basis_srg
 `m_mip_srgb` controls whether the automatic mipmap generator converts the input from sRGB to linear space before filtering (and then back to sRGB). **Note this parameter defaults to `false` unless set by the developer.** This default exists for backwards API compatibility with older code that uses the C++ API directly — changing it to `true` would alter the output of existing programs that don't explicitly set it. It's recommended `m_mip_srgb` match `m_perceptual` (which is why `set_srgb_options()` exists). The command line tool does this automatically unless `-mip_linear` or `-mip_srgb` were specified.
 
 </details>
+
+---
+
+#### `void set_ldr_srgb_channel_weights(bool srgb_flag)`
+
+Sets the `m_ldr_channel_weights[4]` per-channel error weights as a group. If `srgb_flag` is `true` it sets the Rec. 709-like sRGB/perceptual weights `{9,11,1,11}` (the construction-time default, set by `clear()`); if `false` it sets the linear weights `{1,1,1,1}`.
+
+These weights are not specific to any one codec: they're used by the ASTC/XUASTC LDR encoders, the XUBC7 encoder, and during .DDS file creation.
+
+**Important:** `set_srgb_options()` does *not* touch these weights — a developer compressing linear content (such as normal maps) must call both `set_srgb_options(false)` *and* `set_ldr_srgb_channel_weights(false)`. (The command line tool's `-linear` and `-normal_map` presets do both automatically.)
+
+The older `set_xuastc_ldr_srgb_channel_weights()` method still exists and simply forwards to this method — it was renamed because the weights are no longer XUASTC/ASTC specific.
 
 ---
 
@@ -541,7 +556,13 @@ The `m_quality_level` member variable allows the developer to directly set the E
 
 #### `bool_param<true> m_perceptual`
 
-Use perceptual sRGB colorspace metrics instead of linear. Defaults to `true`. See [`set_srgb_options()`](#set_srgb_optionsbool-srgb_flag) above for details on how this interacts with other sRGB-related settings.
+Use perceptual sRGB colorspace metrics instead of linear. Defaults to `true`. See [`set_srgb_options()`](#void-set_srgb_optionsbool-srgb_flag) above for details on how this interacts with other sRGB-related settings.
+
+---
+
+#### `uint32_t m_ldr_channel_weights[4]`
+
+Per-channel LDR error weights. These are not specific to ASTC/XUASTC LDR — the same weights also drive XUBC7 encoding and .DDS file creation. (This member was previously named `m_xuastc_ldr_channel_weights`.) Each weight must be >= 1. Defaults to `{9,11,1,11}` (sRGB/Rec. 709-like weights, set by `clear()`). Use [`set_ldr_srgb_channel_weights(false)`](#void-set_ldr_srgb_channel_weightsbool-srgb_flag) to select linear `{1,1,1,1}` weights for non-sRGB content such as normal maps (the older `set_xuastc_ldr_srgb_channel_weights()` still exists and forwards to this method). Note that `set_srgb_options(false)` does *not* reset these weights — they must be set separately.
 
 ---
 
@@ -826,12 +847,6 @@ Controls the XUASTC LDR syntax mode, which trades decompression speed against co
 
 ---
 
-#### `uint32_t m_xuastc_ldr_channel_weights[4]`
-
-Per-channel error weights for XUASTC LDR. Defaults to `{1,1,1,1}`.
-
----
-
 #### `bool_param<false> m_xuastc_ldr_blurring`
 
 Experimental blurring option. Not recommended, very slow. Defaults to `false`.
@@ -1075,7 +1090,7 @@ Controls the transfer function value written into the DFD of the generated .KTX2
 
 For ASTC LDR and XUASTC LDR, this setting also controls which ASTC decode profile (sRGB vs. linear) is used when unpacking ASTC block data to texels during compression. **For maximum quality, it's important to match this setting against how the ASTC texture will be decoded by the GPU.**
 
-See [`set_srgb_options()`](#set_srgb_optionsbool-srgb_flag) for the recommended way to set this along with related parameters.
+See [`set_srgb_options()`](#void-set_srgb_optionsbool-srgb_flag) for the recommended way to set this along with related parameters.
 
 ---
 
@@ -1266,6 +1281,9 @@ static bool encode_etc1s()
     // Use perceptual colorspace error metrics.
     params.set_srgb_options(true);
 
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(true);
+
     // Provide the LDR source image.
     params.m_source_images.push_back(img);
 
@@ -1334,6 +1352,9 @@ static bool encode_uastc_ldr_4x4()
 
     // Input is sRGB.
     params.set_srgb_options(true);
+
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(true);
 
     // Provide the LDR source image.
     params.m_source_images.push_back(img);
@@ -1412,6 +1433,9 @@ static bool encode_uastc_hdr_4x4()
     // For all HDR formats, the KTX2 transfer function in the DFD will always be set to linear.
     params.set_srgb_options(true);
 
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(true);
+
     // Provide the HDR source image.
     params.m_source_images_hdr.push_back(img);
 
@@ -1480,6 +1504,9 @@ static bool encode_astc_hdr_6x6()
 
     // Input is linear.
     params.set_srgb_options(false);
+
+    // Also select the matching linear (1,1,1,1) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(false);
 
     // Provide the HDR source image.
     params.m_source_images_hdr.push_back(img);
@@ -1550,6 +1577,9 @@ static bool encode_uastc_hdr_6x6i()
     // Input is linear.
     params.set_srgb_options(false);
 
+    // Also select the matching linear (1,1,1,1) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(false);
+
     // Provide the HDR source image.
     params.m_source_images_hdr.push_back(img);
 
@@ -1618,6 +1648,9 @@ static bool encode_astc_ldr_6x6()
 
     // Input is sRGB.
     params.set_srgb_options(true);
+
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(true);
 
     // Provide the LDR source image.
     params.m_source_images.push_back(img);
@@ -1694,6 +1727,9 @@ static bool encode_xuastc_ldr_6x6()
     // Input is sRGB.
     params.set_srgb_options(true);
 
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(true);
+
     // Provide the LDR source image.
     params.m_source_images.push_back(img);
 
@@ -1765,6 +1801,9 @@ static bool encode_etc1s_texture_video()
 
     // Input is sRGB.
     params.set_srgb_options(true);
+
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(true);
 
     // Create the frames to compress.
     for (uint32_t frame_index = 0; frame_index < NUM_FRAMES; frame_index++)
@@ -1844,6 +1883,9 @@ static bool encode_xuastc_ldr_texture_video()
     // Input is sRGB.
     params.set_srgb_options(true);
 
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(true);
+
     // Create the frames to compress.
     for (uint32_t frame_index = 0; frame_index < NUM_FRAMES; frame_index++)
     {
@@ -1919,6 +1961,9 @@ static bool encode_uastc_hdr_6x6i_array_custom_mipmap()
 
     // Input is linear.
     params.set_srgb_options(false);
+
+    // Also select the matching linear (1,1,1,1) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(false);
 
     // Create the array slices, each with a full custom mipmap chain.
     for (uint32_t array_index = 0; array_index < ARRAY_SIZE; array_index++)
@@ -2016,6 +2061,9 @@ static bool encode_etc1s_cubemap()
 
     // Input is sRGB.
     params.set_srgb_options(true);
+
+    // Also select the matching sRGB/perceptual (Rec. 709-like) LDR per-channel error weights.
+    params.set_ldr_srgb_channel_weights(true);
 
     // Standard cubemap face order: +X, -X, +Y, -Y, +Z, -Z.
     static const char* s_pFace_names[6] = { "+X", "-X", "+Y", "-Y", "+Z", "-Z" };
