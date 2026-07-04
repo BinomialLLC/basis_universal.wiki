@@ -978,6 +978,8 @@ XUBC7 is v2.50's supercompressed BC7 codec. It's selected via `set_format_mode(b
 
 **Quality/lossless control:** XUBC7 uses the shared `m_quality_level` member (set via the unified `quality` parameter). `-1` (the default) or `100` = **lossless** supercompression of the encoded BC7 texture data; `[1,99]` enables lossy Weight Grid DCT (lower = smaller files, lower quality). So a default XUBC7 encode losslessly compresses the BC7 data.
 
+Note this codec supports two different categories of lossy compression, which can be used independently or together: **structured distortion** in the frequency domain via Weight Grid DCT (`m_quality_level` [1,99]), and/or **unstructured distortion** at the block level via RDO (`m_xubc7_rdo_level` [1,100]).
+
 **Channel weights:** XUBC7 consumes the shared `m_ldr_channel_weights[4]` (see [Codec Format & Quality](#member-variables--codec-format--quality)). Note the default weights are the perceptual `{9,11,1,11}` values. The weights are **always** used by the XUBC7 encoder when it evaluates block candidates against the original pixels during supercompression, regardless of the BC7 base encoder. The base encoders themselves differ: `bc7f` (the default) supports neither channel weights nor perceptual metrics; `bc7e_scalar` supports either — `m_perceptual` `true` (the default) selects its built-in perceptual error mode (ignoring the weights), `false` makes it run linear and honor the weights.
 
 **KTX2 output:** XUBC7 has built-in compression, so the KTX2 Zstd settings (`m_ktx2_uastc_supercompression`, `m_ktx2_zstd_supercompression_level`) do not apply — XUBC7 .KTX2 files use their own supercompression scheme (`KTX2_SS_XUBC7`).
