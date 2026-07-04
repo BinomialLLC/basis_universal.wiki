@@ -86,7 +86,7 @@ This combination of pervasive universal hardware support, extreme scalability, e
 * Correct decompression guaranteed even when floating point IDCT is used during transcoding
 * ASTC sRGB or linear 8-bit decode profiles
 * Optional lossy Lagrangian or windowed/bounded Rate-Distortion Optimization (RDO) during compression
-* New for v2.50: [In-loop deblocking](Shader-and-In-Loop-Deblocking) - The encoder now supports globally optimizing the generated ASTC/XUASTC texture blocks taking into account a 5-tap deblocking filter, which can be applied either in a small GPU pixel shader used during sampling, or during CPU transcoding. The deblocking pixel shader is compatible with bilinear/trilinear filtering and mipmapping. Note this feature was added without modifying the XUASTC LDR file format.
+* New for Basis Universal v2.50: [In-loop deblocking](Shader-and-In-Loop-Deblocking) - The encoder now supports globally optimizing the generated ASTC/XUASTC texture blocks taking into account a 5-tap deblocking filter, which can be applied either in a small GPU pixel shader used during sampling, or during CPU transcoding. The deblocking pixel shader is compatible with bilinear/trilinear filtering and mipmapping. Note this feature was added without modifying the XUASTC LDR file format.
 
 ---
 
