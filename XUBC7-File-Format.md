@@ -266,3 +266,9 @@ From the `basisu` command line tool (`-xubc7` selects the codec):
 | `-xubc7_bc7e_scalar_level` | [0,6], default 2 | Quality level for the `bc7e_scalar` base encoder. |
 
 Note these options apply when compressing source *images*. XUBC7 can also, of course, supercompress BC7 data produced by any encoder.
+
+# See Also
+
+- [XUBC7 Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Usage-Guide) - command line and API usage
+- [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details) - XUBC7's KTX2 DFD, seek tables, and supercompression scheme
+- [Compressor Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Compressor-Definitions-and-Classes) - the C++ API reference, including the XUBC7 parameters and tested code examples

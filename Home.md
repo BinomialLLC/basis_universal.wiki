@@ -47,6 +47,7 @@ The C++ API offers direct, but lower level, access to all compressor functionali
 ## Codec Specific Articles
 
 - [ASTC and XUASTC LDR Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/ASTC-and-XUASTC-LDR-Usage-Guide)
+- [XUBC7 Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Usage-Guide)
 - [UASTC LDR 4x4 Implementation Details](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-LDR-4x4-implementation-details)
 - [ASTC HDR 6x6 and UASTC HDR 6x6i Support Notes](https://github.com/BinomialLLC/basis_universal/wiki/UASTC-HDR-6x6-Support-Notes)
 
