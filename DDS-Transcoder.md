@@ -61,9 +61,12 @@ The transcoder tries multiple ways of converting each block to ASTC, and also ex
 
 This is the reverse direction of the XUASTC LDR codec's direct ASTC→BC7 transcoding path, and the same machinery the [XUBC7 codec](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Usage-Guide) uses for its BC7→ASTC target. It makes a BC7 .DDS file a first-class citizen on ASTC-target platforms — not just another double-compression case.
 
-### 3. Decode + real-time re-encode
+### 3. Decode + rewrite or re-encode
 
-Every other source→target combination decodes the source to 32-bit RGBA texels, then re-encodes using the transcoder's built-in [real-time block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders-and-Transcoders): `bc7f` for BC7 and ASTC targets, `etc1f` for ETC1, plus the EAC, BC1, BC4, and PVRTC1 packers.
+Every other source→target combination decodes the source to 32-bit RGBA texels. What happens next depends on the target:
+
+- **Uncompressed targets:** the decoded texels are simply *written out* — there's no encoding step. So converting, say, a B8G8R8A8 source to `cTFRGBA32` is a lossless channel reorder, even though it flows through this same decode path. (Only the 16-bit targets, RGB565/RGBA4444, quantize.)
+- **Compressed targets:** the texels are re-encoded using the transcoder's built-in [real-time block encoders](https://github.com/BinomialLLC/basis_universal/wiki/Transcoder-Internals-Analytical-Real-Time-Encoders-and-Transcoders): `bc7f` for BC7 and ASTC targets, `etc1f` for ETC1, plus the EAC, BC1, BC4, and PVRTC1 packers.
 
 Note that ASTC output from non-BC7 sources is BC7-mediated. Internally, we currently encode to ASTC by running the `bc7f` real-time BC7 encoder in a special mode that limits the partition patterns to only those that are ASTC compatible, then we transcode its BC7 output directly to ASTC.
 
