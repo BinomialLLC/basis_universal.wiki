@@ -90,7 +90,7 @@ Like JPEG and XUASTC LDR, DCT shapes distortion in the frequency domain, making 
 
 `-xubc7_rdo_level X`, [0,100], enables block-level RDO: **perceptually unstructured distortion**, permitting bounded per-block quality drops (e.g. reusing nearby block data) in exchange for smaller files. 0 (the default) disables RDO; [1,100] enables it, with 100 the most aggressive setting.
 
-Additionally, when RDO is enabled (and Weight Grid DCT is active), the encoder can truncate a block's AC coefficients if doing so results in a low enough PSNR drop — a simple variant of [Trellis quantization](https://grokipedia.com/page/Trellis_quantization). It's trellis-like but *without* an explicit rate-distortion lambda: equalizing rate and distortion in a texture codec is a hard problem, so the truncation is instead gated by bounded per-block PSNR drops.
+Additionally, when RDO is enabled (and Weight Grid DCT is active), the encoder can truncate a block's AC coefficients if doing so results in a low enough PSNR drop — a simple variant of [Trellis quantization](https://grokipedia.com/page/trellis_quantization). It's trellis-like but *without* an explicit rate-distortion lambda: equalizing rate and distortion in a texture codec is a hard problem, so the truncation is instead gated by bounded per-block PSNR drops.
 
 DCT and RDO are independent — each can be enabled or disabled relative to the other, or combined for the smallest files.
 
