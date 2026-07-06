@@ -6,6 +6,17 @@ The transcoder module MUST be initialized first (by calling `basist::basisu_tran
 
 Note: We may change these currently _internal_ API's at any time in the future, but the core functionality will remain.
 
+Table of Contents
+-----------------
+
+- [bc6hf](#bc6hf)
+- [bc7f](#bc7f)
+- [etc1f](#etc1f)
+- [BC1-5](#bc1-5)
+- [ETC2 EAC (alpha portion)](#etc2-eac-alpha-portion)
+- [PVRTC1 4bpp RGB/RGBA](#pvrtc1-4bpp-rgbrgba)
+- [ASTC LDR 4x4 - Real-Time Encoding and Transcoding from BC7](#astc-ldr-4x4---real-time-encoding-and-transcoding-from-bc7)
+
 ---
 
 ## bc6hf
