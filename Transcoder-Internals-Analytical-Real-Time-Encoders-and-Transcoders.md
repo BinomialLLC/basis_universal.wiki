@@ -79,7 +79,7 @@ Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Intern
 
 Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders and are more capable.
 
-bc7f encodes so rapidly (on average), that apart from lower VRAM consumption (4bpp vs. 8bpp) and better GPU texture cache efficiency, there's little need to use BC1 now. BC3 still has an advantage vs. BC7, because it very strongly separates how RGB is encoded from the alpha channel, in a predictable way.
+bc7f encodes so rapidly (on average), that apart from lower VRAM consumption (4bpp vs. 8bpp) and better GPU texture cache efficiency, there's little need to use BC1 now. BC3 still has an advantage vs. BC7, because it very strongly separates how RGB is encoded from the alpha channel in a predictable way.
 
 ---
 
@@ -104,4 +104,4 @@ Fast, but low quality PVRTC1 4bpp encoder for block_format::cPVRTC1_4_RGB and bl
 
 ## ASTC LDR 4x4 - Real-Time Encoding and Transcoding from BC7
 
-The transcoder library includes functions for real-time encoding ASTC LDR 4x4 blocks, and transcoding arbitrary BC7 blocks to ASTC LDR 4x4. See the `basist::bc7u::fast_pack_astc` functions in `transcoder/basisu_transcoder_internal.h`.
+The transcoder library includes functions for real-time encoding ASTC LDR 4x4 blocks, and transcoding arbitrary BC7 blocks to ASTC LDR 4x4. See the `basist::bc7u::fast_pack_astc()` family of functions in `transcoder/basisu_transcoder_internal.h`.
