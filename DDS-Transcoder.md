@@ -21,7 +21,7 @@ Table of Contents
 - [Command Line Tool Usage](#command-line-tool-usage)
 - [Gotchas](#gotchas)
 - [Example Code](#example-code)
-- [Future Directions](#future-directions)
+- [Planned Additions](#planned-additions)
 - [Related Pages](#related-pages)
 
 ---
@@ -35,7 +35,7 @@ Basis Universal v2.50's transcoder module can read standard **.DDS** texture fil
 
 The public class is `basist::dds_transcoder`, declared in [transcoder/basisu_transcoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_transcoder.h). **The API deliberately mirrors `basist::ktx2_transcoder`**: the same `init()` → `start_transcoding()` → `transcode_image_level()` lifecycle, the same `ktx2_image_level_info` struct for per-image queries, the same level/layer/face indexing, and the same "`get_layers()` returns 0 for non-array textures" convention. If you've integrated the KTX2 transcoder, the DDS transcoder will feel identical.
 
-**The DDS transcoder is currently LDR-only.** BC6H, the signed BCn variants (BC4/BC5 SNORM), float/half-float formats, and shared-exponent formats are rejected at `init()` time. (BC6H/HDR DDS support is planned — see [Future Directions](#future-directions).)
+**The DDS transcoder is currently LDR-only.** BC6H, the signed BCn variants (BC4/BC5 SNORM), float/half-float formats, and shared-exponent formats are rejected at `init()` time. (BC6H/HDR DDS support is planned — see [Planned Additions](#planned-additions).)
 
 Compile-time gating: the container parser and same-format passthrough are always available. The decode→re-encode paths (everything else) require `BASISD_SUPPORT_XUASTC` (enabled by default) — without it, only passthrough transcodes succeed.
 
@@ -338,12 +338,12 @@ static bool transcode_dds_level0_to_bc7(const void* pData, uint32_t data_size, s
 
 The same `transcode_image_level()` call transcodes to any supported target — e.g. `cTFASTC_4x4_RGBA` or `cTFBC1_RGB` (block targets), or `cTFRGBA32` (then pass a *pixel* count as the size argument and size the buffer `width * height * 4`). Use `is_transcode_format_supported()` to check a target's availability first. For a complete working program (including .KTX2 and .basis transcoding), see the [example_transcoding](https://github.com/BinomialLLC/basis_universal/tree/master/example_transcoding) sample.
 
-Future Directions
+Planned Additions
 -----------------
 
 Planned additions to the DDS transcoder, all extending the latent-to-latent approach (converting block parameters directly, without real-time re-encoding in most cases — the exception being blocks whose partition pattern isn't ASTC compatible, as with the existing BC7→ASTC path):
 
-- **BC6H → ASTC HDR 4x4 transcoding** — bringing HDR .DDS support to the transcoder.
+- **BC6H → ASTC HDR 4x4 transcoding** — bringing HDR .DDS support to the transcoder. Once this transcoder exists, our existing real-time BC6H encoder (`bc6hf`) can be hooked up to it, giving us real-time encoding to ASTC HDR 4x4 too — which means uncompressed half-float .DDS files could be deployed anywhere (transcoded to BC6H or ASTC HDR 4x4 as the hardware requires).
 - **Typically lossless BC1/BC3 → ASTC LDR 4x4 transcoding** — this work is done; it just needs to be ported into the DDS transcoder.
 - **BC4/BC5 → ASTC LDR transcoding** — should be doable with the same approach.
 
