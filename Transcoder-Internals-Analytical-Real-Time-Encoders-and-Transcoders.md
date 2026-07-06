@@ -9,13 +9,28 @@ Note: We may change these currently _internal_ API's at any time in the future, 
 Table of Contents
 -----------------
 
+- [BC1-5](#bc1-5)
 - [bc6hf](#bc6hf)
 - [bc7f](#bc7f)
 - [etc1f](#etc1f)
-- [BC1-5](#bc1-5)
 - [ETC2 EAC (alpha portion)](#etc2-eac-alpha-portion)
 - [PVRTC1 4bpp RGB/RGBA](#pvrtc1-4bpp-rgbrgba)
 - [ASTC LDR 4x4 - Real-Time Encoding and Transcoding from BC7](#astc-ldr-4x4---real-time-encoding-and-transcoding-from-bc7)
+
+---
+
+## BC1-5
+
+`void basist::encode_bc1(void* pDst, const uint8_t* pPixels, uint32_t flags);`  
+`void basist::encode_bc1_alt(void* pDst, const uint8_t* pPixels, uint32_t flags);`  
+`void basist::encode_bc1_solid_block(void* pDst, uint32_t fr, uint32_t fg, uint32_t fb);`  
+`void basist::encode_bc4(void* pDst, const uint8_t* pPixels, uint32_t stride);`  
+
+Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Internally these encoders are used as fallbacks for UASTC LDR 4x4 transcoding edge cases. 
+
+Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders and are more capable.
+
+bc7f encodes so rapidly (on average), that apart from lower VRAM consumption (4bpp vs. 8bpp) and better GPU texture cache efficiency, there's little need to use BC1 now. BC3 still has an advantage vs. BC7, because it very strongly separates how RGB is encoded from the alpha channel in a predictable way.
 
 ---
 
@@ -61,21 +76,6 @@ Binomial first developed these techniques for our full-featured (all block size)
 `void pack_etc1_grayscale(uint8_t* pBlock, const uint8_t* pPixels, pack_etc1_state& state);`  
 
 Packs a block of 4x4 LDR/SDR RGBA pixel values to ETC1 using etc1f. etc1f is significantly faster and more portable than [etcpak](https://github.com/wolfpld/etcpak), with substantially higher visual quality, especially on smooth (low variance) blocks. etc1f is also significantly faster than our previous ETC1 encoders, such as [rg_etc1](https://github.com/richgel999/rg-etc1/tree/master). etc1f utilizes the entire ETC1 format including subblocks.
-
----
-
-## BC1-5
-
-`void basist::encode_bc1(void* pDst, const uint8_t* pPixels, uint32_t flags);`  
-`void basist::encode_bc1_alt(void* pDst, const uint8_t* pPixels, uint32_t flags);`  
-`void basist::encode_bc1_solid_block(void* pDst, uint32_t fr, uint32_t fg, uint32_t fb);`  
-`void basist::encode_bc4(void* pDst, const uint8_t* pPixels, uint32_t stride);`  
-
-Fairly fast BC1 and BC4 block encoders. BC3/5 are just variants of these. Internally these encoders are used as fallbacks for UASTC LDR 4x4 transcoding edge cases. 
-
-Note the BC1-5 encoders in [rgbcx.h](https://github.com/richgel999/bc7enc_rdo) were developed after these encoders and are more capable.
-
-bc7f encodes so rapidly (on average), that apart from lower VRAM consumption (4bpp vs. 8bpp) and better GPU texture cache efficiency, there's little need to use BC1 now. BC3 still has an advantage vs. BC7, because it very strongly separates how RGB is encoded from the alpha channel in a predictable way.
 
 ---
 
