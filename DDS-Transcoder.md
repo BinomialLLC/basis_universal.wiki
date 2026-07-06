@@ -28,7 +28,7 @@ Table of Contents
 Intro
 -----
 
-**Background:** [.DDS (DirectDraw Surface)](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dx-graphics-dds-pguide) is Microsoft's long-standing container file format for GPU textures — it can hold ready-to-upload GPU [block-compressed](https://learn.microsoft.com/en-us/windows/win32/direct3d11/texture-block-compression-in-direct3d-11) texture data (the BC1-BC7 family, historically known as [DXT/S3TC](https://grokipedia.com/page/S3_Texture_Compression)) or plain uncompressed pixels, along with [mipmap chains](https://en.wikipedia.org/wiki/Mipmap), [cubemaps](https://grokipedia.com/page/Cube_mapping), and texture arrays. GPU block-compressed formats stay compressed in video memory and are decoded by the GPU on the fly while sampling — but each GPU format only works on hardware that supports it. *Transcoding* means converting texture data from one GPU format to another, so content shipped in one format can run on hardware that wants a different one (e.g. converting a BC7 texture to [ASTC](https://grokipedia.com/page/Adaptive_scalable_texture_compression) for mobile devices).
+**Background:** [.DDS (DirectDraw Surface)](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dx-graphics-dds-pguide) is Microsoft's long-standing container file format for GPU textures — it can hold ready-to-upload GPU [block-compressed](https://learn.microsoft.com/en-us/windows/win32/direct3d11/texture-block-compression-in-direct3d-11) texture data (the BC1-BC7 family, historically known as [DXT/S3TC](https://en.wikipedia.org/wiki/S3_Texture_Compression)) or plain uncompressed pixels, along with [mipmap chains](https://en.wikipedia.org/wiki/Mipmap), [cubemaps](https://en.wikipedia.org/wiki/Cube_mapping), and texture arrays. GPU block-compressed formats stay compressed in video memory and are decoded by the GPU on the fly while sampling — but each GPU format only works on hardware that supports it. *Transcoding* means converting texture data from one GPU format to another, so content shipped in one format can run on hardware that wants a different one (e.g. converting a BC7 texture to [ASTC](https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression) for mobile devices).
 
 Basis Universal v2.50's transcoder module can read standard **.DDS** texture files and transcode them to the other supported LDR GPU texture formats or raster images — using the same API style as the .KTX2 and .basis transcoders. The implementation lives in [transcoder/basisu_dds_transcoder.inl](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_dds_transcoder.inl), which is compiled into the single-file transcoder (`transcoder/basisu_transcoder.cpp`). It's self-contained and depends on no encoder code. The file also contains a set of vendor-neutral BC1-BC5 block unpackers (`namespace basist::bcu`) which the DDS transcoder uses.
 
@@ -49,7 +49,7 @@ When the requested target format matches the file's contained format, the block 
 
 ### 2. Latent-to-latent transcode: BC7 → ASTC LDR 4x4
 
-Block-compressed formats don't store pixels — they store *block parameters*: a few representative colors ("endpoints"), a pattern assigning pixels to them, and per-pixel blend weights. [BC7](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format) and [ASTC](https://grokipedia.com/page/Adaptive_scalable_texture_compression) are structurally similar enough (BC7 is essentially a simpler ASTC) that these parameters can often be converted *directly* between the two formats — we call this latent-to-latent transcoding.
+Block-compressed formats don't store pixels — they store *block parameters*: a few representative colors ("endpoints"), a pattern assigning pixels to them, and per-pixel blend weights. [BC7](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format) and [ASTC](https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression) are structurally similar enough (BC7 is essentially a simpler ASTC) that these parameters can often be converted *directly* between the two formats — we call this latent-to-latent transcoding.
 
 When the source is BC7 and the target is ASTC LDR 4x4, the transcoder *typically* performs a true latent-to-latent transcode: the BC7 block parameters (mode, endpoints, partition, weights) are mapped directly to ASTC block parameters, without texel-wise recompression. This is typically near-lossless, with a fidelity hierarchy by block type:
 
@@ -73,7 +73,7 @@ Note that ASTC output from non-BC7 sources is BC7-mediated. Internally, we curre
 Supported .DDS Source Formats
 -----------------------------
 
-DDS files identify their pixel format in one of two ways: classic DX9-style headers use a [fourCC](https://grokipedia.com/page/FourCC) code (a four-character tag like `DXT1`) or a set of channel bit-masks, while modern files add a [DX10 extension header](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header-dxt10) carrying an explicit [DXGI_FORMAT](https://learn.microsoft.com/en-us/windows/win32/api/dxgiformat/ne-dxgiformat-dxgi_format) value. Both styles are supported.
+DDS files identify their pixel format in one of two ways: classic DX9-style headers use a [fourCC](https://en.wikipedia.org/wiki/FourCC) code (a four-character tag like `DXT1`) or a set of channel bit-masks, while modern files add a [DX10 extension header](https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header-dxt10) carrying an explicit [DXGI_FORMAT](https://learn.microsoft.com/en-us/windows/win32/api/dxgiformat/ne-dxgiformat-dxgi_format) value. Both styles are supported.
 
 ### Compressed (BCn) sources
 
@@ -86,7 +86,7 @@ DDS files identify their pixel format in one of two ways: classic DX9-style head
 | BC5 | `ATI2`, `BC5U` | `BC5_UNORM` | Unsigned only |
 | BC7 | *(none — BC7 has no DX9 fourCC)* | `BC7_UNORM`, `BC7_UNORM_SRGB` | |
 
-DXT2 and DXT4 (the [premultiplied-alpha](https://grokipedia.com/page/Alpha_compositing) variants) are accepted and decoded byte-identically to DXT3/DXT5 — the premultiplication is treated as a consumer semantic, not decoded specially. (The DX10 header's `miscFlags2` alpha-mode field is likewise ignored.)
+DXT2 and DXT4 (the [premultiplied-alpha](https://en.wikipedia.org/wiki/Alpha_compositing) variants) are accepted and decoded byte-identically to DXT3/DXT5 — the premultiplication is treated as a consumer semantic, not decoded specially. (The DX10 header's `miscFlags2` alpha-mode field is likewise ignored.)
 
 ### Uncompressed sources
 
@@ -125,7 +125,7 @@ Supported Transcode Targets
 
 Any supported source can be transcoded to any of these targets (the target set is source-independent — e.g. an uncompressed BGRA .DDS can be transcoded to BC7 or ASTC):
 
-- **Compressed:** [ETC1](https://grokipedia.com/page/Ericsson_Texture_Compression) RGB, ETC2 RGBA, ETC2 EAC R11, ETC2 EAC RG11, BC1 RGB, BC3 RGBA, BC4 R, BC5 RG, [BC7](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format) RGBA, [ASTC](https://grokipedia.com/page/Adaptive_scalable_texture_compression) LDR 4x4 RGBA, [PVRTC1](https://grokipedia.com/page/pvrtc) 4bpp RGB, PVRTC1 4bpp RGBA
+- **Compressed:** [ETC1](https://en.wikipedia.org/wiki/Ericsson_Texture_Compression) RGB, ETC2 RGBA, ETC2 EAC R11, ETC2 EAC RG11, BC1 RGB, BC3 RGBA, BC4 R, BC5 RG, [BC7](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format) RGBA, [ASTC](https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression) LDR 4x4 RGBA, [PVRTC1](https://en.wikipedia.org/wiki/PVRTC) 4bpp RGB, PVRTC1 4bpp RGBA
 - **Uncompressed:** RGBA32, RGB565, RGBA4444
 
 (For guidance on which GPU texture formats different platforms/devices actually want, Unity's [per-platform texture format documentation](https://docs.unity3d.com/Manual/texture-compression-formats.html) is a good general reference.)
@@ -160,7 +160,7 @@ Lossless vs. Lossy
 sRGB Handling
 -------------
 
-([sRGB](https://grokipedia.com/page/SRGB) is the standard color space for photographic/albedo content; GPUs can convert sRGB texture data to linear light automatically while sampling, but only if the texture is *tagged* as sRGB — which is why file-level sRGB metadata matters.)
+([sRGB](https://en.wikipedia.org/wiki/SRGB) is the standard color space for photographic/albedo content; GPUs can convert sRGB texture data to linear light automatically while sampling, but only if the texture is *tagged* as sRGB — which is why file-level sRGB metadata matters.)
 
 `is_srgb()` reports a **best-effort hint that never affects decoded pixel values**. It exists so the caller can apply the correct transfer function downstream — most commonly by creating the GPU texture with an sRGB format (so the hardware converts sRGB→linear while sampling/rendering), or, if writing the transcoded data to an output file, by propagating the transfer function into that file's metadata.
 
