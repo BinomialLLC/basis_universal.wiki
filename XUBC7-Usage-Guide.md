@@ -84,13 +84,13 @@ With no `-quality` setting (or `-quality 100`), and RDO disabled (the default), 
 
 Note that XUBC7's Weight Grid DCT is stronger than XUASTC's: unlike XUASTC, XUBC7 supports both *absolute* DCT (transforming the weights directly) and *residual* DCT (transforming the weights' residuals against a per-block predictor), choosing the best option per block. Additionally, XUBC7's DCT quantization matrix has been heavily tuned vs. XUASTC's (which was essentially JPEG's): XUBC7's is rotationally invariant, and the very lowest frequencies are strongly protected. Together these allow XUBC7's lower DCT quality levels to remain more usable at the lowest settings vs. XUASTC.
 
-Like JPEG and XUASTC LDR, DCT shapes distortion in the frequency domain, making pixel-wise error metrics (PSNR, MSE) unreliable for quality evaluation — perceptual metrics like [SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2) are recommended.
+Like JPEG and XUASTC LDR, DCT shapes distortion in the frequency domain, making pixel-wise error metrics (PSNR, MSE) unreliable for quality evaluation — perceptual metrics like [SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2) or [PSNR-HVS-M](https://github.com/lyckantropen/psnr_hvsm) are recommended.
 
 ### RDO
 
 `-xubc7_rdo_level X`, [0,100], enables block-level RDO: **perceptually unstructured distortion**, permitting bounded per-block quality drops (e.g. reusing nearby block data) in exchange for smaller files. 0 (the default) disables RDO; [1,100] enables it, with 100 the most aggressive setting.
 
-Additionally, when RDO is enabled (and Weight Grid DCT is active), the encoder can truncate a block's AC coefficients if doing so results in a low enough PSNR drop — a simple variant of [Trellis quantization](https://grokipedia.com/page/trellis_quantization). It's trellis-like but *without* an explicit rate-distortion lambda: equalizing rate and distortion in a texture codec is a hard problem, so the truncation is instead gated by bounded per-block PSNR drops.
+Additionally, when RDO is enabled (and Weight Grid DCT is active), the encoder can truncate a block's AC coefficients if doing so results in a low enough PSNR drop — a simple variant of [Trellis quantization](https://en.wikipedia.org/wiki/Trellis_quantization). It's trellis-like but *without* an explicit rate-distortion lambda: equalizing rate and distortion in a texture codec is a hard problem, so the truncation is instead gated by bounded per-block PSNR drops.
 
 DCT and RDO are independent — each can be enabled or disabled relative to the other, or combined for the smallest files.
 
