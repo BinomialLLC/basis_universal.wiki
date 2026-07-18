@@ -1,5 +1,11 @@
 ## Release Notes
 
+### 7/18/2026: KTX2 transcoder related fixes
+- KTX2: overflow-safe range checks and input bounds in ktx2_transcoder::init()
+- previewers: regenerate single-file transcoder with KTX2/Zstd enabled (in contrib/single_file_transcoder)
+- single file transcoder is created with KTX2/Zstd support now
+- rebuilt artifacts
+
 ### 7/1/2026: Merge to repo ongoing, planned release by 7/3/2026 or earlier
 - Optimized our original ASTC LDR/XUASTC LDR encoder: up to ~2x faster in WASM at higher avg. quality
 - Increased avg. quality on largest block sizes by ~0.3-1 dB in our original encoder by refining the analytical error estimation equations
