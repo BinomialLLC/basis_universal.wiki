@@ -3,7 +3,7 @@ The current release is v2.5, and the next v2.6 release is in the planning stages
 ## Release Notes
 
 ### 7/18/2026: KTX2 transcoder related fixes
-- KTX2: overflow-safe range checks and input bounds in ktx2_transcoder::init()
+- KTX2: overflow-safe range checks and input bounds in `ktx2_transcoder::init()`
 - previewers: regenerate single-file transcoder with KTX2/Zstd enabled (in contrib/single_file_transcoder)
 - single file transcoder is created with KTX2/Zstd support now
 - rebuilt artifacts
