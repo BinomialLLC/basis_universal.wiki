@@ -1,4 +1,4 @@
-The current release is v2.5, and the next release is in the planning stages. We'll be heavily optimizing XUASTC LDR in various ways: higher compression ratios on natural imagery/photographic content, and various decompression/transcoding optimizations.
+The current release is v2.5, and the next v2.6 release is in the planning stages. We'll be heavily optimizing XUASTC LDR in various ways: higher compression ratios on natural imagery/photographic content, and various decompression/transcoding optimizations.
 
 ## Release Notes
 
