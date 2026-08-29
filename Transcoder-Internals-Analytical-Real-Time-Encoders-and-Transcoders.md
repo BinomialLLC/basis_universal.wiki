@@ -77,6 +77,8 @@ Binomial first developed these techniques for our full-featured (all block size)
 
 Packs a block of 4x4 LDR/SDR RGBA pixel values to ETC1 using etc1f. etc1f is significantly faster and more portable than [etcpak](https://github.com/wolfpld/etcpak), with substantially higher visual quality, especially on smooth (low variance) blocks. etc1f is also significantly faster than our previous ETC1 encoders, such as [rg_etc1](https://github.com/richgel999/rg-etc1/tree/master). etc1f utilizes the entire ETC1 format including subblocks.
 
+Some parts of the real-time etc1f encoder were inspired by [Goofy's](https://github.com/SergeyMakeev/Goofy) use of lookup tables to accelerate encoding.
+
 ---
 
 ## ETC2 EAC (alpha portion)
