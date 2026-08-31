@@ -53,6 +53,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
   - [11.2 pack_bc7 — logical block to physical block](#112-pack_bc7--logical-block-to-physical-block)
 - [12. Decoder Structure](#12-decoder-structure-informative)
 - [13. Conformance Testing](#13-conformance-testing-informative)
+  - [Where implementations diverge](#where-implementations-diverge)
 - [See Also](#see-also)
 
 # Scope
@@ -62,6 +63,10 @@ This document specifies the XUBC7 bitstream in enough detail to write an indepen
 The reference implementation is [`transcoder/basisu_xbc7_decoder.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.h) (shared definitions, the DCT, and the decoder API) and [`transcoder/basisu_xbc7_decoder.inl`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.inl) (the decode procedure). Where this document and the reference implementation disagree, the implementation is correct and this document has a bug — please file an issue.
 
 **Conformance.** A conforming decoder MUST, for every well-formed stream, produce exactly the same sequence of logical BC7 blocks as the reference decoder, and MUST reject every stream the reference decoder rejects. Both halves matter: XUBC7 is a predictive codec, so a decoder that reconstructs one block differently will corrupt every later block that predicts from it, and an over-permissive decoder can be steered by a hostile stream into referencing blocks the encoder never intended.
+
+**Encoder behaviour is never a decoder guarantee.** This document explains, in places, what the reference *encoder* does or does not emit — that it never writes a cross-stripe reference, never sets the compression flag without a real saving, never leaves slack at an interior stripe seam. Those passages are rationale: they explain why a rule exists, or why a permissive rule has to be permissive. They are never licence to skip a check. A hostile stream is not produced by the reference encoder and does not care what it would have done.
+
+So: wherever this document states a requirement it says MUST, and the requirement is the operative part regardless of any accompanying story. §10, together with the sections it names, is the authoritative list of what a decoder rejects. If a property is not enforced by a rule there, do not rely on it holding.
 
 **Determinism.** All arithmetic in this specification is integer. No step uses floating point, and none may be reordered in a way that changes rounding. The DCT is fixed-point specifically so that decodes are bit-identical across compilers, platforms, and optimization levels.
 
@@ -87,7 +92,7 @@ Every BC7 block carries these kinds of information, and XUBC7 treats each differ
 
 | what | what it is | how XUBC7 codes it |
 |---|---|---|
-| **config** | the BC7 mode — which fixes the subset count (1–3), the field widths and the weight depth — plus, for modes 4/5, a channel rotation and index selector | inherited from a causal neighbour where possible; sent fresh otherwise |
+| **config** | the BC7 mode — which fixes the subset count (1–3), the field widths and the weight depth — plus a channel rotation for modes 4 and 5, and an index selector for mode 4 alone | inherited from a causal neighbour whose config is identical; sent fresh otherwise |
 | **partition** | for multi-subset modes, which of 16 or 64 patterns assigns each of the 16 texels to a subset (single-subset modes carry none) | **always sent explicitly**, even when the config is inherited |
 | **endpoints** | two colours per subset — the ends of the line each subset's pixels are interpolated along | predicted from an earlier block and residual-coded, or sent raw; either way reconstructed exactly |
 | **weights** | one weight per texel (2–4 bits) saying where along that line the texel sits | predicted, then coded either exactly or lossily |
@@ -103,7 +108,7 @@ Blocks are decoded in raster order **within a stripe** (see below). Most values 
 - *Reuse a neighbour's config*, then send this block's partition, endpoints and weights.
 - *Start a fresh config*, then send everything.
 
-For the last two, the same byte also selects how the endpoints are predicted and which of the two weight-coding paths applies. (The first three commands carry no such fields.) Endpoint prediction can come from the left, above, either upper diagonal, a partitioned neighbour's *second* subset, or an earlier block named by an index into a 32-entry table of fixed nearby offsets — all within a few blocks up and to the left.
+For the last two, the same byte also selects how the endpoints are predicted and which of the two weight-coding paths applies. (The first three commands carry no such fields.) Endpoint prediction can come from the left, above, either upper diagonal, a partitioned neighbour's *second* subset, or an earlier block named by an index into a 32-entry table of fixed nearby offsets. Every one of these is causal but not necessarily leftward: references may point up and to the right as well, the invariant being `dy < 0`, or `dy == 0` and `dx < 0`.
 
 Two escape hatches matter, because both change which streams are read:
 
@@ -123,15 +128,19 @@ The encoder chooses per block, so one image mixes both. At quality 100 every ful
 
 **Why a DCT at all?** Two reasons, both of which are why the DCT is the workhorse of image, video and audio compression generally.
 
-The first is **energy compaction**. Real signals — and weight grids behave like small, smooth images — put most of their energy at low frequencies, and the DCT concentrates that energy into a handful of coefficients. After quantization most AC coefficients are zero, which is exactly what the zig-zag scan and run-length coding exist to exploit: a block often reduces to a DC value, one or two ACs, and an end-of-block marker.
+The first is **energy compaction**. Smooth signals put most of their energy at low frequencies, and the DCT concentrates that energy into a handful of coefficients, so after quantization most ACs are zero — which is exactly what the zig-zag scan and run-length coding exist to exploit. One caveat: a 4×4 grid is small, so the transform captures less of the available gain than an 8×8 would.
 
-The second is **control over where the error goes**. Quantizing in the spatial domain lets you choose only *how much* error to introduce; quantizing in the frequency domain lets you choose *which frequencies absorb it*, by using a different step size per coefficient. That matters because the human visual system is far more forgiving of high-frequency error than of low-frequency error — smooth shading drift is conspicuous, fine texture noise much less so. Here the error lands in the weight grid rather than directly in pixels, but the relationship carries through: low-frequency weight error shows up as a block sliding along its endpoint line, high-frequency weight error as fine per-texel noise.
+The same matrix is used on both the absolute and the residual path, and that is deliberate. Two things make it right. XUBC7's predictor bank includes whole-block copies, not just edge extrapolation, so a residual is not merely the original signal with its low frequencies removed — high-frequency structure can be predicted away too, and the residual's spectrum is not systematically flat. And the shaping is justified by the *reconstruction*, not by the path taken to it: the decoded weight field is prediction plus residual, so error introduced at a given frequency costs the same perceptually whichever path produced it. The matrix therefore shapes residual error for the same reason it shapes absolute error.
 
-The shaping is visible in the quantization table itself (§8.2.2): the base matrix runs from 1.0 at DC to 120 at the highest frequency, so the finest detail is quantized roughly 120× more coarsely than the coarsest. The two lowest AC frequencies are protected further still — capped in coarseness, and exempt from the dead zone — because they carry the most perceptually significant structure.
+The second is **control over where the error goes**. Quantizing in the spatial domain lets you choose only *how much* error to introduce; quantizing in the frequency domain lets you choose *which frequencies absorb it*, via a different step size per coefficient. The usual justification is perceptual — the eye tolerates high-frequency error better than low-frequency error — and it carries over here in a qualified way: a low-frequency weight error moves a whole region of texels together along whichever endpoint line their subset uses, while a high-frequency one is per-texel noise. Note the qualification. The weight grid is shared across all of a block's subsets, so one weight error can move different subsets along different lines; and a 4×4 grid has no fixed screen-space frequency once the texture is scaled, so the perceptual argument is directional rather than quantitative.
+
+The shaping lives in the base quantization matrix (§8.2.2), which runs from 3.5 at the lowest AC frequencies to 120 at the highest — roughly a 34:1 spread. Three things qualify that number. The DC does not pass through this matrix at all; it has its own uniform step (§8.2.3). The per-coefficient `max(1, ·)` floor collapses the spread toward 1:1 at high quality, where most entries bottom out at 1. And the cap on the two lowest ACs widens it sharply at very low quality. Those same two coefficients are also exempt from the dead zone.
+
+It is worth knowing that the largest single term in the quantizer is not frequency shaping at all but **amplitude compensation**: `adaptive_factor = 64 / max(span_len, 14)` (§8.2.2). A weight error costs colour in proportion to the subset's endpoint span, so blocks with widely separated endpoints get finer weight quantization. Frequency shaping rides on top of that.
 
 **Absolute and residual DCT.** The coding stage — transform, quantize, zig-zag scan, run-length the ACs — is JPEG-like. The overall structure is not: JPEG only ever transforms the signal itself. XUBC7 does both, and which one applies depends on the predictor. With the Absolute predictor it is an **absolute DCT** of the weight grid; with any other predictor it is a **residual DCT** of the grid minus its prediction. Predict-then-transform-the-residual is what modern image and video codecs do, and it is what makes a 50-candidate predictor bank worth having. (The older XUASTC LDR codec uses absolute DCT only; the residual path is new in XUBC7.)
 
-Two further departures from JPEG are worth knowing before you reach §8.2. **The quantization table is not transmitted, and it is not per-image — it is derived per block**, from the global quality *and* from the span of that block's own endpoints; so the endpoint stage feeds the weight stage, the only such coupling in the format, and the reason endpoints must be decoded before weights. And the DC coefficient is unsigned under the Absolute predictor but signed otherwise, so its sign bit is present only in the residual case.
+Two further departures from JPEG are worth knowing before you reach §8.2. **The quantization table is not transmitted, and it is not per-image — it is derived per block, and per plane**, from the global quality *and* from the span of that block's own endpoints along that plane; so the endpoint stage feeds the weight stage, the only such coupling in the format, and the reason endpoints must be decoded before weights. A dual-plane block has two different quantization tables. And the DC coefficient is unsigned under the Absolute predictor but signed otherwise, so its sign bit is present only in the residual case.
 
 ## Streams are separated by role
 
@@ -156,17 +165,17 @@ For a typical non-trivial block, with the sections that specify each step:
 5. Per plane, read the DC coefficient — with its sign bit from the sign stream, unless the predictor is Absolute — then the run-length AC coefficients; build this block's quantization table from its endpoint span; dequantize, inverse-DCT, add the prediction, requantize to the plane's weight depth (§7.9, §8.2).
 6. Emit the finished block. It is now a legal prediction source for later blocks.
 
-A second, much simpler payload form exists: a **tiny mip** (§11) is just raw BC7 blocks behind a 3-byte header. The encoder builds both forms for every slice and keeps whichever is smaller, so it wins only on small images.
+A second, much simpler payload form exists: a **tiny mip** (§11) is just raw BC7 blocks behind a 3-byte header. Whenever both block dimensions are 255 or less, the encoder compares its size — computed arithmetically as `3 + blocks*16`, not built — against the container it just produced, and emits it only if it is strictly smaller. So it wins only on small images.
 
 ## A note on "lossless"
 
-At quality 100 the format is lossless in the *texel* domain: decoded pixels match the BC7 blocks the encoder started from. The reconstructed logical blocks may still differ from the input's. Two reasons: packing sometimes swaps a subset's endpoints and complements its weights to satisfy a BC7 constraint (§11.2), and any block whose weights are all equal is re-coded as a canonical solid mode-5 block (§9.1) regardless of quality. Same pixels, different bits.
+At quality 100 the format is lossless in the *texel* domain: decoded pixels match the BC7 blocks the encoder started from. The reconstructed logical blocks may still differ from the input's. Two reasons: packing sometimes swaps a subset's endpoints and complements its weights to satisfy a BC7 constraint (§11.2), and any single-subset block whose weights are all equal is re-coded as a canonical solid mode-5 block (§9.1) regardless of quality. Same pixels, different bits.
 
 ## Reading order
 
 If you are implementing a decoder, the spine is §1 (the output model and mode table), §3–§5 (container, header, stripes), §7 (the per-block decode) and §9 (solid blocks — an ordinary command, common in RDO-encoded files, and the reason you need the BC7 texel decoder).
 
-§1.4 is easy to overlook and should not be: five tables come from the BC7 standard rather than from this document, and it lists the assertions that catch a mistranscription before it silently corrupts output. §8.2 matters once you reach DCT-coded blocks and is the most exacting part of the document — fixed-point arithmetic that must match bit for bit. §10 collects every rejection rule. §11 is the tiny-mip form, whose §11.1 is on the decode path; §11.2 is for the caller rather than the decoder.
+§1.4 is easy to overlook and should not be: five tables come from the BC7 standard rather than from this document, and it lists the assertions that catch a mistranscription before it silently corrupts output. §8.2 matters once you reach DCT-coded blocks and is the most exacting part of the document — fixed-point arithmetic that must match bit for bit. §10 collects the per-block rejection rules and points at the sections holding the rest. §11 is the tiny-mip form, whose §11.1 is on the decode path; §11.2 is for the caller rather than the decoder.
 
 # 1. The Decoder Output Model
 
@@ -361,7 +370,7 @@ The first byte of a slice payload selects the form:
 
 Any other leading byte MUST be rejected. A zero-length payload MUST be rejected.
 
-Decoding requires Zstd. In the reference decoder the Zstd guard runs *before* the leading-byte dispatch, so a build without Zstd support fails **every** form — including tiny mips, which carry no compressed data at all.
+Decoding requires Zstd — including for tiny mips, which carry no compressed data of their own.
 
 # 3. The Blob Container
 
@@ -491,7 +500,7 @@ Blob ids 1 through 25 are **per-stripe streams**: each stripe's data occupies a 
 - 10 (PBits)
 - 19 (EPRaw)
 
-All others are byte streams. Bit streams carry no padding at stripe seams — the encoder appends each stripe's partial bit buffer directly, so a stripe can begin mid-byte.
+All others are byte streams. Bit streams carry no padding at interior stripe seams — the encoder appends each stripe's partial bit buffer directly, so a stripe can begin mid-byte. Do not rely on that when validating: §5.5 governs, and it requires tolerating slack at every seam.
 
 Define `seek(id, s)` = start offset of stripe `s` in blob `id`, and `seek(id, num_stripes)` = the end sentinel, which is the blob's byte size (byte streams) or `byte_size * 8` (bit streams). Stripe `s` reads exactly the range `[seek(id, s), seek(id, s+1))`.
 
@@ -1017,7 +1026,7 @@ pred = (t >= 0) ? (t / 40) : -((-t + 39) / 40)      // floor division, not trunc
 w[x,y] = clamp(pred, 0, 64)
 ```
 
-The explicit floor is required: `num` can be negative when the slopes are, and C-style `/` truncates toward zero.
+`num` goes negative when the slopes do, and C-style `/` truncates toward zero rather than flooring, so the two forms differ there. In this particular case the result is immediately clamped to [0,64] and every difference falls below 0, so both round-trip to the same weight — but the floor form is what the reference computes, and relying on the clamp to hide the difference is fragile.
 
 **16 — DDL** (diagonal down-left). Build an 8-entry extended top row from the upper block's bottom edge and the upper-right block's bottom edge:
 
@@ -1127,7 +1136,7 @@ while zig_idx < 16:
 **Inverse transform.** See §8.2. The reconstructed weights are:
 
 ```c
-m_weights[p][i] = quant_weight(clamp(round(idct[i] + prediction[i]), 0, 64), m_weight_bits[p])
+m_weights[p][i] = quant_weight(clamp(round_to_int(idct[i] + prediction[i]), 0, 64), m_weight_bits[p])
 ```
 
 with `prediction[i] = 0` when the predictor is Absolute.
@@ -1160,11 +1169,37 @@ XUBC7 uses a 4x4 orthonormal DCT-II (forward) / DCT-III (inverse) in Q15.16 fixe
 
 `fixed16_16` is a signed 32-bit value with 16 fractional bits; `ONE = 65536`. Products accumulate as raw `int64` and are rounded **once** per output (`from_sum`), not after each multiply. This is what makes the transform bit-identical regardless of evaluation order — int64 addition is associative where float addition is not.
 
-**Rounding convention.** Every rounding operation in this specification — `from_sum`, the fixed-point multiply and divide, `round_to_int`, and `mul_round_to_int` — rounds **half away from zero**. This is not incidental: IDCT outputs and butterfly intermediates are routinely negative, so half-away-from-zero, half-up, and banker's rounding all produce different weights. A decoder using a different convention will not be bit-exact.
+**Rounding convention.** Every operation in the `fixed16_16` arithmetic layer rounds **half away from zero**. This is not incidental: IDCT outputs and butterfly intermediates are routinely negative, so half-away-from-zero, half-up and banker's rounding all produce different weights. A decoder using a different convention will not be bit-exact.
 
-The one exception is the integer square root in `get_max_span_len` (§8.2.2), which rounds to nearest with **ties rounding down**.
+The convention covers the fixed-point layer only. Integer arithmetic elsewhere in this document rounds however its own expression says — most of it half-up via an explicit `+ half` on non-negative operands, which is unambiguous. The three sign-sensitive ones worth naming are `quant_weight`, which ties toward the lower index (§1.2); the integer square root below, which is plain round-to-nearest; and PlaneFit's plane evaluation, which is round-half-up over a numerator that can go negative (§7.7).
 
-`from_sum` converts a Q32 `int64` accumulator back to Q15.16 by rounding right-shift of 16 bits, half away from zero. `mul_round_to_int` (§8.2.2) shifts the same Q32 product right by 32 to land on an integer.
+Rather than leave that to interpretation, here is the single primitive everything is built from. All operands and intermediates are signed 64-bit — including the `a.raw * 2¹⁷` in the divide below, which does not fit in 32:
+
+```c
+rounded_rshift(x, bits):
+    half = 1 << (bits - 1)
+    return (x >= 0) ?  ((x + half) >> bits)
+                    : -(((-x) + half) >> bits)
+```
+
+The explicit sign split is required. An arithmetic right shift floors, so `(x + half) >> bits` on its own rounds negative halves the wrong way; negating around the shift is what makes the rule symmetric about zero.
+
+Every fixed-point operation in this document reduces to that primitive, with `FRAC_BITS = 16` and `ONE = 65536`. Writing `a.raw` for the underlying 32-bit integer:
+
+| operation | definition |
+|---|---|
+| `from_sum(s)` | `rounded_rshift(s, 16)` — Q32 accumulator back to Q15.16 |
+| `a * b` (fixed × fixed) | `rounded_rshift(a.raw * b.raw, 16)` |
+| `a / b` (fixed ÷ fixed) | `rounded_rshift((a.raw * 2¹⁷) / b.raw, 1)` |
+| `a * n` (fixed × integer) | `a.raw * n` — exact, no rounding |
+| `a / n` (fixed ÷ integer) | `rounded_div(a.raw, n)` — `(|a.raw| + |n|/2) / |n|`, sign applied after |
+| `from_int(k)` | `k * ONE` — exact |
+| `round_to_int(a)` | `rounded_rshift(a.raw, 16)`, taken as an integer |
+| `mul_round_to_int(a, b)` | `rounded_rshift(a.raw * b.raw, 32)` — exact product, **one** rounding |
+
+Note what the fixed divide does: it forms the quotient with one extra fractional bit and then rounds that by a single place. That is exactly round-half-away-from-zero of the true quotient — not a truncating divide, and not a divide followed by a separate rounding step.
+
+The integer square root in `get_max_span_len` (§8.2.2) is plain round-to-nearest, and the comparison is strict: after taking the floor square root `f` of the scaled input `x`, it adds one only when `x - f*f > f`. Use `>` and not `>=`. There is no tie to break — `sqrt(x) = f + 0.5` requires `x = f² + f + 0.25`, which no integer satisfies — so `>=` would simply be a rounding bug rather than a different tie policy, and it is reachable: at `ssq = 0` it returns 1 instead of 0.
 
 The 4x4 case uses a radix-2 butterfly whose constants are the exact Q15.16 quantizations of the general table entries:
 
@@ -1225,7 +1260,7 @@ The square root produces a Q15.16 value and is computed on the *scaled* input, n
 isqrt_q16(ssq):
     x = (uint64)ssq << 32                // scale first: the result is Q15.16
     f = isqrt_floor(x)                   // largest f with f*f <= x
-    f += (x - f*f > f)                   // round to nearest; TIES ROUND DOWN
+    f += (x - f*f > f)                   // round to nearest; strict >, see §8.2.1
     return raw_q16(f)
 ```
 
@@ -1270,19 +1305,19 @@ mul_round_to_int(a, b):
     return rounded_rshift(p, 32)             // half away from zero
 ```
 
-Using the fixed-point multiply and then rounding is wrong twice over. It double-rounds — `operator*` already rounds the product down to Q15.16 — and, more seriously, it overflows: at `q = 1` with a low-contrast block (`span_len <= 14`), `level_scale` reaches roughly 310, so `base = 120` gives about 37200, well past Q15.16's range of ±32767.99. The reference asserts on this in debug builds.
+Using the fixed-point multiply and then rounding is wrong twice over. It double-rounds — `operator*` already rounds the product to Q15.16 — and, more seriously, it overflows: at `q = 1` with a low-contrast block (`span_len <= 14`), `level_scale` reaches roughly 310, so `base = 120` gives about 37200, well past Q15.16's range of ±32767.99. The reference asserts on this in debug builds.
 
 ### 8.2.3 Dequantization
 
 The DC uses a plain uniform quantizer with a step that depends on the plane's weight depth:
+
+This step is normative, and it is per **plane** — `n` is that plane's weight depth, so a dual-plane block uses two different DC steps. (The reference gates it behind build-time switches; those are an implementation detail, and the behaviour below is what the format requires.)
 
 ```c
 get_dc_quant(n) = 1 << (6 - n)           // n = 2 -> 16, n = 3 -> 8, n = 4 -> 4
 
 dct[0] = dc * get_dc_quant(n)            // as fixed16_16, from_int
 ```
-
-> **Build-alike warning.** The reference implementation gates this behind two compile-time flags, `g_xbc7_quantize_dc` and `g_xbc7_dc_quant_per_weight_bits`, both `true` in v2.50. They are **not signalled in the stream**. A decoder MUST implement the behavior above (both flags true) to interoperate with v2.50 encoders.
 
 The ACs use a dead-zone quantizer, except for the two first-order coefficients, which use plain scaling:
 
@@ -1299,7 +1334,7 @@ dequant(q, L, x, y):
 
 `alpha` is `DEADZONE_ALPHA_FIXED` = 0.5 (raw 32768). The reconstruction point is the center of the nonzero bin, `tau + |q|*L` with `tau = alpha*L`.
 
-**Both branches return a raw Q15.16 value, not an integer.** `sat()` takes a raw quantity, which is why the `* ONE` appears in both — the first branch scales `q * L` into Q15.16, and the second is already there by construction (`alpha.raw` is 32768, and `aq * L` is scaled explicitly). Dropping `* ONE` from the first branch divides the two lowest-frequency ACs by 65536. The largest value that survives is `255 * 73` raw, about 0.28 in Q15.16, contributing at most ~0.09 per texel through the IDCT — so it rounds away in `round(idct + pred)` and those coefficients are effectively lost. Those are the most frequently non-zero coefficients in the stream — the very reason they are singled out for dead-zone exemption — and the error is silent: no cursor desyncs and no §10 check fires, so the stream is accepted and the image is simply wrong.
+**Both branches return a raw Q15.16 value, not an integer.** `sat()` takes a raw quantity, which is why the `* ONE` appears in both — the first branch scales `q * L` into Q15.16, and the second is already there by construction (`alpha.raw` is 32768, and `aq * L` is scaled explicitly). Dropping `* ONE` from the first branch divides the two lowest-frequency ACs by 65536. The largest value that survives is `255 * 73` raw, about 0.28 in Q15.16, contributing at most ~0.09 per texel through the IDCT — so it rounds away in `round_to_int(idct + pred)` and those coefficients are effectively lost. Those are the most frequently non-zero coefficients in the stream — the very reason they are singled out for dead-zone exemption — and the error is silent: no cursor desyncs and no §10 check fires, so the stream is accepted and the image is simply wrong.
 
 The first branch's product also stays inside 32 bits, but only just, and only because of the 73 cap of §8.2.2: `255 * 73 * 65536 ≈ 1.22 × 10⁹` against a limit of `2.15 × 10⁹`. That is a coincidence of the cap's value, not a property of the format — compute it in 64 bits alongside the second branch.
 
@@ -1334,7 +1369,7 @@ inverse(q, plane, predictions, syms, blk):
 
     for i in [0,16):
         pred = predictions ? predictions[i] : 0
-        blk.m_weights[plane][i] = quant_weight(clamp(round(idct[i] + pred), 0, 64), blk.m_weight_bits[plane])
+        blk.m_weights[plane][i] = quant_weight(clamp(round_to_int(idct[i] + pred), 0, 64), blk.m_weight_bits[plane])
 ```
 
 The zig-zag scan order, as (x, y) pairs:
@@ -1581,7 +1616,7 @@ Two traps worth calling out, because both silently corrupt rather than fail:
 
 The "exactly 128 bits" property depends on two invariants of those anchor tables: **no entry is 0**, and for every pattern `anchor3_1[p] != anchor3_2[p]`. Together they guarantee the reduced-width index count is always exactly 2 for a 2-subset mode (index 0 plus one anchor) and 3 for a 3-subset mode. Both hold for the real tables, but a single mistranscribed entry — a 0, or a duplicated pair — silently changes the block's bit length to 129 or 130 with no other symptom. Verify them when you transcribe the tables, and keep the cursor bound above as the backstop.
 
-The encoder selects this form only when **all** of the following hold: `num_blocks_x <= 255`, `num_blocks_y <= 255`, and the tiny-mip length is **strictly** less than the serialized blob-container length. Ties go to the blob form.
+The encoder selects this form only when **all** of the following hold (encoder policy — a decoder enforces none of it, and simply decodes whichever form the marker names): `num_blocks_x <= 255`, `num_blocks_y <= 255`, and the tiny-mip length is **strictly** less than the serialized blob-container length. Ties go to the blob form.
 
 Two consequences:
 
@@ -1683,6 +1718,26 @@ Coverage worth ensuring:
 - High `-effort`, which widens the predictor search and exercises more of the bank; low effort exercises only a subset.
 
 For robustness, fuzzing the container and per-block paths is worthwhile: every check in §10 should be reachable, and no malformed input should crash, hang, or read out of bounds.
+
+## Where implementations diverge
+
+Two careful readers can implement this format and still disagree, and experience says the disagreements cluster in the fixed-point arithmetic. If your decoder is *almost* right, check these first — each is a place where the plausible reading and the correct one differ:
+
+- **The fixed-point layer rounds half away from zero** (§8.2.1) — not half-up, not banker's. IDCT intermediates go negative routinely, so the three conventions give different weights. Roundings outside that layer follow their own rules; §8.2.1 names them.
+- **`mul_round_to_int` is not `round_to_int(a * b)`** (§8.2.2). It forms the exact 64-bit product and rounds once. The fixed-point multiply rounds to Q15.16 first, so the composed form double-rounds — and overflows at low quality.
+- **The DC quantizer step is per *plane*, not per block** (§8.2.3). It is `1 << (6 - weight_bits)` for *that plane*, so a mode-4 dual-plane block uses step 16 for its 2-bit plane and 8 for its 3-bit one. Computing one step per block corrupts the second plane of every dual-plane DCT block.
+- **The inverse DCT rounds once per output, not once per multiply** (§8.2.1). Accumulate the products in 64 bits and round the sum; rounding each product first gives different bits.
+- **The dead-zone reconstruction point is `tau + |q|·L`, not `|q|·L`** (§8.2.3). Writing the JPEG-reflex `q*L` biases every non-exempt AC by half a step.
+- **`get_max_span_len` uses a different rule per branch** (§8.2.2): dual-plane *sums* the channels belonging to that plane; single-plane takes the *maximum over subsets* of each subset's four-channel sum. Its inputs are the expanded 8-bit endpoints, p-bits included — not the quantized fields. Get this wrong and the whole quantization table shifts.
+- **The integer square root is computed on the input scaled by 2³²**, not on the raw sum of squares (§8.2.2).
+- **The two first-order AC coefficients bypass the dead zone but still scale by `ONE`** (§8.2.3). Both branches of the dequantizer return a raw Q15.16 value; dropping the scale on the exempt branch silently zeroes the highest-energy ACs.
+- **`quant_weight` breaks ties toward the lower index** (§1.2). For 2-bit weights the value 32 is equidistant between indices 1 and 2 and must resolve to 1.
+- **P-bit selection breaks ties toward `p = 0`** (§7.5.4), in both the unique and shared variants. Ties are common, not exotic.
+- **Green decorrelation is undone before the endpoint add, and alpha and the green channel are exempt** (§7.5.3) — with the exempt channels moving for dual-plane modes.
+
+This document deliberately carries no golden test vectors or end-to-end decode traces. (It does use small numbers inline to pin down a rule or demonstrate an overflow.) A full worked example would go stale silently as constants change, and a wrong one is worse than none. Generate your own vectors instead: instrument the reference decoder to dump intermediates for a block of interest and compare against your own at each stage. That never rots, and it exercises your actual inputs rather than someone else's.
+
+One self-check needs no reference at all, because it is structural rather than numeric. `HALF` is exactly 0.5, so the 1-D inverse of `[d, 0, 0, 0]` is `d/2` at all four outputs, and the 2-D inverse of a DC-only coefficient grid must therefore produce **exactly** `dc * get_dc_quant(n) / 4` at every one of the 16 texels, with no rounding error, for every legal DC value. Decode a DCT block whose ACs are all zero and check it. That single identity catches a transposed pass order, a mistranscribed butterfly constant, and per-multiply rounding — three of the likeliest ways to be almost right.
 
 # See Also
 
