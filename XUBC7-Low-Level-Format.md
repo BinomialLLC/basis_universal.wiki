@@ -14,6 +14,79 @@ The reference implementation is [`transcoder/basisu_xbc7_decoder.h`](https://git
 
 **Determinism.** All arithmetic in this specification is integer. No step uses floating point, and none may be reordered in a way that changes rounding. The DCT is fixed-point specifically so that decodes are bit-identical across compilers, platforms, and optimization levels.
 
+# How the Format Works *(informative)*
+
+This section is orientation, not specification. It explains the shape of the format so the normative sections that follow make sense; nothing here adds requirements.
+
+## Compressing structure, not pixels
+
+A standard BC7 texture is a flat array of 128-bit blocks, each independently describing a 4×4 tile of pixels. Every block is 8 bpp regardless of content, and the bits are essentially incompressible — a general-purpose compressor run over BC7 data achieves very little, because each block is a dense, self-contained bit-packing with no redundancy left in it.
+
+XUBC7's insight is that the *redundancy is still there*, just not in the packed form. Neighbouring blocks in a real image tend to have similar colours, similar gradients, and often the very same structural choices. So instead of compressing the packed bits, XUBC7 decomposes each block back into the **latent values that generate its pixels** — the mode, the partition pattern, the endpoint colours, and the per-texel weight grid — and compresses *those*, exploiting how strongly each correlates with its neighbours.
+
+The consequence for you as an implementer: **an XUBC7 decoder does not produce pixels.** It produces reconstructed BC7 blocks in unpacked form (§1), which the caller then packs into real BC7 blocks (§11.2), hands to a GPU, or transcodes to another format.
+
+## What a block is made of
+
+Every BC7 block carries three kinds of information, and XUBC7 treats each completely differently:
+
+| what | what it is | how XUBC7 codes it |
+|---|---|---|
+| **config** | which of the 8 BC7 modes, plus the partition pattern splitting the 4×4 tile into 1–3 *subsets* | usually inherited from a neighbour; sent fresh only when it changes |
+| **endpoints** | two colours per subset — the ends of the line each subset's pixels are interpolated along | predicted from a neighbour, residual coded, **always exact** |
+| **weights** | one small index per texel (2–4 bits) saying where along that line the texel sits | predicted, then coded either exactly or lossily |
+
+The split matters. Endpoints are few and precious — get one wrong and the whole subset shifts colour — so they are never approximated. Weights are numerous (16 per block, sometimes 32) and behave like a smooth low-resolution image, so they are where the compression, and any loss, actually happens.
+
+## Everything is predicted from what came before
+
+Blocks are decoded in raster order, and almost nothing is stored absolutely. Each block begins with a single **command byte** (§7.1) that says how this block relates to its already-decoded neighbours:
+
+- *This block is identical to the one on its left, or above* — that's the whole block, one byte.
+- *This block is a solid colour* — code just the colour, as a delta from the neighbours' edge pixels.
+- *Reuse the config from a neighbour*, then send this block's own endpoints and weights.
+- *Start a fresh config*, then send everything.
+
+The same byte also selects how the endpoints are predicted (from the left, above, a diagonal, or an arbitrary earlier block chosen from a 32-entry offset table) and which of the two weight-coding paths is used. Only residuals against those predictions are stored.
+
+This is why the format is called *causal*: every reference points backwards, to a block already reconstructed. It is also why **a single wrong block corrupts everything downstream that predicts from it** — hence the strictness of the conformance rule above.
+
+## The weight grid is coded like a tiny image
+
+The 4×4 grid of weights is the interesting part. XUBC7 first *predicts* it — from a neighbour's edge, a gradient, a plane fit, a diagonal propagation, or a copy of an earlier block's grid, chosen per block from a bank of 50 candidates (§7.7). Then it codes the residual one of two ways:
+
+- **DPCM** (§7.8) — the residual is stored exactly. Lossless: the reconstructed block matches the input BC7 block.
+- **DCT** (§7.9, §8.2) — the residual goes through a 4×4 discrete cosine transform, is quantized, and is coded as DC plus run-length AC coefficients. This is JPEG's machinery, applied to the weight grid rather than to pixels.
+
+The encoder picks per block, so a single image mixes both. At quality 100 every block uses DPCM and the whole file is lossless relative to the BC7 input.
+
+## Streams are separated by role
+
+A conventional codec interleaves everything into one bitstream. XUBC7 instead sorts each kind of value into its own **blob** — commands in one, partition indices in another, red endpoint residuals in another, AC coefficients in another, and so on (§6) — and compresses each blob separately with Zstd.
+
+The reason is that these streams have wildly different statistics. Command bytes are highly repetitive; sign bits are pure noise; endpoint residuals cluster near zero. Keeping them apart lets Zstd model each one well, and lets a stream that would not compress at all be stored raw. It also means decoding is not one cursor walking one bitstream, but ~24 cursors advancing independently — which is why the format is so careful about every stream ending exactly where it should (§5.5).
+
+## Stripes give parallelism
+
+Finally, the image is split into up to 16 horizontal bands of block rows called **stripes** (§5). Prediction never crosses a stripe boundary, and a seek table records where each stripe's data begins in every stream, so stripes decode independently and concurrently. The cost is compression: each stripe restarts prediction cold at its top edge.
+
+## Decoding one block, end to end
+
+Putting it together — for a typical non-trivial block:
+
+1. Read one command byte (§7.1). Say it reads *reuse the config from above, predict endpoints from the left, DCT weights*.
+2. Copy mode, rotation and selector from the block above; read this block's partition index (§7.4).
+3. Read endpoint residuals from the per-channel streams, add them to the left neighbour's endpoints requantized into this block's mode, add the p-bit residuals (§7.5).
+4. Read the weight-predictor byte, evaluate that predictor against the neighbours to get 16 predicted weights (§7.7).
+5. Read the DC coefficient and the run-length AC coefficients, dequantize, inverse-DCT, add the prediction, requantize to the plane's bit depth (§7.9, §8.2).
+6. Emit the finished block. It is now a legal prediction source for later blocks.
+
+Two payload forms exist: the blob container just described, and a much simpler **tiny-mip** form (§11) for the smallest mip levels, which is just raw BC7 blocks — the container's overhead is not worth it below a certain size.
+
+## Reading order
+
+If you are implementing this, §1 (the output model and mode table), §3–§5 (container, header, stripes) and §7 (the per-block decode) are the spine. §8.2 matters only once you reach DCT-coded blocks, and is the most exacting part of the document — fixed-point arithmetic that must match bit for bit. §9 through §11 cover solid blocks, the rejection inventory, and the tiny-mip form. §11.2 is for the caller rather than the decoder.
+
 # 1. The Decoder Output Model
 
 An XUBC7 decoder does not emit pixels. It emits **logical BC7 blocks**: the fields of a standard 128-bit BC7 block, unpacked into a struct. The caller packs them into physical BC7 blocks, or transcodes them.
