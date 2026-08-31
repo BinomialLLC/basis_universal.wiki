@@ -162,14 +162,17 @@ g_bc7_table_anchor_index_third_subset_2[64]      ~14623
 
 | this document | BPTC / Microsoft |
 |---|---|
-| `m_pattern_index`, `m_pattern_bits` | partition number / partition set ID |
+| `m_pattern_index`, also called the *partition index* | partition number / partition set ID |
+| `m_pattern_bits` | partition bits (`PB`) |
 | `m_num_partitions` (1..3) | number of **subsets** (`NS`) |
 | "16 or 64 patterns" | "16 or 64 partitions" |
-| anchor index | anchor index (BPTC); **fix-up index** (Microsoft) |
+| anchor index — the *texel index* whose weight is stored short | anchor index (BPTC); **fix-up index** (Microsoft) |
 | weight plane 0 / plane 1 | primary / secondary index set (`IB` / `IB2`) |
 | weight, weight bits | index, index bits |
 
 The `m_num_partitions` collision is the one that bites: mode 0 has `m_num_partitions == 3` here, while Microsoft describes mode 0 as having "16 partitions" — those are different quantities.
+
+Two cautions about this document's own usage. It calls the weight arrays *weights* but BPTC calls them *indices*, so where a passage says "anchor index" it always means the texel position, never the weight value stored there. And `m_pattern_index` appears as both "partition index" and "pattern index" in places; they are the same field.
 
 Note also that §1.2's `quant_weight` is **not** part of BC7. The standard defines only dequantization; the quantizer and its tie-break rule are XUBC7's own and are normative for this format alone.
 
@@ -184,13 +187,13 @@ Note also that §1.2's `quant_weight` is **not** part of BC7. The standard defin
 | assertion | what breaks without it |
 |---|---|
 | no entry in any of the three anchor tables is 0 | §11.1's 128-bit accounting — blocks become 129 or 130 bits |
-| `third_subset_1[p] != third_subset_2[p]` for all 64 patterns | same |
+| `anchor3_1[p] != anchor3_2[p]` for all 64 patterns | same accounting — blocks become 129 bits |
 | `partition2[p*16] == 0` and `partition3[p*16] == 0` for all 64 patterns | "subset 0's anchor is always texel 0" (§11.1, §11.2) |
 | `partition2[p*16 + anchor2[p]] == 1` | §11.2 canonicalizing the wrong subset |
 | `partition3[p*16 + anchor3_1[p]] == 1` and `partition3[p*16 + anchor3_2[p]] == 2` | same |
 | every `g_bc7_partition2` entry < 2, every `g_bc7_partition3` entry < 3 | out-of-range subset indices |
 
-The third row is the easy one to miss: BPTC guarantees the anchor of partition zero is index zero, but that holds only because texel 0 lies in subset 0 in *every* pattern. A mistranscribed partition table that moved texel 0 into another subset would leave all the anchor-table assertions passing while §11.1's `i == 0` reduced-width test and §11.2's subset-0 rule both became wrong.
+The third row is the easy one to miss: BPTC guarantees the anchor of **subset** zero is texel zero (its own text says "partition zero", using "partition" for what this document calls a subset), but that holds only because texel 0 lies in subset 0 in *every* pattern. A mistranscribed partition table that moved texel 0 into another subset would leave all the anchor-table assertions passing while §11.1's `i == 0` reduced-width test and §11.2's subset-0 rule both became wrong.
 
 # 2. Slice Dispatch
 
@@ -970,7 +973,7 @@ while zig_idx < 16:
 **Inverse transform.** See §8.2. The reconstructed weights are:
 
 ```c
-m_weights[p][i] = quant_weight(clamp(round(idct[i] + prediction[i]), 0, 64), n)
+m_weights[p][i] = quant_weight(clamp(round(idct[i] + prediction[i]), 0, 64), m_weight_bits[p])
 ```
 
 with `prediction[i] = 0` when the predictor is Absolute.
@@ -1177,7 +1180,7 @@ inverse(q, plane, predictions, syms, blk):
 
     for i in [0,16):
         pred = predictions ? predictions[i] : 0
-        blk.m_weights[plane][i] = quant_weight(clamp(round(idct[i] + pred), 0, 64), n)
+        blk.m_weights[plane][i] = quant_weight(clamp(round(idct[i] + pred), 0, 64), blk.m_weight_bits[plane])
 ```
 
 The zig-zag scan order, as (x, y) pairs:
@@ -1368,7 +1371,7 @@ Two bounds are mandatory here, and both bite on *well-formed* blocks, not just h
 
 **Mode.** The mode is unary-coded in the low bits: `m` zero bits followed by a 1. So the mode is the number of trailing zero bits in byte 0, and the bit cursor starts at `mode + 1`.
 
-A block whose entire first byte is zero has no mode. **XUBC7 rejects such a block**, failing the whole slice. Note this is an XUBC7 payload rule, not BC7 decode behavior: the BC7 standard reserves the all-zero low byte and BC7 hardware returns a block of all zeroes (transparent black) rather than signalling an error. A general-purpose BC7 unpacker should follow the standard; a tiny-mip payload containing such a block is malformed and must not decode.
+A block whose entire first byte is zero has no mode. **XUBC7 rejects such a block**, failing the whole slice. Note this is an XUBC7 payload rule, not BC7 decode behavior: both BPTC and Microsoft reserve the all-zero low byte and forbid encoders from emitting it, and Microsoft further specifies that passing it to the hardware returns a block of all zeroes — transparent black — rather than signalling an error. A general-purpose BC7 unpacker should follow that; a tiny-mip payload containing such a block is malformed and must not decode.
 
 Set the fixed per-mode fields from the §1.1 table, then read:
 
@@ -1420,7 +1423,7 @@ Every mode consumes exactly 128 bits.
 Two traps worth calling out, because both silently corrupt rather than fail:
 
 - **The physical endpoint order is channel-major** — `c`, then subset, then endpoint. This is the *opposite* nesting from §7.5.1's raw endpoint stream, which is subset-major. §7.5.1 is the only endpoint ordering stated elsewhere in this document; reusing it here produces wrong endpoints for every 2- and 3-subset block.
-- **Anchor indices are stored with one bit fewer.** Weight index 0 always is, and so is each subset's anchor index. `anchor2`, `anchor3_1` and `anchor3_2` are the standard BC7 anchor-index tables (64 entries each, indexed by partition pattern). See §1.4 for where to obtain them.
+- **The weight at each subset's anchor texel is stored with one bit fewer.** Texel 0 always is (it is subset 0's anchor), and so is each other subset's anchor texel. `anchor2`, `anchor3_1` and `anchor3_2` are the standard BC7 anchor-index tables (64 entries each, indexed by partition pattern). See §1.4 for where to obtain them.
 
 The "exactly 128 bits" property depends on two invariants of those anchor tables: **no entry is 0**, and for every pattern `anchor3_1[p] != anchor3_2[p]`. Together they guarantee the reduced-width index count is always exactly 2 for a 2-subset mode (index 0 plus one anchor) and 3 for a 3-subset mode. Both hold for the real tables, but a single mistranscribed entry — a 0, or a duplicated pair — silently changes the block's bit length to 129 or 130 with no other symptom. Verify them when you transcribe the tables, and keep the cursor bound above as the backstop.
 
@@ -1439,9 +1442,23 @@ This is the **caller's** step, not the decoder's. An XUBC7 decoder emits logical
 
 The bit layout is exactly §11.1 in reverse — same field order and widths, same reduced-width anchor indices, LSB-first. Reading order genuinely is writing order here, so inverting §11.1 field by field is sufficient, with one exception and one caveat.
 
-**The exception is the mode prefix**, which §11.1 gives you as a *predicate* (the mode is the count of trailing zero bits in byte 0) rather than a value to write. The write form is: emit the single value `1 << mode` in `mode + 1` bits, i.e. `mode` zero bits followed by a 1. Getting this wrong does not fail loudly — a block written with the wrong prefix re-parses cleanly as mode 0 and yields garbage.
+**The exception is the mode prefix**, which §11.1 gives you as a *predicate* (the mode is the count of trailing zero bits in byte 0) rather than a value to write. The write form is: emit the single value `1 << mode` in `mode + 1` bits, i.e. `mode` zero bits followed by a 1.
 
-**Preconditions.** `pack_bc7` assumes a valid logical block and does **not** validate one. Every field must be in range for the mode: `m_pattern_index < (1 << m_pattern_bits)`, each endpoint `< (1 << m_endpoint_bits[c == 3])`, each weight `< (1 << m_weight_bits[plane])`, p-bits 0 or 1. Violate any of them and fields overlap in the packed block — an out-of-range mode-0 pattern index collides with the first red endpoint, an out-of-range weight spills into the next one — producing a block that decodes to something else entirely, with no error. A conforming XUBC7 decoder cannot emit such a block (§7.4 bounds the pattern index, §7.5.3 masks endpoints, §7.8 and §7.9 mask weights), so this only concerns callers that synthesize or edit logical blocks themselves. Those callers should validate first.
+Get it wrong and the block usually re-parses as a *different* mode, since the reader takes the trailing-zero count of byte 0 — writing the mode *value* rather than its unary code gives mode 1 for mode 2, and emitting one prefix bit too few turns mode 6 into mode 5. Every field after it then misaligns, silently. The single case that does fail loudly is a botched prefix leaving byte 0 all-zero, which §11.1 rejects.
+
+**Preconditions.** `pack_bc7` assumes a valid logical block and does **not** validate one in a release build. Every field must be in range for the mode:
+
+- `m_pattern_index < (1 << m_pattern_bits)`
+- each endpoint `< (1 << m_endpoint_bits[c == 3])`
+- each weight `< (1 << m_weight_bits[plane])`
+- each p-bit 0 or 1
+- `m_dp_rotation_index <= 3`, and `m_mode4_index_selector <= 1`
+
+Violate one of the first four and fields overlap in the packed block — an out-of-range mode-0 partition index collides with the first red endpoint, an out-of-range weight spills into the next one — producing a block that decodes to something else entirely, with no error. An out-of-range rotation likewise corrupts the index-selector bit (mode 4) or the first red endpoint (mode 5).
+
+**`m_mode4_index_selector` is worse than field overlap.** Packing indexes `m_weights[selector]` and `m_weights[1 - selector]` into a two-element array, so a selector of 2 reads out of bounds and `1 - 2` underflows an unsigned index. Bound it before packing.
+
+A conforming XUBC7 decoder cannot emit any of these (§7.3 bounds the rotation and selector, §7.4 the partition index, §7.5.3 masks endpoints, §7.8 and §7.9 mask weights), so this only concerns callers that synthesize or edit logical blocks themselves. Note that the reference's own `validate_log_blk` does **not** cover the selector or the p-bits, so it is not sufficient on its own.
 
 If the block's mode is invalid (`m_mode < 0`, which §1 permits), packing fails: the reference returns false and zeroes the 16 output bytes.
 
@@ -1475,12 +1492,12 @@ After this, every anchor weight's MSB is zero and the block packs.
 
 **Dual-plane modes (4 and 5) canonicalize per plane, not per subset.** They have a single subset, each plane's anchor is texel 0, and the two planes are independent: the plane carrying RGB swaps only the RGB endpoints and complements only its own weights; the plane carrying alpha swaps only the alpha endpoints and complements only its own. Which plane is which follows `m_mode4_index_selector` (§1.1). Neither mode has p-bits, so that clause does not apply.
 
-**Consequence.** The swap is lossless in the *texel* domain — the weight tables satisfy `W[mask - i] == 64 - W[i]`, so swapping endpoints and complementing weights reconstructs identical pixels exactly, not approximately — but it changes the logical fields. So `unpack_bc7(pack_bc7(blk))` is pixel-identical to `blk` but not necessarily field-identical to it. This is not a rare edge case: the anchor MSB is set often enough that the swap fires on roughly half of single-subset blocks and three quarters of multi-subset ones.
+**Consequence.** The swap is lossless in the *texel* domain — the weight tables satisfy `W[mask - i] == 64 - W[i]`, so swapping endpoints and complementing weights reconstructs identical pixels exactly, not approximately — but it changes the logical fields. So `unpack_bc7(pack_bc7(blk))` is pixel-identical to `blk` but not necessarily field-identical to it. This is not a rare edge case. The swap fires when *any* subset's anchor has its MSB set, so for uniformly distributed weights it hits roughly half of single-subset blocks, three quarters of 2-subset ones, and seven eighths of 3-subset ones (modes 0 and 2).
 
 Two things follow, both of which matter if you compare blocks field-by-field (§13):
 
-- The round-trip **is** field-identical to the *canonicalized* block — canonicalization is idempotent, so packing an already-canonical block and unpacking it returns exactly what went in.
-- Packing also discards every field the mode does not use, and unpacking returns those as zero: alpha endpoints on modes 0–3, `m_weights[1][*]` on single-plane modes, `m_pbits[]` entries past `m_num_pbits`. Blocks from `init_log_blk` already have these zeroed, so a decoder-produced block is unaffected — but a hand-built one may differ on fields that never reached the bitstream at all.
+- Canonicalization is idempotent, so for a block whose unused fields are already zero — which is every block a decoder produces — packing an already-canonical block and unpacking it returns exactly what went in.
+- Packing also discards every field the mode does not use, and unpacking returns those as zero: alpha endpoints on modes 0–3, `m_weights[1][*]` on single-plane modes, `m_pbits[]` entries past `m_num_pbits`, and endpoints of subsets past `m_num_partitions`. Blocks from `init_log_blk` already have these zeroed, so a decoder-produced block is unaffected — but a hand-built one may differ on fields that never reached the bitstream at all.
 
 This is why the tiny-mip encoder stores the *unpacked* form as its coded reference rather than the block it started with, and why the overview document notes that a losslessly-coded XUBC7 file may emit BC7 blocks whose bit patterns differ from the source encoder's while decoding to the same texels.
 
