@@ -14,7 +14,7 @@ Key properties:
 - **Optional alpha.** RGB or RGBA, flagged per slice.
 - **Deterministic decode.** All math is fixed-point integer (including the DCT), so decodes are bit-identical across platforms.
 
-This document describes the XUBC7 slice/file structure at a high level. It currently does not describe the low-level format (the bit-exact stream contents and decode procedure); for now the normative reference is the decoder source, [transcoder/basisu_xbc7_decoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.h) and [transcoder/basisu_xbc7_decoder.inl](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.inl), which are heavily commented.
+This document describes the XUBC7 slice/file structure at a high level. The bit-exact stream contents and decode procedure — everything needed to write an independent, conforming decoder — are specified in the companion document, [XUBC7 Low-Level Format](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Low-Level-Format). The decoder source remains the ultimate reference: [transcoder/basisu_xbc7_decoder.h](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.h) and [transcoder/basisu_xbc7_decoder.inl](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.inl), which are heavily commented.
 
 # Decoding a Mip Level at a Glance
 
@@ -269,6 +269,7 @@ Note these options apply when compressing source *images*. XUBC7 can also, of co
 
 # See Also
 
+- [XUBC7 Low-Level Format](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Low-Level-Format) - the bit-exact stream specification and decode procedure
 - [XUBC7 Usage Guide](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-Usage-Guide) - command line and API usage
 - [KTX2 File Format Support Technical Details](https://github.com/BinomialLLC/basis_universal/wiki/KTX2-File-Format-Support-Technical-Details) - XUBC7's KTX2 DFD, seek tables, and supercompression scheme
 - [Compressor Definitions and Classes](https://github.com/BinomialLLC/basis_universal/wiki/Compressor-Definitions-and-Classes) - the C++ API reference, including the XUBC7 parameters and tested code examples
