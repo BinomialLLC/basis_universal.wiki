@@ -59,7 +59,7 @@ Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted unde
 
 # Scope
 
-This document specifies the XUBC7 bitstream in enough detail to write an independent, bit-exact decoder. It is the low-level companion to the [XUBC7 File Format](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format) overview, which covers containers, the coding model, and encoder options at a conceptual level; that document is the better starting point. Everything here is normative unless marked *(informative)*.
+This document specifies the bitstream of the XUBC7 latent-space GPU texture codec in enough detail to write an independent, bit-exact decoder. It is the low-level companion to the [XUBC7 File Format](https://github.com/BinomialLLC/basis_universal/wiki/XUBC7-File-Format) overview, which covers containers, the coding model, and encoder options at a conceptual level; that document is the better starting point. Everything here is normative unless marked *(informative)*.
 
 The reference implementation is [`transcoder/basisu_xbc7_decoder.h`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.h) (shared definitions, the DCT, and the decoder API) and [`transcoder/basisu_xbc7_decoder.inl`](https://github.com/BinomialLLC/basis_universal/blob/master/transcoder/basisu_xbc7_decoder.inl) (the decode procedure). Where this document and the reference implementation disagree, the implementation is correct and this document has a bug — please file an issue.
 
