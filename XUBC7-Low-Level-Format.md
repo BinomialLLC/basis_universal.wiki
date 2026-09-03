@@ -5,7 +5,6 @@
 Copyright (C) 2025-2026 Binomial LLC. All rights reserved except as granted under the [Apache 2.0 LICENSE](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE). Also see our [NOTICE file](https://github.com/BinomialLLC/basis_universal/wiki/NOTICE). If you modify the Basis Universal source code, specifications, or wiki documents and redistribute the files, you must cause any modified files to carry prominent notices stating that you changed the files (see Apache 2.0 §4(b)).
 
 ## Contents
-_This document is version 1.0._
 
 - [Scope](#scope)
 - [How the Format Works](#how-the-format-works-informative)
@@ -23,7 +22,7 @@ _This document is version 1.0._
   - [1.1 Mode table](#11-mode-table)
   - [1.2 Weight dequantization](#12-weight-dequantization)
   - [1.3 Endpoint expansion](#13-endpoint-expansion)
-  - [1.4 Tables inherited from BC7](#14-tables-inherited-from-bc7)
+  - [1.4 Tables and terminology inherited from BC7](#14-tables-and-terminology-inherited-from-bc7)
 - [2. Slice Dispatch](#2-slice-dispatch)
 - [3. The Blob Container](#3-the-blob-container)
 - [4. The Header Blob (id 0)](#4-the-header-blob-id-0)
@@ -90,15 +89,17 @@ A decoder does still need a working BC7 *texel* decoder internally: solid blocks
 
 ## Two vocabularies
 
-XUBC7 sits between two fields that rarely share a room, and most of its ideas have a name in each. If half this document reads as obvious and the other half as jargon, that is why.
+XUBC7 sits between two fields that rarely share a room, and most of its ideas have a name in each. If half this document reads as obvious and the other half as jargon, that is why. (A full glossary mapping this document's terms to BC7's is in §1.4.)
 
 **If you know image and video compression**, the BC7 half is small. A *block* is a 4×4 macroblock. Its *mode* is a per-block configuration choice, fixing field widths and how many *subsets* the block has. A *partition* says which of the 16 texels belongs to which subset. Each subset carries two *endpoints* — colors at the ends of a line — and each texel carries a *weight* (BC7 calls it an index): a 2–4 bit sample saying how far along that line the texel sits. **Those weights are the signal this codec transforms** — a 4×4 grid of them, and two such grids for the dual-plane modes 4 and 5, which code and quantize each plane independently.
 
 The transform itself only ever sees weights, never pixels. The pixel domain re-enters at two specific points: the quantizer step is scaled by the block's endpoint span (§8.2.2), and solid blocks are predicted from neighbors' decoded pixels (§9).
 
-**If you know GPU textures**, the compression half is small too. *Prediction* means guessing a block's weights or endpoints from already-decoded neighbors — the same idea as intra prediction in H.264/HEVC. The 50-candidate bank mixes both flavors: 17 directional and gradient predictors — two named directly after H.264 intra modes — plus 32 whole-block copies from nearby causal blocks, which is closer to intra block copy. A *residual* is what remains after subtracting the guess. *DCT, quantization, zig-zag scan* and *run-length coding* are the JPEG pipeline, applied here to that residual, or to the weight grid itself when the predictor is Absolute. *DPCM* means coding values directly and exactly rather than transforming them — as differences from a prediction, or raw where there is none.
+**If you know GPU textures**, the compression half is small too, but it needs definitions rather than the names of other codecs. *Prediction* is a guess at a block's weights or endpoints computed from already-decoded neighbors; a *residual* is the actual value minus that guess. The 50-candidate predictor bank mixes 17 directional and gradient guesses with 32 whole-block copies from nearby causal blocks. The *DCT* is a fixed, invertible linear map from a grid's 16 weights to 16 *coefficients*, indexed `(x, y)` like texels: coefficient `(0,0)`, the **DC**, is proportional to the grid's mean, and the other 15, the **ACs**, each measure how strongly the grid resembles a cosine ripple with `x` half-cycles across and `y` down — larger `(x, y)` means finer ripples, and a smooth grid has near-zero high-`(x, y)` ACs. *Quantization* means the encoder divided each coefficient by a per-position **step size** and sent the rounded quotient; the decoder multiplies back, so the step is the granularity that survives. A *dead zone* is a deliberately widened bucket around zero, because near-zero ACs are mostly noise and zero is the cheapest symbol to send. The *zig-zag scan* is a fixed ordering of the 16 coefficient positions from coarse to fine, so the zeros cluster at the end, and *run-length coding* then sends them as "skip N zeros, then a value". *DPCM* means coding a value directly and exactly — as a difference from a prediction, or raw when there is none — with no transform at all.
 
-Several structures map cleanly in both directions: the Repeat commands are *skip* blocks; a solid block is a flat block whose color is DPCM-coded from its neighbors, with no transform involved; the tiny-mip form is *PCM* mode, though at whole-payload rather than per-block granularity (the per-block escapes are Raw endpoints and the Absolute weight predictor); stripes are *slices*; and the per-role blobs of §6 are what a codec engineer would recognize as splitting the syntax elements into separate streams.
+**If you know neither**, start here. A *texel* is one pixel of a texture. In BC7 every texel's color is a blend of two *endpoint* colors, `lerp(lo, hi, W / 64)`, where `W` is that texel's 2–4 bit *weight* — see `bc7_interp` in §9; that one formula is all the BC7 you need at first. Everything in this format exists to reconstruct `lo`, `hi` and `W` for each texel. Read the two paragraphs above as primers for their respective halves, then the table in the next section, then §1.
+
+Several structures map cleanly in both directions: the Repeat commands are *skip* blocks; a solid block is a flat block whose color is DPCM-coded from its neighbors, with no transform involved; the tiny-mip form is *PCM* mode, though at whole-payload rather than per-block granularity (the per-block escapes are Raw endpoints and the Absolute weight predictor); stripes play the role of H.264 slices (though the word *slice* itself means something different in this codec — see §2); and the per-role blobs of §6 are what a codec engineer would recognize as splitting the syntax elements into separate streams.
 
 ## What a block is made of
 
@@ -133,7 +134,7 @@ Every reference points backwards, to a block already reconstructed — the forma
 
 ## The weight grid is coded like a tiny image
 
-The weight grid is the interesting part. XUBC7 first *predicts* it — from a neighbor's edge, a gradient, a plane fit, a diagonal propagation, or a copy of an earlier block's grid — choosing per block from a bank of 50 candidates, with a 2-bit amplitude code that can flip or soften the prediction (§7.7). Dual-plane blocks evaluate the predictor separately for each plane. Then the residual is coded one of two ways:
+The weight grid is the interesting part. XUBC7 first *predicts* it — from a neighbor's edge, a gradient, a plane fit, a diagonal propagation, or a copy of an earlier block's grid — choosing per block from a bank of 50 candidates, with a 2-bit amplitude code that can flip or soften the prediction (§7.7). Dual-plane blocks evaluate the predictor separately for each plane. All prediction and transform arithmetic runs on weights dequantized to the common [0,64] scale of §1.2 — which is what lets blocks of different weight depth predict from one another — and the result is requantized to the plane's own depth as the final step. Then the residual is coded one of two ways:
 
 - **DPCM** (§7.8) — stored exactly. Lossless: the block reconstructs to the coded BC7 block.
 - **DCT** (§7.9, §8.2) — a 4×4 discrete cosine transform, quantized, coded as a DC value plus run-length AC coefficients.
@@ -158,7 +159,7 @@ Two further departures from JPEG are worth knowing before you reach §8.2. **The
 
 ## Streams are separated by role
 
-A conventional codec interleaves everything into one bitstream. XUBC7 instead sorts each kind of value into its own **blob** — commands in one, partition indices in another, endpoint residuals split by channel and precision, AC coefficients in another (§6) — and compresses each blob separately with Zstd.
+A conventional codec interleaves everything into one bitstream. XUBC7 instead sorts each kind of value into its own **blob** — commands in one, partition indices in another, endpoint residuals split by channel and precision, AC coefficients in another (§6) — and compresses each blob separately with [Zstd](https://github.com/facebook/zstd).
 
 These streams have very different statistics: command bytes are highly repetitive, sign bits are near-incompressible, endpoint residuals cluster near zero. Keeping them apart lets Zstd model each well, and lets a stream that would not compress at all be stored raw. Decoding is therefore not one cursor walking one bitstream but 24 cursors advancing independently — which is why §5.5 checks, at the end of every stripe, that each one landed where it should. (Byte streams must land exactly; bit streams may leave up to 7 bits, and a decoder that insists on exactness there will wrongly reject valid files.)
 
@@ -166,7 +167,7 @@ These streams have very different statistics: command bytes are highly repetitiv
 
 The image is split into up to 16 horizontal bands of block rows called **stripes** (§5). Prediction never crosses a stripe boundary, and when there is more than one stripe a seek table records where each stripe's data begins in every stream, so stripes decode independently and concurrently. The cost is compression: each stripe restarts prediction cold at its top edge.
 
-Because stripes may run in parallel, blocks are *not* delivered in global raster order, and §5.4 imposes real constraints on a threaded decoder — per-stripe scratch, tables built up front, and a block array allocated before any stripe starts.
+Because stripes are independent, a decoder may process them in parallel; blocks then complete in stripe order rather than global raster order.
 
 ## Decoding one block, end to end
 
@@ -218,6 +219,8 @@ struct log_bc7_block
     bool     m_shared_pbits;          // true = one p-bit per endpoint pair
     uint8_t  m_pbits[6];
 };
+
+A **p-bit** ("parity bit") is one extra low-order precision bit that BC7 appends to *every channel* of an endpoint at once: a 5-bit field plus its p-bit behaves as a 6-bit value whose lowest bit is shared by R, G, B and A. *Unique* p-bits are one per endpoint, two per subset. *Shared* p-bits (mode 1 only) are one per subset, applied to both of its endpoints. §1.3 shows how they expand.
 ```
 
 Texel index order is raster: `index_from_xy(x, y) = x + y*4`, with x and y in [0,4).
@@ -242,6 +245,10 @@ Endpoint values are stored as **quantized field values** (the raw bits that go i
 Derived: `m_num_pbits = m_num_partitions * pbits_per_subset`; `m_shared_pbits = (pbits_per_subset == 1)`; `m_num_planes = 2` for modes 4 and 5 only.
 
 Note that `m_weight_bits[1]` is nonzero only for dual-plane modes. Modes 6 and 7 have alpha but a single plane, so their alpha is interpolated with `m_weight_bits[0]`.
+
+**Dual-plane modes, rotation, and the index selector.** Modes 4 and 5 carry two weight grids, called *planes*. One plane interpolates three channels jointly (the *vector* plane); the other interpolates the remaining channel on its own (the *scalar* plane), so that channel can vary independently of the other three — the classic use being alpha. In the stored endpoint fields, **channel 3 always feeds the scalar plane.** `m_dp_rotation_index` says which real channel that is: `0` means alpha, and `1`, `2`, `3` mean R, G, B respectively — in which case the block stores that color in field 3 and stores alpha in field `r - 1`. The swap is undone on the decoded texel (§9 step 4). The **color component selector**, `ccs = (r + 3) & 3`, is therefore just "the stored field that really holds alpha": 3 when `r = 0`, else `r - 1`. This is why §7.5.3 un-swaps a dual-plane predictor's endpoints back to true RGBA before predicting from them.
+
+Mode 4's two grids are always stored with the 2-bit set in plane 0 and the 3-bit set in plane 1; `m_mode4_index_selector` says which of them the vector plane reads (0 or 1). Mode 5's grids are both 2-bit, its vector plane is always plane 0, and it has no selector.
 
 Helper predicates used throughout:
 
@@ -281,6 +288,8 @@ This is presented as a search for clarity, but it defines a 3×65 lookup table t
 
 Expanding a quantized endpoint field to 8 bits. This is needed in three places: the endpoint DPCM prediction (§7.5.3 step 1), the DCT's endpoint-span computation (§8.2.2), and solid-block prediction (§9).
 
+For how all of these fields become a *pixel* — the partition lookup, `bc7_interp`, and the rotation swap — see `decode_texel` in §9. If BC7 is new to you, read that forty-line procedure now; every later section assumes it.
+
 ```c
 bc7_dequant(val, pbit, val_bits):        // modes with p-bits
     total = val_bits + 1
@@ -309,9 +318,9 @@ for e in [0,2):
 
 For a mode with no alpha channel this leaves alpha at 255 — which several prediction paths depend on.
 
-## 1.4 Tables inherited from BC7
+## 1.4 Tables and terminology inherited from BC7
 
-Five tables belong to the standard BC7 format rather than to XUBC7, so they are not reproduced here. They are normative all the same — a transcription error in any of them produces wrong output with no diagnostic — so take them from a source you can verify rather than retyping them by hand.
+This section also holds the glossary mapping this document's terms to BC7's (below). Five tables belong to the standard BC7 format rather than to XUBC7, so they are not reproduced here. They are normative all the same — a transcription error in any of them produces wrong output with no diagnostic — so take them from a source you can verify rather than retyping them by hand.
 
 | table | size | used by |
 |---|---|---|
@@ -333,7 +342,7 @@ g_bc7_table_anchor_index_third_subset_1[64]      ~14618
 g_bc7_table_anchor_index_third_subset_2[64]      ~14623
 ```
 
-**Authoritative source — the BC7 format definition itself:** Microsoft's [BC7 format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format) and [BC7 format mode reference](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format-mode-reference) pages, and the Khronos Data Format Specification's BC7 section. These describe the same tables the reference uses.
+**Authoritative source — the BC7 format definition itself:** Microsoft's [BC7 format](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format) and [BC7 format mode reference](https://learn.microsoft.com/en-us/windows/win32/direct3d11/bc7-format-mode-reference) pages, and the Khronos [ARB_texture_compression_bptc](https://registry.khronos.org/OpenGL/extensions/ARB/ARB_texture_compression_bptc.txt) specification, which is the normative text behind BC7. These describe the same tables the reference uses.
 
 **Terminology.** This document and the BC7/BPTC standard use several different words for the same things. If you are reading both, map them as follows:
 
@@ -356,7 +365,7 @@ Note also that §1.2's `quant_weight` is **not** part of BC7. The standard defin
 **Indexing conventions.** An external source will not state these in XUBC7's terms:
 
 - Partition tables are indexed `pattern_index * 16 + i`, where `i = x + y*4` is the raster texel index; the value is that texel's subset number.
-- Anchor tables are indexed by `pattern_index` alone; the value is the texel index whose weight is stored with one bit fewer (§11.1).
+- Anchor tables are indexed by `pattern_index` alone; the value is the texel index whose weight is stored with one bit fewer (§11.1). The reason: BC7 saves a bit per subset by storing that subset's first (*anchor*) weight short, relying on the encoder having ordered the endpoints so its MSB is 0 — which is exactly why §11.2 sometimes swaps endpoints and complements weights. Anchors matter only to §11; the per-block decode path never touches them.
 - Mode 0 carries only 4 pattern bits, so it uses just the first 16 *patterns* of `g_bc7_partition3` — that is, entries 0..255, since each pattern occupies 16 entries.
 
 **Verify after transcribing.** These are cheap to assert once at startup, and each one guards a property §11.1 or §11.2 silently depends on:
@@ -374,6 +383,8 @@ The third row is the easy one to miss: BPTC guarantees the anchor of **subset** 
 
 # 2. Slice Dispatch
 
+In Basis Universal a **slice** is one whole image inside the container — a mip level, an array layer, or a cube face. It is not a sub-region of an image; the region-level unit is the stripe (§5).
+
 The first byte of a slice payload selects the form:
 
 | byte | form |
@@ -384,7 +395,7 @@ The first byte of a slice payload selects the form:
 
 Any other leading byte MUST be rejected. A zero-length payload MUST be rejected.
 
-Decoding requires Zstd — including for tiny mips, which carry no compressed data of their own.
+Decoding the blob-container form requires a Zstd decoder, since any blob may be stored compressed (§3). The tiny-mip form carries no compressed data and needs no Zstd. (The reference implementation, when built without Zstd support, rejects both forms — but that is a limitation of that build, not a rule of the format.)
 
 # 3. The Blob Container
 
@@ -411,12 +422,12 @@ Varints are LEB128, little-endian groups of 7 bits, high bit = continue. A confo
 6. `stored_size >= uncompressed_size` for a compressed blob. The encoder never sets the compressed flag unless compression strictly shrinks the blob, so equality is malformed. (It is in fact stricter still — blobs larger than 128 bytes must save at least `size/400` before it keeps the compressed form, since a raw blob is zero-copy at decode. That is an encoder policy; decoders enforce only the strict-inequality rule.)
 7. A blob id appearing more than once.
 8. A blob's data running past the end of the buffer.
-9. The total inflated size of all compressed blobs exceeding the decoder's cap (the reference decoder uses 1 GiB).
+9. The total decompressed size of all compressed blobs exceeding the decoder's cap (the reference decoder uses 1 GiB).
 10. The end marker `0x6A` not landing on exactly the final byte of the payload. This single check rejects truncation, trailing garbage, and any disagreement between the directory and the data.
-11. Zstd reporting an error while inflating a compressed blob, **or** producing a byte count different from the blob's declared `uncompressed_size`. The size equality matters on its own: a frame that legitimately decodes to fewer bytes than declared would otherwise leave part of the arena uninitialized, and a decoder that skips this check will read those bytes.
+11. Zstd reporting an error while decompressing a compressed blob, **or** producing a byte count different from the blob's declared `uncompressed_size`. The size equality matters on its own: a frame that legitimately decodes to fewer bytes than declared would otherwise leave part of the arena uninitialized, and a decoder that skips this check will read those bytes.
 12. Any directory read that would fall outside the payload. **Every** byte the directory walk consumes MUST be bounds-checked before it is read — the entry byte (`id_and_flag`), each individual varint byte, and the end-marker byte, for which position is tested first and value second. Rules 3 and 10 describe those bytes' *contents* and are evaluated after the read, so they do not protect it. Two payloads make the distinction concrete: `B7 02 00 01 AA` parses one complete blob and then reads the second entry byte one past the end before rule 3 fires; `B7 01 00 FF` ends with a varint byte carrying the continue bit and nothing after it, so a reader that consumes up to five varint bytes and validates afterward over-reads by four.
 
-**Directory capacity.** `num_blobs` is a single byte, so a decoder MUST accept up to **255** directory entries even though only 128 blob ids exist. Duplicate ids are rejected by rule 7, but only *after* an entry has been recorded, so sizing a fixed directory array by 128 overflows it: 129 entries with ids 0..127 followed by a repeat of id 0 writes the 129th entry before the duplicate check runs.
+**Directory capacity.** `num_blobs` is one byte, so a stream may declare up to **255** directory entries even though only 128 blob ids exist. Any stream with more than 128 entries necessarily repeats an id and will be rejected by rule 7 — but rule 7 fires when the *repeated* id is reached, after every earlier entry has already been stored. A decoder whose directory array holds 128 entries therefore overflows on the 129th, before it ever reaches the duplicate check. Size the array for 255.
 
 **Arithmetic widths are normative here, for the same reason they are in §5.3.** The directory walk is the only place in the format that sizes a heap *write*. Every one of these MUST be computed in an unsigned type of at least 64 bits:
 
@@ -425,15 +436,15 @@ Varints are LEB128, little-endian groups of 7 bits, high bit = continue. A confo
 
 Both are attackable at 32 bits, including via `size_t` on a 32-bit build. Two compressed blobs each declaring 2 GiB are individually legal — `0x80000000` is a valid 5-byte LEB128, and each passes rules 5, 6 and 8 — but a 32-bit total wraps to zero, sails past any cap, and yields a zero-byte arena that Zstd is then handed a 2 GiB destination capacity for. Likewise a raw blob declaring `0xFFFFFF00` at a nonzero offset wraps rule 8's sum back inside the payload, publishing a blob whose recorded size spans ~4 GB of a few-hundred-byte buffer.
 
-Relatedly, bound the inflate destination by the blob's actual slice of the arena rather than by its declared `uncompressed_size`. Passing the declared size is safe only if the arena total was computed exactly.
+Relatedly, the destination capacity handed to Zstd for each blob should be the size of that blob's slice of the arena. In a correct implementation that equals the declared `uncompressed_size` — but only because the rule-9 arena total was summed exactly in 64 bits. Taking the capacity from the arena slice rather than from the declared size means that if the total is ever wrong, Zstd reports an error instead of writing past the end of the arena.
 
 Blob ids are 0..127 by construction (bit 7 is the compression flag). Ids the decoder does not recognize MUST be tolerated — they are simply never read. This is the format's forward-compatibility mechanism.
 
-Raw blobs may be referenced in place; only compressed blobs need inflating. The reference does exactly that, and so does the tiny-mip path (§11), which keeps a bare pointer to the block data. **If a decoder aliases the input this way, the caller's payload buffer MUST outlive every decode call that touches it.** State this in your API or copy the data — it is a use-after-free waiting to happen for anyone who adopts the streaming decoder shape of §12 without noticing the aliasing.
+Raw blobs may be referenced in place; only compressed blobs need decompressing.
 
 # 4. The Header Blob (id 0)
 
-Blob 0 MUST be present and MUST be exactly 7 bytes, and **this MUST be checked before those 7 bytes are read**. A raw blob 0 of declared size 3 satisfies every rule in §3; a decoder that copies `sizeof(xbc7_header)` first and validates after reads 4 bytes past the blob's declared extent, and up to 3 bytes past the caller's payload buffer, which raw blobs alias. (Not the full 4 past the buffer: rule 10 forces the end marker to be the final byte, so at least one payload byte always follows blob 0's data.)
+The header struct is exactly 7 bytes. Blob 0 MUST be present with a declared size of exactly 7, and **that size MUST be checked before the 7 bytes are copied out**. The order matters: a malformed stream can declare blob 0 with a smaller size — say 3 — and still satisfy every rule in §3. A decoder that copies `sizeof(xbc7_header)` first and validates afterward then reads 4 bytes beyond the blob, and potentially beyond the end of the caller's buffer.
 
 ```c
 struct xbc7_header               // packed, little-endian
@@ -467,14 +478,11 @@ and continue validating:
 6. `m_num_stripes <= num_blocks_y`.
 7. `m_num_stripes <= 16`.
 
-**Structural gate.** Before allocating anything sized from the header, a decoder MUST verify that blob 1 (Commands) is present and its size is exactly `total_blocks` bytes. Since there is exactly one command byte per block, this is a necessary condition for any valid stream, and it means the header's declared dimensions cannot exceed what the payload actually carries data for.
+**Structural gate.** Before allocating anything sized from the header, a decoder MUST verify that blob 1 (Commands) is present and its **decompressed** size is exactly `total_blocks` bytes. Since there is exactly one command byte per block, this is a necessary condition for any valid stream, and it means the header's declared dimensions cannot exceed what the payload actually carries data for.
 
-Be precise about what this does and does not bound. It gates allocations sized from the **header** — principally the logical block array of §5.4. It does **not** bound the inflate arena of §3, which is sized from the blob directory's declared sizes and allocated *before* the header is even read. Nor is it a cheap bound: the commands blob is one byte per block and highly compressible, so a payload of roughly a kilobyte can legitimately declare 16384×16384 and gate a block array of tens of bytes per block — well over a gigabyte.
+**What the gate does and does not bound.** It bounds the logical block array (§5.4), because that array is sized from the header. It does **not** bound the decompression arena of §3, which is sized from the blob directory's declared sizes and allocated *before* the header is read. And the bound it gives is not small: the commands blob is one byte per block and compresses extremely well, so a payload of about a kilobyte can legitimately declare 16384×16384, pass the gate, and commit the decoder to a block array of well over a gigabyte.
 
-A decoder MUST therefore also:
-
-- Bound the inflate arena against the cap of §3 rule 9. Note that the cap is an accept/reject threshold, so it is part of conformance: a decoder that tightens it — for instance deriving it from the payload length — will reject streams the reference accepts, and that is a deliberate deviation to document rather than a free hardening. Implementations that need it should take it knowingly. Be aware of what the reference's fixed 1 GiB admits: roughly 10⁷:1 amplification from a ~50-byte payload, repeated per mip level.
-- Treat **any allocation failure as a decode rejection**, returning an error rather than aborting. This matters more than it looks: the reference's block-array allocation uses a container whose `resize` calls `std::terminate()` on failure rather than returning it, so on a 32-bit build, a memory-constrained device, or under a container memory limit, a hostile slice can take down the host process. Do not reproduce that; use a checked allocation.
+The decompression arena is bounded only by §3 rule 9's cap, which is normative: the reference uses 1 GiB, and a decoder that uses a smaller cap will reject streams the reference accepts. Be aware of what that cap admits — a payload of a few dozen bytes can legitimately declare, and force allocation of, the full 1 GiB, once per slice.
 
 The stripe count must be in the header because the solid-block predictor is implicit — see §9.
 
@@ -547,8 +555,6 @@ delta = (uint64)pT[e]                    | ((uint64)pT[num_entries + e]     << 8
       | ((uint64)pT[2*num_entries + e] << 16) | ((uint64)pT[3*num_entries + e] << 24)
 ```
 
-The casts are **required**, not stylistic. `pT[]` is `uint8_t`, which integer-promotes to `int`; shifting a byte ≥ 0x80 left by 24 sets the sign bit of a 32-bit `int`, which is undefined behavior and in practice yields a negative value. Widen each byte to an unsigned 64-bit type before shifting.
-
 Reconstruct absolute offsets with a running prefix sum per blob id, validating as you go:
 
 ```c
@@ -577,19 +583,11 @@ All of these checks MUST be performed before any block is decoded. They are what
 
 Stripes are fully independent and MAY be decoded concurrently. Each stripe's cursors are bounded to its own ranges, and every reference is gated by its tile, so no stripe reads another's blocks or bytes.
 
-**This has a consequence for the caller that a decoder MUST document.** Under concurrent decode, a per-block sink is invoked **from multiple threads at once**, and **never in global raster order** — though always exactly once per block, and always for distinct `(bx, by)`. A sink written for single-threaded raster delivery (an appending vector, a running hash, a row-at-a-time writer) is a data race.
-
-Two rules follow for the decoder's own state:
-
-- **The logical block array is written concurrently, and MUST be fully allocated before the first stripe starts.** Stripes own disjoint block-*row* ranges, so their writes land in distinct elements and the array is safe to share — but only if it already exists at full size. Allocating or growing it lazily on first block use is a race. This is a different requirement from the scratch rule below: the array is shared *and* mutable, and that is fine precisely because of the row disjointness.
-- **All other per-decode scratch MUST be per-stripe** — the DCT work buffer, the coefficient/symbol list, the 16-entry prediction array, and every stream cursor. These are the tempting things to hoist into member state for reuse, and hoisting any of them turns §5.4's sanctioned concurrency into a data race on a heap container: two stripes resizing the same work vector or appending to the same coefficient list is heap corruption, not merely wrong pixels. No malformed input is needed; any multi-stripe file does it.
-- **Immutable tables MAY be shared, but MUST be fully constructed before the first stripe starts** — §1.2's weight-quantization table, §9.1's solid endpoint table, the DCT tables. Building them lazily on first use races for the same reason.
+Because prediction never crosses a stripe boundary, stripes may be decoded in any order or in parallel; a decoder that does so is responsible for the usual thread-safety of its own state.
 
 A decoder MUST still maintain a full-image logical block array, because within a stripe, prediction reads already-decoded neighbors.
 
-That array does not need to be initialized, and the reference leaves it indeterminate. The safety of that rests entirely on two properties established elsewhere in this document: every reference is gated by the stripe tile (§5.1), and every reference is causal by construction (§7.7), so only already-decoded blocks are ever read. **Anyone who changes the gating — narrower tiles, a new predictor, a reference that is not strictly earlier in the stripe's raster order — breaks that argument and gets uninitialized reads with no other warning.** Zero-initialize if you are not certain the invariant holds in your implementation.
-
-Note that decoding a stripe without its predecessors is *not* such a change: that is exactly what concurrent decode does, and tile gating is what makes it safe.
+That array does not need to be initialized. Every reference is gated by the stripe tile (§5.1) and is causal by construction (§7.7), so only already-decoded blocks are ever read — which is also why a stripe can be decoded without its predecessors.
 
 ## 5.5 End-of-stripe validation
 
@@ -636,6 +634,8 @@ Blob 7 is nonetheless inside the seek table's id range, so it receives seek entr
 Any blob a stripe never consumes may be absent entirely.
 
 # 7. Per-Block Decode
+
+Notation used in this section's pseudocode: `has_alpha` is header flag bit 0 (§4), or the marker bit for a tiny mip (§11); `pbits_per_subset` is the §1.1 table column, equal to `m_num_pbits / m_num_partitions`; `ep_mode` is the command byte's endpoint-mode field (§7.1), distinct from the BC7 mode `m_mode`.
 
 Within a stripe, blocks are decoded in raster order: `by` from `first_row` to `last_row`, and `bx` from 0 to `num_blocks_x - 1` inside each row.
 
@@ -716,7 +716,7 @@ Read only if the mode is partitioned:
 
 The endpoint mode is bits 3-5 of the command byte.
 
-### 7.5.1 Raw (mode 0)
+### 7.5.1 Raw (ep_mode 0)
 
 Read from the bit stream, blob 19, LSB-first (§8):
 
@@ -731,9 +731,9 @@ for pb in [0, m_num_pbits):
 
 Note the loop order: subset, then channel, then endpoint. The p-bit loop runs over `m_num_pbits`, the total across all subsets, after all endpoints.
 
-### 7.5.2 DPCM (modes 1..7)
+### 7.5.2 DPCM (ep_mode 1..7)
 
-Resolve the predictor block and subset:
+Resolve the predictor block and subset from `ep_mode`:
 
 | mode | predictor block | predictor subset |
 |---|---|---|
@@ -933,6 +933,8 @@ The predictor is evaluated **per plane**, so a dual-plane block evaluates it twi
 
 ## 7.7 The weight predictor bank
 
+Conventions for this section: `w[x,y]` means `w[index_from_xy(x,y)]`; `orig[]` is the source block's 16 weights fetched by `fetch_w` below. The output of this section — after the amplitude code of §7.7.1, which applies on **both** the DPCM and DCT paths — is the `predictions[]` array that §7.8 and §7.9 consume identically.
+
 All predictors read *dequantized* weights in [0,64] from already-decoded blocks:
 
 ```c
@@ -1114,7 +1116,7 @@ Then reconstruct:
 
 ```c
 for i in [0,16):
-    pred_index = have_prediction ? quant_weight(predictions[i], n) : 0
+    pred_index = (cand_index != 0) ? quant_weight(predictions[i], n) : 0
     m_weights[p][i] = (syms[i] + pred_index) & mask
 ```
 
@@ -1150,7 +1152,7 @@ while zig_idx < 16:
 **Inverse transform.** See §8.2. The reconstructed weights are:
 
 ```c
-m_weights[p][i] = quant_weight(clamp(round_to_int(idct[i] + prediction[i]), 0, 64), m_weight_bits[p])
+m_weights[p][i] = quant_weight(clamp(round_to_int(idct[i] + from_int(prediction[i])), 0, 64), m_weight_bits[p])
 ```
 
 with `prediction[i] = 0` when the predictor is Absolute.
@@ -1179,6 +1181,10 @@ Byte cursors are incidentally safe from this, because the natural formulation (`
 
 XUBC7 uses a 4x4 orthonormal DCT-II (forward) / DCT-III (inverse) in Q15.16 fixed point. Only the inverse is needed to decode.
 
+Roadmap — per plane of a DCT-coded block, in order: **(1)** build the 16-entry coefficient step table from the quality and the endpoint span (§8.2.2); **(2)** multiply each coded coefficient by its step, with the dead-zone offset on all but two (§8.2.3); **(3)** run the fixed-point inverse transform (§8.2.1); **(4)** add the prediction, round, clamp, requantize (§8.2.4). If "coefficient", "DC" and "AC" are unfamiliar, the compression paragraph of *Two vocabularies* defines them; in short, the DC is proportional to the grid's mean and the 15 ACs are ripple amplitudes of increasing fineness.
+
+Do not consult the XUASTC LDR *Weight-Grid-DCT* page for this section: it describes a different, floating-point transform and quantizer for the sister codec, and contradicts §8.2 on exactly the points §8.2 requires to be bit-exact.
+
 ### 8.2.1 Fixed-point conventions
 
 `fixed16_16` is a signed 32-bit value with 16 fractional bits; `ONE = 65536`. Products accumulate as raw `int64` and are rounded **once** per output (`from_sum`), not after each multiply. This is what makes the transform bit-identical regardless of evaluation order — int64 addition is associative where float addition is not.
@@ -1204,10 +1210,12 @@ Every fixed-point operation in this document reduces to that primitive, with `FR
 |---|---|
 | `from_sum(s)` | `rounded_rshift(s, 16)` — Q32 accumulator back to Q15.16 |
 | `a * b` (fixed × fixed) | `rounded_rshift(a.raw * b.raw, 16)` |
-| `a / b` (fixed ÷ fixed) | `rounded_rshift((a.raw * 2¹⁷) / b.raw, 1)` |
+| `a + b`, `a - b` (fixed ± fixed) | `a.raw ± b.raw` — exact; fixed ± *integer* is not defined, write `from_int` |
+| `a / b` (fixed ÷ fixed) | `rounded_rshift(trunc_div(a.raw * 2¹⁷, b.raw), 1)` — inner divide truncates toward zero, in `int64` |
 | `a * n` (fixed × integer) | `a.raw * n` — exact, no rounding |
 | `a / n` (fixed ÷ integer) | `rounded_div(a.raw, n)` — `(|a.raw| + |n|/2) / |n|`, sign applied after |
 | `from_int(k)` | `k * ONE` — exact |
+| `from_raw(r)` | the integer `r` reinterpreted as a Q15.16 value — exact |
 | `round_to_int(a)` | `rounded_rshift(a.raw, 16)`, taken as an integer |
 | `mul_round_to_int(a, b)` | `rounded_rshift(a.raw * b.raw, 32)` — exact product, **one** rounding |
 
@@ -1224,20 +1232,35 @@ C3   = 17734        // cos(3pi/8)/sqrt(2) ~ 0.270598
 ```
 
 ```c
-inverse_ortho(y[4], x[4]):              // 1-D, int64 partial sums, one rounding per output
+inverse_ortho(y[4], x[4]):              // y, x: fixed16_16; each product y[i]*K is a raw int64 (Q32)
     b0 = y[0]*HALF + y[2]*HALF
     b1 = y[0]*HALF - y[2]*HALF
     t0 = y[1]*C1   + y[3]*C3
     t1 = y[1]*C3   - y[3]*C1
-    x[0] = round(b0 + t0);  x[3] = round(b0 - t0)
-    x[1] = round(b1 + t1);  x[2] = round(b1 - t1)
+    x[0] = from_sum(b0 + t0);  x[3] = from_sum(b0 - t0)     // one rounding per output
+    x[1] = from_sum(b1 + t1);  x[2] = from_sum(b1 - t1)
 ```
 
-The 2-D inverse applies `inverse_ortho` down each of the 4 columns, then across each of the 4 rows.
+A product of two Q15.16 raw values is the true product scaled by 2³²; `from_sum` drops 16 of those bits with a single rounding. The 2-D inverse is separable — columns first, then rows — and each pass rounds through `from_sum`:
+
+```c
+inverse_2d(dct[16], out[16]):            // natural index x + y*4; all values fixed16_16
+    for x in [0,4):                      // pass 1: column x, running down
+        col = { dct[x], dct[x+4], dct[x+8], dct[x+12] }
+        inverse_ortho(col, o)
+        t[x] = o[0]; t[x+4] = o[1]; t[x+8] = o[2]; t[x+12] = o[3]
+    for y in [0,4):                      // pass 2: row y, running across
+        inverse_ortho({ t[y*4], t[y*4+1], t[y*4+2], t[y*4+3] }, o)
+        out[y*4] = o[0]; out[y*4+1] = o[1]; out[y*4+2] = o[2]; out[y*4+3] = o[3]
+```
 
 *(Informative)* These constants are generated at compile time from an integer Q30 cosine (range reduction plus a nested Taylor series) and an exact integer square root, rather than from `cosf`/`sqrtf`, precisely so no libm difference can perturb them. Debug builds hash the generated tables for all supported sizes against a golden FNV-1a constant.
 
 ### 8.2.2 Quantization
+
+"Quantization" in this section means the per-coefficient **step sizes** applied to DCT coefficients. It is unrelated to BC7's endpoint and weight bit widths, which this document handles with `quant_endpoint` and `quant_weight`.
+
+Throughout §8.2, `q` is the header's `m_dct_q` as a `fixed16_16` **integer** value — `from_int(m_dct_q)`, i.e. raw `m_dct_q << 16` — not a scaled or normalized quality.
 
 The base 4x4 quantization matrix (natural order, index `x + y*4`):
 
@@ -1275,25 +1298,28 @@ isqrt_q16(ssq):
     x = (uint64)ssq << 32                // scale first: the result is Q15.16
     f = isqrt_floor(x)                   // largest f with f*f <= x
     f += (x - f*f > f)                   // round to nearest; strict >, see §8.2.1
-    return raw_q16(f)
+    return from_raw(f)
 ```
 
 Computing `isqrt(ssq)` and then converting to Q15.16 is wrong — it discards the fractional bits and yields a different `adaptive_factor`, hence a different quantization table.
 
 ```c
-compute_level_scale(q, span_len, n):     // n = weight bits
-    q = clamp(q, 1, 100)
-    level_scale = (q < 50) ? (5000 / q) : (200 - 2*q)
-    level_scale = level_scale / 100
-    adaptive = 64 / max(span_len, 14)
-    adaptive = adaptive * g_scale_quant_steps[n - 2]
-    return level_scale * adaptive
+compute_level_scale(q, span_len, n):     // q = from_int(m_dct_q); n = weight bits
+    q = clamp(q, from_int(1), from_int(100))
+    level_scale = (q < from_int(50)) ? (from_int(5000) / q)     // fixed ÷ fixed
+                                     : (from_int(200) - q * 2)    // fixed × int, exact
+    level_scale = level_scale / 100                               // fixed ÷ INTEGER (rounded_div)
+    adaptive = from_int(64) / max(span_len, from_int(14))         // fixed ÷ fixed
+    adaptive = adaptive * g_scale_quant_steps[n - 2]              // fixed × fixed
+    return level_scale * adaptive                                 // fixed × fixed
 
 g_scale_quant_steps[3] = { 1.35588217, 1.24573100, 1.15431654 }   // n = 2, 3, 4
+// Coarser weight lattices (2-bit planes) inject requantization noise that shows up as spurious ACs;
+// this factor quantizes those planes harder so the encoder does not spend bits preserving that noise.
                        // raw Q15.16: 88859, 81640, 75649
 ```
 
-All of this is `fixed16_16` arithmetic, including the divisions.
+Every literal above is `from_int(...)`. Note the one fixed ÷ integer divide (`/ 100`): it uses `rounded_div`, not the fixed ÷ fixed form. For an integer-valued divisor the two forms give identical results, so either is safe here — the annotation records what the reference does.
 
 ```c
 compute_quant_table(q, level_scale, tab[16]):
@@ -1336,17 +1362,17 @@ dct[0] = dc * get_dc_quant(n)            // as fixed16_16, from_int
 The ACs use a dead-zone quantizer, except for the two first-order coefficients, which use plain scaling:
 
 ```c
-dequant(q, L, x, y):
+dequant(coef, L, x, y):                              // coef: the coded coefficient; L: its step
     if (x,y) == (1,0) or (0,1):
-        return sat(q * L * ONE)                      // no dead zone; raw Q15.16
-    if q == 0 or L <= 0:
+        return sat(coef * L * ONE)                   // no dead zone; raw Q15.16
+    if coef == 0 or L <= 0:
         return 0
-    aq  = |q|
-    mag = alpha.raw * L + aq * L * ONE               // alpha = 0.5; see width note below
-    return sat(q < 0 ? -mag : +mag)
+    ac  = |coef|
+    mag = alpha.raw * L + ac * L * ONE               // alpha = 0.5; see width note below
+    return sat(coef < 0 ? -mag : +mag)
 ```
 
-`alpha` is `DEADZONE_ALPHA_FIXED` = 0.5 (raw 32768). The reconstruction point is the center of the nonzero bin, `tau + |q|*L` with `tau = alpha*L`.
+A plain quantizer sends `coef = round(v / L)` and reconstructs `coef * L`. A **dead-zone** quantizer widens the zero bucket to `±tau` — near-zero ACs are mostly noise, and zero is the cheapest symbol — and shifts every nonzero bucket outward by the same amount, so the decoder reconstructs at the bucket center, `tau + |coef| * L`. For the decoder, that offset is the entire effect. Here `alpha` is `DEADZONE_ALPHA_FIXED` = 0.5 (raw 32768) and `tau = alpha * L`.
 
 **Both branches return a raw Q15.16 value, not an integer.** `sat()` takes a raw quantity, which is why the `* ONE` appears in both — the first branch scales `q * L` into Q15.16, and the second is already there by construction (`alpha.raw` is 32768, and `aq * L` is scaled explicitly). Dropping `* ONE` from the first branch divides the two lowest-frequency ACs by 65536. The largest value that survives is `255 * 73` raw, about 0.28 in Q15.16, contributing at most ~0.09 per texel through the IDCT — so it rounds away in `round_to_int(idct + pred)` and those coefficients are effectively lost. Those are the most frequently non-zero coefficients in the stream — the very reason they are singled out for dead-zone exemption — and the error is silent: no cursor desyncs and no §10 check fires, so the stream is accepted and the image is simply wrong.
 
@@ -1357,8 +1383,6 @@ The first branch's product also stays inside 32 bits, but only just, and only be
 `sat()` saturates to ±2048 in Q15.16. Legal streams never approach this — a nonzero coefficient requires `|d| > tau`, bounding the result near ±768 — but a decoder MUST saturate rather than wrap or trap, so that hostile input stays inside the transform's safe range.
 
 ### 8.2.4 The inverse procedure
-
-`q` throughout §8.2 is the header's `m_dct_q` converted to a `fixed16_16` **integer** value — `from_int(m_dct_q)`, i.e. raw `m_dct_q << 16` — not a scaled or normalized quality.
 
 ```c
 inverse(q, plane, predictions, syms, blk):
@@ -1378,12 +1402,15 @@ inverse(q, plane, predictions, syms, blk):
         x = g_zigzag[zig_idx][0];  y = g_zigzag[zig_idx][1]
         dct[x + y*4] = dequant(coeff, tab[x + y*4], x, y)
         zig_idx += 1
+    // The two `return false` paths above cannot fire once §7.9's parser has accepted the
+    // symbols; they exist because the reference separates parsing from placement. §7.9 is
+    // the normative check, and a decoder that fuses the two loops is conforming.
 
     idct = inverse_2d(dct)
 
     for i in [0,16):
         pred = predictions ? predictions[i] : 0
-        blk.m_weights[plane][i] = quant_weight(clamp(round_to_int(idct[i] + pred), 0, 64), blk.m_weight_bits[plane])
+        blk.m_weights[plane][i] = quant_weight(clamp(round_to_int(idct[i] + from_int(pred)), 0, 64), blk.m_weight_bits[plane])
 ```
 
 The zig-zag scan order, as (x, y) pairs:
@@ -1708,13 +1735,9 @@ This is why the tiny-mip encoder stores the *unpacked* form as its coded referen
 
 The reference decoder is callback-streaming and owns no image storage:
 
-1. `init()` — dispatch on the first byte, parse the blob directory, inflate compressed blobs into a single arena, validate the header, rebuild stripe geometry, validate the seek table, allocate the logical block array, and fire the init callback with block counts, texel dimensions, `m_dct_q`, and the alpha flag.
+1. `init()` — dispatch on the first byte, parse the blob directory, decompress compressed blobs into a single arena, validate the header, rebuild stripe geometry, validate the seek table, allocate the logical block array, and fire the init callback with block counts, texel dimensions, `m_dct_q`, and the alpha flag.
 2. `decode_stripe(s)` — decode one stripe, firing the per-block callback once per block. Safe to call concurrently for distinct stripes.
 3. `decode_all()` — call `decode_stripe` for every stripe in order.
-
-A failed `init()` MUST poison the decoder: `decode_stripe()` and `decode_all()` MUST refuse to run after it, in **all** builds rather than under an assertion. This is not defensive padding. Header validation can fail *after* the stripe geometry has been computed but *before* the block array is allocated — a two-stripe stream with a wrongly-sized seek table does exactly that — so a caller that ignores the `bool` and proceeds finds a populated stripe list and a zero-sized block array.
-
-The blob reader itself makes exactly one allocation — a single arena holding every inflated blob, or none at all if nothing was compressed; raw blobs are referenced in place. The decoder as a whole additionally allocates the logical block array, the stripe range list, and the seek table. Each stripe then allocates its own small scratch (DCT work buffer, coefficient list) for the duration of that stripe; per §5.4 this scratch MUST NOT be hoisted into shared state.
 
 A useful property when bringing up an implementation: the reference **encoder** decodes every stream it produces and compares all blocks, so any encoder/decoder disagreement in the reference itself surfaces at encode time rather than as a corrupt file.
 
