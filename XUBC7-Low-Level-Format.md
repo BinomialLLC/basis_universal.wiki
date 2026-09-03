@@ -627,7 +627,7 @@ Any cursor that is not fully consumed indicates a desync and MUST cause rejectio
 
 Blob 7 is nonetheless inside the seek table's id range, so it receives seek entries like every other id in 1..25. But no cursor is ever created for it, and consequently the end-of-stripe consumption check in §5.5 does not cover it: a stream carrying a non-empty blob 7 is accepted with that data entirely unread. Decoders MUST match this behavior rather than rejecting such a stream.
 
-Any blob a stripe never consumes may be absent entirely.
+A blob that **no** stripe consumes is absent entirely, since the container never stores an empty blob (§3). A blob that some stripes consume and others do not is present, and each non-consuming stripe simply has an empty range in it (`seek(id, s) == seek(id, s+1)`).
 
 # 7. Per-Block Decode
 
@@ -731,7 +731,7 @@ Note the loop order: subset, then channel, then endpoint. The p-bit loop runs ov
 
 Resolve the predictor block and subset from `ep_mode`:
 
-| mode | predictor block | predictor subset |
+| ep_mode | predictor block | predictor subset |
 |---|---|---|
 | 1 | left | 0 |
 | 2 | upper | 0 |
@@ -1145,6 +1145,8 @@ while zig_idx < 16:
 
 `0xFF` is the end-of-block marker: it means "all remaining coefficients in the scan are zero". It is unambiguous because a legal run can never exceed 15.
 
+The checks in this loop are the normative ones. §8.2.4 walks the same symbol list again when placing coefficients into the grid, and its own two rejections cannot fire once this parser has accepted the stream; a decoder that fuses parsing and placement into a single loop is conforming.
+
 **Inverse transform.** See §8.2. The reconstructed weights are:
 
 ```c
@@ -1314,6 +1316,8 @@ g_scale_quant_steps[3] = { 1.35588217, 1.24573100, 1.15431654 }   // n = 2, 3, 4
 // this factor quantizes those planes harder so the encoder does not spend bits preserving that noise.
                        // raw Q15.16: 88859, 81640, 75649
 ```
+
+The reasoning behind `g_scale_quant_steps` is set out at more length in the [XUASTC LDR Weight-Grid-DCT](https://github.com/BinomialLLC/basis_universal/wiki/XUASTC-LDR-Weight-Grid-DCT) page's note on adaptive quantization. That page's transform and quantizer differ from this one and must not be used for §8.2's arithmetic, but the rationale for this factor carries over unchanged.
 
 Every literal above is `from_int(...)`. Note the one fixed ÷ integer divide (`/ 100`): it uses `rounded_div`, not the fixed ÷ fixed form. For an integer-valued divisor the two forms give identical results, so either is safe here — the annotation records what the reference does.
 
