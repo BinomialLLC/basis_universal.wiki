@@ -432,9 +432,7 @@ Varints are LEB128, little-endian groups of 7 bits, high bit = continue. A confo
 - the running payload offset, and the `offset + stored_bytes` test of rule 8;
 - the sum of declared `uncompressed_size` values checked against the cap in rule 9.
 
-Both are attackable at 32 bits, including via `size_t` on a 32-bit build. Two compressed blobs each declaring 2 GiB are individually legal — `0x80000000` is a valid 5-byte LEB128, and each passes rules 5, 6 and 8 — but a 32-bit total wraps to zero, sails past any cap, and yields a zero-byte arena that Zstd is then handed a 2 GiB destination capacity for. Likewise a raw blob declaring `0xFFFFFF00` at a nonzero offset wraps rule 8's sum back inside the payload, publishing a blob whose recorded size spans ~4 GB of a few-hundred-byte buffer.
-
-Relatedly, the destination capacity handed to Zstd for each blob should be the size of that blob's slice of the arena. In a correct implementation that equals the declared `uncompressed_size` — but only because the rule-9 arena total was summed exactly in 64 bits. Taking the capacity from the arena slice rather than from the declared size means that if the total is ever wrong, Zstd reports an error instead of writing past the end of the arena.
+Both are attackable at 32 bits, including via `size_t` on a 32-bit build. Two compressed blobs each declaring 2 GiB are individually legal — `0x80000000` is a valid 5-byte LEB128, and each passes rules 5, 6 and 8 — but a 32-bit total wraps to zero, sails past any cap, and yields a zero-byte arena into which 4 GiB of declared data is then decompressed. Likewise a raw blob declaring `0xFFFFFF00` at a nonzero offset wraps rule 8's sum back inside the payload, publishing a blob whose recorded size spans ~4 GB of a few-hundred-byte buffer.
 
 Blob ids are 0..127 by construction (bit 7 is the compression flag). Ids the decoder does not recognize MUST be tolerated — they are simply never read. This is the format's forward-compatibility mechanism.
 
