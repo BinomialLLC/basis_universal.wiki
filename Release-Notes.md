@@ -2,6 +2,9 @@ The current release is v2.5, and the next v2.6 release is in the planning stages
 
 ## Release Notes
 
+### 9/4/2026: ETC1S Chroma Artifact Filtering
+This feature was added in early 2025, but we apart from a note here we haven't documented it much. See the post [here](https://richg42.blogspot.com/2026/09/etc1s-chroma-artifact-filtering-example.html) for example images.
+
 ### 7/18/2026: KTX2 transcoder related fixes
 - KTX2: overflow-safe range checks and input bounds in `ktx2_transcoder::init()`
 - previewers: regenerate single-file transcoder with KTX2/Zstd enabled (in contrib/single_file_transcoder)
