@@ -2,8 +2,22 @@ The current release is v2.5, and the next v2.6 release is in the planning stages
 
 ## Release Notes
 
-### 10/23/2026: Imminently, [wuffs](https://github.com/google/wuffs) will be used for loading all LDR images by default.
-This change is being tested now and will land into the repo shortly. Our previous image loaders for PNG, JPG, etc. will remain (for now), but will be disabled by default.
+### 10/23/2026: Now using Wuffs library for fast, secure image loading
+
+* .PNG, .TGA, .QOI and .JPG/.JPEG now load with [Wuffs](https://github.com/google/wuffs) v0.4 (Apache-2.0, vendored unmodified in `encoder/3rdparty`)
+* On by default: `BASISU_USE_WUFFS_LDR_LOADER=1`. Set it to 0 to use the older loaders (pvpngreader, jpgd, `read_tga()`, qoi.h), still in the source
+* Wuffs' results are final: no fallback to the older loaders
+* Only those 4 LDR formats changed; .DDS, .EXR, .HDR, .basis and .KTX2 reading are unchanged
+* qoi.h is now only used to write .QOI files
+* Images over 16384 in either dimension are rejected before any allocation (the older PNG/JPEG loaders allowed 32768)
+* Wuffs' work buffer is capped at 1 GiB + 64 KiB (`BASISU_WUFFS_LDR_MAX_WORKBUF_BYTES`), which rejects some very large progressive JPEGs (above ~15.4K^2 for 4:2:0) and 16-bit PNGs (above ~13.4K^2 RGB, ~11.6K^2 RGBA)
+* JPEG pixels now match libjpeg-turbo, so encodes from JPEG sources change slightly
+* Not loadable with Wuffs: JPEGs with 16-bit quantization tables, truncated JPEGs or JPEGs without an EOI marker, PNGs with extra data after the zlib stream, RLE TGAs whose runs cross rows, and a few unusual TGA headers
+* PNG colour-key (tRNS) transparent pixels now load as (0,0,0,0); alpha is unchanged
+* APNG: if the default image is hidden, the first animation frame is loaded
+* Large PNGs use about 2x the peak memory of the older loader
+* `basisu -info` on .PNG now prints dimensions only, and fails (`EXIT_FAILURE`) for images over the 16384 limit
+* Containers: `try_resize()` and other nofail allocations no longer assert in Debug builds when an allocation fails
 
 ### 9/4/2026: ETC1S Chroma Artifact Filtering
 This feature was added in early 2025, but we apart from a small Release Note we haven't documented it much. See the post [here](https://richg42.blogspot.com/2026/09/etc1s-chroma-artifact-filtering-example.html) for example images.
