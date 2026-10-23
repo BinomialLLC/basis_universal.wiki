@@ -2,6 +2,9 @@ The current release is v2.5, and the next v2.6 release is in the planning stages
 
 ## Release Notes
 
+### 10/23/2026: Imminently, [wuffs](https://github.com/google/wuffs) will be used for loading all LDR images by default.
+This change is being tested now and will land into the repo shortly. Our previous image loaders for PNG, JPG, etc. will remain (for now), but will be disabled by default.
+
 ### 9/4/2026: ETC1S Chroma Artifact Filtering
 This feature was added in early 2025, but we apart from a small Release Note we haven't documented it much. See the post [here](https://richg42.blogspot.com/2026/09/etc1s-chroma-artifact-filtering-example.html) for example images.
 
