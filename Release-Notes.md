@@ -2,7 +2,7 @@ The current release is v2.5, and the next v2.6 release is in the planning stages
 
 ## Release Notes
 
-### 10/23/2026: Now using Wuffs library for fast, secure image loading
+### 10/23/2026: Now using the Wuffs library for fast, secure image loading
 
 * .PNG, .TGA, .QOI and .JPG/.JPEG now load with [Wuffs](https://github.com/google/wuffs) v0.4 (Apache-2.0, vendored unmodified in `encoder/3rdparty`)
 * On by default: `BASISU_USE_WUFFS_LDR_LOADER=1`. Set it to 0 to use the older loaders (pvpngreader, jpgd, `read_tga()`, qoi.h), still in the source
