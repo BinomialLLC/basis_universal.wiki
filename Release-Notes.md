@@ -2,8 +2,6 @@ The current release is v2.5, and the next v2.6 release is in the planning stages
 
 ## Release Notes
 
-### 10/30/2026: PVRTC1 small mipmap levels fixed; DDS writer fixes
-
 ### 10/30/2026: PVRTC1 small mipmap level fixes, DDS writer fixes
 
 * PVRTC1: improved quality of mip levels smaller than 8x8. PVRTC1 textures are at least 2x2 blocks, and PowerVR's decoders blend all 4, but the transcoders only wrote the level's own blocks, so the leftover (zeroed or uninitialized) padding blocks were blended into these small levels. The transcoders now fill the full 2x2-block minimum with the level's own blocks when given a buffer of at least `basis_compute_transcoded_image_size_in_bytes()`. Applies to .basis, .KTX2 and .DDS `transcode_image_level()`, the low-level `transcode_image()` functions and `basisu_transcoder::transcode_slice()`.
