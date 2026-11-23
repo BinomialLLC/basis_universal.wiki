@@ -55,7 +55,7 @@ behavior documented in this specification.
 See ["Arm GPU Errata for Application Developers, Software Developer Errata Notice, v3.0, Date of issue: March 06, 2025"](https://documentation-service.arm.com/static/67ca1a5ece2747241fced502), section "3922301 ASTC decompression incorrectly rounds linear color endpoints when using
 unorm8 decode mode".
 
-_Note: This used to have a screenshot of the Errata here. To see it, see the Errata Notice._
+_Note: This used to have a screenshot of the Errata here. To see it, see the Errata Notice, page 40._
 
 ## How We Interpret the Latest ASTC Spec
 
